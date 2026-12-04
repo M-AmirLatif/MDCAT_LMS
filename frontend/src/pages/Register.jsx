@@ -108,17 +108,24 @@ export default function Register() {
           <div className="auth-brand-content">
             <h1>Create Your Account</h1>
             <p>Register as a student immediately, or request teacher access for selected MDCAT subjects.</p>
-            <div className="auth-register-steps">
-              {[
-                ['1', 'Choose Role', 'Student access is instant. Teacher access requires admin approval.'],
-                ['2', 'Enter Details', 'Teachers choose assigned subjects during registration.'],
-                ['3', 'Start Securely', 'Approved teachers can manage only their assigned subjects.'],
-              ].map(([number, title, body]) => (
-                <div className="auth-register-step" key={title}>
-                  <span className="auth-register-step-number">{number}</span>
-                  <div><strong>{title}</strong><p>{body}</p></div>
-                </div>
-              ))}
+            <div className="ace-auth-prep-card">
+              <div className="ace-auth-prep-head">
+                <span className="ace-auth-prep-dot" />
+                <span>AceMDCAT Onboarding</span>
+                <strong>Free Access</strong>
+              </div>
+              <div className="auth-register-steps">
+                {[
+                  ['1', 'Choose Role', 'Student access is instant. Teacher access requires admin approval.'],
+                  ['2', 'Enter Details', 'Teachers choose assigned subjects during registration.'],
+                  ['3', 'Start Practicing', 'Track accuracy, flashcards, and FLPs from one dashboard.'],
+                ].map(([number, title, body]) => (
+                  <div className="auth-register-step" key={title}>
+                    <span className="auth-register-step-number">{number}</span>
+                    <div><strong>{title}</strong><p>{body}</p></div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>

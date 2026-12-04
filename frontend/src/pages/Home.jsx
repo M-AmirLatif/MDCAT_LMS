@@ -202,8 +202,6 @@ export default function Home() {
     [formatStat(stats?.totalAttempts ?? null), 'Student Attempts', 'trophy'],
   ]
 
-  const hasContent = stats && (stats.totalChapters > 0 || stats.totalMcqs > 0)
-
   return (
     <main className="landing">
       <Helmet>
@@ -309,47 +307,100 @@ export default function Home() {
         </button>
       </header>
 
-      <section id="home" className="lp-hero">
+      <section id="home" className="lp-hero ace-lp-hero">
         <div className="lp-grid-bg" />
-        <div className="lp-float-card lp-float-card-one">
-          <span>MDCAT BATCH 2026</span>
-          <strong>{hasContent ? `${stats.totalChapters} Chapters` : 'Building Content'}</strong>
-          <small>{hasContent ? 'Chapters published and growing' : 'Content being added by teachers'}</small>
-        </div>
-        <div className="lp-float-card lp-float-card-two">
-          <span><i /> MCQ Bank</span>
-          <strong>{hasContent ? formatStat(stats.totalMcqs) : 'Coming soon'}</strong>
-          <small>{hasContent ? 'Practice questions available' : 'MCQs being added daily'}</small>
-        </div>
-        <div className="lp-float-card lp-float-card-three">
-          <div className="lp-avatars"><b>A</b><b>S</b><b>H</b></div>
-          <strong>Join the batch first</strong>
-        </div>
+        <div className="lp-container ace-lp-hero-grid">
+          <div className="ace-lp-hero-left reveal">
+            <div className="lp-hero-pills">
+              <Link
+                to="/past-papers/nums-2026-answer-key"
+                className="lp-batch-pill lp-batch-pill--fire"
+              >
+                <span>NUMS MDCAT 2026 Solved Paper &amp; Answer Key OUT! -&gt;</span>
+              </Link>
+              <div className="lp-batch-pill"><i /> MDCAT 2026 Batch Now Open</div>
+            </div>
+            <h1>
+              <span>{seo.heading}</span>
+              <span className="lp-gradient-text">{seo.subheading}</span>
+              {seo.headingLine3 && <span>{seo.headingLine3}</span>}
+            </h1>
+            <p className="ace-lp-hero-desc">{seo.p}</p>
+            <div className="lp-hero-ctas ace-lp-hero-ctas">
+              <Link className="lp-btn lp-btn-primary" to="/mcqs">Start Practicing -&gt;</Link>
+              <Link className="lp-btn lp-btn-teal" to="/mcqs/flps">Full Length Papers</Link>
+              <a className="lp-btn lp-btn-ghost" href="#subjects">Explore Features</a>
+            </div>
+            <div className="ace-lp-trust-row">
+              <span>Free Chapter MCQs</span>
+              <span>Real Exam Timer</span>
+              <span>Detailed Explanations</span>
+            </div>
+          </div>
 
-        <div className="lp-hero-content reveal">
-          <div className="lp-hero-pills">
-            <Link
-              to="/past-papers/nums-2026-answer-key"
-              className="lp-batch-pill lp-batch-pill--fire"
-            >
-              <span style={{ marginRight: '6px' }}>🔥</span> NUMS MDCAT 2026 Solved Paper & Answer Key OUT! →
-            </Link>
-            <div className="lp-batch-pill"><i /> MDCAT 2026 Batch Now Open</div>
-          </div>
-          <h1>
-            <span>{seo.heading}</span>
-            <span className="lp-gradient-text">{seo.subheading}</span>
-            {seo.headingLine3 && <span>{seo.headingLine3}</span>}
-          </h1>
-          <p>{seo.p}</p>
-          <div className="lp-hero-ctas">
-            <Link className="lp-btn lp-btn-primary" to="/mcqs">Explore All Subjects</Link>
-            <Link className="lp-btn lp-btn-teal" to="/mcqs/flps">Attempt Full Length Papers (FLPs)</Link>
-            <Link className="lp-btn lp-btn-ghost" to="/mcqs/past-papers">Past Papers Hub</Link>
-          </div>
-          <div className="lp-student-line">100% Free Access to All Chapters, FLPs, and Solved Past Papers for Every Student</div>
+          <aside className="ace-lp-hero-preview reveal" aria-label="AceMDCAT platform preview">
+            <div className="ace-lp-preview-head">
+              <div>
+                <span className="ace-lp-preview-kicker">LIVE PLATFORM SNAPSHOT</span>
+                <strong>AceMDCAT Prep Arena</strong>
+              </div>
+              <span className="ace-lp-preview-badge">2026 PMDC</span>
+            </div>
+
+            <div className="ace-lp-preview-stats">
+              {statItems.map(([val, lbl]) => (
+                <div key={lbl} className="ace-lp-preview-stat">
+                  <strong>{val}</strong>
+                  <span>{lbl}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="ace-lp-preview-subjects">
+              <div className="ace-lp-preview-subhead">
+                <span>Core Subject Banks</span>
+                <Link to="/mcqs">Open All -&gt;</Link>
+              </div>
+              {[
+                { name: 'Biology', weight: '34% Weight', color: '#18D6A3', pct: 88, to: '/mcqs/biology' },
+                { name: 'Chemistry', weight: '27% Weight', color: '#A78BFA', pct: 76, to: '/mcqs/chemistry' },
+                { name: 'Physics', weight: '27% Weight', color: '#3285FF', pct: 72, to: '/mcqs/physics' },
+                { name: 'English', weight: '9% Weight', color: '#FFC857', pct: 80, to: '/mcqs/english' },
+              ].map((item) => (
+                <Link key={item.name} to={item.to} className="ace-lp-preview-subj-row">
+                  <div className="ace-lp-preview-subj-meta">
+                    <span className="ace-lp-preview-dot" style={{ background: item.color }} />
+                    <strong>{item.name}</strong>
+                    <small>{item.weight}</small>
+                  </div>
+                  <div className="ace-lp-preview-bar">
+                    <span style={{ width: `${item.pct}%`, background: item.color }} />
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="ace-lp-preview-footer">
+              <Link to="/mcqs/past-papers" className="ace-lp-preview-chip">Past Papers Hub</Link>
+              <Link to="/flashcards" className="ace-lp-preview-chip">Flashcards</Link>
+              <Link to="/register" className="ace-lp-preview-chip ace-lp-preview-chip--em">Create Free Account</Link>
+            </div>
+          </aside>
         </div>
       </section>
+
+      {!seo.staticPage && (
+        <section className="ace-lp-stats-strip">
+          <div className="lp-container ace-lp-stats-grid">
+            {statItems.map(([value, label], idx) => (
+              <div key={label} className={`ace-lp-stat-card ace-lp-stat-card--${idx}`}>
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {seo.subject && (
         <section className="lp-section lp-section-light" style={{ paddingBottom: 0 }}>
@@ -864,6 +915,35 @@ export default function Home() {
           </section>
 
           {/* ═══════════════════════════════════════════════════
+              HOW ACEMDCAT WORKS
+              ═══════════════════════════════════════════════════ */}
+          <section className="lp-section lp-section-dark ace-lp-how">
+            <div className="lp-container reveal">
+              <div className="lp-section-header">
+                <span className="lp-badge-pill">SIMPLE WORKFLOW</span>
+                <h2 className="lp-section-title">How AceMDCAT Works</h2>
+                <p className="lp-section-desc">
+                  Move from chapter revision to full-length exam simulation in three focused steps.
+                </p>
+              </div>
+              <div className="ace-lp-how-grid">
+                {[
+                  ['01', 'Pick a Subject or FLP', 'Choose Biology, Chemistry, Physics, English, Past Papers, or a 180-MCQ Full Length Paper.', '/mcqs', 'Browse Subjects'],
+                  ['02', 'Solve Under Real Exam Timer', 'Practice with PMDC-style pacing, question palette navigation, and saved progress.', '/mcqs/flps', 'Try an FLP'],
+                  ['03', 'Review & Track Momentum', 'Inspect step-by-step explanations, save flashcards, and track subject accuracy.', '/register', 'Create Free Account'],
+                ].map(([num, title, desc, to, cta]) => (
+                  <article key={num} className="ace-lp-how-card">
+                    <span className="ace-lp-how-num">{num}</span>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                    <Link to={to} className="ace-lp-how-link">{cta} -&gt;</Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════════════════
               SECTION 7: FINAL CTA
               ═══════════════════════════════════════════════════ */}
           <section className="lp-final-cta">
@@ -871,7 +951,7 @@ export default function Home() {
             <h2>Ready to Start Your MDCAT Journey?</h2>
             <p>Join thousands of medical aspirants preparing smarter with chapter-wise MCQs, FLPs, and solved past papers.</p>
             <div className="lp-hero-ctas">
-              <Link className="lp-btn lp-btn-white" to="/register">Create Free Account</Link>
+              <Link className="lp-btn lp-btn-primary" to="/register">Create Free Account</Link>
               <Link className="lp-btn lp-btn-ghost" to="/mcqs">Start Practicing Now</Link>
             </div>
           </section>
@@ -881,9 +961,9 @@ export default function Home() {
       <footer className="lp-footer">
         <div className="lp-container lp-footer-inner">
           <div className="lp-footer-brand">
-            <span className="lp-mark">M</span>
+            <span className="lp-mark">A</span>
             <div>
-              <strong>MDCAT LMS</strong>
+              <strong>AceMDCAT</strong>
               <small>Your Complete Free MDCAT Prep Platform</small>
             </div>
           </div>
@@ -897,7 +977,7 @@ export default function Home() {
             <Link to="/login">Login</Link>
             <Link to="/register">Register</Link>
           </nav>
-          <p>© 2026 MDCAT LMS — Built for Medical Entrance Success</p>
+          <p>© 2026 AceMDCAT — Built for Medical Entrance Success</p>
         </div>
       </footer>
     </main>

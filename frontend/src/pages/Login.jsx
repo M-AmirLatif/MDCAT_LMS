@@ -209,18 +209,29 @@ export default function Login() {
               ))}
             </div>
 
-            <div className="auth-stat-row">
-              <div>
-                <strong>4</strong>
-                <span>Subjects</span>
+            <div className="ace-auth-prep-card">
+              <div className="ace-auth-prep-head">
+                <span className="ace-auth-prep-dot" />
+                <span>AceMDCAT Workspace</span>
+                <strong>2026 Ready</strong>
               </div>
-              <div>
-                <strong>Live</strong>
-                <span>Classes</span>
-              </div>
-              <div>
-                <strong>Free</strong>
-                <span>MCQ Bank</span>
+              <div className="ace-auth-prep-grid">
+                <div>
+                  <strong>Biology &amp; Chem</strong>
+                  <span>Chapter-wise Banks</span>
+                </div>
+                <div>
+                  <strong>FLPs &amp; Past Papers</strong>
+                  <span>Timed Exam Mode</span>
+                </div>
+                <div>
+                  <strong>Flashcards</strong>
+                  <span>Spaced Repetition</span>
+                </div>
+                <div>
+                  <strong>Live Analytics</strong>
+                  <span>Subject Momentum</span>
+                </div>
               </div>
             </div>
           </div>
