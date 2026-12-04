@@ -2771,3 +2771,57 @@ html:not([data-theme="dark"]) .ace-home-footer-bottom {
     align-items: flex-start;
   }
 }
+
+/* ── Past Papers Cards (Light & Dark Mode Polish) ── */
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.055) !important;
+  border-radius: 18px !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card--featured {
+  background: linear-gradient(135deg, rgba(24, 214, 163, 0.06) 0%, rgba(59, 130, 246, 0.06) 100%), #ffffff !important;
+  border: 1px solid rgba(13, 155, 118, 0.2) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card:hover {
+  border-color: rgba(13, 155, 118, 0.35) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-pastpaper-title {
+  color: #0b1c36 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-pastpaper-desc {
+  color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-pastpaper-cta {
+  color: #0b8766 !important;
+}
+
+html[data-theme="dark"] .landing .lp-pastpaper-card {
+  background: rgba(10, 26, 52, 0.72) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  box-shadow: 0 14px 32px rgba(2, 8, 23, 0.4) !important;
+  border-radius: 18px !important;
+}
+
+html[data-theme="dark"] .landing .lp-pastpaper-card--featured {
+  background: linear-gradient(135deg, rgba(24, 214, 163, 0.1) 0%, rgba(37, 99, 235, 0.14) 100%), rgba(10, 26, 52, 0.8) !important;
+  border: 1px solid rgba(24, 214, 163, 0.32) !important;
+}
+
+html[data-theme="dark"] .landing .lp-pastpaper-title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .landing .lp-pastpaper-desc {
+  color: #93abc9 !important;
+}
+
+html[data-theme="dark"] .landing .lp-pastpaper-cta {
+  color: #18d6a3 !important;
+}
