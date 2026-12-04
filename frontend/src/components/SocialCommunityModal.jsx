@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext'
 import { SOCIAL_COMMUNITY_LIST, SOCIAL_LINKS } from '../constants/socialLinks'
 import './SocialCommunityModal.css'
 
+const FIRST_VISIT_POPUP_KEY = 'acemdcat_social_popup_seen_v1'
+
 export function openSocialCommunityModal() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('open-social-community-modal'))
@@ -98,39 +100,30 @@ export default function SocialCommunityModal() {
   const roleName = String(typeof user?.role === 'string' ? user.role : user?.role?.name || '').toLowerCase()
   const isNonStudentRole = roleName === 'admin' || roleName === 'teacher' || roleName === 'superadmin'
 
-  // 1. Initial page load / browser refresh / new tab load (only for students / prospective guests):
+  // 1. Show automatically ONLY on a visitor's very first visit (for students / prospective guests):
   useEffect(() => {
     if (isNonStudentRole) return
+    try {
+      if (localStorage.getItem(FIRST_VISIT_POPUP_KEY) === '1') {
+        return
+      }
+    } catch {
+      return
+    }
     const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(FIRST_VISIT_POPUP_KEY, '1')
+      } catch {}
       setIsOpen(true)
     }, 1200)
     return () => clearTimeout(timer)
   }, [isNonStudentRole])
 
-  // 2. React to route transitions if pending post-login or post-test-submit flags exist:
+  // 2. Clean up any legacy post-login / post-submit popup flags without re-opening after first visit:
   useEffect(() => {
-    if (isNonStudentRole) {
-      try {
-        sessionStorage.removeItem('pending_social_popup_after_login')
-        sessionStorage.removeItem('pending_social_popup_after_test_submit')
-      } catch {}
-      return
-    }
     try {
-      if (sessionStorage.getItem('pending_social_popup_after_login')) {
-        sessionStorage.removeItem('pending_social_popup_after_login')
-        const timer = setTimeout(() => {
-          setIsOpen(true)
-        }, 1000)
-        return () => clearTimeout(timer)
-      }
-      if (sessionStorage.getItem('pending_social_popup_after_test_submit')) {
-        sessionStorage.removeItem('pending_social_popup_after_test_submit')
-        const timer = setTimeout(() => {
-          setIsOpen(true)
-        }, 1200)
-        return () => clearTimeout(timer)
-      }
+      sessionStorage.removeItem('pending_social_popup_after_login')
+      sessionStorage.removeItem('pending_social_popup_after_test_submit')
     } catch {}
   }, [location.pathname, location.search, isNonStudentRole])
 
@@ -146,6 +139,9 @@ export default function SocialCommunityModal() {
   }, [isNonStudentRole])
 
   const handleClose = () => {
+    try {
+      localStorage.setItem(FIRST_VISIT_POPUP_KEY, '1')
+    } catch {}
     setIsOpen(false)
   }
 
