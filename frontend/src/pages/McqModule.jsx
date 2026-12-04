@@ -12,6 +12,7 @@ import { normalizeImageUrl } from '../utils/mediaUrls'
 import './PlatformPages.css'
 import './MCQTest.css'
 import './TestReview.css'
+import '../styles/mcq-experience.css'
 
 const SUBJECTS = [
   {
@@ -545,70 +546,57 @@ function CourseSelection() {
   })
 
   return (
-    <div className="workspace-page animate-fade-up">
+    <div className="ace-study-page animate-fade-up">
       <Helmet>
-        <title>MDCAT Subjects & MCQs Practice | ACE MDCAT</title>
+        <title>MDCAT Subjects &amp; MCQs Practice | ACE MDCAT</title>
         <meta name="description" content="Select a subject to practice MDCAT MCQs. Biology, Chemistry, Physics, and English chapter-wise tests." />
         <link rel="canonical" href="https://acemdcat.com/mcqs" />
-        <meta property="og:title" content="MDCAT Subjects & MCQs Practice | ACE MDCAT" />
+        <meta property="og:title" content="MDCAT Subjects &amp; MCQs Practice | ACE MDCAT" />
         <meta property="og:description" content="Select a subject to practice MDCAT MCQs. Biology, Chemistry, Physics, and English chapter-wise tests." />
       </Helmet>
-      <section className="workspace-card subject-browser-hero">
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">MDCAT MCQ Bank</div>
-            <h2 className="workspace-card-title">MCQ Practice Path</h2>
-            <div className="mcq-learning-flow" aria-label="MCQ practice path">
-              <span>Courses</span>
-              <span>Chapters</span>
-              <span>MCQs</span>
-              <span>Quiz Attempt</span>
-              <span>Result</span>
-            </div>
-            <p>
-              Choose a subject, open its chapters, solve MCQs, and review your result.
-            </p>
+      <section className="ace-card ace-study-banner">
+        <div className="ace-study-banner-copy">
+          <div className="ace-study-kicker">MDCAT MCQ Bank</div>
+          <h2 className="ace-study-title">MCQ Practice Path</h2>
+          <p className="ace-study-sub">
+            Choose a subject, open its chapters, solve MCQs, and review your result.
+          </p>
+          <div className="ace-study-flow" aria-label="MCQ practice path">
+            <span>1. Subjects</span>
+            <span>2. Chapters</span>
+            <span>3. Topic / Mode</span>
+            <span>4. Exam Arena</span>
+            <span>5. Review</span>
           </div>
         </div>
       </section>
 
       {loading ? <LoadingCard label="Loading subject bank..." /> : null}
-      <div className="card-grid mcq-subject-grid">
+      <div className="ace-subject-grid">
         {merged.map((subject) => (
           <Link
             key={subject.id}
-            className="workspace-card mcq-subject-card"
+            className="ace-card ace-card--interactive ace-subject-card"
             to={`/mcqs/${subject.id}`}
-            style={{ '--subject': subject.accent }}
+            style={{ '--subj-accent': subject.accent }}
             onPointerEnter={() => API.get(`/mcqs/${subject.id}/chapters`).catch(() => null)}
             onFocus={() => API.get(`/mcqs/${subject.id}/chapters`).catch(() => null)}
             onTouchStart={() => API.get(`/mcqs/${subject.id}/chapters`).catch(() => null)}
           >
-            <div className="mcq-subject-card-top">
-              <span className="mcq-subject-icon">
+            <div className="ace-subject-card-top">
+              <span className="ace-subject-icon">
                 <SubjectIcon subject={subject.name} />
               </span>
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div className="label-xs" style={{ color: subject.accent }}>
+                <div className="ace-subject-tag">
                   {subject.shortName ? `${subject.shortName} • Full Test` : subject.name}
                 </div>
-                <h3
-                  className="workspace-card-title"
-                  style={{
-                    whiteSpace: 'normal',
-                    overflow: 'visible',
-                    textOverflow: 'clip',
-                    lineHeight: 1.25,
-                    fontSize: subject.name.length > 15 ? '1.05rem' : '1.25rem',
-                    margin: '4px 0 0',
-                    wordBreak: 'break-word',
-                  }}
-                >
+                <h3 className="ace-subject-name">
                   {subject.name}
                 </h3>
               </div>
             </div>
-            <div className="subject-stats-grid">
+            <div className="ace-subject-stats">
               <div>
                 <span>{subject.id === 'past-papers' || subject.id === 'flps' ? 'Total Papers' : 'Total Chapters'}</span>
                 <strong>{subject.totalChapters || 0}</strong>
@@ -618,8 +606,8 @@ function CourseSelection() {
                 <strong>{subject.totalMcqs || 0}</strong>
               </div>
             </div>
-            <span className="btn btn-primary btn-sm">
-              {subject.id === 'past-papers' ? 'Open Papers' : subject.id === 'flps' ? 'Open FLPs' : 'Open Chapters'}
+            <span className="ace-btn ace-btn--emerald ace-btn--sm">
+              {subject.id === 'past-papers' ? 'Open Papers →' : subject.id === 'flps' ? 'Open FLPs →' : 'Open Chapters →'}
             </span>
           </Link>
         ))}
@@ -788,53 +776,52 @@ function FlpSubjectSelectModal({ chapter, onClose, onStartTest }) {
   }
 
   return (
-    <div className="flp-modal-overlay" onClick={onClose}>
-      <div className="flp-modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="flp-modal-header">
+    <div className="ace-modal-overlay" onClick={onClose}>
+      <div className="ace-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="ace-modal-head">
           <div>
-            <div className="label-xs" style={{ color: '#a855f7' }}>FULL LENGTH PAPER (FLP)</div>
-            <h2 className="flp-modal-title">{chapter?.name || 'MDCAT FLP'}</h2>
-            <p className="flp-modal-subtitle">
+            <div className="ace-study-kicker">FULL LENGTH PAPER (FLP)</div>
+            <h2 className="ace-study-title" style={{ fontSize: '1.35rem', marginTop: '4px' }}>{chapter?.name || 'MDCAT FLP'}</h2>
+            <p className="ace-study-sub" style={{ marginTop: '4px' }}>
               Choose which subjects you want to solve, or attempt the whole test.
             </p>
           </div>
-          <button className="flp-modal-close" type="button" onClick={onClose} aria-label="Close">
+          <button className="ace-modal-close" type="button" onClick={onClose} aria-label="Close">
             &times;
           </button>
         </div>
 
         <button
           type="button"
-          className={`flp-whole-test-btn ${isAllSelected ? 'active' : ''}`}
+          className={`ace-flp-whole-btn ${isAllSelected ? 'is-active' : ''}`}
           onClick={handleToggleAll}
         >
-          <span>🌟 Solve Whole Test (All 5 Subjects)</span>
-          <span style={{ fontSize: '0.88rem', opacity: 0.9 }}>
+          <span>Solve Whole Test (All 5 Subjects)</span>
+          <span className="ace-badge ace-badge--emerald">
             {chapter?.mcqCount || 180} MCQs
           </span>
         </button>
 
-        <div className="flp-subjects-grid">
+        <div className="ace-flp-modal-grid">
           {allAvailableSubjects.map((subj) => {
             const isSelected = selectedSubjects.includes(subj)
             const count = chapter?.subjectCounts?.[subj] ?? '-'
             return (
               <div
                 key={subj}
-                className={`flp-subject-row ${isSelected ? 'selected' : ''}`}
+                className={`ace-flp-modal-row ${isSelected ? 'is-selected' : ''}`}
                 onClick={() => handleToggleSubject(subj)}
               >
-                <div className="flp-subject-row-left">
+                <div className="ace-flp-modal-row-left">
                   <input
                     type="checkbox"
-                    className="flp-subject-checkbox"
                     checked={isSelected}
                     onChange={() => handleToggleSubject(subj)}
                     onClick={(e) => e.stopPropagation()}
                   />
-                  <span className="flp-subject-name">{subj}</span>
+                  <span>{subj}</span>
                 </div>
-                <span className="flp-subject-count-badge">
+                <span className="ace-badge ace-badge--neutral">
                   {count} {typeof count === 'number' ? 'MCQs' : ''}
                 </span>
               </div>
@@ -842,7 +829,7 @@ function FlpSubjectSelectModal({ chapter, onClose, onStartTest }) {
           })}
         </div>
 
-        <div className="flp-modal-summary">
+        <div className="ace-flp-modal-summary">
           <div>
             Selected: <strong>{selectedSubjects.length} subjects</strong> ({totalSelectedMcqs} MCQs)
           </div>
@@ -851,12 +838,12 @@ function FlpSubjectSelectModal({ chapter, onClose, onStartTest }) {
           </div>
         </div>
 
-        <div className="flp-modal-actions">
-          <button className="btn btn-secondary" type="button" onClick={onClose}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+          <button className="ace-btn ace-btn--ghost" type="button" onClick={onClose}>
             Cancel
           </button>
           <button
-            className="btn btn-primary"
+            className="ace-btn ace-btn--emerald ace-btn--pill"
             type="button"
             disabled={selectedSubjects.length === 0}
             onClick={handleStart}
@@ -993,7 +980,7 @@ function ChapterList() {
   }
 
   return (
-    <div className="workspace-page animate-fade-up">
+    <div className="ace-study-page animate-fade-up">
       <Helmet>
         <title>{meta.name} MDCAT MCQs & Past Papers | ACE MDCAT</title>
         <meta name="description" content={`Practice chapter-wise ${meta.name} MCQs for MDCAT. Free online tests, past papers, and detailed explanations.`} />
@@ -1016,118 +1003,110 @@ function ChapterList() {
           `}
         </script>
       </Helmet>
-      <section className="workspace-card subject-chapter-header">
-        <div className="workspace-card-head subject-chapter-header-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-          <div className="subject-chapter-header-info" style={{ flex: '1 1 280px' }}>
-            <div className="label-xs" style={{ color: meta.accent, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
-              {isPastPapers ? 'MDCAT > Past Papers' : 'Subject > Chapters'}
-            </div>
-            <h2 className="workspace-card-title" style={{ margin: '0 0 6px 0', fontSize: '1.45rem', fontWeight: 800 }}>
-              {isPastPapers ? 'MDCAT Past Papers' : `${meta.name} Chapters`}
-            </h2>
-            <p style={{ margin: 0, color: 'var(--text-secondary, #64748b)', fontSize: '0.92rem', lineHeight: 1.5 }}>
-              {isPastPapers
-                ? 'Open a past paper to practice or manage MCQs. Teachers can upload past paper tests via CSV or add questions manually.'
-                : 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'}
-            </p>
+      <section className="ace-card ace-study-banner">
+        <div className="ace-study-banner-copy">
+          <div className="ace-study-kicker" style={{ color: meta.accent }}>
+            {isPastPapers ? 'MDCAT > Past Papers' : isFlp ? 'MDCAT > Full Length Papers' : 'Subject > Chapters'}
           </div>
-          <div className="inline-actions subject-chapter-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <Link className="btn btn-secondary" to="/mcqs" style={{ height: '38px', borderRadius: '10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0 18px', whiteSpace: 'nowrap', width: 'auto', minWidth: 'max-content', flexShrink: 0 }}>
-              ← Back to Subjects
-            </Link>
-            {isTeacher ? (
-              <button
-                className="btn btn-primary"
-                type="button"
-                onClick={() => setModal({ type: 'chapter' })}
-                style={{ height: '38px', borderRadius: '10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0 16px', whiteSpace: 'nowrap' }}
-              >
-                {isPastPapers ? '+ Add Past Paper' : '+ Add Chapter'}
-              </button>
-            ) : null}
-          </div>
+          <h2 className="ace-study-title">
+            {isPastPapers ? 'MDCAT Past Papers' : isFlp ? 'Full Length Papers (FLPs)' : `${meta.name} Chapters`}
+          </h2>
+          <p className="ace-study-sub">
+            {isPastPapers
+              ? 'Open a past paper to practice or manage MCQs. Teachers can upload past paper tests via CSV or add questions manually.'
+              : 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'}
+          </p>
+        </div>
+        <div className="ace-study-actions">
+          <Link className="ace-btn ace-btn--glass" to="/mcqs">
+            ← Back to Subjects
+          </Link>
+          {isTeacher ? (
+            <button
+              className="ace-btn ace-btn--emerald"
+              type="button"
+              onClick={() => setModal({ type: 'chapter' })}
+            >
+              {isPastPapers ? '+ Add Past Paper' : '+ Add Chapter'}
+            </button>
+          ) : null}
         </div>
       </section>
 
       {loading && chapters.length === 0 ? (
-        <div key={`loading-${subject}`} className="chapter-browser-grid animate-fade-in" style={{ opacity: 0.75 }}>
+        <div key={`loading-${subject}`} className="ace-chapter-grid">
           {[1, 2, 3, 4, 5, 6].map((idx) => (
-            <article key={idx} className="workspace-card chapter-practice-card skeleton-card" style={{ minHeight: '170px' }}>
-              <div className="workspace-card-head">
-                <div style={{ width: '100%' }}>
-                  <div style={{ width: '28%', height: '11px', marginBottom: '10px', borderRadius: '4px', background: 'rgba(128,128,128,0.15)' }} />
-                  <div style={{ width: '65%', height: '20px', marginBottom: '10px', borderRadius: '6px', background: 'rgba(128,128,128,0.2)' }} />
-                  <div style={{ width: '85%', height: '13px', borderRadius: '4px', background: 'rgba(128,128,128,0.12)' }} />
-                </div>
-              </div>
-            </article>
+            <div key={idx} className="ace-card ace-chapter-card">
+              <div className="ace-skeleton" style={{ width: '34%', height: '12px' }} />
+              <div className="ace-skeleton" style={{ width: '70%', height: '22px' }} />
+              <div className="ace-skeleton" style={{ width: '90%', height: '14px' }} />
+            </div>
           ))}
         </div>
       ) : (
-        <div key={subject} className="chapter-browser-grid animate-fade-in">
+        <div key={subject} className="ace-chapter-grid">
           {chapters.map((chapter) => (
             <article
               key={`${chapter.id}-${chapter.topicId || 'chapter'}-${chapter.testPart || 'base'}`}
-              className={`workspace-card chapter-practice-card ${chapter.isLocked ? 'chapter-practice-card--locked' : ''}`}
+              className={`ace-card ace-card--interactive ace-chapter-card ${chapter.isLocked ? 'ace-chapter-card--locked' : ''}`}
               onPointerEnter={() => prefetchChapter(chapter)}
-            onFocus={() => prefetchChapter(chapter)}
-            onTouchStart={() => prefetchChapter(chapter)}
-          >
-            <div className="workspace-card-head">
-              <div>
-                <div className="label-xs" style={{ color: meta.accent }}>
-                  {meta.name}
+              onFocus={() => prefetchChapter(chapter)}
+              onTouchStart={() => prefetchChapter(chapter)}
+            >
+              <div className="ace-chapter-head">
+                <div style={{ minWidth: 0 }}>
+                  <div className="ace-study-kicker" style={{ color: meta.accent }}>
+                    {meta.name}
+                  </div>
+                  <h3 className="ace-chapter-title">{chapter.name}</h3>
                 </div>
-                <h3 className="workspace-card-title">{chapter.name}</h3>
-                <p>
-                  {(chapter.description || (isPastPapers ? 'Official MDCAT past paper MCQ practice bank.' : 'Chapter based MCQ practice bank.')).replace(/\bFul\s+Length\b/gi, 'Full Length')}
-                </p>
+                <span className="ace-badge ace-badge--emerald">
+                  {chapter.mcqCount || 0} MCQs
+                </span>
               </div>
-              <span className="state-chip state-chip--neutral">
-                {chapter.mcqCount || 0} MCQs
-              </span>
-            </div>
-            {isFlp && chapter.subjectCounts && (
-              <div className="flp-subject-chips">
-                {FLP_SUBJECTS.map((subj) => {
-                  const count = chapter.subjectCounts[subj] || 0
-                  return (
-                    <div
-                      key={subj}
-                      className={`flp-subject-chip ${subj === 'Logical Reasoning' ? 'flp-subject-chip--wide' : ''}`}
-                    >
-                      <span className="flp-subject-chip-name">{subj}</span>
-                      <strong className="flp-subject-chip-count">{count}</strong>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-            <div className="workspace-card-body">
-              <div className="inline-actions">
+              <p className="ace-chapter-desc">
+                {(chapter.description || (isPastPapers ? 'Official MDCAT past paper MCQ practice bank.' : 'Chapter based MCQ practice bank.')).replace(/\bFul\s+Length\b/gi, 'Full Length')}
+              </p>
+              {isFlp && chapter.subjectCounts && (
+                <div className="ace-flp-chips">
+                  {FLP_SUBJECTS.map((subj) => {
+                    const count = chapter.subjectCounts[subj] || 0
+                    return (
+                      <div
+                        key={subj}
+                        className={`ace-flp-chip ${subj === 'Logical Reasoning' ? 'ace-flp-chip--wide' : ''}`}
+                      >
+                        <span>{subj}</span>
+                        <strong>{count}</strong>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+              <div className="ace-chapter-actions">
                 {chapter.isLocked && !isTeacher ? (
-                  <Link className="btn btn-primary btn-sm" to="/payments">
-                    Please subscribe to access this test/past paper.
+                  <Link className="ace-btn ace-btn--gold ace-btn--sm" to="/payments">
+                    Subscribe to Unlock
                   </Link>
                 ) : isFlp && !isTeacher ? (
                   <button
-                    className="btn btn-primary btn-sm"
+                    className="ace-btn ace-btn--emerald ace-btn--sm"
                     type="button"
                     onClick={() => setFlpModalChapter(chapter)}
                   >
-                    ⚡ Solve Test
+                    Solve Test →
                   </button>
                 ) : (
                   <Link
-                    className="btn btn-primary btn-sm"
+                    className="ace-btn ace-btn--emerald ace-btn--sm"
                     to={buildChapterMcqPath(chapter)}
                   >
-                    {isTeacher ? 'Manage MCQs' : 'Open MCQs'}
+                    {isTeacher ? 'Manage MCQs' : 'Open MCQs →'}
                   </Link>
                 )}
                 {isTeacher ? (
                   <button
-                    className="btn btn-secondary btn-sm"
+                    className="ace-btn ace-btn--ghost ace-btn--sm"
                     type="button"
                     onClick={() => setModal({ type: 'chapter', chapter })}
                   >
@@ -1136,7 +1115,7 @@ function ChapterList() {
                 ) : null}
                 {isTeacher ? (
                   <button
-                    className="btn btn-ghost btn-sm"
+                    className="ace-btn ace-btn--ghost ace-btn--sm"
                     type="button"
                     onClick={() => deleteChapter(chapter)}
                   >
@@ -1144,10 +1123,9 @@ function ChapterList() {
                   </button>
                 ) : null}
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
       )}
 
       {!loading && chapters.length === 0 ? (
@@ -2948,81 +2926,73 @@ function McqList() {
               ) : (
                 <>
                   {/* FEATURE 1: Custom Random Practice */}
-                  <section className="custom-practice-card">
-                    <div className="custom-practice-header">
-                      <div className="custom-practice-tag">
-                        ⚡ Custom Random Practice
-                      </div>
-                      <h3 className="custom-practice-title">
+                  <section className="ace-card ace-launcher-card">
+                    <div>
+                      <span className="ace-badge ace-badge--emerald">Custom Random Practice</span>
+                      <h3 className="ace-study-title" style={{ fontSize: '1.25rem', marginTop: '10px' }}>
                         Solve Any Number of Random MCQs
                       </h3>
-                      <p className="custom-practice-desc">
-                        Select how many questions you want to solve. Every time you practice, questions are picked completely at random from this chapter's MCQ bank.
+                      <p className="ace-study-sub" style={{ marginTop: '4px' }}>
+                        Select how many questions you want to solve. Every time you practice, questions are picked at random from this chapter&apos;s MCQ bank.
                       </p>
                     </div>
 
-                    <div className="custom-practice-body">
-                      {/* Quick Select Buttons */}
-                      <div className="custom-practice-section">
-                        <span className="custom-practice-label">
-                          Quick Options
-                        </span>
-                        <div className="custom-practice-pills-grid">
-                          {presetOptions.map((countVal) => {
-                            const isSelected = customCount === countVal
-                            return (
-                              <button
-                                key={countVal}
-                                type="button"
-                                onClick={() => setCustomCount(countVal)}
-                                className={`quick-count-pill ${isSelected ? 'is-selected' : ''}`}
-                              >
-                                {countVal === totalBankCount ? `All (${countVal})` : `${countVal} MCQs`}
-                              </button>
-                            )
-                          })}
-                        </div>
+                    <div style={{ display: 'grid', gap: '10px' }}>
+                      <span className="ace-study-kicker">Quick Options</span>
+                      <div className="ace-launcher-pills">
+                        {presetOptions.map((countVal) => {
+                          const isSelected = customCount === countVal
+                          return (
+                            <button
+                              key={countVal}
+                              type="button"
+                              onClick={() => setCustomCount(countVal)}
+                              className={`ace-pill-btn ${isSelected ? 'is-active' : ''}`}
+                            >
+                              {countVal === totalBankCount ? `All (${countVal})` : `${countVal} MCQs`}
+                            </button>
+                          )
+                        })}
                       </div>
+                    </div>
 
-                      {/* Dropdown Selector + Launch Button */}
-                      <div className="custom-practice-section">
-                        <label htmlFor="custom-mcq-dropdown" className="custom-practice-label">
-                          Select Count
-                        </label>
-                        <div className="custom-practice-action-row">
-                          <select
-                            id="custom-mcq-dropdown"
-                            className="custom-count-select"
-                            value={customCount}
-                            onChange={(e) => setCustomCount(Number(e.target.value))}
-                          >
-                            {allCountOptions.map((opt) => (
-                              <option key={opt} value={opt}>
-                                {opt === totalBankCount ? `All ${opt} MCQs (Approx. ${Math.ceil((opt * 50) / 60)} mins)` : `${opt} MCQs (Approx. ${Math.ceil((opt * 50) / 60)} mins)`}
-                              </option>
-                            ))}
-                          </select>
+                    <div style={{ display: 'grid', gap: '8px' }}>
+                      <label htmlFor="custom-mcq-dropdown" className="ace-study-kicker">
+                        Select Count
+                      </label>
+                      <div className="ace-launcher-row">
+                        <select
+                          id="custom-mcq-dropdown"
+                          className="ace-input"
+                          value={customCount}
+                          onChange={(e) => setCustomCount(Number(e.target.value))}
+                        >
+                          {allCountOptions.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt === totalBankCount ? `All ${opt} MCQs (Approx. ${Math.ceil((opt * 50) / 60)} mins)` : `${opt} MCQs (Approx. ${Math.ceil((opt * 50) / 60)} mins)`}
+                            </option>
+                          ))}
+                        </select>
 
-                          <Link
-                            className="btn btn-primary custom-practice-launch-btn"
-                            to={`/mcqs/${subject}/${chapterId}/attempt?mode=random&count=${customCount}${selectedTopicId ? `&topicId=${selectedTopicId}` : ''}`}
-                            state={{ retake: true, mode: 'random', count: customCount }}
-                          >
-                            <span>⚡ Start Random Test ({customCount} MCQs)</span>
-                            <span aria-hidden="true">→</span>
-                          </Link>
-                        </div>
+                        <Link
+                          className="ace-btn ace-btn--emerald ace-btn--pill"
+                          to={`/mcqs/${subject}/${chapterId}/attempt?mode=random&count=${customCount}${selectedTopicId ? `&topicId=${selectedTopicId}` : ''}`}
+                          state={{ retake: true, mode: 'random', count: customCount }}
+                        >
+                          Start Random Test ({customCount} MCQs) →
+                        </Link>
                       </div>
                     </div>
                   </section>
 
                 {/* FEATURE 2: Standard Chapter Tests */}
-                <section style={{ marginTop: '10px' }}>
-                  <div style={{ marginBottom: '14px' }}>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                      📚 Standard Chapter Tests
+                <section style={{ display: 'grid', gap: '14px', marginTop: '8px' }}>
+                  <div>
+                    <span className="ace-study-kicker">Standard Tests</span>
+                    <h3 className="ace-study-title" style={{ fontSize: '1.2rem' }}>
+                      Chapter Practice Tests
                     </h3>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '3px 0 0' }}>
+                    <p className="ace-study-sub">
                       {virtualTests.length > 0
                         ? `This chapter has ${totalBankCount} MCQs divided into ${virtualTests.length} tests (50 MCQs each).`
                         : `Attempt the full chapter test containing all ${totalBankCount} MCQs.`}
@@ -3030,134 +3000,58 @@ function McqList() {
                   </div>
 
                   {virtualTests.length > 0 ? (
-                    <div className="chapter-tests-grid">
+                    <div className="ace-test-grid">
                       {virtualTests.map((test) => (
                         <article
                           key={`test-part-${test.testPart}`}
-                          className="workspace-card chapter-test-card"
-                          style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
-                            padding: '24px',
-                            borderRadius: '18px',
-                            border: '2px solid rgba(139, 111, 255, 0.55)',
-                            background: 'linear-gradient(145deg, #19163a 0%, #111735 58%, #0d122b 100%)',
-                            boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
-                            gap: '16px',
-                            boxSizing: 'border-box',
-                            minHeight: '230px',
-                          }}
+                          className="ace-card ace-card--interactive ace-test-card"
                         >
-                          <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-                              <span className="label-xs" style={{ color: meta?.accent || '#8B6FFF', fontWeight: 800, letterSpacing: '0.1em' }}>
-                                {meta?.name || 'MDCAT'}
-                              </span>
-                              <span className="state-chip state-chip--neutral" style={{ padding: '4px 12px', fontSize: '0.82rem', fontWeight: 800, borderRadius: '20px' }}>
-                                {test.mcqCount} MCQs
-                              </span>
-                            </div>
-                            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: '12px 0 6px' }}>
-                              {test.name}
-                            </h3>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.45 }}>
-                              {test.description}
-                            </p>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                            <span className="ace-study-kicker" style={{ color: meta?.accent }}>
+                              {meta?.name || 'MDCAT'}
+                            </span>
+                            <span className="ace-badge ace-badge--emerald">
+                              {test.mcqCount} MCQs
+                            </span>
                           </div>
-                          <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
+                          <div>
+                            <h3>{test.name}</h3>
+                            <p style={{ marginTop: '6px' }}>{test.description}</p>
+                          </div>
+                          <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
                             <Link
-                              className="btn btn-primary"
-                              style={{
-                                width: '100%',
-                                height: '48px',
-                                minHeight: '48px',
-                                padding: '0 18px',
-                                fontWeight: 800,
-                                fontSize: '0.92rem',
-                                lineHeight: 1,
-                                borderRadius: '10px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                gap: '6px',
-                                background: 'linear-gradient(135deg, #7447ff 0%, #4a90e2 100%)',
-                                boxShadow: '0 4px 14px rgba(116, 71, 255, 0.3)',
-                                textAlign: 'center',
-                                color: '#ffffff',
-                                textDecoration: 'none',
-                                boxSizing: 'border-box',
-                              }}
+                              className="ace-btn ace-btn--primary"
+                              style={{ width: '100%' }}
                               to={`/mcqs/${subject}/${chapterId}/attempt?testPart=${test.testPart}${selectedTopicId ? `&topicId=${selectedTopicId}` : ''}`}
                             >
-                              <span>Start Test {test.testPart}</span>
-                              <span aria-hidden="true">→</span>
+                              Start Test {test.testPart} →
                             </Link>
                           </div>
                         </article>
                       ))}
                     </div>
                   ) : (
-                    <div className="chapter-tests-grid">
-                      <article
-                        className="workspace-card chapter-test-card"
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'space-between',
-                          padding: '24px',
-                          borderRadius: '18px',
-                          border: '2px solid rgba(139, 111, 255, 0.55)',
-                          background: 'linear-gradient(145deg, #19163a 0%, #111735 58%, #0d122b 100%)',
-                          boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
-                          gap: '16px',
-                          boxSizing: 'border-box',
-                          minHeight: '230px',
-                        }}
-                      >
-                        <div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-                            <span className="label-xs" style={{ color: meta?.accent || '#8B6FFF', fontWeight: 800, letterSpacing: '0.1em' }}>
-                              {meta?.name || 'MDCAT'}
-                            </span>
-                            <span className="state-chip state-chip--neutral" style={{ padding: '4px 12px', fontSize: '0.82rem', fontWeight: 800, borderRadius: '20px' }}>
-                              {totalBankCount} MCQs
-                            </span>
-                          </div>
-                          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: '12px 0 6px' }}>
-                            {chapter?.name} - Full Chapter Test
-                          </h3>
-                          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.45 }}>
-                            Complete practice containing all {totalBankCount} MCQs.
-                          </p>
+                    <div className="ace-test-grid">
+                      <article className="ace-card ace-card--interactive ace-test-card">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                          <span className="ace-study-kicker" style={{ color: meta?.accent }}>
+                            {meta?.name || 'MDCAT'}
+                          </span>
+                          <span className="ace-badge ace-badge--emerald">
+                            {totalBankCount} MCQs
+                          </span>
                         </div>
-                        <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
+                        <div>
+                          <h3>{chapter?.name} - Full Chapter Test</h3>
+                          <p style={{ marginTop: '6px' }}>Complete practice containing all {totalBankCount} MCQs.</p>
+                        </div>
+                        <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
                           <Link
-                            className="btn btn-primary"
-                            style={{
-                              width: '100%',
-                              height: '48px',
-                              minHeight: '48px',
-                              padding: '0 18px',
-                              fontWeight: 800,
-                              fontSize: '0.92rem',
-                              lineHeight: 1,
-                              borderRadius: '10px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '6px',
-                              background: 'linear-gradient(135deg, #7447ff 0%, #4a90e2 100%)',
-                              boxShadow: '0 4px 14px rgba(116, 71, 255, 0.3)',
-                              textAlign: 'center',
-                              color: '#ffffff',
-                              textDecoration: 'none',
-                              boxSizing: 'border-box',
-                            }}
+                            className="ace-btn ace-btn--emerald"
+                            style={{ width: '100%' }}
                             to={`/mcqs/${subject}/${chapterId}/attempt${selectedTopicId ? `?topicId=${selectedTopicId}` : ''}`}
                           >
-                            <span>Start Full Test</span>
-                            <span aria-hidden="true">→</span>
+                            Start Full Test →
                           </Link>
                         </div>
                       </article>
@@ -3813,170 +3707,182 @@ function QuizAttempt() {
     navigate(`/mcqs/${subject}/${chapterId}${testPartQuery}`)
   }
 
+  const timerStateClass =
+    remaining <= 60
+      ? 'ace-exam-timer--danger'
+      : remaining <= 300
+        ? 'ace-exam-timer--warn'
+        : ''
+  const examProgressPct = Math.round(((currentIndex + 1) / Math.max(1, mcqs.length)) * 100)
+
   return (
-    <div className="mcq-practice-page animate-fade-up">
-      <section className="mcq-practice-shell">
-        <div className="mcq-practice-top">
-          <div>
-            <button className="mcq-exit-attempt" type="button" onClick={pauseAndExitQuiz}>
-              <span aria-hidden="true">&#8592;</span>
-              {isFlp ? 'Back to FLP' : isPastPapers ? 'Back to past paper' : 'Back to chapter'}
-            </button>
-            <div className="label-xs" style={{ color: meta?.accent }}>
-              {isFlp ? 'FLP' : meta?.name}: {chapter?.name}
-            </div>
-            <p>
-              Question {currentIndex + 1} of {mcqs.length}
-            </p>
+    <div className="ace-exam-page animate-fade-up">
+      <div className="ace-card ace-exam-topbar">
+        <div className="ace-exam-meta">
+          <button className="ace-exam-back" type="button" onClick={pauseAndExitQuiz}>
+            <span aria-hidden="true">&#8592;</span>
+            {isFlp ? 'Back to FLP' : isPastPapers ? 'Back to past paper' : 'Back to chapter'}
+          </button>
+          <div className="ace-study-kicker" style={{ color: meta?.accent }}>
+            {isFlp ? 'FLP' : meta?.name}: {chapter?.name}
           </div>
-          <div className="mcq-practice-tools">
-            <button
-              className="btn btn-secondary mcq-question-panel-toggle"
-              type="button"
-              onClick={() => setShowQuestionPanel(true)}
-            >
-              Questions
-            </button>
-            <div className="mcq-timer">
-              {minutes}:{seconds}
-            </div>
+          <div className="ace-exam-qcounter">
+            Question <strong>{currentIndex + 1}</strong> of {mcqs.length} · {Object.keys(answers).length} answered
           </div>
         </div>
-
-        <div className="mcq-attempt-layout">
-          <div className="mcq-question-card">
-            {/* Top Bar: Subject Badge + Question Number + Report Button */}
-            <div className="mcq-attempt-top-bar">
-              <div className="mcq-attempt-meta-left">
-                {current.subject && (
-                  <div className={`flp-mcq-subject-badge flp-mcq-subject-badge--${String(current.subject).toLowerCase().replace(/[^a-z]/g, '')}`}>
-                    {current.subject}
-                  </div>
-                )}
-                <span className="mcq-attempt-question-counter">
-                  Question <strong>{currentIndex + 1}</strong> of {mcqs.length}
-                </span>
-              </div>
-              <button
-                type="button"
-                className="mcq-report-action-btn"
-                onClick={() => setReportingMcq(current)}
-                title="Report issue in this MCQ to subject teacher"
-              >
-                🚩 Report Issue
-              </button>
-            </div>
-
-            <div className="mcq-question-title">
-              <MCQRenderer text={current.questionText || current.question} images={mcqQuestionImages(current)} />
-            </div>
-            {current.needsReview ? (
-              <div className="mcq-under-review-badge">Under Review</div>
-            ) : null}
-            <div className="mcq-options-grid">
-              {current.options.map((option, index) => (
-                <button
-                  key={`${current._id}-${index}`}
-                  className={`mcq-option-card ${selected === index ? 'mcq-option-card--selected' : ''}`}
-                  type="button"
-                  onClick={() => selectAnswer(index)}
-                  disabled={current.needsReview}
-                >
-                  <span className="mcq-option-letter">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <div className="mcq-option-text">
-                    <MCQRenderer text={option.text || option} images={mcqOptionImages(current, option, String.fromCharCode(65 + index))} />
-                  </div>
-                </button>
-              ))}
-            </div>
-            <div className="mcq-nav-actions">
-              <div className="mcq-nav-actions-group">
-                <button
-                  className="btn btn-secondary"
-                  type="button"
-                  disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex((index) => index - 1)}
-                >
-                  ← Previous
-                </button>
-                <button
-                  className="btn btn-ghost"
-                  type="button"
-                  onClick={skipQuestion}
-                >
-                  Skip
-                </button>
-              </div>
-              <div className="mcq-nav-actions-group">
-                <button
-                  className="btn btn-primary"
-                  type="button"
-                  disabled={currentIndex === mcqs.length - 1}
-                  onClick={nextQuestion}
-                >
-                  Next →
-                </button>
-                <button
-                  className="btn btn-danger mcq-submit-btn"
-                  type="button"
-                  onClick={() => submit()}
-                  disabled={submitting}
-                >
-                  Submit Test
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {showQuestionPanel ? (
-            <button
-              className="mcq-question-backdrop"
-              type="button"
-              aria-label="Close question list"
-              onClick={() => setShowQuestionPanel(false)}
-            />
-          ) : null}
-          <aside
-            className={`workspace-card mcq-question-sidebar ${showQuestionPanel ? 'mcq-question-sidebar--open' : ''}`}
+        <div className="ace-exam-tools">
+          <button
+            className="ace-btn ace-btn--glass ace-btn--sm ace-exam-palette-toggle"
+            type="button"
+            onClick={() => setShowQuestionPanel(true)}
           >
-            <div className="workspace-card-head">
-              <div>
-                <div className="label-xs">Jump</div>
-                <h3 className="workspace-card-title">Questions</h3>
-              </div>
+            Questions
+          </button>
+          <div className={`ace-exam-timer ${timerStateClass}`}>
+            <span aria-hidden="true">⏱</span>
+            <span>{minutes}:{seconds}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="ace-exam-progress-bar" aria-hidden="true">
+        <div className="ace-exam-progress-fill" style={{ width: `${examProgressPct}%` }} />
+      </div>
+
+      <div className="ace-exam-layout">
+        <div className="ace-card ace-exam-card">
+          <div className="ace-exam-card-head">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              {current.subject ? (
+                <span className="ace-badge ace-badge--emerald">{current.subject}</span>
+              ) : null}
+              <span className="ace-exam-qcounter">
+                Question <strong>{currentIndex + 1}</strong> of {mcqs.length}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="ace-exam-report-btn"
+              onClick={() => setReportingMcq(current)}
+              title="Report issue in this MCQ to subject teacher"
+            >
+              🚩 Report Issue
+            </button>
+          </div>
+
+          <div className="ace-exam-stem">
+            <MCQRenderer text={current.questionText || current.question} images={mcqQuestionImages(current)} />
+          </div>
+          {current.needsReview ? (
+            <div className="ace-badge ace-badge--gold">Under Review</div>
+          ) : null}
+          <div className="ace-exam-options">
+            {current.options.map((option, index) => (
               <button
-                className="mcq-question-close"
+                key={`${current._id}-${index}`}
+                className={`ace-exam-option ${selected === index ? 'ace-exam-option--selected' : ''}`}
                 type="button"
-                onClick={() => setShowQuestionPanel(false)}
-                aria-label="Close question list"
+                onClick={() => selectAnswer(index)}
+                disabled={current.needsReview}
               >
-                ×
+                <span className="ace-exam-option-letter">
+                  {String.fromCharCode(65 + index)}
+                </span>
+                <div className="ace-exam-option-text">
+                  <MCQRenderer text={option.text || option} images={mcqOptionImages(current, option, String.fromCharCode(65 + index))} />
+                </div>
+              </button>
+            ))}
+          </div>
+          <div className="ace-exam-nav">
+            <div className="ace-exam-nav-group">
+              <button
+                className="ace-btn ace-btn--ghost"
+                type="button"
+                disabled={currentIndex === 0}
+                onClick={() => setCurrentIndex((index) => index - 1)}
+              >
+                ← Previous
+              </button>
+              <button
+                className="ace-btn ace-btn--ghost"
+                type="button"
+                onClick={skipQuestion}
+              >
+                Skip
               </button>
             </div>
-            <div className="workspace-card-body mcq-question-dots">
-              {mcqs.map((mcq, index) => {
-                const answered = answers[mcq._id] !== undefined
-                const isSkipped = skipped[mcq._id]
-                return (
-                  <button
-                    key={mcq._id}
-                    className={`mcq-dot ${index === currentIndex ? 'mcq-dot--active' : ''} ${answered ? 'mcq-dot--answered' : ''} ${isSkipped ? 'mcq-dot--skipped' : ''}`}
-                    type="button"
-                    onClick={() => {
-                      setCurrentIndex(index)
-                      setShowQuestionPanel(false)
-                    }}
-                  >
-                    {index + 1}
-                  </button>
-                )
-              })}
+            <div className="ace-exam-nav-group">
+              <button
+                className="ace-btn ace-btn--primary"
+                type="button"
+                disabled={currentIndex === mcqs.length - 1}
+                onClick={nextQuestion}
+              >
+                Next →
+              </button>
+              <button
+                className="ace-btn ace-btn--emerald"
+                type="button"
+                onClick={() => submit()}
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting…' : 'Submit Test'}
+              </button>
             </div>
-          </aside>
+          </div>
         </div>
-      </section>
+
+        {showQuestionPanel ? (
+          <button
+            className="ace-exam-backdrop"
+            type="button"
+            aria-label="Close question list"
+            onClick={() => setShowQuestionPanel(false)}
+          />
+        ) : null}
+        <aside
+          className={`ace-card ace-exam-palette ${showQuestionPanel ? 'ace-exam-palette--open' : ''}`}
+        >
+          <div className="ace-exam-palette-head">
+            <div>
+              <div className="ace-study-kicker">Jump To</div>
+              <h3 style={{ margin: '2px 0 0', fontSize: '15px' }}>Question Palette</h3>
+            </div>
+            <button
+              className="ace-exam-palette-close"
+              type="button"
+              onClick={() => setShowQuestionPanel(false)}
+              aria-label="Close question list"
+            >
+              ×
+            </button>
+          </div>
+          <div className="ace-exam-dots">
+            {mcqs.map((mcq, index) => {
+              const answered = answers[mcq._id] !== undefined
+              const isSkipped = skipped[mcq._id]
+              return (
+                <button
+                  key={mcq._id}
+                  className={`ace-exam-dot ${index === currentIndex ? 'ace-exam-dot--active' : ''} ${answered ? 'ace-exam-dot--answered' : ''} ${isSkipped ? 'ace-exam-dot--skipped' : ''}`}
+                  type="button"
+                  onClick={() => {
+                    setCurrentIndex(index)
+                    setShowQuestionPanel(false)
+                  }}
+                >
+                  {index + 1}
+                </button>
+              )
+            })}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '11.5px', color: 'var(--ace-text-muted)' }}>
+            <span>● Answered: {Object.keys(answers).length}</span>
+            <span>● Skipped: {Object.values(skipped).filter(Boolean).length}</span>
+          </div>
+        </aside>
+      </div>
 
       {/* Exit Confirmation Modal */}
       {showExitConfirm && (
@@ -4164,136 +4070,140 @@ function QuizResult() {
   const nextUrl = encodeURIComponent(location.pathname + location.search)
 
   return (
-    <div className="mcq-review-page animate-fade-up">
-      <section className="mcq-review-shell">
-        {!user && (
-          <div
-            style={{
-              background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.15), rgba(37, 99, 235, 0.15))',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              borderRadius: '12px',
-              padding: '1rem 1.25rem',
-              marginBottom: '1.25rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem',
-            }}
-          >
-            <div>
-              <strong style={{ color: '#38bdf8', fontSize: '1rem' }}>🎉 Test Completed as Guest!</strong>
-              <p style={{ margin: '0.25rem 0 0', color: '#cbd5e1', fontSize: '0.88rem' }}>
-                Log in or create a free account to save your scores, track your streak, and access 10,000+ MDCAT MCQs.
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <Link to={`/login?next=${nextUrl}`} className="btn btn-secondary btn-sm">
-                Log In
-              </Link>
-              <Link to={`/register?next=${nextUrl}`} className="btn btn-primary btn-sm">
-                Save My Score (Free Sign Up)
-              </Link>
-            </div>
-          </div>
-        )}
-        <div className="mcq-review-top">
+    <div className="ace-study-page animate-fade-up">
+      {!user && (
+        <div
+          className="ace-card"
+          style={{
+            padding: '18px 22px',
+            borderColor: 'var(--ace-blue-border)',
+            background: 'linear-gradient(135deg, rgba(50, 133, 255, 0.14), rgba(24, 214, 163, 0.1))',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '14px',
+          }}
+        >
           <div>
-            <div className="label-xs">
-              {result.subject} &gt; {result.chapter?.name}
-            </div>
-            <h1>Quiz Result</h1>
-            <p>
-              {result.correct} correct · {result.wrong} wrong · {result.skipped}{' '}
-              skipped
+            <strong style={{ color: 'var(--ace-emerald)', fontSize: '1rem' }}>🎉 Test Completed as Guest!</strong>
+            <p className="ace-study-sub" style={{ marginTop: '4px' }}>
+              Log in or create a free account to save your scores, track your streak, and access 10,000+ MDCAT MCQs.
             </p>
           </div>
-          <div className="inline-actions mcq-result-actions">
-            <button
-              className="btn btn-primary"
-              type="button"
-              onClick={solveAgain}
-            >
-              Solve Again
-            </button>
-            <button
-              className="btn btn-secondary"
-              type="button"
-              onClick={() => navigate(`/mcqs/${subject}/${chapterId}${testPartQuery}`)}
-            >
-              Back to MCQs
-            </button>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <Link to={`/login?next=${nextUrl}`} className="ace-btn ace-btn--ghost ace-btn--sm">
+              Log In
+            </Link>
+            <Link to={`/register?next=${nextUrl}`} className="ace-btn ace-btn--emerald ace-btn--sm">
+              Save My Score (Free Sign Up)
+            </Link>
           </div>
         </div>
-        <div className="mcq-result-card">
-          <div className="mcq-result-score">{result.percentage}%</div>
-          <h2>
-            {result.score} / {result.totalQuestions}
-          </h2>
-          <p>{motivation}</p>
+      )}
+
+      <section className="ace-card ace-result-hero">
+        <div className="ace-result-score-ring">
+          <strong>{result.percentage}%</strong>
+          <span>{result.score}/{result.totalQuestions}</span>
         </div>
-        <div
-          className="review-stats-grid"
-          style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}
-        >
-          <div className="review-stat-card review-stat-card--purple">
-            <span>Total MCQs</span>
-            <strong>{result.totalQuestions}</strong>
+        <div className="ace-study-banner-copy">
+          <div className="ace-study-kicker">
+            {result.subject} &gt; {result.chapter?.name}
           </div>
-          <div className="review-stat-card review-stat-card--green">
-            <span>Correct</span>
-            <strong>{result.correct}</strong>
-          </div>
-          <div className="review-stat-card review-stat-card--red">
-            <span>Wrong</span>
-            <strong>{result.wrong}</strong>
-          </div>
-          <div className="review-stat-card review-stat-card--purple">
-            <span>Skipped</span>
-            <strong>{result.skipped}</strong>
-          </div>
-          <div className="review-stat-card review-stat-card--green">
-            <span>Score</span>
-            <strong>
-              {result.score}/{result.totalQuestions}
-            </strong>
-          </div>
-          <div className="review-stat-card review-stat-card--purple">
-            <span>Percentage</span>
-            <strong>{result.percentage}%</strong>
-          </div>
+          <h1 className="ace-study-title">Quiz Result</h1>
+          <p className="ace-study-sub">{motivation}</p>
         </div>
-        {isFlp && result.subjectBreakdown && (
-          <div className="flp-result-breakdown-card" style={{ marginTop: '1.5rem', padding: '1.25rem', borderRadius: '16px', background: 'rgba(168, 85, 247, 0.06)', border: '1px solid rgba(168, 85, 247, 0.2)' }}>
-            <h3 style={{ margin: '0 0 1rem', fontSize: '1.1rem', fontWeight: 800, color: '#c084fc' }}>📊 Subject-Wise Performance</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '12px' }}>
-              {FLP_SUBJECTS.map((subj) => {
-                const data = result.subjectBreakdown[subj]
-                if (!data || data.total === 0) return null
-                const pct = data.percentage ?? Math.round((data.correct / data.total) * 100)
-                return (
-                  <div key={subj} style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-card, #1a1a2e)', border: '1px solid rgba(139, 111, 255, 0.2)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-primary)' }}>{subj}</span>
-                      <span style={{ fontWeight: 800, fontSize: '1rem', color: pct >= 70 ? '#22c55e' : pct >= 50 ? '#eab308' : '#ef4444' }}>{pct}%</span>
-                    </div>
-                    <div style={{ display: 'flex', gap: '12px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                      <span>✅ {data.correct}</span>
-                      <span>❌ {data.wrong}</span>
-                      <span>⏭️ {data.skipped}</span>
-                      <span style={{ marginLeft: 'auto', fontWeight: 700 }}>{data.correct}/{data.total}</span>
-                    </div>
-                    <div style={{ marginTop: '8px', height: '6px', borderRadius: '3px', background: 'rgba(139, 111, 255, 0.15)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${pct}%`, borderRadius: '3px', background: pct >= 70 ? '#22c55e' : pct >= 50 ? '#eab308' : '#ef4444', transition: 'width 0.5s ease' }} />
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        )}
-        <ReviewSection title="Answer Key & Explanations" items={answerKeyItems} savedStatus={savedStatus} toggleFlashcard={toggleFlashcard} subjectName={subject} chapterId={chapterId} />
+        <div className="ace-study-actions">
+          <button
+            className="ace-btn ace-btn--emerald ace-btn--pill"
+            type="button"
+            onClick={solveAgain}
+          >
+            Solve Again
+          </button>
+          <button
+            className="ace-btn ace-btn--glass ace-btn--pill"
+            type="button"
+            onClick={() => navigate(`/mcqs/${subject}/${chapterId}${testPartQuery}`)}
+          >
+            Back to MCQs
+          </button>
+        </div>
       </section>
+
+      <div className="ace-result-stats">
+        <div className="ace-card ace-result-stat">
+          <span>Total MCQs</span>
+          <strong>{result.totalQuestions}</strong>
+        </div>
+        <div className="ace-card ace-result-stat">
+          <span>Correct</span>
+          <strong style={{ color: 'var(--ace-emerald)' }}>{result.correct}</strong>
+        </div>
+        <div className="ace-card ace-result-stat">
+          <span>Wrong</span>
+          <strong style={{ color: 'var(--ace-coral)' }}>{result.wrong}</strong>
+        </div>
+        <div className="ace-card ace-result-stat">
+          <span>Skipped</span>
+          <strong style={{ color: 'var(--ace-gold)' }}>{result.skipped}</strong>
+        </div>
+        <div className="ace-card ace-result-stat">
+          <span>Score</span>
+          <strong>{result.score}/{result.totalQuestions}</strong>
+        </div>
+        <div className="ace-card ace-result-stat">
+          <span>Percentage</span>
+          <strong style={{ color: 'var(--ace-emerald)' }}>{result.percentage}%</strong>
+        </div>
+      </div>
+
+      {isFlp && result.subjectBreakdown && (
+        <section className="ace-card" style={{ padding: '22px', display: 'grid', gap: '14px' }}>
+          <div>
+            <span className="ace-study-kicker">FLP Breakdown</span>
+            <h3 className="ace-study-title" style={{ fontSize: '1.15rem' }}>Subject-Wise Performance</h3>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}>
+            {FLP_SUBJECTS.map((subj) => {
+              const data = result.subjectBreakdown[subj]
+              if (!data || data.total === 0) return null
+              const scorePct = data.percentage ?? Math.round((data.correct / data.total) * 100)
+              const barColor = scorePct >= 70 ? 'var(--ace-emerald)' : scorePct >= 50 ? 'var(--ace-gold)' : 'var(--ace-coral)'
+              return (
+                <div
+                  key={subj}
+                  style={{
+                    padding: '14px',
+                    borderRadius: 'var(--ace-radius-md)',
+                    background: 'var(--ace-bg-elevated)',
+                    border: '1px solid var(--ace-border)',
+                    display: 'grid',
+                    gap: '8px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--ace-text-primary)' }}>{subj}</span>
+                    <strong style={{ fontSize: '1rem', color: barColor }}>{scorePct}%</strong>
+                  </div>
+                  <div style={{ display: 'flex', gap: '12px', fontSize: '0.8rem', color: 'var(--ace-text-muted)' }}>
+                    <span>✓ {data.correct}</span>
+                    <span>✕ {data.wrong}</span>
+                    <span>○ {data.skipped}</span>
+                    <span style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--ace-text-secondary)' }}>{data.correct}/{data.total}</span>
+                  </div>
+                  <div style={{ height: '6px', borderRadius: '999px', background: 'var(--ace-bg-input)', overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${scorePct}%`, borderRadius: '999px', background: barColor }} />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      <ReviewSection title="Answer Key & Explanations" items={answerKeyItems} savedStatus={savedStatus} toggleFlashcard={toggleFlashcard} subjectName={subject} chapterId={chapterId} />
     </div>
   )
 }
@@ -4344,77 +4254,71 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
   }, [activeFilter, items])
 
   return (
-    <div className="review-question-stack">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
-        <h2 style={{ margin: 0 }}>{title}</h2>
-        <span style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.9rem' }}>
+    <div style={{ display: 'grid', gap: '16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+        <h2 className="ace-study-title" style={{ fontSize: '1.2rem' }}>{title}</h2>
+        <span style={{ color: 'var(--ace-text-muted)', fontSize: '13px' }}>
           Showing {filteredItems.length} of {items.length} questions
         </span>
       </div>
 
       {/* Top Filter Bar */}
-      <div className="review-filter-bar">
-        <div className="review-filter-tabs">
+      <div className="ace-review-filter-bar">
+        <div className="ace-review-tabs">
           <button
             type="button"
-            className={`review-filter-tab review-filter-tab--wrong ${activeFilter === 'wrong' ? 'review-filter-tab--active' : ''}`}
+            className={`ace-pill-btn ${activeFilter === 'wrong' ? 'is-active' : ''}`}
             onClick={() => setActiveFilter('wrong')}
           >
-            <span>❌ Wrong Answers Only</span>
-            <strong>({wrongCount})</strong>
+            Wrong ({wrongCount})
           </button>
           <button
             type="button"
-            className={`review-filter-tab ${activeFilter === 'all' ? 'review-filter-tab--active' : ''}`}
+            className={`ace-pill-btn ${activeFilter === 'all' ? 'is-active' : ''}`}
             onClick={() => setActiveFilter('all')}
           >
-            <span>All Questions</span>
-            <strong>({items.length})</strong>
+            All ({items.length})
           </button>
           <button
             type="button"
-            className={`review-filter-tab review-filter-tab--correct ${activeFilter === 'correct' ? 'review-filter-tab--active' : ''}`}
+            className={`ace-pill-btn ${activeFilter === 'correct' ? 'is-active' : ''}`}
             onClick={() => setActiveFilter('correct')}
           >
-            <span>✓ Correct</span>
-            <strong>({correctCount})</strong>
+            Correct ({correctCount})
           </button>
           {skippedCount > 0 && (
             <button
               type="button"
-              className={`review-filter-tab ${activeFilter === 'skipped' ? 'review-filter-tab--active' : ''}`}
+              className={`ace-pill-btn ${activeFilter === 'skipped' ? 'is-active' : ''}`}
               onClick={() => setActiveFilter('skipped')}
             >
-              <span>⚪ Skipped</span>
-              <strong>({skippedCount})</strong>
+              Skipped ({skippedCount})
             </button>
           )}
         </div>
 
-        <div className="review-filter-actions">
-          <button
-            type="button"
-            className="review-toggle-expl-btn"
-            onClick={toggleExpandAll}
-          >
-            {allExpanded ? '▲ Collapse All Explanations' : '▼ Expand All Explanations'}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="ace-btn ace-btn--ghost ace-btn--sm"
+          onClick={toggleExpandAll}
+        >
+          {allExpanded ? 'Collapse All Explanations' : 'Expand All Explanations'}
+        </button>
       </div>
 
       {filteredItems.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '3rem 1rem', background: 'var(--card-bg, #131b2e)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="ace-card" style={{ textAlign: 'center', padding: '36px 20px', display: 'grid', justifyItems: 'center', gap: '10px' }}>
           {activeFilter === 'wrong' ? (
-            <div>
-              <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🎉</div>
-              <h3 style={{ color: '#10b981', marginBottom: '0.5rem' }}>Perfect Score! No Wrong Answers</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '1.25rem' }}>You answered every question correctly in this test!</p>
-              <button type="button" className="btn btn-primary btn-sm" onClick={() => setActiveFilter('all')}>
+            <>
+              <span className="ace-badge ace-badge--emerald">Perfect Score</span>
+              <h3 style={{ margin: 0, color: 'var(--ace-emerald)' }}>No Wrong Answers</h3>
+              <p className="ace-study-sub">You answered every question correctly in this test!</p>
+              <button type="button" className="ace-btn ace-btn--emerald ace-btn--sm" onClick={() => setActiveFilter('all')}>
                 View All Questions ({items.length})
               </button>
-            </div>
+            </>
           ) : (
-            <p className="text-muted">No questions match this filter.</p>
+            <p className="ace-study-sub">No questions match this filter.</p>
           )}
         </div>
       ) : null}
@@ -4429,83 +4333,70 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
         return (
           <article
             key={itemId}
-            className={`review-compact-card ${item.skipped ? 'review-compact-card--skipped' : item.isCorrect ? 'review-compact-card--correct' : 'review-compact-card--wrong'}`}
+            className={`ace-card ace-review-card ${item.skipped ? 'ace-review-card--skipped' : item.isCorrect ? 'ace-review-card--correct' : 'ace-review-card--wrong'}`}
           >
-            <div className="review-compact-header">
-              <div className="review-compact-left">
-                <span className="review-compact-qnum">Question #{qNum}</span>
+            <div className="ace-review-card-head">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span className="ace-badge ace-badge--neutral">Q#{qNum}</span>
                 {item.subject && (
-                  <span className={`flp-mcq-subject-badge flp-mcq-subject-badge--${String(item.subject).toLowerCase().replace(/[^a-z]/g, '')}`} style={{ marginBottom: 0, marginLeft: '6px' }}>
-                    {item.subject}
-                  </span>
+                  <span className="ace-badge ace-badge--blue">{item.subject}</span>
                 )}
                 <button
                   type="button"
                   onClick={() => toggleFlashcard(itemId, subjectName, chapterId)}
-                  className="review-save-btn"
+                  className="ace-btn ace-btn--ghost ace-btn--sm"
                   title="Save to Flashcards"
                 >
-                  {savedStatus[itemId] ? '⭐ Saved' : '☆ Save'}
+                  {savedStatus[itemId] ? '★ Saved' : '☆ Save'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setReportingItem(item)}
-                  className="review-save-btn"
+                  className="ace-exam-report-btn"
                   title="Report issue in this MCQ to subject teacher"
-                  style={{ color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', background: 'rgba(239, 68, 68, 0.08)' }}
                 >
                   🚩 Report
                 </button>
               </div>
 
-              <div className="review-compact-status">
-                {item.isCorrect && !item.skipped ? (
-                  <span className="review-compact-status--correct">
-                    Official Key: Option {correctLetter} • ✓ Correct
-                  </span>
-                ) : item.skipped ? (
-                  <span className="review-compact-status--skipped">
-                    Official Key: Option {correctLetter} • ⚪ Skipped
-                  </span>
-                ) : (
-                  <span className="review-compact-status--wrong">
-                    Official Key: Option {correctLetter} • ✗ Your Answer: Option {selectedLetter}
-                  </span>
-                )}
-              </div>
+              <span className={`ace-badge ${item.isCorrect && !item.skipped ? 'ace-badge--emerald' : item.skipped ? 'ace-badge--gold' : 'ace-badge--neutral'}`}>
+                {item.isCorrect && !item.skipped
+                  ? `Key: ${correctLetter} · Correct`
+                  : item.skipped
+                    ? `Key: ${correctLetter} · Skipped`
+                    : `Key: ${correctLetter} · Yours: ${selectedLetter}`}
+              </span>
             </div>
 
-            {/* Question Statement */}
-            <div className="review-compact-statement">
+            <div className="ace-exam-stem" style={{ fontSize: '15.5px' }}>
               <MCQRenderer text={item.questionText || item.question} images={mcqQuestionImages(item)} />
             </div>
 
-            {/* 2-Column Options Grid */}
-            <div className="review-compact-options-grid">
+            <div className="ace-review-options">
               {item.options.map((option, optionIndex) => {
                 const letter = String.fromCharCode(65 + optionIndex)
                 const isCorrectOption = item.correctIndex === optionIndex
                 const isSelectedOption = item.selectedIndex === optionIndex
                 const isWrongSelected = isSelectedOption && !isCorrectOption
 
-                let pillClass = 'review-compact-pill'
-                if (isCorrectOption) pillClass += ' review-compact-pill--correct'
-                else if (isWrongSelected) pillClass += ' review-compact-pill--wrong'
+                let pillClass = 'ace-review-option'
+                if (isCorrectOption) pillClass += ' ace-review-option--correct'
+                else if (isWrongSelected) pillClass += ' ace-review-option--wrong'
 
                 return (
                   <div key={`${itemId}-${optionIndex}`} className={pillClass}>
-                    <span className="review-compact-letter">{letter}</span>
-                    <div className="review-compact-text">
+                    <span className="ace-exam-option-letter" style={{ width: '28px', height: '28px', fontSize: '12px' }}>{letter}</span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
                       <MCQRenderer text={option.text || option} images={mcqOptionImages(item, option, letter)} />
                     </div>
                     {isCorrectOption && (
-                      <span className="review-compact-tag review-compact-tag--correct">
-                        {isSelectedOption ? '✓ Your Answer' : '✓ Correct'}
+                      <span className="ace-badge ace-badge--emerald">
+                        {isSelectedOption ? '✓ Yours' : '✓ Key'}
                       </span>
                     )}
                     {isWrongSelected && (
-                      <span className="review-compact-tag review-compact-tag--wrong">
-                        ✗ Your Answer
+                      <span className="ace-badge" style={{ background: 'var(--ace-coral-soft)', color: 'var(--ace-coral)', borderColor: 'var(--ace-coral-border)' }}>
+                        ✗ Yours
                       </span>
                     )}
                   </div>
@@ -4513,46 +4404,23 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
               })}
             </div>
 
-            {/* Bottom Row: Toggle Explanation + Report Button */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <button
-                  type="button"
-                  className="review-toggle-expl-btn"
-                  onClick={() => toggleExplanation(itemId)}
-                >
-                  {isExpanded ? '▲ Hide Explanation' : '▼ Show Explanation'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setReportingItem(item)}
-                  style={{
-                    background: 'transparent',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    borderRadius: '6px',
-                    padding: '4px 10px',
-                    color: '#f87171',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  🚩 Report Issue
-                </button>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <button
+                type="button"
+                className="ace-btn ace-btn--ghost ace-btn--sm"
+                onClick={() => toggleExplanation(itemId)}
+              >
+                {isExpanded ? '▲ Hide Explanation' : '▼ Show Explanation'}
+              </button>
 
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)' }}>
-                Official Key: <strong style={{ color: '#10b981' }}>Option {correctLetter}</strong>
+              <span style={{ fontSize: '12.5px', color: 'var(--ace-text-muted)' }}>
+                Official Key: <strong style={{ color: 'var(--ace-emerald)' }}>Option {correctLetter}</strong>
               </span>
             </div>
 
-            {/* Collapsible Explanation Box */}
             {isExpanded && (
-              <div className="review-compact-expl-box">
-                <div className="review-compact-expl-title">💡 Step-by-Step Solution:</div>
+              <div className="ace-review-expl">
+                <div style={{ fontWeight: 800, color: 'var(--ace-blue)', marginBottom: '6px' }}>Step-by-Step Solution</div>
                 <MCQRenderer
                   text={item.explanationText || item.explanation || 'No explanation added yet.'}
                   images={mcqExplanationImages(item)}
