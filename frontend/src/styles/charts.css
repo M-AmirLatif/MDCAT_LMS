@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════
+   AceMDCAT Professional Analytics & Chart Styles
+   Matches Midnight Navy + Emerald / Electric Blue / Violet / Gold
+   ═══════════════════════════════════════════════════════════════ */
+
+.ace-chart-shell {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ace-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ace-chart-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--ace-radius-full);
+  border: 1px solid var(--ace-border);
+  background: var(--ace-bg-elevated);
+  color: var(--ace-text-primary);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--ace-ease-fast), border-color var(--ace-ease-fast), background var(--ace-ease-fast);
+}
+
+.ace-chart-legend-pill:hover {
+  border-color: var(--ace-emerald-border);
+}
+
+.ace-chart-legend-pill.is-muted {
+  opacity: 0.42;
+}
+
+.ace-chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.ace-chart-legend-val {
+  color: var(--ace-text-muted);
+  font-weight: 600;
+}
+
+.ace-chart-canvas {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+/* Custom Recharts Tooltip */
+.ace-chart-tooltip {
+  min-width: 156px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--ace-bg-card);
+  border: 1px solid var(--ace-border-glow);
+  box-shadow: 0 14px 32px rgba(3, 10, 24, 0.45);
+  color: var(--ace-text-primary);
+  display: grid;
+  gap: 6px;
+  backdrop-filter: blur(12px);
+}
+
+.ace-chart-tooltip-title {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ace-text-primary);
+  border-bottom: 1px solid var(--ace-border-subtle);
+  padding-bottom: 5px;
+}
+
+.ace-chart-tooltip-sub {
+  font-size: 11px;
+  color: var(--ace-text-muted);
+  margin-top: -2px;
+}
+
+.ace-chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+.ace-chart-tooltip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ace-text-secondary);
+}
+
+.ace-chart-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Donut / Pie Legend */
+.ace-pie-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.ace-pie-legend {
+  display: grid;
+  gap: 8px;
+}
+
+.ace-pie-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--ace-radius-sm);
+  background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
+  border: 1px solid var(--ace-border-subtle);
+  font-size: 13px;
+}
+
+.ace-pie-legend-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ace-text-primary);
+  font-weight: 600;
+}
+
+.ace-pie-legend-right {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ace-text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .ace-pie-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ace-chart-legend-pill {
+    font-size: 11.5px;
+    padding: 3px 9px;
+  }
+}

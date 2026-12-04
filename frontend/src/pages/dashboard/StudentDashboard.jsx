@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import API from '../../services/api'
 import useStudentPerformanceData from '../../hooks/useStudentPerformanceData'
+import { AceSubjectTrendChart } from '../../components/charts/AceCharts'
 import { getSubjectStyle, mdcatSubjects } from '../platformContent'
 import './StudentDashboard.css'
 
@@ -536,7 +537,9 @@ export default function StudentDashboard({ firstName, user }) {
               {hasAttempts ? (
                 <>
                   <span className="ace-badge ace-badge--emerald">Best: {summary.bestSubject}</span>
-                  <span className="ace-badge ace-badge--gold">Focus: {summary.weakestSubject}</span>
+                  {visibleSubjects.filter((s) => (Number(s.attemptedMcqs) || 0) > 0).length >= 2 && summary.weakestSubject !== summary.bestSubject ? (
+                    <span className="ace-badge ace-badge--gold">Focus: {summary.weakestSubject}</span>
+                  ) : null}
                 </>
               ) : null}
             </div>
@@ -545,25 +548,12 @@ export default function StudentDashboard({ firstName, user }) {
           {loading ? (
             <div className="ace-sd-chart-skeleton ace-skeleton" />
           ) : performanceTrend.length > 0 ? (
-            <>
-              <div className="ace-sd-legend">
-                {MOMENTUM_SUBJECTS.map((name) => {
-                  const latest = [...performanceTrend].reverse().find((pt) => Number.isFinite(Number(pt[name])))
-                  const val = latest ? Math.round(Number(latest[name]) || 0) : null
-                  return (
-                    <span key={name} className="ace-sd-legend-item">
-                      <i style={{ background: SUBJECT_ACCENTS[name] }} />
-                      {name}{val !== null ? `: ${val}%` : ''}
-                    </span>
-                  )
-                })}
-              </div>
-              <MomentumChart
-                data={performanceTrend}
-                subjects={MOMENTUM_SUBJECTS}
-                overallAccuracy={summary.overallAccuracy}
-              />
-            </>
+            <AceSubjectTrendChart
+              data={performanceTrend}
+              subjects={MOMENTUM_SUBJECTS}
+              overallAccuracy={summary.overallAccuracy}
+              height={265}
+            />
           ) : (
             <div className="ace-sd-empty">
               <div className="ace-sd-empty-orb" />

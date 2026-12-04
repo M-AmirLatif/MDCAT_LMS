@@ -1,6 +1,7 @@
 import { useAuth } from '../context/AuthContext'
 import useMcqSubjectSummary from '../hooks/useMcqSubjectSummary'
 import useStudentPerformanceData from '../hooks/useStudentPerformanceData'
+import { AceOverallTrendChart, AceSubjectTrendChart } from '../components/charts/AceCharts'
 import './PlatformPages.css'
 import { mdcatSubjects } from './platformContent'
 
@@ -175,57 +176,61 @@ export default function PlatformPerformance() {
       {isStudent ? (
       <div className="ace-grid-2">
         <div className="ace-card ace-panel">
-          <div>
-            <div className="ace-kicker">Subject Trend</div>
-            <h2 className="ace-panel-title">Performance by subject over time</h2>
-          </div>
-          <div className="chart-panel performance-trend-chart">
-            {loading ? (
-              <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
-            ) : performanceTrend.length > 0 ? (
-              <div className="performance-chart-plot">
-                <PerformanceSvgChart
-                  data={performanceTrend}
-                  average={pageSummary.overallAccuracy}
-                  legendValues={Object.fromEntries(performanceSubjectNames.map((subjectName) => {
-                    const latest = [...performanceTrend].reverse().find((point) => Number.isFinite(Number(point[subjectName])))
-                    return [subjectName, latest ? Math.round(Number(latest[subjectName]) || 0) : 0]
-                  }))}
-                />
+          <div className="ace-panel-head">
+            <div>
+              <div className="ace-kicker">Subject Trend</div>
+              <h2 className="ace-panel-title">Performance by subject over time</h2>
+            </div>
+            {visibleSubjects.filter((s) => (Number(s.attemptedMcqs) || 0) > 0).length >= 1 ? (
+              <div className="ace-actions">
+                <span className="ace-badge ace-badge--emerald">Best: {pageSummary.bestSubject}</span>
+                {visibleSubjects.filter((s) => (Number(s.attemptedMcqs) || 0) > 0).length >= 2 && pageSummary.weakestSubject !== pageSummary.bestSubject ? (
+                  <span className="ace-badge ace-badge--gold">Focus: {pageSummary.weakestSubject}</span>
+                ) : null}
               </div>
-            ) : (
-              <div className="ace-empty">
-                <h3>No performance trend yet</h3>
-                <p>Graphs will appear after students submit real MCQ attempts.</p>
-              </div>
-            )}
+            ) : null}
           </div>
+          {loading ? (
+            <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
+          ) : performanceTrend.length > 0 ? (
+            <AceSubjectTrendChart
+              data={performanceTrend}
+              subjects={performanceSubjectNames}
+              overallAccuracy={pageSummary.overallAccuracy}
+              height={280}
+            />
+          ) : (
+            <div className="ace-empty">
+              <h3>No performance trend yet</h3>
+              <p>Graphs will appear after you submit real MCQ attempts.</p>
+            </div>
+          )}
         </div>
 
         <div className="ace-card ace-panel">
-          <div>
-            <div className="ace-kicker">Overall Trend</div>
-            <h2 className="ace-panel-title">Combined accuracy across all tests</h2>
+          <div className="ace-panel-head">
+            <div>
+              <div className="ace-kicker">Overall Trend</div>
+              <h2 className="ace-panel-title">Combined accuracy across all tests</h2>
+            </div>
+            {overallTrend.length > 0 ? (
+              <span className="ace-badge ace-badge--emerald">Avg: {pageSummary.overallAccuracy}%</span>
+            ) : null}
           </div>
-          <div className="chart-panel performance-overall-chart">
-            {loading ? (
-              <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
-            ) : overallTrend.length > 0 ? (
-              <div className="performance-chart-plot">
-                <PerformanceSvgChart
-                  data={overallTrend}
-                  mode="overall"
-                  average={pageSummary.overallAccuracy}
-                  legendValues={{ Overall: Math.round(Number(overallTrend[overallTrend.length - 1]?.Overall) || 0) }}
-                />
-              </div>
-            ) : (
-              <div className="ace-empty">
-                <h3>No combined trend yet</h3>
-                <p>The overall graph will appear after students submit real MCQ attempts.</p>
-              </div>
-            )}
-          </div>
+          {loading ? (
+            <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
+          ) : overallTrend.length > 0 ? (
+            <AceOverallTrendChart
+              data={overallTrend}
+              overallAccuracy={pageSummary.overallAccuracy}
+              height={318}
+            />
+          ) : (
+            <div className="ace-empty">
+              <h3>No combined trend yet</h3>
+              <p>The overall graph will appear after you submit real MCQ attempts.</p>
+            </div>
+          )}
         </div>
       </div>
       ) : null}

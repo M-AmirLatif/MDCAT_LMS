@@ -19,6 +19,11 @@ import { useAuth } from '../context/AuthContext'
 import useAdminPanelData from '../hooks/useAdminPanelData'
 import useTeacherAnalyticsData from '../hooks/useTeacherAnalyticsData'
 import useThemeMode from '../hooks/useThemeMode'
+import {
+  AceBarDistributionChart,
+  AceMultiSeriesLineChart,
+  AceSingleTrendChart,
+} from '../components/charts/AceCharts'
 import './PlatformPages.css'
 import {
   adminTransactions,
@@ -165,17 +170,9 @@ export function TeacherStudentsPage() {
               <h2 className="ace-panel-title">{selectedStudent?.name || 'No student selected'}</h2>
             </div>
           </div>
-          <div style={{ height: '180px', width: '100%' }}>
+          <div style={{ width: '100%' }}>
             {selectedStudent ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={selectedStudent.trend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="4 6" vertical={false} stroke={chartTheme.gridColor} />
-                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
-                  <YAxis axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(value) => `${value}%`} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
-                  <Tooltip cursor={{ stroke: '#18D6A3', strokeOpacity: 0.25 }} formatter={(value) => [`${Math.round(Number(value) || 0)}%`, 'Score']} contentStyle={{ background: chartTheme.tooltipBg, color: chartTheme.tooltipText, border: 'none', borderRadius: 14 }} labelStyle={{ color: chartTheme.tooltipText, fontWeight: 800 }} />
-                  <Line type="monotone" dataKey="score" stroke="#18D6A3" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-                </LineChart>
-              </ResponsiveContainer>
+              <AceSingleTrendChart data={selectedStudent.trend} height={190} />
             ) : null}
           </div>
           <div className="ace-list">
@@ -446,9 +443,9 @@ export function TeacherAnalyticsPage() {
       <div className="ace-grid-2">
         <div className="ace-card ace-panel">
           <div className="ace-panel-head"><div><div className="ace-kicker">Distribution</div><h2 className="ace-panel-title">Score distribution</h2></div></div>
-          <div style={{ height: '280px', width: '100%' }}>
+          <div>
             {hasDistribution ? (
-              <TeacherScoreDistributionChart data={scoreDistribution} />
+              <AceBarDistributionChart data={scoreDistribution} height={260} />
             ) : (
               <div className="ace-empty">
                 <h3>No submissions yet</h3>
@@ -491,9 +488,9 @@ export function TeacherAnalyticsPage() {
 
       <div className="ace-card ace-panel">
         <div className="ace-panel-head"><div><div className="ace-kicker">Comparison</div><h2 className="ace-panel-title">Multi-student line chart</h2></div></div>
-        <div style={{ height: '300px', width: '100%' }}>
+        <div>
           {hasTrend ? (
-            <TeacherMultiStudentChart data={multiStudentTrend} lines={trendLines} />
+            <AceMultiSeriesLineChart data={multiStudentTrend} lines={trendLines} height={280} />
           ) : (
             <div className="ace-empty">
               <h3>No multi-student trend yet</h3>

@@ -19,6 +19,7 @@ import { useAuth } from '../context/AuthContext'
 import useAdminPanelData from '../hooks/useAdminPanelData'
 import useMcqSubjectSummary from '../hooks/useMcqSubjectSummary'
 import useTeacherAnalyticsData from '../hooks/useTeacherAnalyticsData'
+import { AceSubjectPieChart } from '../components/charts/AceCharts'
 import StudentDashboard from './dashboard/StudentDashboard'
 import './PlatformPages.css'
 import { getSubjectStyle } from './platformContent'
@@ -216,7 +217,16 @@ function AdminDashboard() {
   const subjectMix = safeSubjects.map((subject) => ({
     name: subject.name,
     value: Number(subject.totalMcqs) || 0,
-    fill: subject.name === 'Biology' ? '#1db884' : subject.name === 'Chemistry' ? '#6c47ff' : subject.name === 'Physics' ? '#4a90e2' : '#f59e0b',
+    fill:
+      subject.name === 'Biology'
+        ? '#18D6A3'
+        : subject.name === 'Chemistry'
+          ? '#A78BFA'
+          : subject.name === 'Physics'
+            ? '#3285FF'
+            : subject.name === 'English'
+              ? '#FFC857'
+              : '#FF5C7A',
   }))
 
   return (
@@ -251,14 +261,9 @@ function AdminDashboard() {
       <div className="ace-grid-2">
         <div className="ace-card ace-panel">
           <div className="ace-panel-head"><div><div className="ace-kicker">Content Mix</div><h2 className="ace-panel-title">MCQs by subject</h2></div></div>
-          <div style={{ height: '280px', width: '100%' }}>
+          <div>
             {subjectMix.some((item) => item.value > 0) ? (
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={subjectMix} dataKey="value" nameKey="name" outerRadius={96} innerRadius={54} paddingAngle={4} />
-                <Tooltip contentStyle={{ background: chartTheme.tooltipBg, color: chartTheme.tooltipText, border: 'none', borderRadius: 12 }} labelStyle={{ color: chartTheme.tooltipText }} />
-              </PieChart>
-            </ResponsiveContainer>
+              <AceSubjectPieChart data={subjectMix} height={240} />
             ) : (
               <div className="ace-empty">
                 <h3>No MCQs uploaded yet</h3>
