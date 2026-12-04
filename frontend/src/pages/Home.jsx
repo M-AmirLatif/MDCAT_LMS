@@ -354,14 +354,54 @@ export default function Home() {
             </div>
             <div className="ace-home-inline-stats">
               {[
-                { val: statItems[0]?.[0], lbl: 'Subjects', icon: '📘', color: 'teal' },
-                { val: statItems[1]?.[0], lbl: 'Chapters', icon: '📑', color: 'blue' },
-                { val: statItems[2]?.[0], lbl: 'MCQs', icon: '🩺', color: 'cyan' },
-                { val: statItems[3]?.[0], lbl: 'Attempts', icon: '🏆', color: 'gold' },
+                {
+                  val: statItems[0]?.[0],
+                  lbl: 'Subjects',
+                  color: 'teal',
+                  svg: (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" stroke="#18d6a3" strokeWidth="2" strokeLinejoin="round" />
+                      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="#18d6a3" strokeWidth="2" />
+                    </svg>
+                  ),
+                },
+                {
+                  val: statItems[1]?.[0],
+                  lbl: 'Chapters',
+                  color: 'blue',
+                  svg: (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                      <rect x="4" y="3" width="16" height="18" rx="3" stroke="#38bdf8" strokeWidth="2" />
+                      <path d="M8 8h8M8 12h8M8 16h5" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  ),
+                },
+                {
+                  val: statItems[2]?.[0],
+                  lbl: 'MCQs',
+                  color: 'cyan',
+                  svg: (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="#60a5fa" strokeWidth="2" />
+                      <path d="M9 12.5 11 14.5 15.5 9.5" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ),
+                },
+                {
+                  val: statItems[3]?.[0],
+                  lbl: 'Attempts',
+                  color: 'gold',
+                  svg: (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                      <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="#fbbf24" strokeWidth="2" />
+                      <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  ),
+                },
               ].map((st) => (
                 <div key={st.lbl} className="ace-home-stat-pill">
                   <span className={`ace-home-stat-ico ace-home-stat-ico--${st.color}`} aria-hidden="true">
-                    {st.icon}
+                    {st.svg}
                   </span>
                   <div>
                     <strong>{st.val}</strong>

@@ -2272,13 +2272,14 @@ html:not([data-theme="dark"]) .ace-home-stat-pill {
 }
 
 .ace-home-stat-ico {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
   flex-shrink: 0;
 }
 
