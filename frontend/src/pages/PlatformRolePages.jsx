@@ -368,16 +368,20 @@ export function TeacherAnalyticsPage() {
   const [csvData, setCsvData] = React.useState([])
   
   React.useEffect(() => {
-    fetch('/api/mcqs/teacher/analytics', {
-      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-    }).then(res => res.json()).then(data => {
-      if (data.topFailed) setTopFailed(data.topFailed)
-      if (data.csvData) setCsvData(data.csvData)
-    }).catch(err => console.error(err))
+    API.get('/mcqs/teacher/analytics', { skipQueryCache: true })
+      .then((res) => {
+        const data = res.data || {}
+        if (data.topFailed) setTopFailed(data.topFailed)
+        if (data.csvData) setCsvData(data.csvData)
+      })
+      .catch((err) => console.error(err))
   }, [])
 
   const downloadCsv = () => {
-    if (!csvData.length) return alert('No data to export');
+    if (!csvData.length) {
+      toast.error('No data to export')
+      return
+    }
     const headers = 'Student Name,Email,Chapter,Score,Percentage,Date\n';
     const rows = csvData.map(r => `"${r.studentName}","${r.studentEmail}","${r.chapter}","${r.score}","${r.percentage}%","${new Date(r.date).toLocaleDateString()}"`).join('\n');
     const blob = new Blob([headers + rows], { type: 'text/csv' });
@@ -655,6 +659,7 @@ export function AdminTeachersPage() {
       const endpoint = statusFilter === 'pending' ? '/admin/teachers/pending' : '/admin/teachers/all'
       const res = await API.get(endpoint, {
         params: statusFilter !== 'all' && statusFilter !== 'pending' ? { status: statusFilter } : {},
+        skipQueryCache: true,
       })
       setTeachers(res.data.teachers || [])
     } catch (error) {
@@ -1059,6 +1064,7 @@ export function AdminActivityPage() {
           subject,
           search: search.trim() || undefined,
         },
+        skipQueryCache: true,
       })
       if (res.data?.success) {
         setData(res.data)

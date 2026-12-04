@@ -21,8 +21,8 @@ export default function PlatformFlashcards() {
     setLoading(true)
     try {
       const [statsRes, cardsRes] = await Promise.all([
-        API.get('/flashcards/stats'),
-        API.get('/flashcards/due')
+        API.get('/flashcards/stats', { skipQueryCache: true }),
+        API.get('/flashcards/due', { skipQueryCache: true })
       ])
       setStats({ total: statsRes.data.total, due: statsRes.data.due })
       setCards(cardsRes.data.flashcards || [])

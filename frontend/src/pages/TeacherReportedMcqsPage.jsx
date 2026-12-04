@@ -47,7 +47,7 @@ export default function TeacherReportedMcqsPage() {
       if (statusFilter && statusFilter !== 'all') params.set('status', statusFilter)
       if (subjectFilter && subjectFilter !== 'all') params.set('subject', subjectFilter)
 
-      const res = await API.get(`/reports/teacher?${params.toString()}`)
+      const res = await API.get(`/reports/teacher?${params.toString()}`, { skipQueryCache: true })
       setReports(res.data.reports || [])
       if (res.data.allowedSubjects) {
         setAllowedSubjects(res.data.allowedSubjects)

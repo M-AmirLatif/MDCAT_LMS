@@ -63,8 +63,8 @@ function StudentPayments() {
     try {
       const [methodsRes, requestsRes, subscriptionsRes] = await Promise.all([
         API.get('/payments/methods'),
-        API.get('/payments/my-requests'),
-        API.get('/subscriptions/my-subscriptions'),
+        API.get('/payments/my-requests', { skipQueryCache: true }),
+        API.get('/subscriptions/my-subscriptions', { skipQueryCache: true }),
       ])
       setSubjects(methodsRes.data.subjects || fallbackSubjects)
       setMethods(methodsRes.data.methods || fallbackMethods)
@@ -286,6 +286,7 @@ function AdminPayments() {
       const endpoint = statusFilter === 'pending' ? '/admin/payments/pending' : '/admin/payments/all'
       const res = await API.get(endpoint, {
         params: statusFilter !== 'all' && statusFilter !== 'pending' ? { status: statusFilter } : {},
+        skipQueryCache: true,
       })
       setRequests(res.data.requests || [])
     } catch (error) {

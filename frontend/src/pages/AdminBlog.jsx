@@ -18,7 +18,7 @@ export default function AdminBlog() {
 
   const { data: blogs, isLoading } = useQuery({
     queryKey: ['admin-blogs'],
-    queryFn: () => API.get('/blog').then(res => res.data)
+    queryFn: () => API.get('/blog', { skipQueryCache: true }).then(res => res.data)
   })
 
   const saveMutation = useMutation({

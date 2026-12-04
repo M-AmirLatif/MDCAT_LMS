@@ -199,6 +199,7 @@ const INVALIDATION_MAP = [
   { pattern: /\/courses/i, affects: ['courses', 'chapters', 'subjects/summary'] },
   { pattern: /\/live-sessions/i, affects: ['live-sessions'] },
   { pattern: /\/payments|\/subscriptions/i, affects: ['payments', 'subscriptions', 'auth/profile'] },
+  { pattern: /\/flashcards/i, affects: ['flashcards'] },
   { pattern: /\/uploads/i, affects: ['uploads'] },
 ]
 

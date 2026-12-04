@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import ThemeToggle from '../components/ThemeToggle'
+import { API_BASE_URL } from '../services/api'
 import { getAuthUser } from '../services/authStorage'
 import { openSocialCommunityModal } from '../components/SocialCommunityModal'
 import './Home.css'
@@ -175,7 +176,7 @@ export default function Home() {
   const statsQuery = useQuery({
     queryKey: ['public-stats'],
     queryFn: async () => {
-      const response = await fetch('/api/public/stats', {
+      const response = await fetch(`${API_BASE_URL}/public/stats`, {
         headers: { Accept: 'application/json' },
       })
       if (!response.ok) throw new Error('Unable to load public statistics')

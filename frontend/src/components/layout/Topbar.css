@@ -426,3 +426,15 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
     height: 36px;
   }
 }
+
+@media (max-width: 480px) {
+  .ace-topbar-community-btn {
+    display: none;
+  }
+
+  .ace-topbar-auth-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
