@@ -1781,14 +1781,15 @@ html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
   height: 46px;
   padding: 0 14px;
   border-radius: 10px;
-  background: rgba(4, 16, 36, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  background: #081833;
+  border: 1px solid rgba(148, 163, 184, 0.24);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ace-auth-input-box:focus-within {
   border-color: #18d6a3;
-  box-shadow: 0 0 0 3px rgba(24, 214, 163, 0.16);
+  box-shadow: 0 0 0 2px rgba(24, 214, 163, 0.2);
 }
 
 html:not([data-theme="dark"]) .ace-auth-input-box {
@@ -1843,15 +1844,23 @@ html:not([data-theme="dark"]) .ace-auth-input-box input:focus-visible {
 
 .ace-auth-input-box input:-webkit-autofill,
 .ace-auth-input-box input:-webkit-autofill:hover,
-.ace-auth-input-box input:-webkit-autofill:focus {
+.ace-auth-input-box input:-webkit-autofill:focus,
+.ace-auth-input-box input:-webkit-autofill:active {
   -webkit-text-fill-color: #f4f8ff !important;
-  transition: background-color 9999s ease-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px #081833 inset !important;
+  box-shadow: 0 0 0 1000px #081833 inset !important;
+  caret-color: #f4f8ff !important;
+  transition: background-color 9999s ease-in-out 0s !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill,
 html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:hover,
-html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:focus {
+html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:focus,
+html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:active {
   -webkit-text-fill-color: #0f172a !important;
+  -webkit-box-shadow: 0 0 0 1000px #f8fafd inset !important;
+  box-shadow: 0 0 0 1000px #f8fafd inset !important;
+  caret-color: #0f172a !important;
 }
 
 .ace-auth-input-box input::placeholder {
