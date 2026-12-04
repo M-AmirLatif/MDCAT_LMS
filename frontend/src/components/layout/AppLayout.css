@@ -1,59 +1,70 @@
-.app-layout {
+/* ==========================================================================
+   AceMDCAT Application Shell Layout
+   Isolated .ace-shell architecture — zero !important overrides
+   ========================================================================== */
+
+.ace-shell {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
-  background: var(--bg-page);
+  max-height: 100dvh;
+  background: var(--ace-bg-canvas);
+  color: var(--ace-text-primary);
   overflow: hidden;
 }
 
-[data-theme="dark"] .app-layout {
+[data-theme="dark"] .ace-shell {
   background:
-    radial-gradient(circle at 85% 5%, rgba(108, 71, 255, 0.06), transparent 28%),
-    var(--bg-page);
+    radial-gradient(circle at 88% 4%, rgba(24, 214, 163, 0.08), transparent 30%),
+    radial-gradient(circle at 18% 92%, rgba(50, 133, 255, 0.08), transparent 34%),
+    var(--ace-bg-canvas);
 }
 
-.app-layout--collapsed {
-  --sidebar-width: var(--sidebar-collapsed);
+.ace-shell--collapsed {
+  --ace-sidebar-width: var(--ace-sidebar-collapsed);
 }
 
-.app-main {
+.ace-main {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  margin-left: var(--sidebar-width);
-  transition: margin-left var(--ease);
+  margin-left: var(--ace-sidebar-width);
+  transition: margin-left var(--ace-ease);
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   overflow: hidden;
-  background: var(--bg-page);
+  background: transparent;
 }
 
-.app-layout .navbar,
-.app-layout .role-tabs {
+.ace-shell .navbar,
+.ace-shell .role-tabs {
   display: none;
 }
 
-.app-content {
+.ace-content {
   flex: 1;
   min-width: 0;
-  min-height: calc(100vh - var(--topbar-height));
+  min-height: calc(100vh - var(--ace-topbar-height));
   padding: 28px;
   overflow-y: auto;
-  background: var(--bg-page);
+  background: transparent;
 }
 
-.sidebar-overlay {
+.ace-shell-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(15, 15, 26, 0.58);
+  background: rgba(4, 12, 28, 0.68);
   backdrop-filter: blur(6px);
   z-index: 98;
 }
 
 @media (max-width: 1024px) {
-  .app-layout {
+  .ace-shell {
     min-height: 100vh;
     min-height: 100dvh;
     height: auto;
@@ -61,7 +72,7 @@
     overflow: visible;
   }
 
-  .app-main {
+  .ace-main {
     margin-left: 0;
     min-height: 100vh;
     min-height: 100dvh;
@@ -70,49 +81,43 @@
     overflow: visible;
   }
 
-  .sidebar-overlay {
+  .ace-shell-overlay {
     display: block;
   }
 
-  .app-content {
-    min-height: calc(100vh - var(--topbar-height));
-    min-height: calc(100dvh - var(--topbar-height));
+  .ace-content {
+    min-height: calc(100vh - var(--ace-topbar-height));
+    min-height: calc(100dvh - var(--ace-topbar-height));
     overflow: visible;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: auto;
-    scroll-behavior: auto;
+    padding-top: calc(var(--ace-topbar-height) + 18px);
   }
 
-  .app-layout .topbar {
+  .ace-shell .ace-topbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 80;
-    transform: none;
-    will-change: auto;
-  }
-
-  .app-content {
-    padding-top: calc(var(--topbar-height) + 18px);
   }
 }
 
 @media (max-width: 768px) {
-  .app-content {
+  .ace-content {
     padding:
-      calc(var(--topbar-height) + var(--space-page-y, 14px))
-      var(--space-page-x, 14px)
-      calc(var(--space-page-y, 14px) + env(safe-area-inset-bottom, 0px));
+      calc(var(--ace-topbar-height) + 14px)
+      14px
+      calc(14px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @media (max-width: 480px) {
-  .app-content {
+  .ace-content {
     padding:
-      calc(var(--topbar-height) + var(--space-page-y, 10px))
-      var(--space-page-x, 10px)
-      calc(var(--space-page-y, 10px) + env(safe-area-inset-bottom, 0px));
+      calc(var(--ace-topbar-height) + 10px)
+      10px
+      calc(10px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -134,40 +139,33 @@
   top: 12px;
   left: 12px;
   padding: 12px 16px;
-  background: var(--purple);
-  color: #fff;
+  background: var(--ace-emerald);
+  color: #041d17;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--ace-radius-sm);
+  font-family: var(--font-heading);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   z-index: 9999;
   outline: none;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--ace-shadow-elevated);
 }
 
-/* Focus rings for all interactive elements */
-button:focus,
-a:focus,
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--purple);
+.ace-shell button:focus-visible,
+.ace-shell a:focus-visible,
+.ace-shell input:focus-visible,
+.ace-shell select:focus-visible,
+.ace-shell textarea:focus-visible {
+  outline: 2px solid var(--ace-emerald);
   outline-offset: 2px;
 }
 
-button:focus:not(:focus-visible),
-a:focus:not(:focus-visible),
-input:focus:not(:focus-visible),
-select:focus:not(:focus-visible),
-textarea:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .ace-shell *,
+  .ace-shell *::before,
+  .ace-shell *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }

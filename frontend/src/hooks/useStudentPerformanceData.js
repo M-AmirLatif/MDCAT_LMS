@@ -227,7 +227,12 @@ export default function useStudentPerformanceData() {
     enabled,
   })
 
-  return { ...(query.data || buildPerformanceData()), loading: enabled && query.isPending }
+  return {
+    ...(query.data || buildPerformanceData()),
+    loading: enabled && query.isPending,
+    isError: enabled && query.isError,
+    refetch: query.refetch,
+  }
 }
 
 

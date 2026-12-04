@@ -2,14 +2,15 @@ import { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useSearch } from '../../context/SearchContext'
-import { getPageTitle } from '../../lib/platform'
+import { getPageTitle, getRoleLabel } from '../../lib/platform'
 import ThemeToggle from '../ThemeToggle'
+import { openSocialCommunityModal } from '../SocialCommunityModal'
 import { getUserProfilePicture } from '../../utils/assetUrl'
 import './Topbar.css'
 
 function SearchIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
       <path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
@@ -19,8 +20,8 @@ function SearchIcon() {
 function BellIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M6 10a6 6 0 1 1 12 0v4.2l1.6 2.1a1 1 0 0 1-.8 1.6H5.2a1 1 0 0 1-.8-1.6L6 14.2V10Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6 10a6 6 0 1 1 12 0v4.2l1.6 2.1a1 1 0 0 1-.8 1.6H5.2a1 1 0 0 1-.8-1.6L6 14.2V10Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+      <path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   )
 }
@@ -33,7 +34,7 @@ function MenuIcon() {
   )
 }
 
-function WhatsAppIcon({ size = 18 }) {
+function WhatsAppIcon({ size = 17 }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
       <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.182 8.182 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.22 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.3z" />
@@ -41,7 +42,11 @@ function WhatsAppIcon({ size = 18 }) {
   )
 }
 
-import { openSocialCommunityModal } from '../SocialCommunityModal'
+const ROLE_PILL_CLASSES = {
+  student: 'ace-badge--emerald',
+  teacher: 'ace-badge--blue',
+  admin: 'ace-badge--gold',
+}
 
 export default function Topbar({ onMenuClick }) {
   const location = useLocation()
@@ -49,18 +54,21 @@ export default function Topbar({ onMenuClick }) {
   const { user } = useAuth()
   const { searchQuery, setSearchQuery, searchPlaceholder } = useSearch()
 
+  const role = typeof user?.role === 'string' ? user.role : user?.role?.name || 'student'
   const title = useMemo(
-    () => getPageTitle(location.pathname, user?.role),
-    [location.pathname, user?.role],
+    () => getPageTitle(location.pathname, role),
+    [location.pathname, role],
   )
 
-  const initials = `${user?.firstName?.[0] || 'U'}${user?.lastName?.[0] || ''}`.toUpperCase()
+  const initials = `${user?.firstName?.[0] || 'A'}${user?.lastName?.[0] || ''}`.toUpperCase()
   const profilePicture = getUserProfilePicture(user)
+  const isStudentOrGuest = !user || role === 'student'
+
   return (
-    <header className="topbar">
-      <div className="topbar-left">
+    <header className="ace-topbar">
+      <div className="ace-topbar-left">
         <button
-          className="topbar-toggle"
+          className="ace-topbar-toggle"
           onClick={onMenuClick}
           type="button"
           aria-label="Open navigation"
@@ -68,19 +76,24 @@ export default function Topbar({ onMenuClick }) {
           <MenuIcon />
         </button>
 
-        <div className="topbar-heading">
-          <h2 className="topbar-page-title">{title}</h2>
+        <div className="ace-topbar-heading">
+          <h2 className="ace-topbar-page-title">{title}</h2>
+          {user ? (
+            <span className={`ace-badge ace-topbar-role-pill ${ROLE_PILL_CLASSES[role] || 'ace-badge--emerald'}`}>
+              {getRoleLabel(role)}
+            </span>
+          ) : null}
         </div>
       </div>
 
-      <div className="topbar-center">
-        <div className="topbar-search">
-          <span className="topbar-search-icon">
+      <div className="ace-topbar-center">
+        <div className="ace-topbar-search">
+          <span className="ace-topbar-search-icon">
             <SearchIcon />
           </span>
           <input
             type="text"
-            placeholder={searchPlaceholder || 'Search courses, students, classes...'}
+            placeholder={searchPlaceholder || 'Search subjects, chapters, MCQs...'}
             aria-label="Search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -88,7 +101,7 @@ export default function Topbar({ onMenuClick }) {
           {searchQuery ? (
             <button
               type="button"
-              className="topbar-search-clear"
+              className="ace-topbar-search-clear"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
               title="Clear search"
@@ -99,52 +112,70 @@ export default function Topbar({ onMenuClick }) {
         </div>
       </div>
 
-      <div className="topbar-right">
-        {(!user || (typeof user?.role === 'string' ? user.role : user?.role?.name) === 'student') && (
+      <div className="ace-topbar-right">
+        {isStudentOrGuest ? (
           <button
             type="button"
-            className="topbar-community-btn"
+            className="ace-topbar-community-btn"
             onClick={openSocialCommunityModal}
             title="Join Official WhatsApp Channel & Groups"
             aria-label="Join Official WhatsApp Channel and Groups"
           >
-            <WhatsAppIcon size={18} />
-            <span className="topbar-community-text">WhatsApp & Socials</span>
-            <span className="topbar-community-dot" />
+            <WhatsAppIcon size={17} />
+            <span className="ace-topbar-community-text">WhatsApp &amp; Socials</span>
+            <span className="ace-topbar-community-dot" />
           </button>
-        )}
+        ) : null}
 
         <button
-          className="topbar-action"
+          className="ace-topbar-action"
           onClick={() => navigate('/notifications')}
           type="button"
           aria-label="Notifications"
+          title="Notifications"
         >
           <BellIcon />
-          <span className="topbar-action-dot" />
+          <span className="ace-topbar-action-dot" />
         </button>
 
-        <ThemeToggle className="theme-toggle--topbar" />
+        <ThemeToggle variant="ace" />
 
         {user ? (
-          <button className="topbar-user" onClick={() => navigate('/profile/edit')} type="button">
+          <button
+            className="ace-topbar-user"
+            onClick={() => navigate('/profile/edit')}
+            type="button"
+            title="Profile Settings"
+          >
             {profilePicture ? (
-              <img className="topbar-avatar topbar-avatar--image" src={profilePicture} alt={user?.firstName || 'Profile'} />
+              <img
+                className="ace-topbar-avatar ace-topbar-avatar--image"
+                src={profilePicture}
+                alt={user?.firstName || 'Profile'}
+              />
             ) : (
-              <div className="topbar-avatar">{initials}</div>
+              <div className="ace-topbar-avatar">{initials}</div>
             )}
-            <div className="topbar-user-info">
-              <span className="topbar-user-name">
+            <div className="ace-topbar-user-info">
+              <span className="ace-topbar-user-name">
                 {user?.firstName ? `${user.firstName} ${user?.lastName || ''}`.trim() : 'Student'}
               </span>
             </div>
           </button>
         ) : (
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <button className="btn btn-outline btn-sm" onClick={() => navigate('/login')} type="button">
+          <div className="ace-topbar-auth-actions">
+            <button
+              className="ace-btn ace-btn--ghost ace-btn--sm"
+              onClick={() => navigate('/login')}
+              type="button"
+            >
               Log In
             </button>
-            <button className="btn btn-primary btn-sm" onClick={() => navigate('/register')} type="button">
+            <button
+              className="ace-btn ace-btn--emerald ace-btn--sm"
+              onClick={() => navigate('/register')}
+              type="button"
+            >
               Sign Up
             </button>
           </div>
@@ -153,6 +184,3 @@ export default function Topbar({ onMenuClick }) {
     </header>
   )
 }
-
-
-

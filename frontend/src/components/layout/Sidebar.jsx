@@ -1,123 +1,103 @@
 import { useMemo } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { getNavigationForRole } from '../../lib/platform'
+import { getNavigationForRole, getRoleLabel } from '../../lib/platform'
 import { getUserProfilePicture } from '../../utils/assetUrl'
 import './Sidebar.css'
 
 const ICONS = {
   dashboard: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M4 13h7V4H4v9Zm9 7h7V11h-7v9ZM4 20h7v-5H4v5Zm9-11h7V4h-7v5Z" fill="currentColor" />
+      <rect x="3.5" y="3.5" width="7" height="8.5" rx="2" stroke="currentColor" strokeWidth="1.9" />
+      <rect x="13.5" y="3.5" width="7" height="5.5" rx="2" stroke="currentColor" strokeWidth="1.9" />
+      <rect x="13.5" y="12" width="7" height="8.5" rx="2" stroke="currentColor" strokeWidth="1.9" />
+      <rect x="3.5" y="15" width="7" height="5.5" rx="2" stroke="currentColor" strokeWidth="1.9" />
     </svg>
   ),
   courses: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M4 6.5 12 3l8 3.5-8 3.5L4 6.5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M4 10.5 12 14l8-3.5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M4 14.5 12 18l8-3.5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M4 6.5 12 3l8 3.5-8 3.5L4 6.5Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+      <path d="M4 11.5 12 15l8-3.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 16.5 12 20l8-3.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   performance: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M4 19V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M8 19V10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M12 19V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M16 19V14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M20 19V9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M4 19V5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M8.5 19v-7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M13 19V8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M17.5 19v-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M21 19V10" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+    </svg>
+  ),
+  flashcards: (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <rect x="5" y="6" width="14" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M8 3.5h8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M9.5 11.5h5M9.5 15h3.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   live: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M4 7h16v10H4V7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M10 10.5v3l3-1.5-3-1.5Z" fill="currentColor" />
-      <path d="M20 9.5v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <rect x="3.5" y="6.5" width="17" height="11" rx="2.5" stroke="currentColor" strokeWidth="1.9" />
+      <path d="m10 10 4.5 2-4.5 2v-4Z" fill="currentColor" />
     </svg>
   ),
   payments: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M4 7h16v10H4V7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M7 11h10M7 14h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M3.5 10h17M7.5 14.5h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   notifications: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M15 17H9a4 4 0 0 1-4-4V10a7 7 0 1 1 14 0v3a4 4 0 0 1-4 4Z" stroke="currentColor" strokeWidth="2" />
-      <path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M15 17H9a4 4 0 0 1-4-4v-3a7 7 0 1 1 14 0v3a4 4 0 0 1-4 4Z" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M10 19.5a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   students: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M9 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm6 2a2.5 2.5 0 1 0-2.5-2.5A2.5 2.5 0 0 0 15 13Z" stroke="currentColor" strokeWidth="2" />
-      <path d="M4 20a5 5 0 0 1 10 0M14 20a4 4 0 0 1 6 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.9" />
+      <circle cx="16" cy="9.5" r="2.3" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0M14.5 19.5a4 4 0 0 1 6 0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   assignments: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M8 4h8M8 8h8M6 4h.01M6 8h.01M6 12h.01M8 12h8M8 16h8M6 16h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M5 3h14v18H5z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   analytics: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="m5 16 4-4 3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M5 5v14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4.5 5v14h15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m7.5 14.5 3.5-3.5 2.8 2.8 5.2-5.3" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   teachers: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M12 5 3 9l9 4 9-4-9-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M7 11.5v3c0 1.7 2.2 3.5 5 3.5s5-1.8 5-3.5v-3" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  ),
-  announcements: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M5 12V8a2 2 0 0 1 2-2h8l4-2v16l-4-2H7a2 2 0 0 1-2-2v-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M5 12h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  ),
-  reports: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M7 3h7l5 5v13H7z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M14 3v5h5M10 13h4M10 17h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  ),
-  settings: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="m12 3 2 2.2 3-.2 1.6 2.5-1.2 2.7 1.2 2.8L17 15.5l-3-.2L12 17l-2-1.7-3 .2-1.6-2.5 1.2-2.8-1.2-2.7L7 5l3 .2L12 3Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  ),
-  admins: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6l-7-3Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M9 12h6M12 9v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  ),
-  logs: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M7 4h10l3 3v13H7z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M17 4v3h3M10 11h6M10 15h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  ),
-  danger: (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M12 3 2.7 19h18.6L12 3Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M12 9v4M12 17h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 4.5 3 8.5l9 4 9-4-9-4Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+      <path d="M7 11v3.5c0 1.8 2.2 3.5 5 3.5s5-1.7 5-3.5V11" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   profile: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" strokeWidth="2" />
-      <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M4.5 19.5a7.5 7.5 0 0 1 15 0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   ),
   logout: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path d="M10 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M15 12H3m3-3-3 3 3 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 6.5V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-1.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M15 12H3.5m3-3-3 3 3 3" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+}
+
+const ROLE_META = {
+  student: { subtitle: 'MDCAT Prep Arena', badgeClass: 'ace-badge--emerald' },
+  teacher: { subtitle: 'Faculty Studio', badgeClass: 'ace-badge--blue' },
+  admin: { subtitle: 'Operations Console', badgeClass: 'ace-badge--gold' },
 }
 
 function getIcon(name) {
@@ -132,17 +112,19 @@ export default function Sidebar({
   onToggleCollapse,
 }) {
   const navigate = useNavigate()
-  const location = useLocation()
   const { user, logout } = useAuth()
   const role = user?.role || 'student'
   const sections = getNavigationForRole(role)
-  const initials = `${user?.firstName?.[0] || 'U'}${user?.lastName?.[0] || ''}`.toUpperCase()
+  const roleMeta = ROLE_META[role] || ROLE_META.student
+  const roleLabel = getRoleLabel(role)
+  const initials = `${user?.firstName?.[0] || 'A'}${user?.lastName?.[0] || ''}`.toUpperCase()
   const profilePicture = getUserProfilePicture(user)
+  const realStreak = role === 'student' && Number(user?.currentStreak) > 0 ? Number(user.currentStreak) : 0
 
   const sidebarClass = useMemo(() => {
-    const classes = ['sidebar']
-    if (isOpen) classes.push('sidebar--open')
-    if (collapsed) classes.push('sidebar--collapsed')
+    const classes = ['ace-sidebar']
+    if (isOpen) classes.push('ace-sidebar--open')
+    if (collapsed) classes.push('ace-sidebar--collapsed')
     return classes.join(' ')
   }, [collapsed, isOpen])
 
@@ -157,125 +139,184 @@ export default function Sidebar({
   }
 
   return (
-    <>
-      <aside className={sidebarClass}>
-        <div className="sidebar-brand">
-          <button className="sidebar-brand-btn" type="button" onClick={() => go('/dashboard')}>
-            <div className="sidebar-logo">M</div>
-            <div className="sidebar-brand-copy">
-              <div className="sidebar-brand-title">MDCAT LMS</div>
-              <div className="sidebar-brand-subtitle">Pakistan Medical Prep</div>
-            </div>
-          </button>
-
-          <button
-            className="sidebar-mobile-close"
-            type="button"
-            onClick={onClose}
-            aria-label="Close navigation"
-          >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    <aside className={sidebarClass} aria-label="Primary navigation">
+      <div className="ace-sidebar-brand">
+        <button
+          className="ace-sidebar-brand-btn"
+          type="button"
+          onClick={() => go(user ? '/dashboard' : '/')}
+        >
+          <div className="ace-sidebar-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path
+                d="M12 3 4.5 6.2v5.4c0 4.9 3.2 8.8 7.5 10.1 4.3-1.3 7.5-5.2 7.5-10.1V6.2L12 3Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M8 12.5h2.3l1.3-3 1.7 5.2 1.2-2.2H16"
+                stroke="#18D6A3"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
-          </button>
+          </div>
+          <div className="ace-sidebar-brand-copy">
+            <div className="ace-sidebar-brand-title">AceMDCAT</div>
+            <div className="ace-sidebar-brand-subtitle">{roleMeta.subtitle}</div>
+          </div>
+        </button>
 
+        <button
+          className="ace-sidebar-mobile-close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </button>
+
+        <button
+          className="ace-sidebar-collapse"
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d={collapsed ? 'm10 7 5 5-5 5' : 'm14 7-5 5 5 5'}
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div className="ace-sidebar-role-strip">
+        <span className={`ace-badge ${roleMeta.badgeClass}`}>{roleLabel}</span>
+        {realStreak > 0 ? (
+          <span className="ace-badge ace-badge--gold" title="Current practice streak">
+            {realStreak}d Streak
+          </span>
+        ) : null}
+      </div>
+
+      <nav className="ace-sidebar-nav">
+        {sections.map((section) => (
+          <div key={section.label} className="ace-sidebar-section">
+            <div className="ace-sidebar-section-label">{section.label}</div>
+            <div className="ace-sidebar-section-items">
+              {section.items.map((item) => {
+                const isPastPapersPath =
+                  currentPath === '/mcqs/past-papers' ||
+                  currentPath.startsWith('/mcqs/past-papers/') ||
+                  currentPath === '/past-papers' ||
+                  currentPath.startsWith('/past-papers/')
+                const isFlpsPath =
+                  currentPath === '/mcqs/flps' ||
+                  currentPath.startsWith('/mcqs/flps/') ||
+                  currentPath === '/flps' ||
+                  currentPath.startsWith('/flps/')
+
+                let active = false
+                if (item.key === 'past-papers' || item.path === '/mcqs/past-papers') {
+                  active = isPastPapersPath
+                } else if (item.key === 'flps' || item.path === '/mcqs/flps') {
+                  active = isFlpsPath
+                } else if (
+                  (isPastPapersPath || isFlpsPath) &&
+                  (item.path === '/teacher/mcqs' || item.path === '/mcqs')
+                ) {
+                  active = false
+                } else {
+                  active =
+                    currentPath === item.path ||
+                    (item.path !== '/dashboard' &&
+                      currentPath.startsWith(item.path) &&
+                      !(item.path === '/mcqs' && (isPastPapersPath || isFlpsPath))) ||
+                    (item.path === '/teacher/mcqs' &&
+                      currentPath.startsWith('/mcqs') &&
+                      !isPastPapersPath &&
+                      !isFlpsPath) ||
+                    (item.path === '/teacher/students' && currentPath.startsWith('/test-review')) ||
+                    (item.path === '/performance' && currentPath.startsWith('/test-review'))
+                }
+
+                return (
+                  <button
+                    key={item.key}
+                    className={`ace-sidebar-item ${active ? 'ace-sidebar-item--active' : ''}`}
+                    type="button"
+                    onClick={() => go(item.path)}
+                    title={collapsed ? item.label : undefined}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span className="ace-sidebar-item-icon">{getIcon(item.icon)}</span>
+                    <span className="ace-sidebar-item-label">{item.label}</span>
+                    {item.badge ? <span className="ace-sidebar-item-badge">{item.badge}</span> : null}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="ace-sidebar-footer">
+        {user ? (
+          <>
+            <button
+              className="ace-sidebar-usercard"
+              type="button"
+              onClick={() => go('/profile/edit')}
+              title={collapsed ? 'Profile Settings' : undefined}
+            >
+              {profilePicture ? (
+                <img
+                  className="ace-sidebar-usercard-avatar ace-sidebar-usercard-avatar--image"
+                  src={profilePicture}
+                  alt={user?.firstName || 'Profile'}
+                />
+              ) : (
+                <div className="ace-sidebar-usercard-avatar">{initials}</div>
+              )}
+              <div className="ace-sidebar-usercard-meta">
+                <div className="ace-sidebar-usercard-name">
+                  {user?.firstName ? `${user.firstName} ${user?.lastName || ''}`.trim() : 'AceMDCAT User'}
+                </div>
+                <div className="ace-sidebar-usercard-role">{roleLabel}</div>
+              </div>
+            </button>
+
+            <button
+              className="ace-sidebar-item ace-sidebar-item--logout"
+              type="button"
+              onClick={handleLogout}
+              title={collapsed ? 'Logout' : undefined}
+            >
+              <span className="ace-sidebar-item-icon">{getIcon('logout')}</span>
+              <span className="ace-sidebar-item-label">Logout</span>
+            </button>
+          </>
+        ) : (
           <button
-            className="sidebar-collapse"
+            className="ace-sidebar-item ace-sidebar-item--login"
             type="button"
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={() => go('/login')}
+            title={collapsed ? 'Sign In' : undefined}
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-              <path d={collapsed ? 'm10 7 5 5-5 5' : 'm14 7-5 5 5 5'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <span className="ace-sidebar-item-icon">{getIcon('profile')}</span>
+            <span className="ace-sidebar-item-label">Sign In</span>
           </button>
-        </div>
-
-        <nav className="sidebar-nav">
-          {sections.map((section) => (
-            <div key={section.label} className="sidebar-section">
-              <div className="sidebar-section-label">{section.label}</div>
-              <div className="sidebar-section-items">
-                {section.items.map((item) => {
-                  const isPastPapersPath =
-                    currentPath === '/mcqs/past-papers' ||
-                    currentPath.startsWith('/mcqs/past-papers/') ||
-                    currentPath === '/past-papers' ||
-                    currentPath.startsWith('/past-papers/')
-                  const isFlpsPath =
-                    currentPath === '/mcqs/flps' ||
-                    currentPath.startsWith('/mcqs/flps/') ||
-                    currentPath === '/flps' ||
-                    currentPath.startsWith('/flps/')
-
-                  let active = false
-                  if (item.key === 'past-papers' || item.path === '/mcqs/past-papers') {
-                    active = isPastPapersPath
-                  } else if (item.key === 'flps' || item.path === '/mcqs/flps') {
-                    active = isFlpsPath
-                  } else if (
-                    (isPastPapersPath || isFlpsPath) &&
-                    (item.path === '/teacher/mcqs' || item.path === '/mcqs')
-                  ) {
-                    active = false
-                  } else {
-                    active =
-                      currentPath === item.path ||
-                      (item.path !== '/dashboard' &&
-                        currentPath.startsWith(item.path) &&
-                        !(item.path === '/mcqs' && (isPastPapersPath || isFlpsPath))) ||
-                      (item.path === '/teacher/mcqs' &&
-                        currentPath.startsWith('/mcqs') &&
-                        !isPastPapersPath &&
-                        !isFlpsPath) ||
-                      (item.path === '/teacher/students' && currentPath.startsWith('/test-review')) ||
-                      (item.path === '/performance' && currentPath.startsWith('/test-review'))
-                  }
-
-                  return (
-                    <button
-                      key={item.key}
-                      className={`sidebar-item ${active ? 'sidebar-item--active' : ''}`}
-                      type="button"
-                      onClick={() => go(item.path)}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      <span className="sidebar-item-icon">{getIcon(item.icon)}</span>
-                      <span className="sidebar-item-label">{item.label}</span>
-                      {item.badge ? <span className="sidebar-item-badge">{item.badge}</span> : null}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-usercard" type="button" onClick={() => go('/profile/edit')}>
-            {profilePicture ? (
-              <img className="sidebar-usercard-avatar sidebar-usercard-avatar--image" src={profilePicture} alt={user?.firstName || 'Profile'} />
-            ) : (
-              <div className="sidebar-usercard-avatar">{initials}</div>
-            )}
-            <div className="sidebar-usercard-meta">
-              <div className="sidebar-usercard-name">
-                {user?.firstName ? `${user.firstName} ${user?.lastName || ''}`.trim() : 'MDCAT User'}
-              </div>
-            </div>
-          </button>
-
-          <div className="sidebar-section-label sidebar-section-label--footer">ACCOUNT</div>
-          <button className="sidebar-item sidebar-item--footer sidebar-item--logout" type="button" onClick={handleLogout}>
-            <span className="sidebar-item-icon">{getIcon('logout')}</span>
-            <span className="sidebar-item-label">Logout</span>
-          </button>
-        </div>
-      </aside>
-
-    </>
+        )}
+      </div>
+    </aside>
   )
 }
-
-
-

@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 import './AppLayout.css'
 
 export default function AppLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { user } = useAuth()
+  const role = user?.role || 'student'
+  const location = useLocation()
+  const [openSidebarPath, setOpenSidebarPath] = useState(null)
+  const sidebarOpen = openSidebarPath === location.pathname
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try {
       return localStorage.getItem('mdcat_sidebar_collapsed') === '1'
@@ -13,11 +18,11 @@ export default function AppLayout() {
       return false
     }
   })
-  const location = useLocation()
   const contentRef = useRef(null)
 
-  const toggleSidebar = () => setSidebarOpen((prev) => !prev)
-  const closeSidebar = () => setSidebarOpen(false)
+  const toggleSidebar = () =>
+    setOpenSidebarPath((prev) => (prev === location.pathname ? null : location.pathname))
+  const closeSidebar = () => setOpenSidebarPath(null)
   const toggleCollapse = () => setSidebarCollapsed((prev) => !prev)
 
   useEffect(() => {
@@ -29,22 +34,22 @@ export default function AppLayout() {
   }, [sidebarCollapsed])
 
   useEffect(() => {
-    closeSidebar()
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     contentRef.current?.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [location.pathname])
 
   const layoutClass = useMemo(() => {
-    const classes = ['app-layout']
-    if (sidebarCollapsed) classes.push('app-layout--collapsed')
+    const classes = ['ace-shell']
+    if (sidebarCollapsed) classes.push('ace-shell--collapsed')
     return classes.join(' ')
   }, [sidebarCollapsed])
 
   return (
-    <div className={layoutClass}>
+    <div className={layoutClass} data-role={role}>
       <a href="#app-content" className="skip-to-main">
         Skip to main content
       </a>
+
       <Sidebar
         isOpen={sidebarOpen}
         onClose={closeSidebar}
@@ -53,14 +58,17 @@ export default function AppLayout() {
         onToggleCollapse={toggleCollapse}
       />
 
-      {/* Mobile overlay */}
-      {sidebarOpen && (
-        <div className="sidebar-overlay" onClick={closeSidebar} />
-      )}
+      {sidebarOpen ? (
+        <div
+          className="ace-shell-overlay"
+          onClick={closeSidebar}
+          aria-hidden="true"
+        />
+      ) : null}
 
-      <div className="app-main">
+      <div className="ace-main">
         <Topbar onMenuClick={toggleSidebar} />
-        <main className="app-content" id="app-content" ref={contentRef}>
+        <main className="ace-content" id="app-content" ref={contentRef}>
           <Outlet />
         </main>
       </div>

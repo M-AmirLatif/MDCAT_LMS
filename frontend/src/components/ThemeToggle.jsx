@@ -22,7 +22,7 @@ function SunIcon() {
   )
 }
 
-export default function ThemeToggle({ className = '' }) {
+export default function ThemeToggle({ className = '', variant = 'legacy' }) {
   const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
@@ -50,9 +50,11 @@ export default function ThemeToggle({ className = '' }) {
 
   const isDark = theme === 'dark'
 
+  const baseClass = variant === 'ace' ? 'ace-theme-toggle' : 'theme-toggle'
+
   return (
     <button
-      className={`theme-toggle ${className}`.trim()}
+      className={`${baseClass} ${className}`.trim()}
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

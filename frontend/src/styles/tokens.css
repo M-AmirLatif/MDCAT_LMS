@@ -1,0 +1,168 @@
+/* ==========================================================================
+   AceMDCAT Design System Tokens
+   Midnight Navy · Emerald Glow · Gold Highlights · Electric Blue
+   ========================================================================== */
+
+:root {
+  /* ── Brand Palette ── */
+  --ace-navy-950: #06152f;
+  --ace-navy-900: #0c2347;
+  --ace-navy-800: #102b52;
+  --ace-navy-700: #17365f;
+  --ace-navy-600: #1e4273;
+
+  --ace-emerald: #18d6a3;
+  --ace-emerald-hover: #22e3af;
+  --ace-emerald-dark: #0fb387;
+  --ace-emerald-soft: rgba(24, 214, 163, 0.14);
+  --ace-emerald-border: rgba(24, 214, 163, 0.35);
+
+  --ace-gold: #ffc857;
+  --ace-gold-dark: #e5a935;
+  --ace-gold-soft: rgba(255, 200, 87, 0.15);
+  --ace-gold-border: rgba(255, 200, 87, 0.38);
+
+  --ace-blue: #3285ff;
+  --ace-blue-hover: #4c96ff;
+  --ace-blue-dark: #1f6be0;
+  --ace-blue-soft: rgba(50, 133, 255, 0.15);
+  --ace-blue-border: rgba(50, 133, 255, 0.38);
+
+  --ace-coral: #ff6b6b;
+  --ace-coral-soft: rgba(255, 107, 107, 0.14);
+  --ace-coral-border: rgba(255, 107, 107, 0.35);
+
+  /* ── Typography ── */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --ace-text-xs: 0.75rem;     /* 12px */
+  --ace-text-sm: 0.875rem;    /* 14px */
+  --ace-text-base: 1rem;      /* 16px */
+  --ace-text-lg: 1.125rem;    /* 18px */
+  --ace-text-xl: 1.25rem;     /* 20px */
+  --ace-text-2xl: 1.5rem;     /* 24px */
+  --ace-text-3xl: 1.875rem;   /* 30px */
+
+  /* ── Spacing ── */
+  --ace-space-1: 4px;
+  --ace-space-2: 8px;
+  --ace-space-3: 12px;
+  --ace-space-4: 16px;
+  --ace-space-5: 20px;
+  --ace-space-6: 24px;
+  --ace-space-8: 32px;
+  --ace-space-10: 40px;
+  --ace-space-12: 48px;
+
+  /* ── Radii ── */
+  --ace-radius-xs: 6px;
+  --ace-radius-sm: 10px;
+  --ace-radius-md: 14px;
+  --ace-radius-lg: 18px;
+  --ace-radius-xl: 22px;
+  --ace-radius-full: 9999px;
+
+  /* ── Layout Dimensions ── */
+  --ace-sidebar-width: 264px;
+  --ace-sidebar-collapsed: 76px;
+  --ace-topbar-height: 68px;
+  --ace-content-max: 1400px;
+
+  /* ── Transitions ── */
+  --ace-ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ace-ease-fast: 130ms ease;
+
+  /* ── Shadows & Glows ── */
+  --ace-shadow-sm: 0 2px 8px rgba(4, 12, 28, 0.22);
+  --ace-shadow-card: 0 8px 28px rgba(4, 12, 28, 0.32);
+  --ace-shadow-elevated: 0 14px 38px rgba(3, 10, 24, 0.45);
+  --ace-glow-emerald: 0 0 20px rgba(24, 214, 163, 0.28);
+  --ace-glow-gold: 0 0 18px rgba(255, 200, 87, 0.24);
+  --ace-glow-blue: 0 0 20px rgba(50, 133, 255, 0.28);
+}
+
+/* ── Dark Theme (Primary AceMDCAT Aesthetic) ── */
+html[data-theme="dark"],
+[data-theme="dark"] {
+  --ace-bg-canvas: #06152f;
+  --ace-bg-surface: #0c2347;
+  --ace-bg-card: #102b52;
+  --ace-bg-elevated: #17365f;
+  --ace-bg-input: #0a1d3d;
+  --ace-bg-input-hover: #102b52;
+  --ace-bg-topbar: rgba(12, 35, 71, 0.9);
+  --ace-bg-sidebar: linear-gradient(180deg, #0c2347 0%, #06152f 100%);
+
+  --ace-text-primary: #f4f8ff;
+  --ace-text-secondary: #cfe0f5;
+  --ace-text-muted: #a9bad3;
+  --ace-text-subtle: #7f97b8;
+
+  --ace-border: #24466d;
+  --ace-border-strong: #335f91;
+  --ace-border-subtle: rgba(169, 186, 211, 0.14);
+
+  /* Harmonize existing legacy tokens in dark mode */
+  --bg-page: #06152f;
+  --bg-surface: #102b52;
+  --bg-surface-2: #17365f;
+  --bg-surface-3: #1e4273;
+  --bg-sidebar: #0c2347;
+  --bg-navbar: rgba(12, 35, 71, 0.92);
+  --bg-topbar: rgba(12, 35, 71, 0.92);
+  --bg-card: #102b52;
+  --bg-elevated: #17365f;
+  --bg-input: #0a1d3d;
+  --bg-input-hover: #102b52;
+  --bg-hover: #17365f;
+  --border-default: #24466d;
+  --border-card: #24466d;
+  --border-input: #24466d;
+  --border-subtle: rgba(169, 186, 211, 0.14);
+  --border-hover: #3285ff;
+  --text-primary: #f4f8ff;
+  --text-secondary: #cfe0f5;
+  --text-muted: #a9bad3;
+  --heading: #f4f8ff;
+  --color-teal: #18d6a3;
+  --teal: #18d6a3;
+  --teal-light: #3ce5b7;
+  --teal-dark: #0fb387;
+  --color-amber: #ffc857;
+  --amber: #ffc857;
+  --color-indigo: #3285ff;
+  --indigo: #3285ff;
+  --grad-card: linear-gradient(145deg, #102b52 0%, #0c2347 100%);
+  --gradient-card: linear-gradient(145deg, #102b52 0%, #0c2347 100%);
+  --gradient-card-hover: linear-gradient(145deg, #17365f 0%, #102b52 100%);
+  --shadow-card: 0 8px 28px rgba(4, 12, 28, 0.36);
+}
+
+/* ── Light Theme (Preserved & Harmonized) ── */
+html[data-theme="light"],
+html:not([data-theme="dark"]),
+[data-theme="light"] {
+  --ace-bg-canvas: #eef2f8;
+  --ace-bg-surface: #ffffff;
+  --ace-bg-card: #ffffff;
+  --ace-bg-elevated: #f8fafc;
+  --ace-bg-input: #ffffff;
+  --ace-bg-input-hover: #f1f5f9;
+  --ace-bg-topbar: rgba(255, 255, 255, 0.92);
+  --ace-bg-sidebar: linear-gradient(180deg, #0c2347 0%, #06152f 100%);
+
+  --ace-text-primary: #06152f;
+  --ace-text-secondary: #1e3a5f;
+  --ace-text-muted: #526682;
+  --ace-text-subtle: #64748b;
+
+  --ace-border: #cbd5e1;
+  --ace-border-strong: #94a3b8;
+  --ace-border-subtle: rgba(15, 23, 42, 0.08);
+
+  --ace-shadow-sm: 0 1px 4px rgba(6, 21, 47, 0.06);
+  --ace-shadow-card: 0 4px 16px rgba(6, 21, 47, 0.08);
+  --ace-shadow-elevated: 0 12px 28px rgba(6, 21, 47, 0.12);
+}

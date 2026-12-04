@@ -1,0 +1,228 @@
+/* ==========================================================================
+   AceMDCAT Shared Visual Foundations
+   Scoped reusable primitives for cards, buttons, badges, inputs & states
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* ── Cards ── */
+.ace-card {
+  background: var(--ace-bg-card);
+  border: 1px solid var(--ace-border);
+  border-radius: var(--ace-radius-lg);
+  box-shadow: var(--ace-shadow-card);
+  color: var(--ace-text-primary);
+}
+
+.ace-card--elevated {
+  background: var(--ace-bg-elevated);
+  border-color: var(--ace-border-strong);
+  box-shadow: var(--ace-shadow-elevated);
+}
+
+.ace-card--interactive {
+  transition: transform var(--ace-ease), border-color var(--ace-ease), box-shadow var(--ace-ease);
+}
+
+.ace-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--ace-emerald-border);
+  box-shadow: var(--ace-shadow-elevated), var(--ace-glow-emerald);
+}
+
+/* ── Buttons ── */
+.ace-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--ace-radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-heading);
+  font-size: var(--ace-text-sm);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--ace-ease-fast), border-color var(--ace-ease-fast), color var(--ace-ease-fast), box-shadow var(--ace-ease-fast), transform var(--ace-ease-fast);
+}
+
+.ace-btn:focus-visible {
+  outline: 2px solid var(--ace-emerald);
+  outline-offset: 2px;
+}
+
+.ace-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ace-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ace-btn--primary {
+  background: linear-gradient(135deg, var(--ace-blue) 0%, #1d6ef2 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(50, 133, 255, 0.3);
+}
+
+.ace-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--ace-blue-hover) 0%, var(--ace-blue) 100%);
+  box-shadow: var(--ace-glow-blue);
+}
+
+.ace-btn--emerald {
+  background: linear-gradient(135deg, var(--ace-emerald) 0%, var(--ace-emerald-dark) 100%);
+  color: #041d17;
+  box-shadow: 0 4px 14px rgba(24, 214, 163, 0.28);
+}
+
+.ace-btn--emerald:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--ace-emerald-hover) 0%, var(--ace-emerald) 100%);
+  box-shadow: var(--ace-glow-emerald);
+}
+
+.ace-btn--gold {
+  background: linear-gradient(135deg, var(--ace-gold) 0%, var(--ace-gold-dark) 100%);
+  color: #1c1200;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.24);
+}
+
+.ace-btn--ghost {
+  background: transparent;
+  color: var(--ace-text-primary);
+  border-color: var(--ace-border);
+}
+
+.ace-btn--ghost:hover:not(:disabled) {
+  background: var(--ace-bg-elevated);
+  border-color: var(--ace-border-strong);
+}
+
+.ace-btn--sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: var(--ace-text-xs);
+  border-radius: var(--ace-radius-xs);
+}
+
+/* ── Badges ── */
+.ace-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--ace-radius-full);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ace-badge--emerald {
+  background: var(--ace-emerald-soft);
+  color: var(--ace-emerald);
+  border-color: var(--ace-emerald-border);
+}
+
+.ace-badge--gold {
+  background: var(--ace-gold-soft);
+  color: var(--ace-gold);
+  border-color: var(--ace-gold-border);
+}
+
+.ace-badge--blue {
+  background: var(--ace-blue-soft);
+  color: var(--ace-blue);
+  border-color: var(--ace-blue-border);
+}
+
+.ace-badge--neutral {
+  background: rgba(169, 186, 211, 0.12);
+  color: var(--ace-text-muted);
+  border-color: var(--ace-border);
+}
+
+/* Light-mode badge legibility */
+html:not([data-theme="dark"]) .ace-badge--emerald {
+  color: #0b8766;
+}
+html:not([data-theme="dark"]) .ace-badge--gold {
+  color: #9a6700;
+}
+html:not([data-theme="dark"]) .ace-badge--blue {
+  color: #1d4ed8;
+}
+
+/* ── Inputs ── */
+.ace-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--ace-radius-sm);
+  border: 1px solid var(--ace-border);
+  background: var(--ace-bg-input);
+  color: var(--ace-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--ace-text-sm);
+  transition: border-color var(--ace-ease-fast), box-shadow var(--ace-ease-fast);
+}
+
+.ace-input::placeholder {
+  color: var(--ace-text-muted);
+}
+
+.ace-input:focus {
+  outline: none;
+  border-color: var(--ace-emerald);
+  box-shadow: 0 0 0 3px var(--ace-emerald-soft);
+}
+
+/* ── Loading States ── */
+.ace-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ace-border);
+  border-top-color: var(--ace-emerald);
+  animation: ace-spin 0.75s linear infinite;
+}
+
+@keyframes ace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ace-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ace-bg-card) 25%,
+    var(--ace-bg-elevated) 50%,
+    var(--ace-bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: ace-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--ace-radius-sm);
+}
+
+@keyframes ace-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
