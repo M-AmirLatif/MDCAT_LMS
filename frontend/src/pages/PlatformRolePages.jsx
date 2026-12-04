@@ -97,28 +97,25 @@ export function TeacherStudentsPage() {
   const selectedStudent = studentRows[0] || null
 
   return (
-    <div className="workspace-page workspace-page--teacher-students animate-fade-up">
-      <section className="workspace-card teacher-students-hero-card">
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">Student Attempts</div>
-            <h2 className="workspace-card-title">Track chapter performance and intervene fast</h2>
-          </div>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Student Attempts</div>
+          <h1 className="ace-page-title">Track chapter performance and intervene fast</h1>
+          <p className="ace-page-sub">Monitor student scores, streaks, and risk profiles across your assigned subjects.</p>
         </div>
-        <div className="workspace-card-body">
-          <div className="filter-pills teacher-students-filter-pills">
-            <button className="filter-pill filter-pill--active" type="button">All</button>
-            <button className="filter-pill" type="button">At Risk</button>
-            <button className="filter-pill" type="button">Top Performers</button>
-            <button className="filter-pill" type="button">Needs Contact</button>
-          </div>
+        <div className="ace-tabs">
+          <button className="ace-tab is-active" type="button">All</button>
+          <button className="ace-tab" type="button">At Risk</button>
+          <button className="ace-tab" type="button">Top Performers</button>
+          <button className="ace-tab" type="button">Needs Contact</button>
         </div>
       </section>
 
-      <div className="split-layout">
-        <div className="workspace-card teacher-students-list-card">
-          <div className="workspace-card-body">
-            <table className="simple-table teacher-students-table">
+      <div className="ace-grid-split">
+        <div className="ace-card ace-panel">
+          <div className="ace-table-wrap">
+            <table className="ace-table">
               <thead>
                 <tr><th>Name</th><th>City</th><th>Score</th><th>Streak</th><th>Risk</th></tr>
               </thead>
@@ -126,27 +123,30 @@ export function TeacherStudentsPage() {
                 {loading ? (
                   <tr>
                     <td colSpan="5">
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
-                        <div className="loading-spinner"></div>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '14px', fontWeight: '500', margin: 0 }}>Loading student rows...</p>
+                      <div className="ace-empty">
+                        <div className="ace-spinner" />
+                        <p>Loading student rows...</p>
                       </div>
                     </td>
                   </tr>
                 ) : studentRows.length > 0 ? (
                   studentRows.map((student) => (
                     <tr key={student.name}>
-                      <td data-label="Name">{student.name}</td>
-                      <td data-label="City">{student.city}</td>
-                      <td data-label="Score">{student.score}%</td>
-                      <td data-label="Streak">{student.streak}</td>
-                      <td data-label="Risk">{student.risk}</td>
+                      <td>{student.name}</td>
+                      <td>{student.city}</td>
+                      <td>{student.score}%</td>
+                      <td>{student.streak}</td>
+                      <td>
+                        <span className={`ace-badge ${student.risk === 'High' ? 'ace-badge--coral' : student.risk === 'Medium' ? 'ace-badge--gold' : 'ace-badge--emerald'}`}>
+                          {student.risk}
+                        </span>
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
                     <td colSpan="5">
-                      <div className="empty-state empty-state--compact">
-                        <div className="empty-orb" />
+                      <div className="ace-empty">
                         <h3>No students yet</h3>
                         <p>Student rows will appear after real learners start practicing.</p>
                       </div>
@@ -158,29 +158,28 @@ export function TeacherStudentsPage() {
           </div>
         </div>
 
-        <aside className="workspace-card drawer-card teacher-students-detail-card">
-          <div className="workspace-card-head">
+        <aside className="ace-card ace-panel">
+          <div className="ace-panel-head">
             <div>
-              <div className="label-xs">Student Detail</div>
-              <h3 className="workspace-card-title">{selectedStudent?.name || 'No student selected'}</h3>
+              <div className="ace-kicker">Student Detail</div>
+              <h2 className="ace-panel-title">{selectedStudent?.name || 'No student selected'}</h2>
             </div>
           </div>
-          <div className="workspace-card-body">
-            <div className="chart-panel" style={{ height: '180px' }}>
-              {selectedStudent ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={selectedStudent.trend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="4 6" vertical={false} stroke={chartTheme.gridColor} />
-                    <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
-                    <YAxis axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(value) => `${value}%`} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
-                    <Tooltip cursor={{ stroke: '#7c5cff', strokeOpacity: 0.22 }} formatter={(value) => [`${Math.round(Number(value) || 0)}%`, 'Score']} contentStyle={{ background: chartTheme.tooltipBg, color: chartTheme.tooltipText, border: 'none', borderRadius: 14, boxShadow: chartTheme.isDark ? '0 18px 42px rgba(0,0,0,0.42)' : '0 18px 42px rgba(42,51,86,0.16)' }} labelStyle={{ color: chartTheme.tooltipText, fontWeight: 800 }} />
-                    <Line type="monotone" dataKey="score" stroke="#7c5cff" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-                  </LineChart>
-                </ResponsiveContainer>
-              ) : null}
-            </div>
-            <div className="metric-row"><span>Email</span><strong>{selectedStudent?.email || 'No student selected'}</strong></div>
-            <div className="metric-row"><span>Action</span><div className="inline-actions"><button className="btn btn-secondary btn-sm" type="button">Contact</button><button className="btn btn-ghost btn-sm" type="button">Assign Work</button></div></div>
+          <div style={{ height: '180px', width: '100%' }}>
+            {selectedStudent ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={selectedStudent.trend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="4 6" vertical={false} stroke={chartTheme.gridColor} />
+                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
+                  <YAxis axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(value) => `${value}%`} tick={{ fill: chartTheme.axisColor, fontSize: 12 }} />
+                  <Tooltip cursor={{ stroke: '#18D6A3', strokeOpacity: 0.25 }} formatter={(value) => [`${Math.round(Number(value) || 0)}%`, 'Score']} contentStyle={{ background: chartTheme.tooltipBg, color: chartTheme.tooltipText, border: 'none', borderRadius: 14 }} labelStyle={{ color: chartTheme.tooltipText, fontWeight: 800 }} />
+                  <Line type="monotone" dataKey="score" stroke="#18D6A3" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : null}
+          </div>
+          <div className="ace-list">
+            <div className="ace-list-item"><span>Email</span><strong>{selectedStudent?.email || 'No student selected'}</strong></div>
           </div>
         </aside>
       </div>
@@ -399,53 +398,55 @@ export function TeacherAnalyticsPage() {
   const hasTrend = trendLines.length > 0
 
   return (
-    <div className="workspace-page animate-fade-up">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '20px' }}>
-        <button className="btn btn-primary" onClick={downloadCsv}>⬇ Export Analytics to CSV</button>
-      </div>
-      
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Teacher Analytics</div>
+          <h1 className="ace-page-title">Class Performance &amp; Question Insights</h1>
+          <p className="ace-page-sub">Review score distributions, subject mastery, and the most missed MCQs.</p>
+        </div>
+        <button className="ace-btn ace-btn--emerald" type="button" onClick={downloadCsv}>
+          Export Analytics to CSV
+        </button>
+      </section>
+
       {topFailed.length > 0 && (
-        <section className="workspace-card" style={{ marginBottom: '30px' }}>
-          <div className="workspace-card-head">
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head">
             <div>
-              <div className="label-xs">Critical Review</div>
-              <h2 className="workspace-card-title">Top 5 Most Failed MCQs</h2>
-              <p>These questions have the highest failure rates in your assigned subject.</p>
+              <div className="ace-kicker">Critical Review</div>
+              <h2 className="ace-panel-title">Top 5 Most Failed MCQs</h2>
             </div>
           </div>
-          <div className="workspace-card-body" style={{ padding: '20px' }}>
+          <div className="ace-list">
             {topFailed.map((item, index) => (
-              <div key={item.id} style={{ padding: '15px', borderBottom: '1px solid #e5e7eb', display: 'flex', gap: '20px', alignItems: 'center' }}>
-                <strong style={{ fontSize: '1.2rem', color: '#ef4444' }}>#{index + 1}</strong>
-                <div style={{ flex: 1 }}>
-                  <p style={{ margin: 0, fontWeight: 'bold' }}>{item.questionText}</p>
+              <div key={item.id} className="ace-list-item">
+                <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+                  <span className="ace-badge ace-badge--coral">#{index + 1}</span>
+                  <strong>{item.questionText}</strong>
                 </div>
-                <div style={{ textAlign: 'center', background: '#fee2e2', padding: '8px 16px', borderRadius: '8px' }}>
-                  <strong style={{ color: '#ef4444', display: 'block' }}>{item.failCount}</strong>
-                  <small style={{ color: '#b91c1c' }}>Fails</small>
-                </div>
+                <span className="ace-badge ace-badge--coral">{item.failCount} Fails</span>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      <div className="card-grid">
-        <div className="stat-tile"><span>Class Average</span><strong>{loading ? '...' : `${summary.classAverage}%`}</strong></div>
-        <div className="stat-tile"><span>Submission Rate</span><strong>{loading ? '...' : `${summary.submissionRate}%`}</strong></div>
-        <div className="stat-tile"><span>Live Attendance</span><strong>{loading ? '...' : `${summary.liveAttendance}%`}</strong></div>
-        <div className="stat-tile"><span>At Risk</span><strong>{loading ? '...' : summary.atRisk}</strong></div>
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Class Average</span><strong>{loading ? '...' : `${summary.classAverage}%`}</strong></div>
+        <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Submission Rate</span><strong>{loading ? '...' : `${summary.submissionRate}%`}</strong></div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Live Attendance</span><strong>{loading ? '...' : `${summary.liveAttendance}%`}</strong></div>
+        <div className="ace-card ace-stat-card"><span>At Risk</span><strong>{loading ? '...' : summary.atRisk}</strong></div>
       </div>
 
-      <div className="workspace-section-grid">
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Distribution</div><h2 className="workspace-card-title">Score distribution</h2></div></div>
-          <div className="workspace-card-body chart-panel teacher-analytics-chart teacher-score-chart">
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Distribution</div><h2 className="ace-panel-title">Score distribution</h2></div></div>
+          <div style={{ height: '280px', width: '100%' }}>
             {hasDistribution ? (
               <TeacherScoreDistributionChart data={scoreDistribution} />
             ) : (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No submissions yet</h3>
                 <p>Score distribution will appear after students attempt your MCQ banks.</p>
               </div>
@@ -453,40 +454,44 @@ export function TeacherAnalyticsPage() {
           </div>
         </div>
 
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Heatmap</div><h3 className="workspace-card-title">Subject mastery</h3></div></div>
-          <div className="workspace-card-body heatmap-grid">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Mastery</div><h2 className="ace-panel-title">Subject mastery</h2></div></div>
+          <div className="ace-progress-list">
             {visibleSubjectMastery.map((item) => (
-              <div
-                key={item.subject}
-                className="heat-cell"
-                style={{
-                  background:
-                    item.subject === 'Biology'
-                      ? '#1db884'
-                      : item.subject === 'Physics'
-                        ? '#4a90e2'
-                        : item.subject === 'Chemistry'
-                          ? '#f59e0b'
-                          : '#6c47ff',
-                }}
-              >
-                <span>{item.subject}</span>
-                <strong>{item.score}%</strong>
+              <div key={item.subject} className="ace-progress-row">
+                <div className="ace-progress-meta">
+                  <strong>{item.subject}</strong>
+                  <span>{item.score}%</span>
+                </div>
+                <div className="ace-progress-track">
+                  <div
+                    className="ace-progress-fill"
+                    style={{
+                      width: `${Math.min(100, Math.max(0, Number(item.score) || 0))}%`,
+                      background:
+                        item.subject === 'Biology'
+                          ? 'var(--ace-emerald)'
+                          : item.subject === 'Physics'
+                            ? 'var(--ace-blue)'
+                            : item.subject === 'Chemistry'
+                              ? 'var(--ace-gold)'
+                              : '#a78bfa',
+                    }}
+                  />
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="workspace-card">
-        <div className="workspace-card-head"><div><div className="label-xs">Comparison</div><h3 className="workspace-card-title">Multi-student line chart</h3></div></div>
-        <div className="workspace-card-body chart-panel teacher-analytics-chart teacher-multi-chart">
+      <div className="ace-card ace-panel">
+        <div className="ace-panel-head"><div><div className="ace-kicker">Comparison</div><h2 className="ace-panel-title">Multi-student line chart</h2></div></div>
+        <div style={{ height: '300px', width: '100%' }}>
           {hasTrend ? (
             <TeacherMultiStudentChart data={multiStudentTrend} lines={trendLines} />
           ) : (
-            <div className="empty-state empty-state--compact">
-              <div className="empty-orb" />
+            <div className="ace-empty">
               <h3>No multi-student trend yet</h3>
               <p>Student comparison will appear after multiple attempts are recorded.</p>
             </div>
@@ -538,103 +543,99 @@ export function AdminStudentsPage() {
   }
 
   return (
-    <div className="workspace-page admin-students-page animate-fade-up">
-      <div className="card-grid">
-        <div className="stat-tile stat-tile--purple"><div className="stat-tile-top"><span>Total Students</span><span className="badge badge-purple">Live</span></div><strong>{loadingOverview ? '...' : overview.totalStudents}</strong><small>{loadingOverview ? '...' : overview.activeStudents} active accounts</small></div>
-        <div className="stat-tile stat-tile--teal"><div className="stat-tile-top"><span>Paid Access</span><span className="badge badge-teal">Plans</span></div><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><small>Current active subscriptions</small></div>
-        <div className="stat-tile stat-tile--amber"><div className="stat-tile-top"><span>Expiring Soon</span><span className="badge badge-amber">7 Days</span></div><strong>{loadingOverview ? '...' : overview.expiringSoon}</strong><small>Students needing renewal follow-up</small></div>
-        <div className="stat-tile stat-tile--coral"><div className="stat-tile-top"><span>Restricted</span><span className="badge badge-coral">Access</span></div><strong>{loadingOverview ? '...' : overview.restrictedStudents}</strong><small>Accounts requiring admin action</small></div>
+    <div className="ace-page">
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Students</span><strong>{loadingOverview ? '...' : overview.totalStudents}</strong><small>{loadingOverview ? '...' : overview.activeStudents} active accounts</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Paid Access</span><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><small>Current active subscriptions</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Expiring Soon</span><strong>{loadingOverview ? '...' : overview.expiringSoon}</strong><small>Students needing renewal follow-up</small></div>
+        <div className="ace-card ace-stat-card"><span>Restricted</span><strong>{loadingOverview ? '...' : overview.restrictedStudents}</strong><small>Accounts requiring admin action</small></div>
       </div>
 
-      <div className="workspace-card">
-        <div className="workspace-card-head"><div><div className="label-xs">Manage Students</div><h2 className="workspace-card-title">Enrollment and access control</h2></div></div>
-        <div className="workspace-card-body">
-          <div className="split-toolbar">
-            <div className="filter-pills">
-              <button className={`filter-pill ${filter === 'all' ? 'filter-pill--active' : ''}`} onClick={() => setFilter('all')} type="button">All</button>
-              <button className={`filter-pill ${filter === 'active' ? 'filter-pill--active' : ''}`} onClick={() => setFilter('active')} type="button">Active</button>
-              <button className={`filter-pill ${filter === 'expiring' ? 'filter-pill--active' : ''}`} onClick={() => setFilter('expiring')} type="button">Expiring</button>
-              <button className={`filter-pill ${filter === 'restricted' ? 'filter-pill--active' : ''}`} onClick={() => setFilter('restricted')} type="button">Restricted</button>
-            </div>
-            <div className="floating-field student-search-field">
-              <label htmlFor="student-search">Search students</label>
-              <input id="student-search" type="text" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name or email" />
-            </div>
+      <div className="ace-card ace-panel">
+        <div className="ace-panel-head">
+          <div>
+            <div className="ace-kicker">Manage Students</div>
+            <h1 className="ace-panel-title">Enrollment and access control</h1>
           </div>
-          {error ? <p className="error-message">{error}</p> : null}
         </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div className="ace-tabs">
+            <button className={`ace-tab ${filter === 'all' ? 'is-active' : ''}`} onClick={() => setFilter('all')} type="button">All</button>
+            <button className={`ace-tab ${filter === 'active' ? 'is-active' : ''}`} onClick={() => setFilter('active')} type="button">Active</button>
+            <button className={`ace-tab ${filter === 'expiring' ? 'is-active' : ''}`} onClick={() => setFilter('expiring')} type="button">Expiring</button>
+            <button className={`ace-tab ${filter === 'restricted' ? 'is-active' : ''}`} onClick={() => setFilter('restricted')} type="button">Restricted</button>
+          </div>
+          <input className="ace-input" style={{ maxWidth: '280px' }} id="student-search" type="text" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name or email" />
+        </div>
+        {error ? <p style={{ color: 'var(--ace-coral)', margin: 0 }}>{error}</p> : null}
       </div>
 
-      <div className="split-layout">
-        <div className="workspace-card admin-table-card">
-          <div className="workspace-card-body">
-            <table className="simple-table">
+      <div className="ace-grid-split">
+        <div className="ace-card ace-panel">
+          <div className="ace-table-wrap">
+            <table className="ace-table">
               <thead>
                 <tr><th>Name</th><th>Plan</th><th>Subscription</th><th>Access</th><th>Tests</th><th>Action</th></tr>
               </thead>
               <tbody>
                 {visibleStudents.map((student) => (
-                  <tr key={student._id} className={selectedStudent?._id === student._id ? 'table-row-active' : ''} onClick={() => setSelectedId(student._id)}>
+                  <tr key={student._id} className={selectedStudent?._id === student._id ? 'is-me' : ''} onClick={() => setSelectedId(student._id)} style={{ cursor: 'pointer' }}>
                     <td>
-                      <div className="table-primary-cell">
-                        <strong>{student.firstName} {student.lastName}</strong>
-                        <small>{student.email}</small>
-                      </div>
+                      <strong>{student.firstName} {student.lastName}</strong>
+                      <div style={{ fontSize: '12px', color: 'var(--ace-text-muted)' }}>{student.email}</div>
                     </td>
                     <td>
-                      <select value={student.subscriptionPlan || 'free'} onChange={(event) => saveStudentField(student._id, { subscriptionPlan: event.target.value }, 'plan')}>
+                      <select className="ace-input" style={{ minHeight: '34px', padding: '4px 8px' }} value={student.subscriptionPlan || 'free'} onChange={(event) => saveStudentField(student._id, { subscriptionPlan: event.target.value }, 'plan')}>
                         {PLAN_OPTIONS.map((option) => <option key={option} value={option}>{formatTitle(option)}</option>)}
                       </select>
                     </td>
                     <td>
-                      <select value={student.subscriptionStatus || 'none'} onChange={(event) => saveStudentField(student._id, { subscriptionStatus: event.target.value }, 'subscription')}>
+                      <select className="ace-input" style={{ minHeight: '34px', padding: '4px 8px' }} value={student.subscriptionStatus || 'none'} onChange={(event) => saveStudentField(student._id, { subscriptionStatus: event.target.value }, 'subscription')}>
                         {SUBSCRIPTION_OPTIONS.map((option) => <option key={option} value={option}>{formatTitle(option)}</option>)}
                       </select>
                     </td>
                     <td>
-                      <select value={student.accessStatus || 'active'} onChange={(event) => saveStudentField(student._id, { accessStatus: event.target.value }, 'access')}>
+                      <select className="ace-input" style={{ minHeight: '34px', padding: '4px 8px' }} value={student.accessStatus || 'active'} onChange={(event) => saveStudentField(student._id, { accessStatus: event.target.value }, 'access')}>
                         {ACCESS_OPTIONS.map((option) => <option key={option} value={option}>{formatTitle(option)}</option>)}
                       </select>
                     </td>
                     <td>{student.metrics?.totalTests || 0}</td>
                     <td>
-                      <div className="inline-actions">
-                        <button
-                          className="btn btn-secondary btn-sm"
-                          type="button"
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            saveStudentField(student._id, { isActive: !student.isActive }, 'account')
-                          }}
-                          disabled={savingField === `${student._id}:account`}
-                        >
-                          {student.isActive ? 'Deactivate' : 'Activate'}
-                        </button>
-                      </div>
+                      <button
+                        className="ace-btn ace-btn--glass ace-btn--sm"
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          saveStudentField(student._id, { isActive: !student.isActive }, 'account')
+                        }}
+                        disabled={savingField === `${student._id}:account`}
+                      >
+                        {student.isActive ? 'Deactivate' : 'Activate'}
+                      </button>
                     </td>
                   </tr>
                 ))}
                 {!loadingStudents && visibleStudents.length === 0 ? (
-                  <tr><td colSpan="6"><div className="empty-state empty-state--compact"><div className="empty-orb" /><h3>No students found</h3><p>Student accounts will appear here after registrations and payments start.</p></div></td></tr>
+                  <tr><td colSpan="6"><div className="ace-empty"><h3>No students found</h3><p>Student accounts will appear here after registrations and payments start.</p></div></td></tr>
                 ) : null}
               </tbody>
             </table>
           </div>
         </div>
 
-        <aside className="workspace-card drawer-card admin-detail-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Student Detail</div><h3 className="workspace-card-title">{selectedStudent ? `${selectedStudent.firstName} ${selectedStudent.lastName}` : 'No student selected'}</h3></div></div>
-          <div className="workspace-card-body list-stack">
-            <div className="metric-row"><span>Email</span><strong>{selectedStudent?.email || 'No student selected'}</strong></div>
-            <div className="metric-row"><span>Plan</span><strong>{formatTitle(selectedStudent?.subscriptionPlan || 'free')}</strong></div>
-            <div className="metric-row"><span>Subscription</span><strong>{formatTitle(selectedStudent?.subscriptionStatus || 'none')}</strong></div>
-            <div className="metric-row"><span>Access</span><strong>{formatTitle(selectedStudent?.accessStatus || 'active')}</strong></div>
-            <div className="metric-row"><span>Tests Attempted</span><strong>{selectedStudent?.metrics?.totalTests || 0}</strong></div>
-            <div className="metric-row"><span>Average Score</span><strong>{selectedStudent?.metrics?.averageScore || 0}%</strong></div>
-            <div className="metric-row"><span>Total Paid</span><strong>Rs {selectedStudent?.metrics?.totalPaidAmount || 0}</strong></div>
-            <div className="metric-row"><span>Last Attempt</span><strong>{formatDate(selectedStudent?.metrics?.lastAttemptAt)}</strong></div>
-            <div className="metric-row"><span>Plan Ends</span><strong>{formatDate(selectedStudent?.subscriptionEndDate)}</strong></div>
-            <div className="metric-row"><span>Joined</span><strong>{formatDate(selectedStudent?.createdAt)}</strong></div>
+        <aside className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Student Detail</div><h2 className="ace-panel-title">{selectedStudent ? `${selectedStudent.firstName} ${selectedStudent.lastName}` : 'No student selected'}</h2></div></div>
+          <div className="ace-list">
+            <div className="ace-list-item"><span>Email</span><strong>{selectedStudent?.email || 'No student selected'}</strong></div>
+            <div className="ace-list-item"><span>Plan</span><strong>{formatTitle(selectedStudent?.subscriptionPlan || 'free')}</strong></div>
+            <div className="ace-list-item"><span>Subscription</span><strong>{formatTitle(selectedStudent?.subscriptionStatus || 'none')}</strong></div>
+            <div className="ace-list-item"><span>Access</span><strong>{formatTitle(selectedStudent?.accessStatus || 'active')}</strong></div>
+            <div className="ace-list-item"><span>Tests Attempted</span><strong>{selectedStudent?.metrics?.totalTests || 0}</strong></div>
+            <div className="ace-list-item"><span>Average Score</span><strong>{selectedStudent?.metrics?.averageScore || 0}%</strong></div>
+            <div className="ace-list-item"><span>Total Paid</span><strong>Rs {selectedStudent?.metrics?.totalPaidAmount || 0}</strong></div>
+            <div className="ace-list-item"><span>Last Attempt</span><strong>{formatDate(selectedStudent?.metrics?.lastAttemptAt)}</strong></div>
+            <div className="ace-list-item"><span>Plan Ends</span><strong>{formatDate(selectedStudent?.subscriptionEndDate)}</strong></div>
+            <div className="ace-list-item"><span>Joined</span><strong>{formatDate(selectedStudent?.createdAt)}</strong></div>
           </div>
         </aside>
       </div>
@@ -713,71 +714,63 @@ export function AdminTeachersPage() {
   const selectedTeacher = teachers[0] || null
 
   return (
-    <div className="workspace-page admin-teachers-page animate-fade-up">
-      <div className="split-layout admin-split-layout">
-        <div className="workspace-card admin-teacher-queue-card">
-          <div className="workspace-card-head">
-            <div><div className="label-xs">Teacher Queue</div><h2 className="workspace-card-title">Pending teacher approvals</h2></div>
-            <div className="filter-pills">
+    <div className="ace-page">
+      <div className="ace-grid-split">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <div><div className="ace-kicker">Teacher Queue</div><h1 className="ace-panel-title">Teacher approvals</h1></div>
+            <div className="ace-tabs">
               {['pending', 'all', 'active', 'restricted', 'rejected'].map((status) => (
-                <button key={status} className={`filter-pill ${statusFilter === status ? 'filter-pill--active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>{formatTitle(status)}</button>
+                <button key={status} className={`ace-tab ${statusFilter === status ? 'is-active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>{formatTitle(status)}</button>
               ))}
             </div>
           </div>
-          <div className="workspace-card-body list-stack">
-            {loading ? <div className="empty-state empty-state--compact"><div className="empty-orb" /><h3>Loading teachers...</h3></div> : null}
+          <div className="ace-list">
+            {loading ? <div className="ace-empty"><div className="ace-spinner" /><p>Loading teachers...</p></div> : null}
             {!loading && teachers.map((teacher) => (
-              <div key={teacher._id} className="queue-card">
-                <div className="workspace-card-title-row">
+              <div key={teacher._id} className="ace-list-item" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                   <strong>{teacher.firstName} {teacher.lastName}</strong>
-                  <span className={`state-chip ${teacher.status === 'active' ? 'state-chip--success' : teacher.status === 'rejected' || teacher.status === 'restricted' ? 'state-chip--warning' : 'state-chip--neutral'}`}>{formatTitle(teacher.status)}</span>
+                  <span className={`ace-badge ${teacher.status === 'active' ? 'ace-badge--emerald' : teacher.status === 'rejected' || teacher.status === 'restricted' ? 'ace-badge--coral' : 'ace-badge--gold'}`}>{formatTitle(teacher.status)}</span>
                 </div>
                 <p>{teacher.email} - {formatTeacherSubjects(teacher)} - Registered {formatDate(teacher.createdAt)}</p>
-                <div className="inline-actions">
+                <div className="ace-actions">
                   {teacher.status === 'pending' ? (
                     <>
-                      <button className="btn btn-primary btn-sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve</button>
-                      <button className="btn btn-ghost btn-sm" type="button" disabled={savingId === teacher._id} onClick={() => reject(teacher)}>Reject</button>
+                      <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve</button>
+                      <button className="ace-btn ace-btn--ghost ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => reject(teacher)}>Reject</button>
                     </>
                   ) : teacher.status === 'active' ? (
-                    <>
-                      <button className="btn btn-danger btn-sm" type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
-                      <span className="state-chip state-chip--neutral">{formatTeacherSubjects(teacher)}</span>
-                    </>
+                    <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
                   ) : teacher.status === 'restricted' || teacher.status === 'rejected' ? (
-                    <>
-                      <button className="btn btn-primary btn-sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve Again</button>
-                      <span className="state-chip state-chip--neutral">{formatTeacherSubjects(teacher)}</span>
-                    </>
-                  ) : (
-                    <span className="state-chip state-chip--neutral">{formatTeacherSubjects(teacher)}</span>
-                  )}
+                    <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve Again</button>
+                  ) : null}
                 </div>
               </div>
             ))}
             {!loading && teachers.length === 0 ? (
-              <div className="empty-state empty-state--compact"><div className="empty-orb" /><h3>No teachers yet</h3><p>Teacher accounts and approvals will appear here.</p></div>
+              <div className="ace-empty"><h3>No teachers yet</h3><p>Teacher accounts and approvals will appear here.</p></div>
             ) : null}
           </div>
         </div>
 
-        <aside className="workspace-card drawer-card admin-detail-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Teacher Detail</div><h3 className="workspace-card-title">{selectedTeacher ? `${selectedTeacher.firstName} ${selectedTeacher.lastName}` : 'No teacher selected'}</h3></div></div>
-          <div className="workspace-card-body list-stack">
-            <div className="metric-row"><span>Email</span><strong>{selectedTeacher?.email || 'No data'}</strong></div>
-            <div className="metric-row"><span>Approval status</span><strong>{formatTitle(selectedTeacher?.status || 'No data')}</strong></div>
-            <div className="metric-row"><span>Assigned subjects</span><strong>{formatTeacherSubjects(selectedTeacher)}</strong></div>
-            <div className="metric-row"><span>Registered</span><strong>{formatDate(selectedTeacher?.createdAt)}</strong></div>
-            {selectedTeacher?.status === 'pending' ? (
-              <button className="btn btn-amber" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Teacher</button>
-            ) : null}
-            {selectedTeacher?.status === 'active' ? (
-              <button className="btn btn-danger" type="button" disabled={savingId === selectedTeacher._id} onClick={() => restrict(selectedTeacher)}>Restrict Teacher</button>
-            ) : null}
-            {selectedTeacher?.status === 'restricted' || selectedTeacher?.status === 'rejected' ? (
-              <button className="btn btn-primary" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Again</button>
-            ) : null}
+        <aside className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Teacher Detail</div><h2 className="ace-panel-title">{selectedTeacher ? `${selectedTeacher.firstName} ${selectedTeacher.lastName}` : 'No teacher selected'}</h2></div></div>
+          <div className="ace-list">
+            <div className="ace-list-item"><span>Email</span><strong>{selectedTeacher?.email || 'No data'}</strong></div>
+            <div className="ace-list-item"><span>Approval status</span><strong>{formatTitle(selectedTeacher?.status || 'No data')}</strong></div>
+            <div className="ace-list-item"><span>Assigned subjects</span><strong>{formatTeacherSubjects(selectedTeacher)}</strong></div>
+            <div className="ace-list-item"><span>Registered</span><strong>{formatDate(selectedTeacher?.createdAt)}</strong></div>
           </div>
+          {selectedTeacher?.status === 'pending' ? (
+            <button className="ace-btn ace-btn--emerald" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Teacher</button>
+          ) : null}
+          {selectedTeacher?.status === 'active' ? (
+            <button className="ace-btn ace-btn--glass" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === selectedTeacher._id} onClick={() => restrict(selectedTeacher)}>Restrict Teacher</button>
+          ) : null}
+          {selectedTeacher?.status === 'restricted' || selectedTeacher?.status === 'rejected' ? (
+            <button className="ace-btn ace-btn--emerald" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Again</button>
+          ) : null}
         </aside>
       </div>
     </div>
@@ -785,17 +778,17 @@ export function AdminTeachersPage() {
 }
 export function AdminCoursesPage() {
   return (
-    <div className="workspace-page admin-courses-page animate-fade-up">
-      <section className="workspace-card">
-        <div className="workspace-card-head"><div><div className="label-xs">MCQ Moderation</div><h2 className="workspace-card-title">Edit chapter metadata and moderate question quality</h2></div></div>
-        <div className="workspace-card-body form-shell">
-          <div className="floating-grid">
-            <div className="floating-field"><label htmlFor="course-name">Subject</label><select id="course-name" defaultValue=""><option value="">Select subject</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
-            <div className="floating-field"><label htmlFor="teacher">Assigned Teacher</label><select id="teacher" defaultValue=""><option value="">Select real teacher</option></select></div>
+    <div className="ace-page">
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head"><div><div className="ace-kicker">MCQ Moderation</div><h1 className="ace-panel-title">Edit chapter metadata and moderate question quality</h1></div></div>
+        <div className="ace-form">
+          <div className="ace-form-grid">
+            <div className="ace-field"><label htmlFor="course-name">Subject</label><select className="ace-input" id="course-name" defaultValue=""><option value="">Select subject</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
+            <div className="ace-field"><label htmlFor="teacher">Assigned Teacher</label><select className="ace-input" id="teacher" defaultValue=""><option value="">Select real teacher</option></select></div>
           </div>
-          <div className="floating-field"><label htmlFor="description">Moderation Notes</label><textarea id="description" rows="6" placeholder="Add moderation notes for a real teacher upload." /></div>
-          <div className="metric-row"><span>Publish toggle</span><span className="toggle toggle--on" /></div>
-          <div className="inline-actions"><button className="btn btn-primary" type="button">Save Changes</button><button className="btn btn-ghost" type="button">Archive Question</button></div>
+          <div className="ace-field"><label htmlFor="description">Moderation Notes</label><textarea className="ace-textarea" id="description" rows="6" placeholder="Add moderation notes for a real teacher upload." /></div>
+          <div className="ace-toggle-row"><span>Publish toggle</span><span className="ace-toggle is-on" /></div>
+          <div className="ace-actions"><button className="ace-btn ace-btn--emerald" type="button">Save Changes</button><button className="ace-btn ace-btn--glass" type="button">Archive Question</button></div>
         </div>
       </section>
     </div>
@@ -804,22 +797,22 @@ export function AdminCoursesPage() {
 
 export function AdminAnnouncementsPage() {
   return (
-    <div className="workspace-page animate-fade-up">
-      <section className="workspace-card">
-        <div className="workspace-card-head"><div><div className="label-xs">Announcements</div><h2 className="workspace-card-title">Targeted broadcast composer</h2></div></div>
-        <div className="workspace-card-body form-shell">
-          <div className="chip-list">
-            <span className="variable-chip">Students</span>
-            <span className="variable-chip">Teachers</span>
-            <span className="variable-chip">Admins</span>
+    <div className="ace-page">
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head"><div><div className="ace-kicker">Announcements</div><h1 className="ace-panel-title">Targeted broadcast composer</h1></div></div>
+        <div className="ace-form">
+          <div className="ace-actions">
+            <span className="ace-badge ace-badge--emerald">Students</span>
+            <span className="ace-badge ace-badge--blue">Teachers</span>
+            <span className="ace-badge ace-badge--gold">Admins</span>
           </div>
-          <div className="floating-field"><label htmlFor="announcement-title">Title</label><input id="announcement-title" type="text" placeholder="Enter announcement title" /></div>
-          <div className="floating-field"><label htmlFor="announcement-body">Message</label><textarea id="announcement-body" rows="6" placeholder="Write a real announcement before publishing." /></div>
-          <div className="floating-grid">
-            <div className="floating-field"><label htmlFor="schedule">Schedule</label><input id="schedule" type="datetime-local" /></div>
-            <div className="floating-field"><label htmlFor="channel">Channel Mix</label><select id="channel" defaultValue=""><option value="">Select channels</option><option>Push + Email + In-App</option><option>Push only</option></select></div>
+          <div className="ace-field"><label htmlFor="announcement-title">Title</label><input className="ace-input" id="announcement-title" type="text" placeholder="Enter announcement title" /></div>
+          <div className="ace-field"><label htmlFor="announcement-body">Message</label><textarea className="ace-textarea" id="announcement-body" rows="6" placeholder="Write a real announcement before publishing." /></div>
+          <div className="ace-form-grid">
+            <div className="ace-field"><label htmlFor="schedule">Schedule</label><input className="ace-input" id="schedule" type="datetime-local" /></div>
+            <div className="ace-field"><label htmlFor="channel">Channel Mix</label><select className="ace-input" id="channel" defaultValue=""><option value="">Select channels</option><option>Push + Email + In-App</option><option>Push only</option></select></div>
           </div>
-          <button className="btn btn-primary" type="button">Publish Announcement</button>
+          <button className="ace-btn ace-btn--emerald" type="button">Publish Announcement</button>
         </div>
       </section>
     </div>
@@ -828,16 +821,16 @@ export function AdminAnnouncementsPage() {
 
 export function AdminReportsPage() {
   return (
-    <div className="workspace-page animate-fade-up">
-      <div className="report-grid">
+    <div className="ace-page">
+      <div className="ace-grid-3">
         {['Enrollment', 'Revenue', 'Attendance', 'Performance', 'Refunds'].map((report) => (
-          <div key={report} className="report-card workspace-card">
-            <div className="label-xs">{report}</div>
-            <h3 className="workspace-card-title">{report} Report</h3>
-            <p>Generate PDF or CSV output for management review.</p>
-            <div className="inline-actions">
-              <button className="btn btn-primary btn-sm" type="button">Generate</button>
-              <button className="btn btn-ghost btn-sm" type="button">Download CSV</button>
+          <div key={report} className="ace-card ace-panel">
+            <div className="ace-kicker">{report}</div>
+            <h2 className="ace-panel-title">{report} Report</h2>
+            <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--ace-text-muted)' }}>Generate PDF or CSV output for management review.</p>
+            <div className="ace-actions">
+              <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button">Generate</button>
+              <button className="ace-btn ace-btn--glass ace-btn--sm" type="button">Download CSV</button>
             </div>
           </div>
         ))}
@@ -848,21 +841,21 @@ export function AdminReportsPage() {
 
 export function AdminSettingsPage() {
   return (
-    <div className="workspace-page animate-fade-up">
-      <div className="settings-grid">
-        <section className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Branding</div><h3 className="workspace-card-title">Platform identity</h3></div></div>
-          <div className="workspace-card-body form-shell">
-            <div className="floating-field"><label htmlFor="brand-name">Brand Name</label><input id="brand-name" type="text" defaultValue="MDCAT LMS" /></div>
-            <div className="chip-list"><span className="variable-chip">{'{{student_name}}'}</span><span className="variable-chip">{'{{exam_date}}'}</span><span className="variable-chip">{'{{plan_name}}'}</span></div>
+    <div className="ace-page">
+      <div className="ace-grid-2">
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Branding</div><h2 className="ace-panel-title">Platform identity</h2></div></div>
+          <div className="ace-form">
+            <div className="ace-field"><label htmlFor="brand-name">Brand Name</label><input className="ace-input" id="brand-name" type="text" defaultValue="MDCAT LMS" /></div>
+            <div className="ace-actions"><span className="ace-badge ace-badge--neutral">{'{{student_name}}'}</span><span className="ace-badge ace-badge--neutral">{'{{exam_date}}'}</span><span className="ace-badge ace-badge--neutral">{'{{plan_name}}'}</span></div>
           </div>
         </section>
-        <section className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Gateways</div><h3 className="workspace-card-title">API keys</h3></div></div>
-          <div className="workspace-card-body form-shell">
-            <div className="floating-field"><label htmlFor="jazzcash">JazzCash Key</label><input id="jazzcash" type="password" placeholder="Add real gateway key in environment variables" /></div>
-            <div className="floating-field"><label htmlFor="easypaisa">EasyPaisa Key</label><input id="easypaisa" type="password" placeholder="Add real gateway key in environment variables" /></div>
-            <div className="maintenance-toggle"><div><strong>Maintenance Mode</strong><p>Temporarily limit platform access.</p></div><span className="toggle" /></div>
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Gateways</div><h2 className="ace-panel-title">API keys</h2></div></div>
+          <div className="ace-form">
+            <div className="ace-field"><label htmlFor="jazzcash">JazzCash Key</label><input className="ace-input" id="jazzcash" type="password" placeholder="Add real gateway key in environment variables" /></div>
+            <div className="ace-field"><label htmlFor="easypaisa">EasyPaisa Key</label><input className="ace-input" id="easypaisa" type="password" placeholder="Add real gateway key in environment variables" /></div>
+            <div className="ace-toggle-row"><div><strong>Maintenance Mode</strong><p>Temporarily limit platform access.</p></div><span className="ace-toggle" /></div>
           </div>
         </section>
       </div>
@@ -1137,376 +1130,281 @@ export function AdminActivityPage() {
   }
 
   return (
-    <div className="workspace-page admin-activity-page animate-fade-up">
-      {/* Top Stat Grid */}
-      <div className="card-grid">
-        <div className="stat-tile stat-tile--purple">
-          <div className="stat-tile-top">
-            <span>Active Students Today</span>
-            <span className="badge badge-purple">Live</span>
-          </div>
+    <div className="ace-page">
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue">
+          <span>Active Students Today</span>
           <strong>{loading && !activities.length ? '...' : stats.activeStudentsToday || 0}</strong>
           <small>{stats.activeStudentsWeek || 0} active in last 7 days</small>
         </div>
 
-        <div className="stat-tile stat-tile--teal">
-          <div className="stat-tile-top">
-            <span>Tests Solved Today</span>
-            <span className="badge badge-teal">Today</span>
-          </div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald">
+          <span>Tests Solved Today</span>
           <strong>{loading && !activities.length ? '...' : stats.testsToday || 0}</strong>
           <small>Total MCQ sessions submitted today</small>
         </div>
 
-        <div className="stat-tile stat-tile--amber">
-          <div className="stat-tile-top">
-            <span>New Signups Today</span>
-            <span className="badge badge-amber">Registrations</span>
-          </div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold">
+          <span>New Signups Today</span>
           <strong>{loading && !activities.length ? '...' : stats.registeredToday || 0}</strong>
           <small>New student accounts created today</small>
         </div>
 
-        <div className="stat-tile stat-tile--coral">
-          <div className="stat-tile-top">
-            <span>Total Registered</span>
-            <span className="badge badge-coral">All Time</span>
-          </div>
+        <div className="ace-card ace-stat-card">
+          <span>Total Registered</span>
           <strong>{loading && !activities.length ? '...' : stats.totalRegistered || 0}</strong>
           <small>Total students on platform</small>
         </div>
       </div>
 
-      {/* Main Activity Controls & Table */}
-      <div className="workspace-card">
-        <div className="workspace-card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+      <div className="ace-card ace-panel">
+        <div className="ace-panel-head">
           <div>
-            <div className="label-xs">Live Student Activity & Audit Logs</div>
-            <h2 className="workspace-card-title">Real-Time MCQ & Test Submissions</h2>
+            <div className="ace-kicker">Live Student Activity &amp; Audit Logs</div>
+            <h1 className="ace-panel-title">Real-Time MCQ &amp; Test Submissions</h1>
           </div>
           <button
-            className="btn btn-outline-secondary"
+            className="ace-btn ace-btn--glass ace-btn--sm"
             onClick={() => fetchActivity()}
             disabled={loading}
             type="button"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
-            {loading ? 'Refreshing...' : '🔄 Refresh Activity'}
+            {loading ? 'Refreshing...' : 'Refresh Activity'}
           </button>
         </div>
 
-        <div className="workspace-card-body">
-          <div className="split-toolbar" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-            {/* Date Range Filter Pills */}
-            <div className="filter-pills" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+          <div className="ace-tabs">
+            {[
+              { key: 'today', label: 'Today' },
+              { key: 'yesterday', label: 'Yesterday' },
+              { key: '7d', label: 'Last 7 Days' },
+              { key: '30d', label: 'Last 30 Days' },
+              { key: 'all', label: 'All Time' },
+            ].map((item) => (
               <button
-                className={`filter-pill ${range === 'today' ? 'filter-pill--active' : ''}`}
-                onClick={() => { setRange('today'); setPage(1) }}
+                key={item.key}
+                className={`ace-tab ${range === item.key ? 'is-active' : ''}`}
+                onClick={() => { setRange(item.key); setPage(1) }}
                 type="button"
               >
-                Today
+                {item.label}
               </button>
-              <button
-                className={`filter-pill ${range === 'yesterday' ? 'filter-pill--active' : ''}`}
-                onClick={() => { setRange('yesterday'); setPage(1) }}
-                type="button"
-              >
-                Yesterday
-              </button>
-              <button
-                className={`filter-pill ${range === '7d' ? 'filter-pill--active' : ''}`}
-                onClick={() => { setRange('7d'); setPage(1) }}
-                type="button"
-              >
-                Last 7 Days
-              </button>
-              <button
-                className={`filter-pill ${range === '30d' ? 'filter-pill--active' : ''}`}
-                onClick={() => { setRange('30d'); setPage(1) }}
-                type="button"
-              >
-                Last 30 Days
-              </button>
-              <button
-                className={`filter-pill ${range === 'all' ? 'filter-pill--active' : ''}`}
-                onClick={() => { setRange('all'); setPage(1) }}
-                type="button"
-              >
-                All Time
-              </button>
-            </div>
-
-            {/* Subject Selector & Search Input */}
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-              <select
-                value={subject}
-                onChange={(e) => { setSubject(e.target.value); setPage(1) }}
-                style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-color, #e2e8f0)', background: 'var(--bg-surface, #fff)', fontSize: '0.9rem' }}
-              >
-                <option value="all">All Subjects</option>
-                <option value="biology">Biology</option>
-                <option value="chemistry">Chemistry</option>
-                <option value="physics">Physics</option>
-                <option value="english">English</option>
-                <option value="flp">Full Length Papers (FLPs)</option>
-                <option value="past_paper">Past Papers</option>
-              </select>
-
-              <div className="floating-field" style={{ minWidth: 240, margin: 0 }}>
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search student, email, topic..."
-                  style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-color, #e2e8f0)', width: '100%', fontSize: '0.9rem' }}
-                />
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Activity Table */}
-          {loading && !activities.length ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted, #718096)' }}>
-              <p>Loading activity logs...</p>
-            </div>
-          ) : activities.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '48px 0', background: 'rgba(0,0,0,0.02)', borderRadius: 12 }}>
-              <p style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-heading, #2d3748)', marginBottom: 6 }}>No activity records found</p>
-              <p style={{ color: 'var(--text-muted, #718096)', fontSize: '0.9rem' }}>
-                {range === 'today' ? 'No students have submitted tests yet today.' : 'Try changing the date range or search query.'}
-              </p>
-            </div>
-          ) : (
-            <div className="table-responsive" style={{ overflowX: 'auto' }}>
-              <table className="simple-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr>
-                    <th>Date & Time</th>
-                    <th>Student Name & Email</th>
-                    <th>Subject</th>
-                    <th>Chapter / Topic</th>
-                    <th>Score / MCQs</th>
-                    <th>Accuracy</th>
-                    <th>Duration</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {activities.map((item) => {
-                    const pct = Math.round(item.percentage || item.accuracy || 0)
-                    const badgeClass = pct >= 70 ? 'badge-teal' : pct >= 50 ? 'badge-amber' : 'badge-coral'
-                    return (
-                      <tr key={item._id || item.id}>
-                        <td style={{ whiteSpace: 'nowrap', fontSize: '0.88rem' }}>
-                          <span style={{ fontWeight: 600 }}>{formatDateTime(item.submittedAt || item.timestamp)}</span>
-                        </td>
-                        <td>
-                          <div className="table-primary-cell">
-                            <strong>
-                              {item.studentName || `${item.student?.firstName || ''} ${item.student?.lastName || ''}`.trim() || item.studentEmail || item.student?.email || 'Student'}
-                            </strong>
-                            <small style={{ color: 'var(--text-muted, #718096)' }}>
-                              {item.studentEmail || item.student?.email || 'N/A'}
-                            </small>
-                            {(item.studentCreatedAt || item.student?.createdAt) ? (
-                              <small style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                                Joined: {formatDate(item.studentCreatedAt || item.student?.createdAt)}
-                              </small>
-                            ) : null}
-                          </div>
-                        </td>
-                        <td>
-                          <span className="badge badge-purple" style={{ textTransform: 'capitalize' }}>
-                            {item.subject || item.course?.category || 'General'}
-                          </span>
-                        </td>
-                        <td>
-                          <div style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.chapterName || item.topic || 'General Practice'}>
-                            <strong>{item.chapterName || item.topic || 'General Practice'}</strong>
-                          </div>
-                        </td>
-                        <td style={{ fontWeight: 600 }}>
-                          {item.finalScore ?? item.score ?? 0} / {item.totalQuestions || 0}
-                        </td>
-                        <td>
-                          <span className={`badge ${badgeClass}`}>
-                            {pct}%
-                          </span>
-                        </td>
-                        <td style={{ fontSize: '0.88rem', color: 'var(--text-muted, #718096)' }}>
-                          {formatDuration(item.timeSpentSeconds)}
-                        </td>
-                        <td>
-                          <button
-                            className="btn btn-outline-primary"
-                            style={{ padding: '4px 10px', fontSize: '0.8rem', borderRadius: 6 }}
-                            onClick={() => openStudentDetail(item.studentId || item.student?._id || item._id)}
-                            type="button"
-                          >
-                            Full Timeline
-                          </button>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+            <select
+              className="ace-input"
+              style={{ width: 'auto', minWidth: '180px' }}
+              value={subject}
+              onChange={(e) => { setSubject(e.target.value); setPage(1) }}
+            >
+              <option value="all">All Subjects</option>
+              <option value="biology">Biology</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="physics">Physics</option>
+              <option value="english">English</option>
+              <option value="flp">Full Length Papers (FLPs)</option>
+              <option value="past_paper">Past Papers</option>
+            </select>
 
-          {/* Pagination */}
-          {pagination.pages > 1 ? (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
-              <span style={{ fontSize: '0.88rem', color: 'var(--text-muted, #718096)' }}>
-                Showing page {pagination.page} of {pagination.pages} ({pagination.total} total submissions)
-              </span>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button
-                  className="btn btn-outline-secondary"
-                  style={{ padding: '5px 12px', fontSize: '0.85rem' }}
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  type="button"
-                >
-                  Previous
-                </button>
-                <button
-                  className="btn btn-outline-secondary"
-                  style={{ padding: '5px 12px', fontSize: '0.85rem' }}
-                  disabled={page >= pagination.pages}
-                  onClick={() => setPage((p) => p + 1)}
-                  type="button"
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          ) : null}
+            <input
+              className="ace-input"
+              style={{ minWidth: 240, width: 'auto' }}
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search student, email, topic..."
+            />
+          </div>
         </div>
+
+        {loading && !activities.length ? (
+          <div className="ace-empty">
+            <div className="ace-spinner" />
+            <p>Loading activity logs...</p>
+          </div>
+        ) : activities.length === 0 ? (
+          <div className="ace-empty">
+            <h3>No activity records found</h3>
+            <p>
+              {range === 'today' ? 'No students have submitted tests yet today.' : 'Try changing the date range or search query.'}
+            </p>
+          </div>
+        ) : (
+          <div className="ace-table-wrap">
+            <table className="ace-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Student Name &amp; Email</th>
+                  <th>Subject</th>
+                  <th>Chapter / Topic</th>
+                  <th>Score / MCQs</th>
+                  <th>Accuracy</th>
+                  <th>Duration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {activities.map((item) => {
+                  const pct = Math.round(item.percentage || item.accuracy || 0)
+                  const badgeClass = pct >= 70 ? 'ace-badge--emerald' : pct >= 50 ? 'ace-badge--gold' : 'ace-badge--coral'
+                  return (
+                    <tr key={item._id || item.id}>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <strong>{formatDateTime(item.submittedAt || item.timestamp)}</strong>
+                      </td>
+                      <td>
+                        <strong>
+                          {item.studentName || `${item.student?.firstName || ''} ${item.student?.lastName || ''}`.trim() || item.studentEmail || item.student?.email || 'Student'}
+                        </strong>
+                        <div style={{ fontSize: '12px', color: 'var(--ace-text-muted)' }}>
+                          {item.studentEmail || item.student?.email || 'N/A'}
+                        </div>
+                        {(item.studentCreatedAt || item.student?.createdAt) ? (
+                          <div style={{ fontSize: '11.5px', color: 'var(--ace-text-subtle)' }}>
+                            Joined: {formatDate(item.studentCreatedAt || item.student?.createdAt)}
+                          </div>
+                        ) : null}
+                      </td>
+                      <td>
+                        <span className="ace-badge ace-badge--blue" style={{ textTransform: 'capitalize' }}>
+                          {item.subject || item.course?.category || 'General'}
+                        </span>
+                      </td>
+                      <td>
+                        <div style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.chapterName || item.topic || 'General Practice'}>
+                          <strong>{item.chapterName || item.topic || 'General Practice'}</strong>
+                        </div>
+                      </td>
+                      <td>
+                        {item.finalScore ?? item.score ?? 0} / {item.totalQuestions || 0}
+                      </td>
+                      <td>
+                        <span className={`ace-badge ${badgeClass}`}>
+                          {pct}%
+                        </span>
+                      </td>
+                      <td style={{ color: 'var(--ace-text-muted)' }}>
+                        {formatDuration(item.timeSpentSeconds)}
+                      </td>
+                      <td>
+                        <button
+                          className="ace-btn ace-btn--glass ace-btn--sm"
+                          onClick={() => openStudentDetail(item.studentId || item.student?._id || item._id)}
+                          type="button"
+                        >
+                          Full Timeline
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {pagination.pages > 1 ? (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--ace-border-subtle)' }}>
+            <span style={{ fontSize: '13px', color: 'var(--ace-text-muted)' }}>
+              Showing page {pagination.page} of {pagination.pages} ({pagination.total} total submissions)
+            </span>
+            <div className="ace-actions">
+              <button
+                className="ace-btn ace-btn--glass ace-btn--sm"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                type="button"
+              >
+                Previous
+              </button>
+              <button
+                className="ace-btn ace-btn--glass ace-btn--sm"
+                disabled={page >= pagination.pages}
+                onClick={() => setPage((p) => p + 1)}
+                type="button"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        ) : null}
       </div>
 
-      {/* Student Drilldown Modal */}
       {selectedStudentId ? (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0, 0, 0, 0.55)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 20,
-          }}
-          onClick={closeStudentDetail}
-        >
-          <div
-            style={{
-              background: 'var(--bg-surface, #fff)',
-              borderRadius: 16,
-              maxWidth: 780,
-              width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              padding: 24,
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border-color, #e2e8f0)', paddingBottom: 16, marginBottom: 18 }}>
+        <div className="ace-modal-backdrop" onClick={closeStudentDetail}>
+          <div className="ace-modal-card" style={{ maxWidth: 780 }} onClick={(e) => e.stopPropagation()}>
+            <div className="ace-modal-head">
               <div>
-                <div className="label-xs">Student Complete Activity Record</div>
-                <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 700 }}>
+                <div className="ace-kicker">Student Complete Activity Record</div>
+                <h3>
                   {studentDetail?.student?.name || (studentDetail?.student?.firstName ? `${studentDetail.student.firstName} ${studentDetail.student.lastName || ''}`.trim() : studentDetail?.student?.email || 'Student Timeline')}
                 </h3>
-                <p style={{ margin: '4px 0 0', color: 'var(--text-muted, #718096)', fontSize: '0.9rem' }}>
+                <p style={{ margin: '4px 0 0', color: 'var(--ace-text-muted)', fontSize: '13px' }}>
                   {studentDetail?.student?.email || ''} {studentDetail?.student?.createdAt ? `• Registered on: ${formatDateTime(studentDetail.student.createdAt)}` : ''}
                 </p>
               </div>
-              <button
-                onClick={closeStudentDetail}
-                type="button"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  fontSize: '1.5rem',
-                  cursor: 'pointer',
-                  padding: 4,
-                  lineHeight: 1,
-                  color: 'var(--text-muted, #718096)',
-                }}
-              >
-                ×
+              <button className="ace-btn ace-btn--ghost ace-btn--sm" onClick={closeStudentDetail} type="button">
+                Close
               </button>
             </div>
 
             {loadingDetail ? (
-              <div style={{ textAlign: 'center', padding: '40px 0' }}>
+              <div className="ace-empty">
+                <div className="ace-spinner" />
                 <p>Loading student activity history...</p>
               </div>
             ) : studentDetail ? (
-              <div>
-                {/* Metric cards */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginBottom: 20 }}>
-                  <div style={{ padding: 12, borderRadius: 10, background: 'rgba(99, 102, 241, 0.08)', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#6366f1', fontWeight: 600 }}>Total Tests Taken</span>
-                    <h4 style={{ margin: '4px 0 0', fontSize: '1.3rem' }}>{studentDetail.metrics?.totalTests || 0}</h4>
+              <div style={{ display: 'grid', gap: '16px' }}>
+                <div className="ace-stat-grid">
+                  <div className="ace-card ace-stat-card ace-stat-card--blue">
+                    <span>Total Tests Taken</span>
+                    <strong>{studentDetail.metrics?.totalTests || 0}</strong>
                   </div>
-                  <div style={{ padding: 12, borderRadius: 10, background: 'rgba(20, 184, 166, 0.08)', border: '1px solid rgba(20, 184, 166, 0.2)' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#14b8a6', fontWeight: 600 }}>Total MCQs Solved</span>
-                    <h4 style={{ margin: '4px 0 0', fontSize: '1.3rem' }}>{studentDetail.metrics?.totalQuestions || 0}</h4>
+                  <div className="ace-card ace-stat-card ace-stat-card--emerald">
+                    <span>Total MCQs Solved</span>
+                    <strong>{studentDetail.metrics?.totalQuestions || 0}</strong>
                   </div>
-                  <div style={{ padding: 12, borderRadius: 10, background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#f59e0b', fontWeight: 600 }}>Average Score</span>
-                    <h4 style={{ margin: '4px 0 0', fontSize: '1.3rem' }}>{Math.round(studentDetail.metrics?.avgPercentage || 0)}%</h4>
+                  <div className="ace-card ace-stat-card ace-stat-card--gold">
+                    <span>Average Score</span>
+                    <strong>{Math.round(studentDetail.metrics?.avgPercentage || 0)}%</strong>
                   </div>
-                  <div style={{ padding: 12, borderRadius: 10, background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#ef4444', fontWeight: 600 }}>Best Score</span>
-                    <h4 style={{ margin: '4px 0 0', fontSize: '1.3rem' }}>{studentDetail.metrics?.bestPercentage || 0}%</h4>
+                  <div className="ace-card ace-stat-card">
+                    <span>Best Score</span>
+                    <strong>{studentDetail.metrics?.bestPercentage || 0}%</strong>
                   </div>
                 </div>
 
-                {/* Chronological History List */}
-                <h4 style={{ fontSize: '1.05rem', fontWeight: 600, marginBottom: 12 }}>
+                <h4 style={{ margin: 0, fontSize: '15px', color: 'var(--ace-text-primary)' }}>
                   All Test Submissions ({studentDetail.history?.length || studentDetail.sessions?.length || 0})
                 </h4>
 
                 {(!studentDetail.history?.length && !studentDetail.sessions?.length) ? (
-                  <p style={{ color: 'var(--text-muted, #718096)' }}>No test sessions recorded for this student yet.</p>
+                  <p style={{ color: 'var(--ace-text-muted)' }}>No test sessions recorded for this student yet.</p>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxHeight: 380, overflowY: 'auto' }}>
+                  <div className="ace-list" style={{ maxHeight: 380, overflowY: 'auto' }}>
                     {(studentDetail.history || studentDetail.sessions || []).map((session, idx) => (
-                      <div
-                        key={session._id || session.id || idx}
-                        style={{
-                          padding: 12,
-                          borderRadius: 10,
-                          border: '1px solid var(--border-color, #e2e8f0)',
-                          background: 'var(--bg-card, #fafafa)',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          flexWrap: 'wrap',
-                          gap: 8,
-                        }}
-                      >
+                      <div key={session._id || session.id || idx} className="ace-list-item">
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                            <span className="badge badge-purple" style={{ textTransform: 'capitalize', fontSize: '0.75rem' }}>
+                            <span className="ace-badge ace-badge--blue" style={{ textTransform: 'capitalize' }}>
                               {session.subject || 'Test'}
                             </span>
-                            <strong style={{ fontSize: '0.95rem' }}>{session.chapterName || session.topic || 'General MCQs'}</strong>
+                            <strong>{session.chapterName || session.topic || 'General MCQs'}</strong>
                           </div>
-                          <small style={{ color: 'var(--text-muted, #718096)', fontSize: '0.8rem' }}>
-                            📅 {formatDateTime(session.submittedAt)} • Duration: {formatDuration(session.timeSpentSeconds)}
+                          <small>
+                            {formatDateTime(session.submittedAt)} &bull; Duration: {formatDuration(session.timeSpentSeconds)}
                           </small>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                          <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <strong style={{ fontSize: '13.5px' }}>
                             {session.finalScore ?? session.score ?? 0} / {session.totalQuestions || 0} MCQs
-                          </span>
-                          <span className={`badge ${session.percentage >= 70 ? 'badge-teal' : session.percentage >= 50 ? 'badge-amber' : 'badge-coral'}`}>
+                          </strong>
+                          <span className={`ace-badge ${session.percentage >= 70 ? 'ace-badge--emerald' : session.percentage >= 50 ? 'ace-badge--gold' : 'ace-badge--coral'}`}>
                             {session.percentage}%
                           </span>
                         </div>

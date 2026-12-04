@@ -164,52 +164,63 @@ export default function PlatformNotifications() {
   const filterLabel = [...filterOptions, ...quickFilters].find((item) => item.key === activeFilter)?.label || 'All'
 
   return (
-    <div className="workspace-page workspace-page--notifications animate-fade-up">
-      <section className="workspace-hero notification-hero">
-        <div className="workspace-hero-grid notification-hero-grid">
-          <div className="workspace-hero-copy">
-            <div className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Inbox</div>
-            <h1 className="gradient-text" style={{ WebkitTextFillColor: 'unset', color: '#fff' }}>
-              Notifications built into your platform
-            </h1>
-            <p>
-              Track live classes, billing reminders, and study updates from one clear workspace instead of a plain list.
-            </p>
-            <div className="workspace-hero-actions">
-              <button className="btn btn-primary" type="button" onClick={markAllRead} disabled={unreadCount === 0}>Mark all as read</button>
-              <button className="btn btn-secondary" type="button" onClick={() => setSettingsOpen((value) => !value)}>Notification settings</button>
-            </div>
-          </div>
-
-          <div className="workspace-hero-stats notification-hero-stats">
-            <div className="hero-mini-card notification-hero-card">
-              <span className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Unread now</span>
-              <strong>{loading ? '...' : String(unreadCount).padStart(2, '0')}</strong>
-              <p>Priority updates from classes, payments, and system events.</p>
-            </div>
-            <div className="notification-hero-panel">
-              <div className="notification-hero-panel-row">
-                <span>Live class alerts</span>
-                <strong>{liveClassCount}</strong>
-              </div>
-              <div className="notification-hero-panel-row">
-                <span>Payment reminders</span>
-                <strong>{paymentCount}</strong>
-              </div>
-              <div className="notification-hero-panel-row">
-                <span>System notices</span>
-                <strong>{systemCount}</strong>
-              </div>
-            </div>
-          </div>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Inbox</div>
+          <h1 className="ace-page-title">Notifications</h1>
+          <p className="ace-page-sub">
+            Track live classes, billing reminders, and study updates from one clear workspace.
+          </p>
         </div>
+        <div className="ace-actions">
+          <button className="ace-btn ace-btn--emerald" type="button" onClick={markAllRead} disabled={unreadCount === 0}>
+            Mark all as read
+          </button>
+          <button className="ace-btn ace-btn--glass" type="button" onClick={() => setSettingsOpen((value) => !value)}>
+            {settingsOpen ? 'Hide settings' : 'Notification settings'}
+          </button>
+        </div>
+      </section>
 
-        <div className="notification-toolbar">
-          <div className="filter-pills">
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue">
+          <span>Total inbox</span>
+          <strong>{loading ? '...' : String(notifications.length).padStart(2, '0')}</strong>
+          <small>All active alerts and announcements</small>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald">
+          <span>Unread items</span>
+          <strong>{loading ? '...' : String(unreadCount).padStart(2, '0')}</strong>
+          <small>New alerts since your last visit</small>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold">
+          <span>Payments</span>
+          <strong>{loading ? '...' : String(paymentCount).padStart(2, '0')}</strong>
+          <small>Subscription and transaction updates</small>
+        </div>
+        <div className="ace-card ace-stat-card">
+          <span>Live Classes</span>
+          <strong>{loading ? '...' : String(liveClassCount).padStart(2, '0')}</strong>
+          <small>Links and timers for live sessions</small>
+        </div>
+      </div>
+
+      <div className="ace-grid-split">
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <div>
+              <div className="ace-kicker">Active Notifications</div>
+              <h2 className="ace-panel-title">Priority inbox</h2>
+            </div>
+            <span className="ace-badge ace-badge--neutral">{loading ? '...' : inboxItems.length} Active</span>
+          </div>
+
+          <div className="ace-tabs">
             {filterOptions.map((item) => (
               <button
                 key={item.key}
-                className={`filter-pill ${activeFilter === item.key ? 'filter-pill--active' : ''}`}
+                className={`ace-tab ${activeFilter === item.key ? 'is-active' : ''}`}
                 type="button"
                 onClick={() => setActiveFilter(item.key)}
               >
@@ -217,105 +228,62 @@ export default function PlatformNotifications() {
               </button>
             ))}
           </div>
-          <div className="notification-toolbar-note">
-            {loading ? 'Loading inbox...' : `${inboxItems.length} item${inboxItems.length === 1 ? '' : 's'} in ${filterLabel}`}
-          </div>
-        </div>
-      </section>
 
-        <div className="card-grid">
-          <div className="stat-tile stat-tile--purple">
-            <div className="stat-tile-top"><span>Total inbox</span><span className="badge badge-purple">Today</span></div>
-            <strong>{loading ? '...' : String(notifications.length).padStart(2, '0')}</strong>
-            <small>Every real alert, reminder, and announcement in one stream.</small>
-          </div>
-          <div className="stat-tile stat-tile--teal">
-            <div className="stat-tile-top"><span>Unread items</span><span className="badge badge-teal">Needs Action</span></div>
-            <strong>{loading ? '...' : String(unreadCount).padStart(2, '0')}</strong>
-            <small>New alerts since your last visit.</small>
-          </div>
-          <div className="stat-tile stat-tile--amber">
-            <div className="stat-tile-top"><span>Payments</span><span className="badge badge-amber">Billing</span></div>
-            <strong>{loading ? '...' : String(paymentCount).padStart(2, '0')}</strong>
-            <small>Subscription and transaction updates.</small>
-          </div>
-          <div className="stat-tile stat-tile--coral">
-            <div className="stat-tile-top"><span>Live Classes</span><span className="badge badge-coral">Schedule</span></div>
-            <strong>{loading ? '...' : String(liveClassCount).padStart(2, '0')}</strong>
-            <small>Links and timers for live sessions.</small>
-          </div>
-        </div>
-
-        <section className="workspace-card notification-inbox-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Active Notifications</div>
-              <h2 className="workspace-card-title">Priority inbox</h2>
-              <p>{filterLabel} notifications are shown here. Open marks a notification as read; Archive removes it from the active inbox.</p>
-            </div>
-            <span className="state-chip state-chip--neutral">{loading ? '...' : inboxItems.length} Active</span>
-          </div>
-          <div className="workspace-card-body list-stack">
+          <div className="ace-list">
             {inboxItems.map((item) => (
-              <article key={item.id} className={`notification-showcase notification-showcase--${item.tone} ${item.isRead ? 'notification-showcase--read' : ''}`}>
-                <div className="notification-showcase-top">
-                  <span className={`badge ${toneMeta[item.tone]?.chip || 'badge-purple'}`}>
-                    {toneMeta[item.tone]?.label || 'Update'} - {item.isRead ? 'Read' : 'New'}
+              <article key={item.id} className={`ace-notif-card ${!item.isRead ? 'is-unread' : ''}`}>
+                <div className="ace-notif-top">
+                  <span className={`ace-badge ${item.tone === 'teal' ? 'ace-badge--emerald' : item.tone === 'amber' ? 'ace-badge--gold' : item.tone === 'red' ? 'ace-badge--coral' : 'ace-badge--blue'}`}>
+                    {toneMeta[item.tone]?.label || 'Update'} &bull; {item.isRead ? 'Read' : 'New'}
                   </span>
                   <small>{item.time}</small>
                 </div>
-                <div className="notification-showcase-body">
-                  <div className={`notification-icon notification-icon--${item.tone}`}>
-                    <span className="notification-dot" />
-                  </div>
-                  <div>
-                    <strong>{item.title}</strong>
-                    <p>{item.body}</p>
-                  </div>
+                <div>
+                  <strong style={{ color: 'var(--ace-text-primary)', fontSize: '14.5px' }}>{item.title}</strong>
+                  <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--ace-text-muted)' }}>{item.body}</p>
                 </div>
-                <div className="notification-showcase-actions">
-                  <button className="btn btn-ghost" type="button" onClick={() => markOneRead(item.id)} disabled={item.isRead}>Open</button>
-                  <button className="btn btn-secondary btn-sm" type="button" onClick={() => archiveNotification(item.id)}>Archive</button>
+                <div className="ace-actions">
+                  <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={() => markOneRead(item.id)} disabled={item.isRead}>
+                    {item.isRead ? 'Read' : 'Mark as read'}
+                  </button>
+                  <button className="ace-btn ace-btn--ghost ace-btn--sm" type="button" onClick={() => archiveNotification(item.id)}>
+                    Archive
+                  </button>
                 </div>
               </article>
             ))}
             {!loading && inboxItems.length === 0 ? (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No notifications here</h3>
-                <p>{activeFilter === 'all' ? 'Real class alerts, payment reminders, and announcements will appear here after launch.' : `No ${filterLabel.toLowerCase()} notifications are currently active.`}</p>
+                <p>{activeFilter === 'all' ? 'Real class alerts, payment reminders, and announcements will appear here.' : `No ${filterLabel.toLowerCase()} notifications are currently active.`}</p>
               </div>
             ) : null}
           </div>
         </section>
 
-        <aside className="summary-card notification-summary-card">
-          <div className="label-xs">This Week</div>
-          <h3 className="workspace-card-title">Inbox summary</h3>
-          <div className="summary-row">
-            <div className="summary-meta"><span className="summary-dot summary-dot--red" /><span>Unread</span></div>
-            <strong>{String(unreadCount).padStart(2, '0')}</strong>
-          </div>
-          <div className="summary-row">
-            <div className="summary-meta"><span className="summary-dot summary-dot--teal" /><span>Live class alert</span></div>
-            <strong>{loading ? '...' : String(liveClassCount).padStart(2, '0')}</strong>
-          </div>
-          <div className="summary-row">
-            <div className="summary-meta"><span className="summary-dot summary-dot--amber" /><span>Payment reminder</span></div>
-            <strong>{loading ? '...' : String(paymentCount).padStart(2, '0')}</strong>
-          </div>
-          <div className="summary-row">
-            <div className="summary-meta"><span className="summary-dot summary-dot--red" /><span>System notice</span></div>
-            <strong>{loading ? '...' : String(systemCount).padStart(2, '0')}</strong>
+        <aside className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <div>
+              <div className="ace-kicker">Summary</div>
+              <h2 className="ace-panel-title">Inbox breakdown</h2>
+            </div>
           </div>
 
-          <div className="notification-summary-panel">
-            <div className="label-xs">Quick Filters</div>
-            <div className="filter-pills" style={{ marginTop: '10px' }}>
+          <div className="ace-list">
+            <div className="ace-list-item"><div><strong>Unread</strong></div><span className="ace-badge ace-badge--coral">{String(unreadCount).padStart(2, '0')}</span></div>
+            <div className="ace-list-item"><div><strong>Live class alerts</strong></div><span className="ace-badge ace-badge--emerald">{loading ? '...' : String(liveClassCount).padStart(2, '0')}</span></div>
+            <div className="ace-list-item"><div><strong>Payment reminders</strong></div><span className="ace-badge ace-badge--gold">{loading ? '...' : String(paymentCount).padStart(2, '0')}</span></div>
+            <div className="ace-list-item"><div><strong>System notices</strong></div><span className="ace-badge ace-badge--blue">{loading ? '...' : String(systemCount).padStart(2, '0')}</span></div>
+            <div className="ace-list-item"><div><strong>Progress alerts</strong></div><span className="ace-badge ace-badge--neutral">{loading ? '...' : String(progressCount).padStart(2, '0')}</span></div>
+          </div>
+
+          <div className="ace-field">
+            <label>Quick Filters</label>
+            <div className="ace-tabs">
               {quickFilters.map((item) => (
                 <button
                   key={item.key}
-                  className={`filter-pill ${activeFilter === item.key ? 'filter-pill--active' : ''}`}
+                  className={`ace-tab ${activeFilter === item.key ? 'is-active' : ''}`}
                   type="button"
                   onClick={() => setActiveFilter(item.key)}
                 >
@@ -325,13 +293,15 @@ export default function PlatformNotifications() {
             </div>
           </div>
 
-          <div className="notification-summary-panel">
-            <div className="label-xs">Auto clean-up</div>
-            <p>{settingsOpen ? 'Settings are ready for future reminder rules. Archived notifications are hidden from this inbox.' : 'Archive resolved alerts after 7 days and keep critical broadcasts pinned.'}</p>
-          </div>
+          <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--ace-text-muted)' }}>
+            {settingsOpen ? 'Archived notifications are hidden from this inbox.' : 'Archive resolved alerts and keep critical broadcasts visible.'}
+          </p>
 
-          <button className="btn btn-ghost notification-summary-button" type="button" onClick={markAllRead} disabled={unreadCount === 0}>Mark All Read</button>
+          <button className="ace-btn ace-btn--glass" type="button" onClick={markAllRead} disabled={unreadCount === 0}>
+            Mark All Read
+          </button>
         </aside>
       </div>
+    </div>
   )
 }

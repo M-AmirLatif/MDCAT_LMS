@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--page-gradient);
+  background: var(--ace-bg-canvas, var(--page-gradient));
   padding: 40px 20px;
 }
 
@@ -13,10 +13,10 @@
 }
 
 .not-found-code {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(100px, 20vw, 180px);
   font-weight: 800;
-  background: linear-gradient(135deg, var(--brand), var(--accent), var(--accent-3));
+  background: linear-gradient(135deg, #18D6A3, #3285FF, #FFC857);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -26,12 +26,12 @@
 
 .not-found h1 {
   font-size: 28px;
-  color: var(--ink);
+  color: var(--ace-text-primary, var(--ink));
   margin-bottom: 10px;
 }
 
 .not-found p {
-  color: var(--muted);
+  color: var(--ace-text-muted, var(--muted));
   font-size: 16px;
   margin-bottom: 30px;
   max-width: 400px;

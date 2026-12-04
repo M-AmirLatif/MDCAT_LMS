@@ -2478,127 +2478,115 @@ function McqList() {
   const formattedTime = `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
 
   return (
-    <div className="workspace-page workspace-page--mcq-list animate-fade-up">
-      <section className="workspace-card workspace-header-sticky">
-        <div className="workspace-card-head workspace-card-head--aligned">
-          <div className="workspace-card-head-left">
-            <div className="label-xs" style={{ color: meta.accent }}>
-              {meta.name} MCQ BANK
-            </div>
-            <div className="workspace-title-date-row">
-              <h2 className="workspace-card-title">
-                {chapter?.name || `${meta.name} MCQ Workspace`}
-              </h2>
-              <span className="workspace-header-date">
-                {new Date().toLocaleDateString('en-US', {
-                  weekday: 'short',
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
-              </span>
-            </div>
-            <p className="workspace-card-subtitle">
-              {isTeacher
-                ? 'Manage and edit course questions, correct answers, and explanations directly on this page.'
-                : 'Start a quiz when MCQs are available.'}
-            </p>
+    <div className="ace-study-page ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker" style={{ color: meta.accent }}>
+            {meta.name} MCQ BANK
           </div>
-          <div className="inline-actions">
-            <Link className="btn btn-secondary" to={`/mcqs/${subject}`}>
-              {subject === 'past-papers' ? 'Back to Past Papers' : 'Back to Chapters'}
-            </Link>
-            {isTeacher ? (
+          <h1 className="ace-page-title">
+            {chapter?.name || `${meta.name} MCQ Workspace`}
+          </h1>
+          <p className="ace-page-sub">
+            {isTeacher
+              ? 'Manage and edit course questions, correct answers, and explanations directly on this page.'
+              : 'Start a quiz when MCQs are available.'}
+          </p>
+        </div>
+        <div className="ace-actions">
+          <Link className="ace-btn ace-btn--glass" to={`/mcqs/${subject}`}>
+            {subject === 'past-papers' ? 'Back to Past Papers' : 'Back to Chapters'}
+          </Link>
+          {isTeacher ? (
+            <button
+              className={`ace-btn ${activeHeaderAction === 'mcqs' ? 'ace-btn--emerald' : 'ace-btn--glass'}`}
+              type="button"
+              onClick={() => updateViewMode('mcqs')}
+            >
+              MCQs Test
+            </button>
+          ) : null}
+          {isTeacher ? (
+            <button
+              className={`ace-btn ${activeHeaderAction === 'review' ? 'ace-btn--emerald' : 'ace-btn--glass'}`}
+              type="button"
+              onClick={() => updateViewMode('review')}
+            >
+              {`Review Queue${reviewQueue.length ? ` (${reviewQueue.length})` : ''}`}
+            </button>
+          ) : null}
+          {isTeacher ? (
+            <button
+              className={`ace-btn ${activeHeaderAction === 'add' ? 'ace-btn--emerald' : 'ace-btn--glass'}`}
+              type="button"
+              onClick={() => {
+                setActiveHeaderAction('add')
+                setModal({ type: 'mcq' })
+              }}
+            >
+              Add MCQ
+            </button>
+          ) : null}
+          {isTeacher ? (
+            isFlp ? (
               <button
-                className={`btn ${activeHeaderAction === 'mcqs' ? 'btn-primary' : 'btn-secondary'}`}
-                type="button"
-                onClick={() => updateViewMode('mcqs')}
-              >
-                MCQs Test
-              </button>
-            ) : null}
-            {isTeacher ? (
-              <button
-                className={`btn ${activeHeaderAction === 'review' ? 'btn-primary' : 'btn-secondary'}`}
-                type="button"
-                onClick={() => updateViewMode('review')}
-              >
-                {`Review Queue${reviewQueue.length ? ` (${reviewQueue.length})` : ''}`}
-              </button>
-            ) : null}
-            {isTeacher ? (
-              <button
-                className={`btn ${activeHeaderAction === 'add' ? 'btn-primary' : 'btn-secondary'}`}
+                className={`ace-btn ${activeHeaderAction === 'upload' ? 'ace-btn--emerald' : 'ace-btn--glass'}`}
                 type="button"
                 onClick={() => {
-                  setActiveHeaderAction('add')
-                  setModal({ type: 'mcq' })
+                  setActiveHeaderAction('upload')
+                  setCsvUploadModal(true)
                 }}
               >
-                Add MCQ
+                Upload Subject CSV
               </button>
-            ) : null}
-            {isTeacher ? (
-              isFlp ? (
+            ) : (
+              <>
                 <button
-                  className={`btn ${activeHeaderAction === 'upload' ? 'btn-primary' : 'btn-secondary'}`}
+                  className={`ace-btn ${activeHeaderAction === 'upload' ? 'ace-btn--emerald' : 'ace-btn--glass'}`}
                   type="button"
                   onClick={() => {
                     setActiveHeaderAction('upload')
-                    setCsvUploadModal(true)
+                    replaceCsvRef.current = false
+                    fileRef.current?.click()
                   }}
                 >
-                  📤 Upload Subject CSV
+                  Upload CSV
                 </button>
-              ) : (
-                <>
-                  <button
-                    className={`btn ${activeHeaderAction === 'upload' ? 'btn-primary' : 'btn-secondary'}`}
-                    type="button"
-                    onClick={() => {
+                <button
+                  className="ace-btn ace-btn--glass"
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm('Warning: This will DELETE all existing MCQs for this chapter/topic and replace them with the new CSV. This cannot be undone. Do you want to proceed?')) {
                       setActiveHeaderAction('upload')
-                      replaceCsvRef.current = false
+                      replaceCsvRef.current = true
                       fileRef.current?.click()
-                    }}
-                  >
-                    Upload CSV
-                  </button>
-                  <button
-                    className="btn btn-secondary"
-                    type="button"
-                    onClick={() => {
-                      if (window.confirm('Warning: This will DELETE all existing MCQs for this chapter/topic and replace them with the new CSV. This cannot be undone. Do you want to proceed?')) {
-                        setActiveHeaderAction('upload')
-                        replaceCsvRef.current = true
-                        fileRef.current?.click()
-                      }
-                    }}
-                  >
-                    Replace MCQs
-                  </button>
-                </>
-              )
-            ) : null}
-            {!isTeacher ? (
-              <Link
-                className="btn btn-primary"
-                to={`/mcqs/${subject}/${chapterId}/attempt${!isTeacher && !isPastPapers ? studentMcqQuery : ''}`}
-              >
-                {isPastPapers ? 'Solve Past Paper' : 'Start Quiz'}
-              </Link>
-            ) : null}
-          </div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".csv,text/csv"
-            hidden
-            onChange={(event) => {
-              setActiveHeaderAction('upload')
-              uploadCsv(event)
-            }}
-          />
+                    }
+                  }}
+                >
+                  Replace MCQs
+                </button>
+              </>
+            )
+          ) : null}
+          {!isTeacher ? (
+            <Link
+              className="ace-btn ace-btn--emerald"
+              to={`/mcqs/${subject}/${chapterId}/attempt${!isTeacher && !isPastPapers ? studentMcqQuery : ''}`}
+            >
+              {isPastPapers ? 'Solve Past Paper' : 'Start Quiz'}
+            </Link>
+          ) : null}
         </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".csv,text/csv"
+          hidden
+          onChange={(event) => {
+            setActiveHeaderAction('upload')
+            uploadCsv(event)
+          }}
+        />
       </section>
 
       {loading ? (
@@ -2858,66 +2846,26 @@ function McqList() {
             {totalBankCount > 0 ? (
               isPastPapers ? (
                 <section style={{ marginTop: '10px' }}>
-                  <div className="chapter-tests-grid">
-                    <article
-                      className="workspace-card chapter-test-card"
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        padding: '28px',
-                        borderRadius: '18px',
-                        border: '2px solid rgba(139, 111, 255, 0.55)',
-                        background: 'linear-gradient(145deg, #19163a 0%, #111735 58%, #0d122b 100%)',
-                        boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
-                        gap: '20px',
-                        boxSizing: 'border-box',
-                        minHeight: '220px',
-                      }}
-                    >
-                      <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-                          <span className="label-xs" style={{ color: meta?.accent || '#8B6FFF', fontWeight: 800, letterSpacing: '0.1em' }}>
-                            PAST PAPERS
-                          </span>
-                          <span className="state-chip state-chip--neutral" style={{ padding: '6px 14px', fontSize: '0.88rem', fontWeight: 800, borderRadius: '20px' }}>
-                            {totalBankCount} MCQs
-                          </span>
-                        </div>
-                        <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', margin: '14px 0 8px' }}>
-                          {chapter?.name}
-                        </h3>
-                        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: 0, lineHeight: 1.5 }}>
-                          Solve the complete {chapter?.name} containing all {totalBankCount} MCQs in original sequential order.
-                        </p>
+                  <div className="ace-grid-2">
+                    <article className="ace-card ace-panel" style={{ borderColor: 'var(--ace-emerald-border)' }}>
+                      <div className="ace-panel-head">
+                        <span className="ace-kicker">PAST PAPERS</span>
+                        <span className="ace-badge ace-badge--emerald">{totalBankCount} MCQs</span>
                       </div>
-                      <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
+                      <h3 className="ace-panel-title" style={{ fontSize: '1.3rem' }}>
+                        {chapter?.name}
+                      </h3>
+                      <p style={{ color: 'var(--ace-text-secondary)', fontSize: '0.95rem', margin: 0, lineHeight: 1.55 }}>
+                        Solve the complete {chapter?.name} containing all {totalBankCount} MCQs in original sequential order.
+                      </p>
+                      <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
                         <Link
-                          className="btn btn-primary"
-                          style={{
-                            width: '100%',
-                            height: '50px',
-                            minHeight: '50px',
-                            padding: '0 20px',
-                            fontWeight: 800,
-                            fontSize: '0.95rem',
-                            lineHeight: 1,
-                            borderRadius: '12px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px',
-                            background: 'linear-gradient(135deg, #7447ff 0%, #4a90e2 100%)',
-                            boxShadow: '0 4px 14px rgba(116, 71, 255, 0.3)',
-                            textAlign: 'center',
-                            color: '#ffffff',
-                            textDecoration: 'none',
-                            boxSizing: 'border-box',
-                          }}
+                          className="ace-btn ace-btn--emerald"
+                          style={{ width: '100%', justifyContent: 'center' }}
                           to={`/mcqs/${subject}/${chapterId}/attempt`}
                         >
                           <span>Solve Past Paper ({totalBankCount} MCQs)</span>
-                          <span aria-hidden="true">→</span>
+                          <span aria-hidden="true">-&gt;</span>
                         </Link>
                       </div>
                     </article>

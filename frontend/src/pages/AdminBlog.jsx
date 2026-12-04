@@ -67,91 +67,102 @@ export default function AdminBlog() {
   if (isLoading) return <div className="route-loading">Loading Admin...</div>
 
   return (
-    <div className="platform-page">
+    <div className="ace-page">
       <Helmet><title>Admin Blog - MDCAT LMS</title></Helmet>
-      
-      <div className="platform-header" style={{ marginBottom: '2rem' }}>
-        <h1 className="platform-title">Blog Management</h1>
-      </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-        <div className="blog-admin-card">
-          <h2 style={{ marginBottom: '1.5rem', fontSize: '1.5rem' }}>Write Post</h2>
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            
-            <div>
-              <label className="blog-admin-label">Post Title</label>
-              <input placeholder="Enter title..." value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} required className="blog-admin-input" />
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Editorial CMS</div>
+          <h1 className="ace-page-title">Blog Management</h1>
+          <p className="ace-page-sub">Write, preview, and publish MDCAT study guides and SEO articles.</p>
+        </div>
+      </section>
+
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <h2 className="ace-panel-title">{editingId ? 'Edit Post' : 'Write Post'}</h2>
+          </div>
+          <form className="ace-form" onSubmit={handleSubmit}>
+            <div className="ace-field">
+              <label>Post Title</label>
+              <input placeholder="Enter title..." value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} required className="ace-input" />
             </div>
 
-            <div>
-              <label className="blog-admin-label">URL Slug</label>
-              <input placeholder="e.g. top-50-biology-mcqs" value={formData.slug} onChange={e => setFormData({...formData, slug: e.target.value})} required className="blog-admin-input" />
+            <div className="ace-field">
+              <label>URL Slug</label>
+              <input placeholder="e.g. top-50-biology-mcqs" value={formData.slug} onChange={e => setFormData({...formData, slug: e.target.value})} required className="ace-input" />
             </div>
 
-            <div>
-              <label className="blog-admin-label">SEO Meta Description / Excerpt</label>
-              <textarea placeholder="Short summary for Google..." value={formData.excerpt} onChange={e => setFormData({...formData, excerpt: e.target.value, seoDescription: e.target.value})} rows="3" className="blog-admin-input" />
+            <div className="ace-field">
+              <label>SEO Meta Description / Excerpt</label>
+              <textarea placeholder="Short summary for Google..." value={formData.excerpt} onChange={e => setFormData({...formData, excerpt: e.target.value, seoDescription: e.target.value})} rows="3" className="ace-textarea" />
             </div>
-            
-            <div>
-              <label className="blog-admin-label">Markdown Content</label>
-              <textarea placeholder="Write your article here..." value={formData.content} onChange={e => setFormData({...formData, content: e.target.value})} required rows="12" className="blog-admin-input" style={{ fontFamily: 'monospace' }} />
+
+            <div className="ace-field">
+              <label>Markdown Content</label>
+              <textarea placeholder="Write your article here..." value={formData.content} onChange={e => setFormData({...formData, content: e.target.value})} required rows="12" className="ace-textarea" style={{ fontFamily: 'monospace' }} />
             </div>
-            
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}>
-              <input type="checkbox" style={{ width: '1.25rem', height: '1.25rem' }} checked={formData.isPublished} onChange={e => setFormData({...formData, isPublished: e.target.checked})} />
-              <span className="blog-admin-label" style={{ margin: 0 }}>Publish immediately?</span>
+
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', color: 'var(--ace-text-secondary)', fontSize: '13.5px' }}>
+              <input type="checkbox" style={{ width: '18px', height: '18px', accentColor: 'var(--ace-emerald)' }} checked={formData.isPublished} onChange={e => setFormData({...formData, isPublished: e.target.checked})} />
+              <span>Publish immediately?</span>
             </label>
 
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <button type="submit" className="blog-admin-btn blog-admin-btn-primary" disabled={saveMutation.isPending} style={{ flex: 1 }}>
+            <div className="ace-actions">
+              <button type="submit" className="ace-btn ace-btn--emerald" disabled={saveMutation.isPending}>
                 {saveMutation.isPending ? 'Saving...' : (editingId ? 'Update Post' : 'Create Post')}
               </button>
               {editingId && (
-                <button type="button" onClick={handleCancel} className="blog-admin-btn blog-admin-btn-ghost" style={{ flex: 1 }}>Cancel</button>
+                <button type="button" onClick={handleCancel} className="ace-btn ace-btn--glass">Cancel</button>
               )}
             </div>
           </form>
         </div>
 
-        <div className="blog-admin-card" style={{ display: 'flex', flexDirection: 'column' }}>
-          <h2 style={{ marginBottom: '1.5rem', fontSize: '1.5rem' }}>Live Preview</h2>
-          <div className="blog-content" style={{ flex: 1, padding: '2rem', border: '1px solid var(--border-color)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', overflowY: 'auto', maxHeight: '800px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)' }}>
-            <h1 style={{ color: 'var(--text-dark)', marginBottom: '2rem' }}>{formData.title || 'Post Title Preview'}</h1>
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <h2 className="ace-panel-title">Live Preview</h2>
+          </div>
+          <div className="blog-content" style={{ flex: 1, padding: '20px', border: '1px solid var(--ace-border)', borderRadius: 'var(--ace-radius-md)', background: 'var(--ace-bg-elevated)', color: 'var(--ace-text-primary)', overflowY: 'auto', maxHeight: '720px' }}>
+            <h1 style={{ color: 'var(--ace-text-primary)', marginBottom: '16px' }}>{formData.title || 'Post Title Preview'}</h1>
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{formData.content || '*Content will appear here...*'}</ReactMarkdown>
           </div>
         </div>
       </div>
 
-      <div className="blog-admin-card" style={{ marginTop: '2rem' }}>
-        <h2 style={{ marginBottom: '1.5rem', fontSize: '1.5rem' }}>All Posts</h2>
-        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
-          <table className="platform-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+      <div className="ace-card ace-panel">
+        <div className="ace-panel-head">
+          <h2 className="ace-panel-title">All Posts</h2>
+        </div>
+        <div className="ace-table-wrap">
+          <table className="ace-table">
             <thead>
-              <tr style={{ background: 'var(--bg-main)', borderBottom: '1px solid var(--border-color)' }}>
-                <th style={{ textAlign: 'left', padding: '1rem', fontWeight: 600, color: 'var(--text-muted)' }}>Title</th>
-                <th style={{ textAlign: 'left', padding: '1rem', fontWeight: 600, color: 'var(--text-muted)' }}>Status</th>
-                <th style={{ textAlign: 'left', padding: '1rem', fontWeight: 600, color: 'var(--text-muted)' }}>Actions</th>
+              <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {blogs?.data?.length === 0 && (
                 <tr>
-                  <td colSpan="3" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>No posts found.</td>
+                  <td colSpan="3"><div className="ace-empty"><p>No posts found.</p></div></td>
                 </tr>
               )}
               {blogs?.data?.map(blog => (
-                <tr key={blog.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                  <td style={{ padding: '1rem', color: 'var(--text-main)', fontWeight: 500 }}>{blog.title}</td>
-                  <td style={{ padding: '1rem' }}>
-                    <span style={{ padding: '0.25rem 0.75rem', borderRadius: '999px', fontSize: '0.75rem', fontWeight: 600, background: blog.isPublished ? 'rgba(34, 197, 94, 0.15)' : 'rgba(234, 179, 8, 0.15)', color: blog.isPublished ? '#22c55e' : '#eab308' }}>
+                <tr key={blog.id}>
+                  <td>{blog.title}</td>
+                  <td>
+                    <span className={`ace-badge ${blog.isPublished ? 'ace-badge--emerald' : 'ace-badge--gold'}`}>
                       {blog.isPublished ? 'PUBLISHED' : 'DRAFT'}
                     </span>
                   </td>
-                  <td style={{ padding: '1rem', display: 'flex', gap: '1rem' }}>
-                    <button onClick={() => handleEdit(blog)} style={{ color: 'var(--primary-color)', fontWeight: '600', background: 'none', border: 'none', cursor: 'pointer', padding: '0.5rem' }}>Edit</button>
-                    <button onClick={() => { if(window.confirm('Delete this post forever?')) deleteMutation.mutate(blog.id) }} style={{ color: '#ef4444', fontWeight: '600', background: 'none', border: 'none', cursor: 'pointer', padding: '0.5rem' }}>Delete</button>
+                  <td>
+                    <div className="ace-actions">
+                      <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={() => handleEdit(blog)}>Edit</button>
+                      <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" onClick={() => { if (window.confirm('Delete this post forever?')) deleteMutation.mutate(blog.id) }}>Delete</button>
+                    </div>
                   </td>
                 </tr>
               ))}

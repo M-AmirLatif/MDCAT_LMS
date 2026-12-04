@@ -98,107 +98,105 @@ function TeacherDashboard() {
   const isLoading = loadingSubjects || loadingAnalytics
 
   return (
-    <div className="workspace-page animate-fade-up">
-      <section className="workspace-hero workspace-hero--teal">
-        <div className="workspace-hero-grid">
-          <div className="workspace-hero-copy">
-            <div className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Teacher Dashboard</div>
-            <h1 style={{ color: '#fff' }}>Manage MDCAT chapters, MCQs, and explanations from one focused workspace</h1>
-            <p>Track uploads, monitor student attempts, and manage only your approved MDCAT subject banks.</p>
-            <div className="workspace-hero-actions teacher-hero-actions">
-              <Link className="btn btn-primary" to="/teacher/mcqs">Open MCQ Management</Link>
-              <Link className="btn btn-secondary" to="/teacher/analytics">View Analytics</Link>
-            </div>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Teacher Dashboard</div>
+          <h1 className="ace-page-title">Manage MDCAT chapters, MCQs, and explanations</h1>
+          <p className="ace-page-sub">Track uploads, monitor student attempts, and manage only your approved MDCAT subject banks.</p>
+          <div className="ace-actions" style={{ marginTop: '8px' }}>
+            <Link className="ace-btn ace-btn--emerald" to="/teacher/mcqs">Open MCQ Management</Link>
+            <Link className="ace-btn ace-btn--glass" to="/teacher/analytics">View Analytics</Link>
           </div>
-          <div className="workspace-hero-stats">
-            <div className="hero-mini-card">
-              <span className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Total Uploaded MCQs</span>
-              <strong>{isLoading ? '...' : totalMcqs}</strong>
-              <p>Live chapter bank count</p>
-            </div>
-            <div className="hero-mini-card">
-              <span className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Student Attempts</span>
-              <strong>{isLoading ? '...' : summary.totalAttempts}</strong>
-              <p>Live submissions from student practice</p>
-            </div>
+        </div>
+        <div className="ace-actions">
+          <div className="ace-card ace-stat-card ace-stat-card--emerald" style={{ minWidth: '170px' }}>
+            <span>Total Uploaded MCQs</span>
+            <strong>{isLoading ? '...' : totalMcqs}</strong>
+            <small>Live chapter bank count</small>
+          </div>
+          <div className="ace-card ace-stat-card ace-stat-card--blue" style={{ minWidth: '170px' }}>
+            <span>Student Attempts</span>
+            <strong>{isLoading ? '...' : summary.totalAttempts}</strong>
+            <small>Live submissions</small>
           </div>
         </div>
       </section>
 
-      <div className="card-grid">
-        <div className="stat-tile stat-tile--teal"><div className="stat-tile-top"><span>Total MCQs</span><span className="badge badge-teal">Bank</span></div><strong>{isLoading ? '...' : totalMcqs}</strong><small>Live count from uploaded subject banks</small></div>
-        <div className="stat-tile stat-tile--purple"><div className="stat-tile-top"><span>Total Chapters</span><span className="badge badge-purple">Coverage</span></div><strong>{isLoading ? '...' : totalChapters}</strong><small>Chapter count across MDCAT subjects</small></div>
-        <div className="stat-tile stat-tile--amber"><div className="stat-tile-top"><span>Student Attempts</span><span className="badge badge-amber">Active</span></div><strong>{isLoading ? '...' : summary.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
-        <div className="stat-tile stat-tile--coral"><div className="stat-tile-top"><span>Average Score</span><span className="badge badge-coral">Class</span></div><strong>{isLoading ? '...' : `${summary.classAverage}%`}</strong><small>Average across recorded submissions</small></div>
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Total MCQs</span><strong>{isLoading ? '...' : totalMcqs}</strong><small>Live count from uploaded subject banks</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Chapters</span><strong>{isLoading ? '...' : totalChapters}</strong><small>Chapter count across MDCAT subjects</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Student Attempts</span><strong>{isLoading ? '...' : summary.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
+        <div className="ace-card ace-stat-card"><span>Average Score</span><strong>{isLoading ? '...' : `${summary.classAverage}%`}</strong><small>Average across recorded submissions</small></div>
       </div>
 
-      <section className="workspace-card">
-        <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Assigned MDCAT Subject Banks</div>
-              <h3 className="workspace-card-title">Teacher access is limited to assigned subjects</h3>
-            <p>Only approved subjects are shown for management, analytics, and student attempt tracking.</p>
-            </div>
-        </div>
-        <div className="workspace-card-body">
-          <div className="card-grid">
-            {visibleSubjects.map((subject) => {
-              const style = getSubjectStyle(subject.name)
-              return (
-                <article key={subject.id} className={`teacher-subject-bank ${style.className}`}>
-                  <div className="subject-focus-head">
-                    <span className={`subject-focus-icon subject-focus-icon--${subject.id}`}>
-                      <SubjectGlyph subject={subject.name} />
-                    </span>
-                    <div>
-                      <div className="label-xs" style={{ color: style.accent }}>{subject.name}</div>
-                      <h4>{getUnitLabel(subject.totalChapters, subject.name, subject.id)}</h4>
-                    </div>
-                  </div>
-                  <div className="metric-row">
-                    <span>Total MCQs</span>
-                    <strong>{subject.totalMcqs}</strong>
-                  </div>
-                  <Link className="btn btn-secondary btn-sm" to={`/mcqs/${subject.id}`}>Manage Bank</Link>
-                </article>
-              )
-            })}
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head">
+          <div>
+            <div className="ace-kicker">Assigned MDCAT Subject Banks</div>
+            <h2 className="ace-panel-title">Teacher access is limited to assigned subjects</h2>
           </div>
+        </div>
+        <div className="ace-stat-grid">
+          {visibleSubjects.map((subject) => {
+            const style = getSubjectStyle(subject.name)
+            return (
+              <article key={subject.id} className="ace-card ace-panel" style={{ padding: '18px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className={`subject-focus-icon subject-focus-icon--${subject.id}`}>
+                    <SubjectGlyph subject={subject.name} />
+                  </span>
+                  <div>
+                    <div className="ace-kicker" style={{ color: style.accent }}>{subject.name}</div>
+                    <strong style={{ color: 'var(--ace-text-primary)', fontSize: '15px' }}>{getUnitLabel(subject.totalChapters, subject.name, subject.id)}</strong>
+                  </div>
+                </div>
+                <div className="ace-list-item">
+                  <span>Total MCQs</span>
+                  <strong>{subject.totalMcqs}</strong>
+                </div>
+                <Link className="ace-btn ace-btn--glass ace-btn--sm" to={`/mcqs/${subject.id}`}>Manage Bank</Link>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      <div className="workspace-section-grid">
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">MCQ Coverage</div><h3 className="workspace-card-title">MCQs by subject</h3></div></div>
-          <div className="workspace-card-body list-stack">
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">MCQ Coverage</div><h2 className="ace-panel-title">MCQs by subject</h2></div></div>
+          <div className="ace-list">
             {visibleTeacherSummary.map((item) => (
-              <div key={item.subject} className="course-manage-card" style={{ padding: '18px' }}>
-                <div className="workspace-card-title-row">
+              <div key={item.subject} className="ace-list-item">
+                <div>
                   <strong>{item.subject}</strong>
-                  <span className="state-chip state-chip--neutral">{getUnitLabel(item.chapters, item.subject)}</span>
+                  <p>{item.uploadedBy}</p>
                 </div>
-                <div className="metric-row"><span>{item.uploadedBy}</span><strong>{item.mcqs} MCQs</strong></div>
+                <div style={{ textAlign: 'right' }}>
+                  <span className="ace-badge ace-badge--neutral">{getUnitLabel(item.chapters, item.subject)}</span>
+                  <small>{item.mcqs} MCQs</small>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Recent Upload Focus</div><h3 className="workspace-card-title">Where students need support</h3></div></div>
-          <div className="workspace-card-body list-stack">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Recent Upload Focus</div><h2 className="ace-panel-title">Where students need support</h2></div></div>
+          <div className="ace-list">
             {dashboardStudents.map((student) => (
-              <div key={student.name} className="timeline-item">
-                <div className="timeline-dot" style={{ background: student.risk === 'High' ? 'var(--coral)' : student.risk === 'Medium' ? 'var(--amber)' : 'var(--teal)' }} />
+              <div key={student.name} className="ace-list-item">
                 <div>
                   <strong>{student.name}</strong>
                   <p>{student.city} - Current score {student.score}% - {student.streak}</p>
-                  <small>Risk profile: {student.risk}</small>
                 </div>
+                <span className={`ace-badge ${student.risk === 'High' ? 'ace-badge--coral' : student.risk === 'Medium' ? 'ace-badge--gold' : 'ace-badge--emerald'}`}>
+                  {student.risk}
+                </span>
               </div>
             ))}
             {dashboardStudents.length === 0 ? (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No student attempts yet</h3>
                 <p>Student support insights will appear after real practice sessions.</p>
               </div>
@@ -222,32 +220,38 @@ function AdminDashboard() {
   }))
 
   return (
-    <div className="workspace-page animate-fade-up">
-      <section className="workspace-hero workspace-hero--amber">
-        <div className="workspace-hero-grid">
-          <div className="workspace-hero-copy">
-            <div className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Admin Dashboard</div>
-            <h1 style={{ color: '#fff' }}>Control student access, subscriptions, and MCQ quality from one admin workspace</h1>
-            <p>Phase 1 is focused on operations: student access, subscription visibility, payment follow-up, and live MCQ coverage across Biology, Chemistry, Physics, and English.</p>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Admin Dashboard</div>
+          <h1 className="ace-page-title">Control student access, subscriptions, and MCQ quality</h1>
+          <p className="ace-page-sub">Operations overview: student access, subscription visibility, payment follow-up, and live MCQ coverage across Biology, Chemistry, Physics, and English.</p>
+        </div>
+        <div className="ace-actions">
+          <div className="ace-card ace-stat-card ace-stat-card--emerald" style={{ minWidth: '170px' }}>
+            <span>Active Subscriptions</span>
+            <strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong>
+            <small>Current paid access</small>
           </div>
-          <div className="workspace-hero-stats">
-            <div className="hero-mini-card"><span className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Active Subscriptions</span><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><p>Students with current paid access</p></div>
-            <div className="hero-mini-card"><span className="label-xs" style={{ color: 'rgba(255,255,255,0.82)' }}>Pending Payments</span><strong>{loadingOverview ? '...' : overview.pendingPayments}</strong><p>Manual payment follow-up queue</p></div>
+          <div className="ace-card ace-stat-card ace-stat-card--gold" style={{ minWidth: '170px' }}>
+            <span>Pending Payments</span>
+            <strong>{loadingOverview ? '...' : overview.pendingPayments}</strong>
+            <small>Manual review queue</small>
           </div>
         </div>
       </section>
 
-      <div className="card-grid">
-        <div className="stat-tile stat-tile--purple"><div className="stat-tile-top"><span>Total Students</span><span className="badge badge-purple">Live</span></div><strong>{loadingOverview ? '...' : overview.totalStudents}</strong><small>{loadingOverview ? '...' : overview.activeStudents} active accounts</small></div>
-        <div className="stat-tile stat-tile--teal"><div className="stat-tile-top"><span>Active Subscriptions</span><span className="badge badge-teal">Billing</span></div><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><small>{loadingOverview ? '...' : overview.expiringSoon} expiring within 7 days</small></div>
-        <div className="stat-tile stat-tile--amber"><div className="stat-tile-top"><span>Total Attempts</span><span className="badge badge-amber">Usage</span></div><strong>{loadingOverview ? '...' : overview.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
-        <div className="stat-tile stat-tile--coral"><div className="stat-tile-top"><span>Monthly Revenue</span><span className="badge badge-coral">Cashflow</span></div><strong>{loadingOverview ? '...' : `Rs ${overview.monthlyRevenue || 0}`}</strong><small>{loadingOverview ? '...' : overview.pendingPayments} payments still pending review</small></div>
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Students</span><strong>{loadingOverview ? '...' : overview.totalStudents}</strong><small>{loadingOverview ? '...' : overview.activeStudents} active accounts</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Active Subscriptions</span><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><small>{loadingOverview ? '...' : overview.expiringSoon} expiring within 7 days</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Total Attempts</span><strong>{loadingOverview ? '...' : overview.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
+        <div className="ace-card ace-stat-card"><span>Monthly Revenue</span><strong>{loadingOverview ? '...' : `Rs ${overview.monthlyRevenue || 0}`}</strong><small>{loadingOverview ? '...' : overview.pendingPayments} payments still pending review</small></div>
       </div>
 
-      <div className="workspace-section-grid">
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Content Mix</div><h3 className="workspace-card-title">MCQs by subject</h3></div></div>
-          <div className="workspace-card-body chart-panel">
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Content Mix</div><h2 className="ace-panel-title">MCQs by subject</h2></div></div>
+          <div style={{ height: '280px', width: '100%' }}>
             {subjectMix.some((item) => item.value > 0) ? (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -256,8 +260,7 @@ function AdminDashboard() {
               </PieChart>
             </ResponsiveContainer>
             ) : (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No MCQs uploaded yet</h3>
                 <p>Subject distribution will render after real MCQs are approved.</p>
               </div>
@@ -265,21 +268,22 @@ function AdminDashboard() {
           </div>
         </div>
 
-        <div className="workspace-card">
-          <div className="workspace-card-head"><div><div className="label-xs">Student Access</div><h3 className="workspace-card-title">Newest student accounts</h3></div></div>
-          <div className="workspace-card-body list-stack">
+        <div className="ace-card ace-panel">
+          <div className="ace-panel-head"><div><div className="ace-kicker">Student Access</div><h2 className="ace-panel-title">Newest student accounts</h2></div></div>
+          <div className="ace-list">
             {safeRecentStudents.map((student) => (
-              <div key={student._id} className="queue-card">
-                <div className="workspace-card-title-row">
+              <div key={student._id} className="ace-list-item">
+                <div>
                   <strong>{student.firstName} {student.lastName}</strong>
-                  <span className={`state-chip ${student.accessStatus === 'active' ? 'state-chip--success' : student.accessStatus === 'restricted' ? 'state-chip--warning' : 'state-chip--neutral'}`}>{student.accessStatus}</span>
+                  <p>{student.email} - {student.subscriptionPlan} plan - {student.metrics?.totalTests || 0} tests</p>
                 </div>
-                <p>{student.email} - {student.subscriptionPlan} plan - {student.metrics?.totalTests || 0} tests</p>
+                <span className={`ace-badge ${student.accessStatus === 'active' ? 'ace-badge--emerald' : student.accessStatus === 'restricted' ? 'ace-badge--gold' : 'ace-badge--neutral'}`}>
+                  {student.accessStatus}
+                </span>
               </div>
             ))}
             {safeRecentStudents.length === 0 ? (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No students yet</h3>
                 <p>New student accounts and access states will appear here after registration begins.</p>
               </div>

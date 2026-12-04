@@ -148,42 +148,53 @@ export default function PlatformPerformance() {
     }
 
   return (
-    <div className="workspace-page animate-fade-up">
-      <div className="card-grid">
-        <div className="stat-tile stat-tile--purple"><div className="stat-tile-top"><span>{isStudent ? 'Attempted MCQs' : 'Uploaded MCQs'}</span><StatIcon tone="purple" /></div><strong>{loading ? '...' : pageSummary.totalAttempted}</strong><small>{isStudent ? (loading ? 'Loading your progress' : `${Math.max(pageSummary.totalMcqs - pageSummary.totalAttempted, 0)} still unattempted`) : 'Live subject-bank count'}</small></div>
-        <div className="stat-tile stat-tile--teal"><div className="stat-tile-top"><span>{isStudent ? 'Overall Accuracy' : 'Total Chapters'}</span><StatIcon tone="teal" /></div><strong>{loading ? '...' : (isStudent ? `${pageSummary.overallAccuracy}%` : pageSummary.overallAccuracy)}</strong><small>{isStudent ? 'Live average across all attempts' : 'Across Biology, Chemistry, Physics, and English'}</small></div>
-        <div className="stat-tile stat-tile--amber"><div className="stat-tile-top"><span>{isStudent ? 'Best Subject' : 'Largest Bank'}</span><StatIcon tone="amber" /></div><strong>{loading ? '...' : pageSummary.bestSubject}</strong><small>{isStudent ? 'Highest current subject accuracy' : 'Most uploaded MCQs'}</small></div>
-        <div className="stat-tile stat-tile--coral"><div className="stat-tile-top"><span>{isStudent ? 'Weakest Subject' : 'Smallest Bank'}</span><StatIcon tone="coral" /></div><strong>{loading ? '...' : pageSummary.weakestSubject}</strong><small>{isStudent ? 'Main recovery target for this week' : 'Needs content coverage next'}</small></div>
+    <div className="ace-page animate-fade-up">
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue">
+          <div className="ace-stat-top"><span>{isStudent ? 'Attempted MCQs' : 'Uploaded MCQs'}</span><StatIcon tone="purple" /></div>
+          <strong className="ace-stat-value">{loading ? '…' : pageSummary.totalAttempted}</strong>
+          <span className="ace-stat-hint">{isStudent ? (loading ? 'Loading your progress' : `${Math.max(pageSummary.totalMcqs - pageSummary.totalAttempted, 0)} still unattempted`) : 'Live subject-bank count'}</span>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald">
+          <div className="ace-stat-top"><span>{isStudent ? 'Overall Accuracy' : 'Total Chapters'}</span><StatIcon tone="teal" /></div>
+          <strong className="ace-stat-value">{loading ? '…' : (isStudent ? `${pageSummary.overallAccuracy}%` : pageSummary.overallAccuracy)}</strong>
+          <span className="ace-stat-hint">{isStudent ? 'Live average across all attempts' : 'Across Biology, Chemistry, Physics, and English'}</span>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold">
+          <div className="ace-stat-top"><span>{isStudent ? 'Best Subject' : 'Largest Bank'}</span><StatIcon tone="amber" /></div>
+          <strong className="ace-stat-value">{loading ? '…' : pageSummary.bestSubject}</strong>
+          <span className="ace-stat-hint">{isStudent ? 'Highest current subject accuracy' : 'Most uploaded MCQs'}</span>
+        </div>
+        <div className="ace-card ace-stat-card">
+          <div className="ace-stat-top"><span>{isStudent ? 'Weakest Subject' : 'Smallest Bank'}</span><StatIcon tone="coral" /></div>
+          <strong className="ace-stat-value">{loading ? '…' : pageSummary.weakestSubject}</strong>
+          <span className="ace-stat-hint">{isStudent ? 'Main recovery target for this week' : 'Needs content coverage next'}</span>
+        </div>
       </div>
 
       {isStudent ? (
-      <div className="workspace-section-grid performance-chart-grid">
-        <div className="workspace-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Subject Trend</div>
-              <h2 className="workspace-card-title">Performance by subject over time</h2>
-            </div>
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div>
+            <div className="ace-kicker">Subject Trend</div>
+            <h2 className="ace-panel-title">Performance by subject over time</h2>
           </div>
-          <div className="workspace-card-body chart-panel performance-trend-chart">
+          <div className="chart-panel performance-trend-chart">
             {loading ? (
-              <div className="empty-state empty-state--compact"><div className="loading-spinner" /><h3>Loading performance...</h3></div>
+              <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
             ) : performanceTrend.length > 0 ? (
-              <>
-                <div className="performance-chart-plot">
-                  <PerformanceSvgChart
-                    data={performanceTrend}
-                    average={pageSummary.overallAccuracy}
-                    legendValues={Object.fromEntries(performanceSubjectNames.map((subjectName) => {
-                      const latest = [...performanceTrend].reverse().find((point) => Number.isFinite(Number(point[subjectName])))
-                      return [subjectName, latest ? Math.round(Number(latest[subjectName]) || 0) : 0]
-                    }))}
-                  />
-                </div>
-              </>
+              <div className="performance-chart-plot">
+                <PerformanceSvgChart
+                  data={performanceTrend}
+                  average={pageSummary.overallAccuracy}
+                  legendValues={Object.fromEntries(performanceSubjectNames.map((subjectName) => {
+                    const latest = [...performanceTrend].reverse().find((point) => Number.isFinite(Number(point[subjectName])))
+                    return [subjectName, latest ? Math.round(Number(latest[subjectName]) || 0) : 0]
+                  }))}
+                />
+              </div>
             ) : (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No performance trend yet</h3>
                 <p>Graphs will appear after students submit real MCQ attempts.</p>
               </div>
@@ -191,30 +202,25 @@ export default function PlatformPerformance() {
           </div>
         </div>
 
-        <div className="workspace-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Overall Trend</div>
-              <h2 className="workspace-card-title">Combined accuracy across all tests</h2>
-            </div>
+        <div className="ace-card ace-panel">
+          <div>
+            <div className="ace-kicker">Overall Trend</div>
+            <h2 className="ace-panel-title">Combined accuracy across all tests</h2>
           </div>
-          <div className="workspace-card-body chart-panel performance-overall-chart">
+          <div className="chart-panel performance-overall-chart">
             {loading ? (
-              <div className="empty-state empty-state--compact"><div className="loading-spinner" /><h3>Loading performance...</h3></div>
+              <div className="ace-empty"><div className="ace-spinner" /><h3>Loading performance…</h3></div>
             ) : overallTrend.length > 0 ? (
-              <>
-                <div className="performance-chart-plot">
-                  <PerformanceSvgChart
-                    data={overallTrend}
-                    mode="overall"
-                    average={pageSummary.overallAccuracy}
-                    legendValues={{ Overall: Math.round(Number(overallTrend[overallTrend.length - 1]?.Overall) || 0) }}
-                  />
-                </div>
-              </>
+              <div className="performance-chart-plot">
+                <PerformanceSvgChart
+                  data={overallTrend}
+                  mode="overall"
+                  average={pageSummary.overallAccuracy}
+                  legendValues={{ Overall: Math.round(Number(overallTrend[overallTrend.length - 1]?.Overall) || 0) }}
+                />
+              </div>
             ) : (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No combined trend yet</h3>
                 <p>The overall graph will appear after students submit real MCQ attempts.</p>
               </div>
@@ -224,51 +230,52 @@ export default function PlatformPerformance() {
       </div>
       ) : null}
 
-      <div className="workspace-section-grid">
-        <div className="workspace-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Subject Accuracy</div>
-              <h2 className="workspace-card-title">Current standing by subject</h2>
-            </div>
+      <div className="ace-grid-2">
+        <div className="ace-card ace-panel">
+          <div>
+            <div className="ace-kicker">Subject Accuracy</div>
+            <h2 className="ace-panel-title">Current standing by subject</h2>
           </div>
-          <div className="workspace-card-body list-stack">
-            {visibleSubjects.map((subject) => (
-              <div key={subject.id} className="progress-inline">
-                <div className="progress-inline-row">
-                  <span>{subject.name}</span>
-                  <strong>{loading ? '...' : (isStudent ? `${subject.accuracy}%` : `${subject.totalMcqs || 0} MCQs`)}</strong>
+          <div className="ace-progress-list">
+            {visibleSubjects.map((subject) => {
+              const pct = isStudent ? subject.accuracy : (totalMcqs ? Math.round(((subject.totalMcqs || 0) / totalMcqs) * 100) : 0)
+              const fillColor = subject.name === 'Biology' ? '#18D6A3' : subject.name === 'Chemistry' ? '#3285FF' : subject.name === 'Physics' ? '#FFC857' : '#A78BFA'
+              return (
+                <div key={subject.id} className="ace-progress-row">
+                  <div className="ace-progress-meta">
+                    <span>{subject.name}</span>
+                    <strong>{loading ? '…' : (isStudent ? `${subject.accuracy}%` : `${subject.totalMcqs || 0} MCQs`)}</strong>
+                  </div>
+                  <div className="ace-progress-track">
+                    <div className="ace-progress-fill" style={{ width: `${pct}%`, background: fillColor }} />
+                  </div>
                 </div>
-                <div className="progress-bar-bg">
-                  <div className="progress-bar-fill" style={{ '--fill': `${isStudent ? subject.accuracy : totalMcqs ? Math.round(((subject.totalMcqs || 0) / totalMcqs) * 100) : 0}%`, width: `${isStudent ? subject.accuracy : totalMcqs ? Math.round(((subject.totalMcqs || 0) / totalMcqs) * 100) : 0}%`, background: subject.name === 'Biology' ? 'var(--grad-teal)' : subject.name === 'Chemistry' ? 'linear-gradient(135deg, #6C47FF 0%, #1DB884 100%)' : subject.name === 'Physics' ? 'linear-gradient(135deg, #4A90E2 0%, #73B1FF 100%)' : 'linear-gradient(135deg, #F59E0B 0%, #FFB648 100%)' }} />
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
 
         {isStudent ? (
-        <div className="workspace-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Recent Attempts</div>
-              <h2 className="workspace-card-title">Latest chapter practice</h2>
-            </div>
+        <div className="ace-card ace-panel">
+          <div>
+            <div className="ace-kicker">Recent Attempts</div>
+            <h2 className="ace-panel-title">Latest chapter practice</h2>
           </div>
-          <div className="workspace-card-body list-stack">
+          <div className="ace-list">
             {practiceAttempts.map((attempt) => (
-              <div key={attempt.id} className="timeline-item">
-                <div className="timeline-dot" style={{ background: attempt.score >= 80 ? 'var(--teal)' : attempt.score >= 65 ? 'var(--amber)' : 'var(--coral)' }} />
+              <div key={attempt.id} className="ace-list-item">
                 <div>
-                  <strong>{attempt.subject} - {attempt.chapter}</strong>
-                  <p>{attempt.correct}/{attempt.total} correct - Score {attempt.score}%</p>
+                  <strong>{attempt.subject} — {attempt.chapter}</strong>
+                  <p>{attempt.correct}/{attempt.total} correct · Score {attempt.score}%</p>
                   <small>{attempt.date}</small>
                 </div>
+                <span className={`ace-badge ${attempt.score >= 75 ? 'ace-badge--emerald' : attempt.score >= 50 ? 'ace-badge--gold' : 'ace-badge--neutral'}`}>
+                  {attempt.score}%
+                </span>
               </div>
             ))}
             {practiceAttempts.length === 0 ? (
-              <div className="empty-state empty-state--compact">
-                <div className="empty-orb" />
+              <div className="ace-empty">
                 <h3>No attempts yet</h3>
                 <p>Recent practice history will appear after students submit real MCQs.</p>
               </div>
@@ -276,26 +283,24 @@ export default function PlatformPerformance() {
           </div>
         </div>
         ) : (
-        <div className="workspace-card">
-          <div className="workspace-card-head">
-            <div>
-              <div className="label-xs">Teacher Coverage</div>
-              <h2 className="workspace-card-title">Subject-wise bank status</h2>
-            </div>
+        <div className="ace-card ace-panel">
+          <div>
+            <div className="ace-kicker">Teacher Coverage</div>
+            <h2 className="ace-panel-title">Subject-wise bank status</h2>
           </div>
-          <div className="workspace-card-body list-stack">
+          <div className="ace-list">
             {visibleSubjects.map((subject) => {
               const isPaper = subject.id === 'past-papers' || subject.id === 'flps' || String(subject.name).toLowerCase().includes('paper')
               const unitCount = subject.totalChapters || 0
               const unitText = isPaper ? (unitCount === 1 ? 'paper' : 'papers') : (unitCount === 1 ? 'chapter' : 'chapters')
               return (
-                <div key={`${subject.id}-coverage`} className="timeline-item">
-                  <div className="timeline-dot" style={{ background: subject.name === 'Biology' ? 'var(--teal)' : subject.name === 'Chemistry' ? 'var(--purple)' : subject.name === 'Physics' ? 'var(--indigo)' : subject.name === 'Logical Reasoning' ? '#06b6d4' : subject.name === 'FLPs' ? '#8b5cf6' : 'var(--amber)' }} />
+                <div key={`${subject.id}-coverage`} className="ace-list-item">
                   <div>
                     <strong>{subject.name}</strong>
-                    <p>{unitCount} {unitText} - {subject.totalMcqs || 0} MCQs uploaded</p>
+                    <p>{unitCount} {unitText} · {subject.totalMcqs || 0} MCQs uploaded</p>
                     <small>{subject.totalMcqs > 0 ? 'Live bank data' : 'No uploads yet'}</small>
                   </div>
+                  <span className="ace-badge ace-badge--blue">{subject.totalMcqs || 0}</span>
                 </div>
               )
             })}

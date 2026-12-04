@@ -22,10 +22,10 @@ function StatusBadge({ status }) {
   const normalized = String(status || 'pending').toLowerCase()
   const className =
     normalized === 'approved'
-      ? 'status-pill status-pill--paid'
+      ? 'ace-badge ace-badge--emerald'
       : normalized === 'rejected'
-        ? 'status-pill status-pill--failed'
-        : 'status-pill status-pill--pending'
+        ? 'ace-badge ace-badge--coral'
+        : 'ace-badge ace-badge--gold'
 
   return <span className={className}>{normalized}</span>
 }
@@ -33,8 +33,7 @@ function StatusBadge({ status }) {
 function PaymentMethod({ method }) {
   const isJazzCash = method === 'JazzCash'
   return (
-    <span className={`payment-method-pill ${isJazzCash ? 'payment-method-pill--jazzcash' : 'payment-method-pill--card'}`}>
-      <span className="payment-method-icon">{isJazzCash ? 'JC' : 'EP'}</span>
+    <span className={`ace-badge ${isJazzCash ? 'ace-badge--blue' : 'ace-badge--emerald'}`}>
       {method}
     </span>
   )
@@ -131,131 +130,131 @@ function StudentPayments() {
   }
 
   return (
-    <div className="workspace-page workspace-page--payments payments-student-page animate-fade-up">
-      <section className="workspace-card payments-active-plan payments-summary-card">
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">Subject Subscription</div>
-            <h2 className="workspace-card-title">Rs {subjectFee} per subject per month</h2>
-            <p>Select the subjects you paid for, upload proof, and wait for admin approval.</p>
-          </div>
-          <span className="badge badge-purple">{activeSubjects.length} active</span>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Subject Subscription</div>
+          <h1 className="ace-page-title">Rs {subjectFee} per subject per month</h1>
+          <p className="ace-page-sub">Select the subjects you paid for, upload proof, and wait for admin approval.</p>
         </div>
-        <div className="workspace-card-body">
-          <div className="workspace-columns-3">
-            {subjects.map((subject) => (
-              <div className="metric-row" key={subject}>
+        <span className="ace-badge ace-badge--emerald">{activeSubjects.length} active</span>
+      </section>
+
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head">
+          <h2 className="ace-panel-title">Subscription Status</h2>
+        </div>
+        <div className="ace-stat-grid">
+          {subjects.map((subject) => {
+            const isActive = activeSubjects.includes(subject)
+            return (
+              <div className={`ace-card ace-stat-card ${isActive ? 'ace-stat-card--emerald' : ''}`} key={subject}>
                 <span>{subject}</span>
-                <strong>{activeSubjects.includes(subject) ? 'Active' : 'Not active'}</strong>
+                <strong>{isActive ? 'Active' : 'Not active'}</strong>
+                <small>{isActive ? 'Full access unlocked' : 'Select below to subscribe'}</small>
               </div>
-            ))}
-          </div>
+            )
+          })}
         </div>
       </section>
 
-      <div className="payments-content-grid">
-        <section className="workspace-card payments-form-card">
-          <div className="workspace-card-head">
+      <div className="ace-grid-2">
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head">
             <div>
-              <div className="label-xs">Manual Payment</div>
-              <h3 className="workspace-card-title">Submit payment request</h3>
+              <div className="ace-kicker">Manual Payment</div>
+              <h2 className="ace-panel-title">Submit payment request</h2>
             </div>
           </div>
-          <div className="workspace-card-body">
-            <form className="form-shell" onSubmit={submit}>
-              <section className="payments-form-section payments-form-section--accounts" aria-labelledby="payment-account-details">
-                <div className="payments-section-head">
-                  <span className="label-xs" id="payment-account-details">Account details</span>
-                  <p>Send payment to one of these manual accounts.</p>
-                </div>
-                <div className="payments-method-grid">
-                  {methods.map((method) => (
-                    <div className="payments-plan-card" key={method.id}>
-                      <div className="label-xs">{method.name}</div>
-                      <strong className="payments-account-number">{method.number}</strong>
-                      <span className="payments-account-name">{method.accountName}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
 
-              <section className="payments-form-section payments-form-section--subjects" aria-labelledby="payment-subjects">
-                <div className="payments-subject-picker">
-                  <label id="payment-subjects">Subjects</label>
-                  <div className="filter-pills">
-                    {subjects.map((subject) => (
-                      <button
-                        className={`filter-pill ${selectedSubjects.includes(subject) ? 'filter-pill--active' : ''}`}
-                        key={subject}
-                        type="button"
-                        onClick={() => toggleSubject(subject)}
-                      >
-                        {subject}
-                      </button>
-                    ))}
+          <form className="ace-form" onSubmit={submit}>
+            <div className="ace-field">
+              <label id="payment-account-details">Account details (send payment to one of these accounts)</label>
+              <div className="ace-form-grid">
+                {methods.map((method) => (
+                  <div className="ace-method-card" key={method.id}>
+                    <span className="ace-kicker">{method.name}</span>
+                    <strong>{method.number}</strong>
+                    <span>{method.accountName}</span>
                   </div>
-                </div>
-              </section>
+                ))}
+              </div>
+            </div>
 
-              <section className="payments-form-section payments-form-section--proof" aria-labelledby="payment-proof-details">
-                <div className="payments-section-head">
-                  <span className="label-xs" id="payment-proof-details">Payment proof</span>
-                  <p>Select method, enter reference number, and upload screenshot.</p>
-                </div>
-                <div className="payments-form-grid">
-                  <div className="payments-field">
-                    <label htmlFor="payment-method">Payment Method</label>
-                    <select id="payment-method" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)}>
-                      {methods.map((method) => <option key={method.id} value={method.id}>{method.name}</option>)}
-                    </select>
-                  </div>
-                  <div className="payments-field">
-                    <label htmlFor="transaction-id">Transaction ID / Reference</label>
-                    <input id="transaction-id" value={transactionId} onChange={(event) => setTransactionId(event.target.value)} placeholder="Enter reference number" />
-                  </div>
-                  <div className="payments-field">
-                    <label htmlFor="payment-screenshot">Payment Screenshot</label>
-                    <input id="payment-screenshot" type="file" accept="image/*" onChange={(event) => setScreenshot(event.target.files?.[0] || null)} />
-                  </div>
-                </div>
-              </section>
+            <div className="ace-field">
+              <label id="payment-subjects">Subjects</label>
+              <div className="ace-tabs" aria-labelledby="payment-subjects">
+                {subjects.map((subject) => (
+                  <button
+                    className={`ace-tab ${selectedSubjects.includes(subject) ? 'is-active' : ''}`}
+                    key={subject}
+                    type="button"
+                    onClick={() => toggleSubject(subject)}
+                  >
+                    {subject}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-              <div className="payments-amount-card">
-                <span>Total Amount</span>
-                <strong>Rs {totalAmount}</strong>
+            <div className="ace-form-grid">
+              <div className="ace-field">
+                <label htmlFor="payment-method">Payment Method</label>
+                <select className="ace-input" id="payment-method" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)}>
+                  {methods.map((method) => <option key={method.id} value={method.id}>{method.name}</option>)}
+                </select>
+              </div>
+              <div className="ace-field">
+                <label htmlFor="transaction-id">Transaction ID / Reference</label>
+                <input className="ace-input" id="transaction-id" value={transactionId} onChange={(event) => setTransactionId(event.target.value)} placeholder="Enter reference number" />
+              </div>
+            </div>
+
+            <div className="ace-field">
+              <label htmlFor="payment-screenshot">Payment Screenshot</label>
+              <input className="ace-input" id="payment-screenshot" type="file" accept="image/*" onChange={(event) => setScreenshot(event.target.files?.[0] || null)} />
+            </div>
+
+            <div className="ace-amount-box">
+              <div>
+                <div className="ace-kicker">Total Amount</div>
                 <small>{selectedSubjects.length} subject{selectedSubjects.length === 1 ? '' : 's'} x Rs {subjectFee}</small>
               </div>
+              <strong>Rs {totalAmount}</strong>
+            </div>
 
-              <button className="btn btn-primary payments-submit-btn" type="submit" disabled={!canSubmit}>
-                {submitting ? 'Submitting...' : 'Submit payment request'}
-              </button>
-            </form>
-          </div>
+            <button className="ace-btn ace-btn--emerald" type="submit" disabled={!canSubmit}>
+              {submitting ? 'Submitting...' : 'Submit payment request'}
+            </button>
+          </form>
         </section>
 
-        <section className="workspace-card payments-history-card">
-          <div className="workspace-card-head"><div><div className="label-xs">History</div><h3 className="workspace-card-title">My payment requests</h3></div></div>
-          <div className="workspace-card-body">
-            <div className="payments-table-wrap">
-              <table className="simple-table payments-history-table">
-                <thead><tr><th>Date</th><th>Subjects</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
-                <tbody>
-                  {loading ? (
-                    <tr><td colSpan="5">Loading...</td></tr>
-                  ) : requests.length ? requests.map((request) => (
-                    <tr key={request._id}>
-                      <td>{formatDate(request.createdAt)}</td>
-                      <td><span className="payments-subject-list">{request.selectedSubjects?.join(', ')}</span></td>
-                      <td>Rs {request.amount}</td>
-                      <td><PaymentMethod method={request.paymentMethod} /></td>
-                      <td><StatusBadge status={request.status} /></td>
-                    </tr>
-                  )) : (
-                    <tr><td colSpan="5"><div className="empty-state empty-state--compact payments-empty-state"><div className="empty-orb" /><h3>No requests yet</h3><p>Your submitted payment requests will appear here.</p></div></td></tr>
-                  )}
-                </tbody>
-              </table>
+        <section className="ace-card ace-panel">
+          <div className="ace-panel-head">
+            <div>
+              <div className="ace-kicker">History</div>
+              <h2 className="ace-panel-title">My payment requests</h2>
             </div>
+          </div>
+          <div className="ace-table-wrap">
+            <table className="ace-table">
+              <thead><tr><th>Date</th><th>Subjects</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan="5">Loading...</td></tr>
+                ) : requests.length ? requests.map((request) => (
+                  <tr key={request._id}>
+                    <td>{formatDate(request.createdAt)}</td>
+                    <td>{request.selectedSubjects?.join(', ')}</td>
+                    <td>Rs {request.amount}</td>
+                    <td><PaymentMethod method={request.paymentMethod} /></td>
+                    <td><StatusBadge status={request.status} /></td>
+                  </tr>
+                )) : (
+                  <tr><td colSpan="5"><div className="ace-empty"><h3>No requests yet</h3><p>Your submitted payment requests will appear here.</p></div></td></tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </section>
       </div>
@@ -329,30 +328,38 @@ function AdminPayments() {
   }
 
   return (
-    <div className="workspace-page workspace-page--payments admin-payments-page animate-fade-up">
-      <div className="card-grid">
-        <div className="stat-tile"><span>Total Requests</span><strong>{loading ? '...' : totals.total}</strong><small>Manual submissions</small></div>
-        <div className="stat-tile"><span>Pending</span><strong>{loading ? '...' : totals.pending}</strong><small>Need verification</small></div>
-        <div className="stat-tile"><span>Approved</span><strong>{loading ? '...' : totals.approved}</strong><small>Subscriptions activated</small></div>
-        <div className="stat-tile"><span>Approved Revenue</span><strong>{loading ? '...' : `Rs ${totals.revenue}`}</strong><small>Manual verified amount</small></div>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Admin Review</div>
+          <h1 className="ace-page-title">Payments &amp; Subscriptions</h1>
+          <p className="ace-page-sub">Verify student payment proofs, approve subject access, and track manual revenue.</p>
+        </div>
+      </section>
+
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Requests</span><strong>{loading ? '...' : totals.total}</strong><small>Manual submissions</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Pending</span><strong>{loading ? '...' : totals.pending}</strong><small>Need verification</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Approved</span><strong>{loading ? '...' : totals.approved}</strong><small>Subscriptions activated</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Approved Revenue</span><strong>{loading ? '...' : `Rs ${totals.revenue}`}</strong><small>Manual verified amount</small></div>
       </div>
 
-      <section className="workspace-card payments-history-card">
-        <div className="workspace-card-head">
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head">
           <div>
-            <div className="label-xs">Admin Review</div>
-            <h2 className="workspace-card-title">Payment requests</h2>
+            <div className="ace-kicker">Queue</div>
+            <h2 className="ace-panel-title">Payment requests</h2>
           </div>
-          <div className="filter-pills">
+          <div className="ace-tabs">
             {['all', 'pending', 'approved', 'rejected'].map((status) => (
-              <button key={status} className={`filter-pill ${statusFilter === status ? 'filter-pill--active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>
+              <button key={status} className={`ace-tab ${statusFilter === status ? 'is-active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>
                 {status}
               </button>
             ))}
           </div>
         </div>
-        <div className="workspace-card-body">
-          <table className="simple-table">
+        <div className="ace-table-wrap">
+          <table className="ace-table">
             <thead><tr><th>Student</th><th>Subjects</th><th>Amount</th><th>Method</th><th>Txn ID</th><th>Screenshot</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
               {loading ? (
@@ -361,27 +368,27 @@ function AdminPayments() {
                 const student = request.studentId || {}
                 return (
                   <tr key={request._id}>
-                    <td>{[student.firstName, student.lastName].filter(Boolean).join(' ') || 'Student'}<br /><small>{student.email}</small></td>
+                    <td>{[student.firstName, student.lastName].filter(Boolean).join(' ') || 'Student'}<br /><small style={{ color: 'var(--ace-text-muted)' }}>{student.email}</small></td>
                     <td>{request.selectedSubjects?.join(', ')}</td>
                     <td>Rs {request.amount}</td>
                     <td><PaymentMethod method={request.paymentMethod} /></td>
                     <td>{request.transactionId}</td>
-                    <td><a className="btn btn-ghost btn-sm" href={request.screenshotUrl} target="_blank" rel="noreferrer">Open</a></td>
+                    <td><a className="ace-btn ace-btn--glass ace-btn--sm" href={request.screenshotUrl} target="_blank" rel="noreferrer">Open</a></td>
                     <td><StatusBadge status={request.status} /></td>
                     <td>
                       {request.status === 'pending' ? (
-                        <div className="inline-actions">
-                          <button className="btn btn-primary btn-sm" type="button" disabled={savingId === request._id} onClick={() => approve(request)}>Approve</button>
-                          <button className="btn btn-ghost btn-sm" type="button" disabled={savingId === request._id} onClick={() => reject(request)}>Reject</button>
+                        <div className="ace-actions">
+                          <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === request._id} onClick={() => approve(request)}>Approve</button>
+                          <button className="ace-btn ace-btn--ghost ace-btn--sm" type="button" disabled={savingId === request._id} onClick={() => reject(request)}>Reject</button>
                         </div>
                       ) : (
-                        <small>{request.adminNote || formatDate(request.approvedAt || request.rejectedAt)}</small>
+                        <small style={{ color: 'var(--ace-text-muted)' }}>{request.adminNote || formatDate(request.approvedAt || request.rejectedAt)}</small>
                       )}
                     </td>
                   </tr>
                 )
               }) : (
-                <tr><td colSpan="8"><div className="empty-state empty-state--compact"><div className="empty-orb" /><h3>No payment requests</h3><p>Student payment requests will appear here.</p></div></td></tr>
+                <tr><td colSpan="8"><div className="ace-empty"><h3>No payment requests</h3><p>Student payment requests will appear here.</p></div></td></tr>
               )}
             </tbody>
           </table>

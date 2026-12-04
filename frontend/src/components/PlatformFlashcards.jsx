@@ -67,129 +67,134 @@ export default function PlatformFlashcards() {
 
   if (loading) {
     return (
-      <div className="workspace-page animate-fade-up">
-        <div className="workspace-card" style={{ padding: '60px 20px', textAlign: 'center' }}>
-          <div className="loading-spinner" />
-          <p style={{ marginTop: '16px', color: 'var(--text-dim)' }}>Loading flashcards...</p>
+      <div className="ace-page animate-fade-up">
+        <div className="ace-card ace-empty" style={{ padding: '60px 20px' }}>
+          <div className="ace-spinner" />
+          <p>Loading flashcards…</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="workspace-page animate-fade-up">
+    <div className="ace-page animate-fade-up">
       <Helmet>
-        <title>Spaced Repetition Flashcards | MDCAT LMS</title>
+        <title>Spaced Repetition Flashcards | AceMDCAT</title>
       </Helmet>
 
-      <section className="workspace-card" style={{ marginBottom: '24px' }}>
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">Practice</div>
-            <h1 className="workspace-card-title">Flashcards</h1>
-            <p>Master your weaknesses using spaced repetition. Cards adapt to your performance.</p>
-          </div>
-          <div className="inline-actions">
-            <div className="state-chip state-chip--neutral">{stats.total} Total Saved</div>
-            <div className={`state-chip ${stats.due > 0 ? 'state-chip--red' : 'state-chip--green'}`}>
-              {stats.due} Due Today
-            </div>
-          </div>
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Spaced Repetition</div>
+          <h1 className="ace-page-title">Flashcards</h1>
+          <p className="ace-page-sub">Master your weak concepts using SM-2 spaced repetition. Cards adapt to your recall rating.</p>
+        </div>
+        <div className="ace-actions">
+          <span className="ace-badge ace-badge--neutral">{stats.total} Total Saved</span>
+          <span className={`ace-badge ${stats.due > 0 ? 'ace-badge--gold' : 'ace-badge--emerald'}`}>
+            {stats.due} Due Today
+          </span>
         </div>
       </section>
 
       {!currentCard ? (
-        <section className="workspace-card" style={{ padding: '60px 20px', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '8px' }}>You're all caught up! </h2>
-          <p style={{ color: 'var(--text-dim)', marginBottom: '24px' }}>
+        <section className="ace-card ace-empty" style={{ padding: '56px 24px' }}>
+          <span className="ace-badge ace-badge--emerald">All Caught Up</span>
+          <h2>You&apos;re all caught up!</h2>
+          <p>
             There are no flashcards due for review right now.
-            <br />Take a chapter test and save difficult questions to build your deck!
+            Take a chapter test and save difficult questions to build your deck.
           </p>
-          <button className="btn btn-primary" onClick={() => navigate('/mcqs')}>
-            Practice Subject MCQs
+          <button className="ace-btn ace-btn--emerald ace-btn--pill" type="button" onClick={() => navigate('/mcqs')}>
+            Practice Subject MCQs →
           </button>
         </section>
       ) : (
-        <section className="workspace-card" style={{ padding: '0', overflow: 'hidden' }}>
-          <div style={{ padding: '24px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div className="label-xs" style={{ color: 'var(--accent-purple)' }}>{currentCard.subject}</div>
-            <div className="label-xs" style={{ color: 'var(--text-dim)' }}>
+        <section className="ace-card ace-flashcard">
+          <div className="ace-flashcard-head">
+            <span className="ace-badge ace-badge--blue">{currentCard.subject}</span>
+            <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ace-text-muted)' }}>
               Card {currentIndex + 1} of {cards.length}
-            </div>
+            </span>
           </div>
 
-          <div style={{ padding: '32px 24px' }}>
-            <div style={{ fontSize: '1.125rem', fontWeight: '500', marginBottom: '24px' }}>
+          <div className="ace-flashcard-body">
+            <div style={{ fontSize: '1.125rem', lineHeight: 1.6, fontWeight: 600, color: 'var(--ace-text-primary)' }}>
               <MCQRenderer text={currentCard.mcqId?.question} />
             </div>
 
             {!showAnswer ? (
-              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-                <button 
-                  className="btn btn-primary btn-lg" 
-                  style={{ minWidth: '200px' }} 
+              <div style={{ display: 'flex', justifyContent: 'center', paddingTop: '12px' }}>
+                <button
+                  className="ace-btn ace-btn--emerald ace-btn--pill"
+                  style={{ minWidth: '210px' }}
+                  type="button"
                   onClick={() => setShowAnswer(true)}
                 >
-                  Show Answer
+                  Reveal Answer
                 </button>
               </div>
             ) : (
-              <div className="animate-fade-up">
-                <div style={{ padding: '20px', background: 'var(--bg-layer-2)', borderRadius: '8px', marginBottom: '32px' }}>
-                  <div className="label-xs" style={{ color: 'var(--accent-green)', marginBottom: '8px' }}>Correct Answer</div>
-                  <MCQRenderer 
+              <div className="animate-fade-up" style={{ display: 'grid', gap: '20px' }}>
+                <div className="ace-flashcard-answer">
+                  <div className="ace-kicker">Correct Answer</div>
+                  <MCQRenderer
                     text={
                       currentCard.mcqId?.options[currentCard.mcqId?.correctOptionIndex]?.text ||
                       currentCard.mcqId?.options[currentCard.mcqId?.correctOptionIndex]
-                    } 
+                    }
                   />
-                  
+
                   {(currentCard.mcqId?.explanationText || currentCard.mcqId?.explanation) && (
-                    <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--border-color)' }}>
-                      <div className="label-xs" style={{ marginBottom: '8px' }}>Explanation</div>
+                    <div style={{ marginTop: '8px', paddingTop: '12px', borderTop: '1px solid var(--ace-border-subtle)' }}>
+                      <div className="ace-kicker" style={{ color: 'var(--ace-blue)', marginBottom: '6px' }}>Explanation</div>
                       <MCQRenderer text={currentCard.mcqId.explanationText || currentCard.mcqId.explanation} />
                     </div>
                   )}
                 </div>
 
-                <div style={{ textAlign: 'center' }}>
-                  <p style={{ color: 'var(--text-dim)', marginBottom: '16px', fontSize: '0.875rem' }}>How well did you remember this?</p>
-                  <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <button 
-                      className="btn btn-secondary" 
-                      style={{ color: '#ef4444', borderColor: 'rgba(239,68,68,0.2)' }}
+                <div style={{ textAlign: 'center', display: 'grid', gap: '12px' }}>
+                  <p style={{ margin: 0, color: 'var(--ace-text-muted)', fontSize: '0.875rem' }}>
+                    How well did you remember this?
+                  </p>
+                  <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                    <button
+                      className="ace-btn ace-btn--ghost ace-btn--sm"
+                      style={{ color: 'var(--ace-coral)', borderColor: 'var(--ace-coral-border)' }}
+                      type="button"
                       onClick={() => handleRate(0)}
                       disabled={reviewing}
                     >
-                      Complete Blackout (0)
+                      Blackout (0)
                     </button>
-                    <button 
-                      className="btn btn-secondary" 
-                      style={{ color: '#f97316', borderColor: 'rgba(249,115,22,0.2)' }}
+                    <button
+                      className="ace-btn ace-btn--ghost ace-btn--sm"
+                      style={{ color: '#fb923c', borderColor: 'rgba(251, 146, 60, 0.35)' }}
+                      type="button"
                       onClick={() => handleRate(1)}
                       disabled={reviewing}
                     >
-                      Incorrect, but remembered (1)
+                      Incorrect (1)
                     </button>
-                    <button 
-                      className="btn btn-secondary" 
-                      style={{ color: '#eab308', borderColor: 'rgba(234,179,8,0.2)' }}
+                    <button
+                      className="ace-btn ace-btn--ghost ace-btn--sm"
+                      style={{ color: 'var(--ace-gold)', borderColor: 'var(--ace-gold-border)' }}
+                      type="button"
                       onClick={() => handleRate(3)}
                       disabled={reviewing}
                     >
                       Hard (3)
                     </button>
-                    <button 
-                      className="btn btn-secondary" 
-                      style={{ color: '#22c55e', borderColor: 'rgba(34,197,94,0.2)' }}
+                    <button
+                      className="ace-btn ace-btn--emerald ace-btn--sm"
+                      type="button"
                       onClick={() => handleRate(4)}
                       disabled={reviewing}
                     >
                       Good (4)
                     </button>
-                    <button 
-                      className="btn btn-secondary" 
-                      style={{ color: '#3b82f6', borderColor: 'rgba(59,130,246,0.2)' }}
+                    <button
+                      className="ace-btn ace-btn--primary ace-btn--sm"
+                      type="button"
                       onClick={() => handleRate(5)}
                       disabled={reviewing}
                     >

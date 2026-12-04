@@ -194,109 +194,102 @@ export default function PlatformProfile() {
   const showProfilePhoto = Boolean(safeText(form.profilePicture).trim() && !photoError)
 
   return (
-    <div className="workspace-page animate-fade-up">
-      <section className="workspace-card">
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">Profile</div>
-            <h2 className="workspace-card-title">Edit your account</h2>
-            <p>Manage personal details, exam goals, and account preferences.</p>
-          </div>
-          <span className="sync-pill">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
-              <path d="M20 12a8 8 0 0 0-14.9-4M4 12a8 8 0 0 0 14.9 4M4 4v4h4m8 8h4v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Saved changes sync instantly
-          </span>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Profile</div>
+          <h1 className="ace-page-title">Edit your account</h1>
+          <p className="ace-page-sub">Manage personal details, exam goals, and account preferences.</p>
         </div>
+        <span className="ace-badge ace-badge--emerald">Saved changes sync instantly</span>
       </section>
 
-      <div className="split-layout">
-        <div className="workspace-card">
-          <div className="workspace-card-body form-shell profile-form">
-            <div className="avatar-editor avatar-editor--profile">
-              <div className="avatar-stack">
-                {showProfilePhoto ? (
-                  <img
-                    className="avatar-circle avatar-circle--image"
-                    src={displayProfilePicture}
-                    alt={displayName}
-                    onError={handlePhotoError}
-                    onLoad={() => setPhotoError(false)}
-                  />
-                ) : (
-                  <div className="avatar-circle">{initials}</div>
-                )}
-                <button className="avatar-camera" type="button" onClick={onUploadClick} aria-label="Upload profile photo">
-                  <CameraIcon />
-                </button>
-              </div>
+      <div className="ace-grid-split">
+        <div className="ace-card ace-panel">
+          <div className="ace-profile-header">
+            <div className="ace-avatar-stack">
+              {showProfilePhoto ? (
+                <img
+                  className="ace-avatar-lg"
+                  src={displayProfilePicture}
+                  alt={displayName}
+                  onError={handlePhotoError}
+                  onLoad={() => setPhotoError(false)}
+                />
+              ) : (
+                <div className="ace-avatar-lg">{initials}</div>
+              )}
+              <button className="ace-avatar-camera" type="button" onClick={onUploadClick} aria-label="Upload profile photo">
+                <CameraIcon />
+              </button>
+            </div>
 
-              <div className="profile-hero-copy">
-                <h3 className="workspace-card-title">{displayName}</h3>
-                <p>{form.email}</p>
-                <div className="profile-hero-actions">
-                  <button className="btn btn-secondary profile-upload-btn" type="button" onClick={onUploadClick} disabled={uploading}>
-                    {uploading ? 'Uploading...' : 'Upload New Photo'}
-                  </button>
-                  {showProfilePhoto ? (
-                    <a className="btn btn-secondary profile-view-photo-btn" href={displayProfilePicture || safeText(form.profilePicture)} target="_blank" rel="noreferrer">
-                      View Photo
-                    </a>
-                  ) : null}
-                </div>
-                {form.profilePicture && photoError ? (
-                  <p className="profile-photo-warning">Saved photo could not be loaded. Upload a new photo to replace it.</p>
+            <div style={{ display: 'grid', gap: '6px' }}>
+              <h2 className="ace-panel-title">{displayName}</h2>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--ace-text-muted)' }}>{form.email}</p>
+              <div className="ace-actions">
+                <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={onUploadClick} disabled={uploading}>
+                  {uploading ? 'Uploading...' : 'Upload New Photo'}
+                </button>
+                {showProfilePhoto ? (
+                  <a className="ace-btn ace-btn--ghost ace-btn--sm" href={displayProfilePicture || safeText(form.profilePicture)} target="_blank" rel="noreferrer">
+                    View Photo
+                  </a>
                 ) : null}
               </div>
-
-              <input ref={fileInputRef} type="file" accept="image/*" onChange={onPhotoSelected} hidden />
+              {form.profilePicture && photoError ? (
+                <p style={{ margin: 0, fontSize: '12px', color: 'var(--ace-coral)' }}>Saved photo could not be loaded. Upload a new photo to replace it.</p>
+              ) : null}
             </div>
 
-            <div className="floating-grid">
-              <div className="floating-field"><label htmlFor="firstName">First name</label><input id="firstName" type="text" value={form.firstName} onChange={onFieldChange} /></div>
-              <div className="floating-field"><label htmlFor="lastName">Last name</label><input id="lastName" type="text" value={form.lastName} onChange={onFieldChange} /></div>
-              <div className="floating-field"><label htmlFor="email">Email</label><input id="email" type="email" value={form.email} onChange={onFieldChange} disabled /></div>
-              <div className="floating-field"><label htmlFor="phone">Phone</label><input id="phone" type="tel" value={form.phone} onChange={onFieldChange} /></div>
-              <div className="floating-field"><label htmlFor="city">City</label><input id="city" type="text" value={form.city} onChange={onFieldChange} /></div>
-              <div className="floating-field"><label htmlFor="target">Target College</label><input id="target" type="text" value={form.target} onChange={onFieldChange} /></div>
+            <input ref={fileInputRef} type="file" accept="image/*" onChange={onPhotoSelected} hidden />
+          </div>
+
+          <div className="ace-form">
+            <div className="ace-form-grid">
+              <div className="ace-field"><label htmlFor="firstName">First name</label><input className="ace-input" id="firstName" type="text" value={form.firstName} onChange={onFieldChange} /></div>
+              <div className="ace-field"><label htmlFor="lastName">Last name</label><input className="ace-input" id="lastName" type="text" value={form.lastName} onChange={onFieldChange} /></div>
+              <div className="ace-field"><label htmlFor="email">Email</label><input className="ace-input" id="email" type="email" value={form.email} onChange={onFieldChange} disabled /></div>
+              <div className="ace-field"><label htmlFor="phone">Phone</label><input className="ace-input" id="phone" type="tel" value={form.phone} onChange={onFieldChange} /></div>
+              <div className="ace-field"><label htmlFor="city">City</label><input className="ace-input" id="city" type="text" value={form.city} onChange={onFieldChange} /></div>
+              <div className="ace-field"><label htmlFor="target">Target College</label><input className="ace-input" id="target" type="text" value={form.target} onChange={onFieldChange} /></div>
             </div>
 
-            <div className="inline-actions">
-              <button className="btn btn-primary" type="button" onClick={saveProfile} disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</button>
-              <button className="btn btn-secondary" type="button" onClick={discardChanges}>Discard</button>
+            <div className="ace-actions">
+              <button className="ace-btn ace-btn--emerald" type="button" onClick={saveProfile} disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</button>
+              <button className="ace-btn ace-btn--glass" type="button" onClick={discardChanges}>Discard</button>
             </div>
           </div>
         </div>
 
-        <aside className="workspace-card drawer-card">
-          <div className="workspace-card-head">
+        <aside className="ace-card ace-panel">
+          <div className="ace-panel-head">
             <div>
-              <div className="label-xs">Preferences</div>
-              <h3 className="workspace-card-title">Notifications and privacy</h3>
+              <div className="ace-kicker">Preferences</div>
+              <h2 className="ace-panel-title">Notifications and privacy</h2>
             </div>
           </div>
-          <div className="workspace-card-body">
-            <div className="toggle-row" onClick={() => togglePreference('pushReminders')} style={{ cursor: 'pointer' }}>
+          <div className="ace-list">
+            <div className="ace-toggle-row" onClick={() => togglePreference('pushReminders')}>
               <div>
                 <strong>Push reminders</strong>
                 <p>Get live class alerts and test nudges.</p>
               </div>
-              <span className={`toggle ${preferences.pushReminders ? 'toggle--on' : ''}`} />
+              <span className={`ace-toggle ${preferences.pushReminders ? 'is-on' : ''}`} />
             </div>
-            <div className="toggle-row" onClick={() => togglePreference('emailSummaries')} style={{ cursor: 'pointer' }}>
+            <div className="ace-toggle-row" onClick={() => togglePreference('emailSummaries')}>
               <div>
                 <strong>Email summaries</strong>
                 <p>Weekly progress and invoice summaries.</p>
               </div>
-              <span className={`toggle ${preferences.emailSummaries ? 'toggle--on' : ''}`} />
+              <span className={`ace-toggle ${preferences.emailSummaries ? 'is-on' : ''}`} />
             </div>
-            <div className="toggle-row" onClick={() => togglePreference('profileVisibility')} style={{ cursor: 'pointer' }}>
+            <div className="ace-toggle-row" onClick={() => togglePreference('profileVisibility')}>
               <div>
                 <strong>Profile visibility</strong>
                 <p>Show your progress to assigned teachers.</p>
               </div>
-              <span className={`toggle ${preferences.profileVisibility ? 'toggle--on' : ''}`} />
+              <span className={`ace-toggle ${preferences.profileVisibility ? 'is-on' : ''}`} />
             </div>
           </div>
         </aside>

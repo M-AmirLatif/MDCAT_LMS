@@ -29,8 +29,7 @@ function LeaderboardTable({ rows = [], currentStudent, showSubject = false }) {
 
   if (!visibleRows.length) {
     return (
-      <div className="empty-state empty-state--compact leaderboard-empty">
-        <div className="empty-orb" />
+      <div className="ace-empty">
         <h3>No leaderboard data yet</h3>
         <p>Rankings will appear after students submit MCQ attempts.</p>
       </div>
@@ -38,8 +37,8 @@ function LeaderboardTable({ rows = [], currentStudent, showSubject = false }) {
   }
 
   return (
-    <div className="leaderboard-table-wrap">
-      <table className="leaderboard-table">
+    <div className="ace-table-wrap">
+      <table className="ace-table">
         <thead>
           <tr>
             <th>Rank</th>
@@ -53,19 +52,19 @@ function LeaderboardTable({ rows = [], currentStudent, showSubject = false }) {
         </thead>
         <tbody>
           {visibleRows.map((row) => (
-            <tr key={`${row.studentId}-${row.rank}`} className={row.isCurrentUser ? 'leaderboard-row--me' : ''}>
+            <tr key={`${row.studentId}-${row.rank}`} className={row.isCurrentUser ? 'is-me' : ''}>
               <td><RankBadge rank={row.rank} /></td>
               <td>
                 <div className="leaderboard-student-cell">
                   <span className="leaderboard-avatar">{String(row.name || 'S').slice(0, 1).toUpperCase()}</span>
                   <div>
                     <strong>{row.name}</strong>
-                    {row.isCurrentUser ? <small style={{ color: 'var(--teal)' }}>Your position</small> : <small>MDCAT Aspirant</small>}
+                    {row.isCurrentUser ? <small style={{ color: 'var(--ace-emerald)' }}>Your position</small> : <small>MDCAT Aspirant</small>}
                   </div>
                 </div>
               </td>
-              {showSubject ? <td><span className="leaderboard-subject-list">{row.subjects?.join(', ') || 'All'}</span></td> : null}
-              <td><strong>{row.accuracy || 0}%</strong></td>
+              {showSubject ? <td><span style={{ fontSize: '12.5px', color: 'var(--ace-text-muted)' }}>{row.subjects?.join(', ') || 'All'}</span></td> : null}
+              <td><strong style={{ color: 'var(--ace-emerald)' }}>{row.accuracy || 0}%</strong></td>
               <td>{row.totalScore || 0}/{row.totalQuestions || 0}</td>
               <td>{row.attempts || 0}</td>
               <td>{formatDate(row.lastAttemptAt)}</td>
@@ -105,59 +104,91 @@ export default function PlatformLeaderboard() {
     return Math.round(currentRows.reduce((sum, row) => sum + (Number(row.accuracy) || 0), 0) / currentRows.length)
   }, [currentRows])
 
+  const topThree = currentRows.slice(0, 3)
+
   return (
-    <div className="workspace-page animate-fade-up leaderboard-page">
-      <section className="workspace-card leaderboard-hero">
-        <div className="workspace-card-head">
-          <div>
-            <div className="label-xs">Leaderboard</div>
-            <h2 className="workspace-card-title">
-              {user?.role === 'student' ? 'Track your rank across MDCAT practice' : 'Student rankings by subject and overall performance'}
-            </h2>
-            <p>Ranks update from submitted test attempts using weighted accuracy, attempted MCQs, and attempt volume.</p>
-          </div>
+    <div className="ace-page animate-fade-up">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Leaderboard</div>
+          <h2 className="ace-page-title">
+            {user?.role === 'student' ? 'Track your rank across MDCAT practice' : 'Student rankings by subject and overall performance'}
+          </h2>
+          <p className="ace-page-sub">Ranks update from submitted test attempts using weighted accuracy, attempted MCQs, and attempt volume.</p>
         </div>
       </section>
 
-      <div className="card-grid leaderboard-stat-grid">
-        <div className="stat-tile stat-tile--purple"><div className="stat-tile-top"><span>Total Ranked</span></div><strong>{loading ? '...' : totalRanked || 0}</strong><small>{activeTab === 'overall' ? 'Overall students' : `${activeTab} students`}</small></div>
-        <div className="stat-tile stat-tile--teal"><div className="stat-tile-top"><span>Average Accuracy</span></div><strong>{loading ? '...' : `${averageAccuracy}%`}</strong><small>Visible top leaderboard average</small></div>
-        <div className="stat-tile stat-tile--amber"><div className="stat-tile-top"><span>Your Rank</span></div><strong>{currentStudent ? `#${currentStudent.rank}` : '-'}</strong><small>{user?.role === 'student' ? 'Based on your submitted attempts' : 'Student-only metric'}</small></div>
-        <div className="stat-tile stat-tile--coral"><div className="stat-tile-top"><span>Subjects</span></div><strong>{loading ? '...' : data?.summary?.visibleSubjects?.length || 0}</strong><small>{user?.role === 'teacher' ? 'Assigned subjects only' : 'MDCAT subjects'}</small></div>
+      <div className="ace-stat-grid">
+        <div className="ace-card ace-stat-card ace-stat-card--blue">
+          <div className="ace-stat-top"><span>Total Ranked</span></div>
+          <strong className="ace-stat-value">{loading ? '…' : totalRanked || 0}</strong>
+          <span className="ace-stat-hint">{activeTab === 'overall' ? 'Overall students' : `${activeTab} students`}</span>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald">
+          <div className="ace-stat-top"><span>Average Accuracy</span></div>
+          <strong className="ace-stat-value">{loading ? '…' : `${averageAccuracy}%`}</strong>
+          <span className="ace-stat-hint">Visible top leaderboard average</span>
+        </div>
+        <div className="ace-card ace-stat-card ace-stat-card--gold">
+          <div className="ace-stat-top"><span>Your Rank</span></div>
+          <strong className="ace-stat-value">{currentStudent ? `#${currentStudent.rank}` : '—'}</strong>
+          <span className="ace-stat-hint">{user?.role === 'student' ? 'Based on your submitted attempts' : 'Student-only metric'}</span>
+        </div>
+        <div className="ace-card ace-stat-card">
+          <div className="ace-stat-top"><span>Subjects</span></div>
+          <strong className="ace-stat-value">{loading ? '…' : data?.summary?.visibleSubjects?.length || 0}</strong>
+          <span className="ace-stat-hint">{user?.role === 'teacher' ? 'Assigned subjects only' : 'MDCAT subjects'}</span>
+        </div>
       </div>
 
-      <section className="workspace-card leaderboard-card">
-        <div className="workspace-card-head leaderboard-card-head">
+      {!loading && topThree.length > 0 ? (
+        <div className="ace-podium">
+          {topThree.map((row) => (
+            <div key={`podium-${row.studentId}-${row.rank}`} className={`ace-card ace-podium-card ace-podium-card--${row.rank}`}>
+              <span className={`ace-badge ${row.rank === 1 ? 'ace-badge--gold' : row.rank === 2 ? 'ace-badge--emerald' : 'ace-badge--blue'}`}>
+                Rank #{row.rank}
+              </span>
+              <strong style={{ fontSize: '1.05rem', color: 'var(--ace-text-primary)' }}>{row.name}</strong>
+              <span style={{ fontSize: '1.35rem', fontWeight: 800, color: row.rank === 1 ? 'var(--ace-gold)' : 'var(--ace-emerald)' }}>
+                {row.accuracy || 0}%
+              </span>
+              <small style={{ color: 'var(--ace-text-muted)' }}>
+                {row.totalScore || 0}/{row.totalQuestions || 0} · {row.attempts || 0} attempts
+              </small>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      <section className="ace-card ace-panel">
+        <div className="ace-panel-head">
           <div>
-            <div className="label-xs">Rankings</div>
-            <h2 className="workspace-card-title">{activeTab === 'overall' ? 'Overall leaderboard' : `${activeTab} leaderboard`}</h2>
+            <div className="ace-kicker">Rankings</div>
+            <h2 className="ace-panel-title">{activeTab === 'overall' ? 'Overall leaderboard' : `${activeTab} leaderboard`}</h2>
           </div>
-          <div className="leaderboard-tabs" role="tablist" aria-label="Leaderboard scope">
-            <button className={activeTab === 'overall' ? 'active' : ''} type="button" onClick={() => setActiveTab('overall')}>Overall</button>
+          <div className="ace-tabs" role="tablist" aria-label="Leaderboard scope">
+            <button className={`ace-tab ${activeTab === 'overall' ? 'is-active' : ''}`} type="button" onClick={() => setActiveTab('overall')}>Overall</button>
             {subjectTabs.map((subject) => (
               <button
                 key={subject.subject}
-                className={activeTab === subject.subject ? 'active' : ''}
+                className={`ace-tab ${activeTab === subject.subject ? 'is-active' : ''}`}
                 type="button"
                 onClick={() => setActiveTab(subject.subject)}
-                style={{ '--subject-accent': SUBJECT_ACCENTS[subject.subject] || '#7C5CFF' }}
               >
                 {subject.subject}
               </button>
             ))}
           </div>
         </div>
-        <div className="workspace-card-body">
-          {loading ? (
-            <div className="empty-state empty-state--compact leaderboard-empty">
-              <div className="loading-spinner" />
-              <h3>Loading leaderboard</h3>
-              <p>Calculating latest student rankings.</p>
-            </div>
-          ) : (
-            <LeaderboardTable rows={currentRows} currentStudent={currentStudent} showSubject={activeTab === 'overall'} />
-          )}
-        </div>
+        {loading ? (
+          <div className="ace-empty">
+            <div className="ace-spinner" />
+            <h3>Loading leaderboard</h3>
+            <p>Calculating latest student rankings.</p>
+          </div>
+        ) : (
+          <LeaderboardTable rows={currentRows} currentStudent={currentStudent} showSubject={activeTab === 'overall'} />
+        )}
       </section>
     </div>
   )

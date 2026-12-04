@@ -158,139 +158,88 @@ export default function TeacherReportedMcqsPage() {
   }, [reports])
 
   return (
-    <div className="workspace-page animate-fade-up" style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px 16px' }}>
-      {/* Top Header */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '2rem' }}>🚩</span>
-            <div>
-              <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: '#ffffff' }}>
-                Reported MCQs Management
-              </h1>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: '#94a3b8' }}>
-                {isAdmin
-                  ? 'All subject reports submitted by students across the platform.'
-                  : `Reports for your assigned subjects: ${allowedSubjects.join(', ') || 'Assigned Subjects'}`}
-              </p>
-            </div>
-          </div>
+    <div className="ace-page">
+      <section className="ace-card ace-page-hero">
+        <div className="ace-page-hero-copy">
+          <div className="ace-kicker">Quality Control</div>
+          <h1 className="ace-page-title">Reported MCQs Management</h1>
+          <p className="ace-page-sub">
+            {isAdmin
+              ? 'All subject reports submitted by students across the platform.'
+              : `Reports for your assigned subjects: ${allowedSubjects.join(', ') || 'Assigned Subjects'}`}
+          </p>
+        </div>
+        <div className="ace-actions">
+          <span className="ace-badge ace-badge--gold">{pendingCount} pending</span>
           <button
             type="button"
-            className="btn btn-secondary"
+            className="ace-btn ace-btn--glass"
             onClick={loadReports}
             disabled={loading}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
           >
-            🔄 Refresh Reports
+            Refresh Reports
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Filter Tabs */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-          background: 'rgba(26, 26, 46, 0.7)',
-          padding: '12px 18px',
-          borderRadius: '14px',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          marginBottom: '24px',
-        }}
-      >
-        {/* Status Tabs */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {[
-            { id: 'pending', label: '⏳ Pending Review' },
-            { id: 'resolved', label: '✅ Resolved' },
-            { id: 'dismissed', label: '❌ Dismissed' },
-            { id: 'all', label: '📋 All Reports' },
-          ].map((tab) => {
-            const isActive = statusFilter === tab.id
-            return (
+      <section className="ace-card ace-panel" style={{ padding: '16px 20px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
+          <div className="ace-tabs">
+            {[
+              { id: 'pending', label: 'Pending Review' },
+              { id: 'resolved', label: 'Resolved' },
+              { id: 'dismissed', label: 'Dismissed' },
+              { id: 'all', label: 'All Reports' },
+            ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
+                className={`ace-tab ${statusFilter === tab.id ? 'is-active' : ''}`}
                 onClick={() => setStatusFilter(tab.id)}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '10px',
-                  border: isActive ? '1px solid #6366f1' : '1px solid rgba(255, 255, 255, 0.06)',
-                  background: isActive ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.03)',
-                  color: isActive ? '#a5b4fc' : '#94a3b8',
-                  fontWeight: isActive ? 700 : 500,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
-                }}
               >
                 {tab.label}
               </button>
-            )
-          })}
-        </div>
-
-        {/* Subject Filter */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <label htmlFor="subject-filter-select" style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 600 }}>
-            Subject:
-          </label>
-          <select
-            id="subject-filter-select"
-            value={subjectFilter}
-            onChange={(e) => setSubjectFilter(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              borderRadius: '8px',
-              background: 'rgba(15, 23, 42, 0.9)',
-              color: '#ffffff',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              fontSize: '0.88rem',
-              fontWeight: 600,
-            }}
-          >
-            <option value="all">All Assigned Subjects</option>
-            {allowedSubjects.map((sub) => (
-              <option key={sub} value={sub}>
-                {sub}
-              </option>
             ))}
-          </select>
-        </div>
-      </div>
+          </div>
 
-      {/* Reports List */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <label htmlFor="subject-filter-select" style={{ fontSize: '12.5px', color: 'var(--ace-text-secondary)', fontWeight: 700 }}>
+              Subject:
+            </label>
+            <select
+              id="subject-filter-select"
+              className="ace-input"
+              style={{ width: 'auto', minWidth: '180px' }}
+              value={subjectFilter}
+              onChange={(e) => setSubjectFilter(e.target.value)}
+            >
+              <option value="all">All Assigned Subjects</option>
+              {allowedSubjects.map((sub) => (
+                <option key={sub} value={sub}>
+                  {sub}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </section>
+
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0', color: '#94a3b8' }}>
-          <div className="spinner" style={{ margin: '0 auto 16px' }} />
-          Loading reported questions...
+        <div className="ace-card ace-empty">
+          <div className="ace-spinner" />
+          <p>Loading reported questions...</p>
         </div>
       ) : reports.length === 0 ? (
-        <div
-          style={{
-            textAlign: 'center',
-            padding: '60px 20px',
-            background: 'rgba(255, 255, 255, 0.02)',
-            borderRadius: '16px',
-            border: '1px dashed rgba(255, 255, 255, 0.1)',
-          }}
-        >
-          <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}>🎉</span>
-          <h3 style={{ margin: '0 0 8px 0', color: '#f8fafc', fontSize: '1.25rem' }}>
-            No {statusFilter === 'pending' ? 'Pending' : ''} MCQ Reports Found!
-          </h3>
-          <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.88rem' }}>
+        <div className="ace-card ace-empty">
+          <h3>No {statusFilter === 'pending' ? 'Pending' : ''} MCQ Reports Found</h3>
+          <p>
             {statusFilter === 'pending'
-              ? 'Great work! All reported questions for your subjects have been reviewed.'
+              ? 'All reported questions for your subjects have been reviewed.'
               : 'No reports match your current filter criteria.'}
           </p>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div className="ace-list" style={{ gap: '16px' }}>
           {reports.map((report) => {
             const meta = ISSUE_TYPE_META[report.issueType] || ISSUE_TYPE_META.other
             const mcq = report.mcqId || {}
@@ -300,19 +249,13 @@ export default function TeacherReportedMcqsPage() {
             return (
               <div
                 key={report._id}
+                className="ace-card ace-panel"
                 style={{
-                  background: 'rgba(26, 26, 46, 0.85)',
-                  border: isResolved
-                    ? '1px solid rgba(16, 185, 129, 0.3)'
+                  borderColor: isResolved
+                    ? 'var(--ace-emerald-border)'
                     : isDismissed
-                    ? '1px solid rgba(100, 116, 139, 0.3)'
-                    : '1px solid rgba(239, 68, 68, 0.35)',
-                  borderRadius: '16px',
-                  padding: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '16px',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+                    ? 'var(--ace-border)'
+                    : 'rgba(255, 92, 122, 0.35)',
                 }}
               >
                 {/* Report Card Top Bar */}
@@ -505,33 +448,26 @@ export default function TeacherReportedMcqsPage() {
                 )}
 
                 {/* Action Buttons */}
-                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                <div className="ace-actions" style={{ justifyContent: 'flex-end' }}>
                   {!isDismissed && (
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="ace-btn ace-btn--glass ace-btn--sm"
                       onClick={() => {
                         setDismissingReport(report)
                         setDismissReason('')
                       }}
-                      style={{ padding: '8px 16px', fontSize: '0.86rem' }}
                     >
-                      ❌ Dismiss Report
+                      Dismiss Report
                     </button>
                   )}
 
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="ace-btn ace-btn--emerald ace-btn--sm"
                     onClick={() => openEditModal(report)}
-                    style={{
-                      padding: '8px 18px',
-                      fontSize: '0.86rem',
-                      fontWeight: 700,
-                      background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
-                    }}
                   >
-                    ✏️ Edit & Push to MCQ Bank
+                    Edit &amp; Push to MCQ Bank
                   </button>
                 </div>
               </div>
@@ -782,59 +718,26 @@ export default function TeacherReportedMcqsPage() {
 
       {/* Dismiss Confirmation Modal */}
       {dismissingReport && (
-        <div
-          className="report-modal-backdrop"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(5, 7, 15, 0.85)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-          }}
-        >
-          <div
-            className="report-modal-card"
-            style={{
-              width: '100%',
-              maxWidth: '480px',
-              backgroundColor: '#121422',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '16px',
-              padding: '24px',
-              color: '#f8fafc',
-            }}
-          >
-            <h3 style={{ margin: '0 0 10px 0', fontSize: '1.2rem', color: '#f8fafc' }}>
-              Dismiss This Report?
-            </h3>
-            <p style={{ fontSize: '0.88rem', color: '#94a3b8', margin: '0 0 16px 0' }}>
+        <div className="ace-modal-backdrop">
+          <div className="ace-modal-card" style={{ maxWidth: '480px' }}>
+            <div className="ace-modal-head">
+              <h3>Dismiss This Report?</h3>
+            </div>
+            <p style={{ fontSize: '13.5px', color: 'var(--ace-text-muted)', margin: 0 }}>
               Are you sure you want to dismiss this report without making changes?
             </p>
-            <form onSubmit={handleDismissReport} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <form onSubmit={handleDismissReport} className="ace-form">
               <input
                 type="text"
+                className="ace-input"
                 value={dismissReason}
                 onChange={(e) => setDismissReason(e.target.value)}
                 placeholder="Reason for dismissal (e.g. Current key is correct)"
-                style={{
-                  width: '100%',
-                  padding: '10px 12px',
-                  borderRadius: '8px',
-                  background: 'rgba(0, 0, 0, 0.3)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  color: '#ffffff',
-                  fontSize: '0.88rem',
-                  boxSizing: 'border-box',
-                }}
               />
-              <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+              <div className="ace-actions" style={{ justifyContent: 'flex-end' }}>
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="ace-btn ace-btn--glass"
                   onClick={() => setDismissingReport(null)}
                   disabled={submittingAction}
                 >
@@ -842,7 +745,7 @@ export default function TeacherReportedMcqsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-danger"
+                  className="ace-btn ace-btn--emerald"
                   disabled={submittingAction}
                 >
                   {submittingAction ? 'Dismissing...' : 'Dismiss'}
