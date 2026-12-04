@@ -338,68 +338,106 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="ace-lp-hero-preview reveal" aria-label="AceMDCAT platform preview">
-            <div className="ace-lp-preview-head">
-              <div>
-                <span className="ace-lp-preview-kicker">LIVE PLATFORM SNAPSHOT</span>
-                <strong>AceMDCAT Prep Arena</strong>
-              </div>
-              <span className="ace-lp-preview-badge">2026 PMDC</span>
+          <aside className="ace-lp-hero-art reveal" aria-label="AceMDCAT medical preparation visual">
+            <div className="ace-lp-art-frame">
+              <img
+                src="/ace-hero-medical.jpg"
+                alt="AceMDCAT medical shield, stethoscope, and textbooks"
+                className="ace-lp-art-img"
+              />
+              <div className="ace-lp-art-caption">Dream. Prepare. Excel.</div>
             </div>
-
-            <div className="ace-lp-preview-stats">
-              {statItems.map(([val, lbl]) => (
-                <div key={lbl} className="ace-lp-preview-stat">
-                  <strong>{val}</strong>
-                  <span>{lbl}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="ace-lp-preview-subjects">
-              <div className="ace-lp-preview-subhead">
-                <span>Core Subject Banks</span>
-                <Link to="/mcqs">Open All -&gt;</Link>
-              </div>
-              {[
-                { name: 'Biology', weight: '34% Weight', color: '#18D6A3', pct: 88, to: '/mcqs/biology' },
-                { name: 'Chemistry', weight: '27% Weight', color: '#A78BFA', pct: 76, to: '/mcqs/chemistry' },
-                { name: 'Physics', weight: '27% Weight', color: '#3285FF', pct: 72, to: '/mcqs/physics' },
-                { name: 'English', weight: '9% Weight', color: '#FFC857', pct: 80, to: '/mcqs/english' },
-              ].map((item) => (
-                <Link key={item.name} to={item.to} className="ace-lp-preview-subj-row">
-                  <div className="ace-lp-preview-subj-meta">
-                    <span className="ace-lp-preview-dot" style={{ background: item.color }} />
-                    <strong>{item.name}</strong>
-                    <small>{item.weight}</small>
-                  </div>
-                  <div className="ace-lp-preview-bar">
-                    <span style={{ width: `${item.pct}%`, background: item.color }} />
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <div className="ace-lp-preview-footer">
-              <Link to="/mcqs/past-papers" className="ace-lp-preview-chip">Past Papers Hub</Link>
-              <Link to="/flashcards" className="ace-lp-preview-chip">Flashcards</Link>
-              <Link to="/register" className="ace-lp-preview-chip ace-lp-preview-chip--em">Create Free Account</Link>
+            <div className="ace-lp-art-pill">
+              <span className="ace-lp-preview-dot" style={{ background: '#18D6A3' }} />
+              <span>{statItems[1]?.[0]} Chapters &bull; {statItems[2]?.[0]} MCQs &bull; {statItems[3]?.[0]} Attempts</span>
             </div>
           </aside>
         </div>
       </section>
 
       {!seo.staticPage && (
-        <section className="ace-lp-stats-strip">
-          <div className="lp-container ace-lp-stats-grid">
-            {statItems.map(([value, label], idx) => (
-              <div key={label} className={`ace-lp-stat-card ace-lp-stat-card--${idx}`}>
-                <strong>{value}</strong>
-                <span>{label}</span>
+        <>
+          <section className="ace-lp-feature-strip">
+            <div className="lp-container ace-lp-feature-grid">
+              <Link to="/mcqs" className="ace-lp-feature-tile">
+                <span className="ace-lp-feature-icon ace-lp-feature-icon--em">🎯</span>
+                <strong>Chapter-wise MCQs</strong>
+                <span>Practice by topic</span>
+              </Link>
+              <Link to="/mcqs/flps" className="ace-lp-feature-tile">
+                <span className="ace-lp-feature-icon ace-lp-feature-icon--gold">🏆</span>
+                <strong>Mock Exams</strong>
+                <span>Simulate the real test</span>
+              </Link>
+              <Link to="/performance" className="ace-lp-feature-tile">
+                <span className="ace-lp-feature-icon ace-lp-feature-icon--blue">📊</span>
+                <strong>Track Progress</strong>
+                <span>View detailed analytics</span>
+              </Link>
+              <Link to="/leaderboard" className="ace-lp-feature-tile">
+                <span className="ace-lp-feature-icon ace-lp-feature-icon--gold">👑</span>
+                <strong>Leaderboards</strong>
+                <span>Compete &amp; improve</span>
+              </Link>
+            </div>
+          </section>
+
+          <section className="ace-lp-stats-strip">
+            <div className="lp-container ace-lp-why-grid">
+              <div className="ace-lp-why-copy">
+                <span className="lp-badge-pill">WHY ACEMDCAT?</span>
+                <h2 className="lp-section-title" style={{ textAlign: 'left', margin: '10px 0 12px' }}>Built for High-Score MDCAT Prep</h2>
+                <ul className="ace-lp-why-list">
+                  <li><span>✓</span> <strong>Smart Learning Path</strong> — Chapter-wise progression aligned with PMDC 2026</li>
+                  <li><span>✓</span> <strong>Gamified Experience</strong> — Practice streaks, achievements, and leaderboards</li>
+                  <li><span>✓</span> <strong>Detailed Performance Analytics</strong> — Subject momentum and accuracy trends</li>
+                  <li><span>✓</span> <strong>Expert-Curated Questions</strong> — Step-by-step explanations &amp; flashcards</li>
+                </ul>
               </div>
-            ))}
-          </div>
-        </section>
+
+              <div className="ace-lp-hero-preview">
+                <div className="ace-lp-preview-head">
+                  <div>
+                    <span className="ace-lp-preview-kicker">LIVE PLATFORM SNAPSHOT</span>
+                    <strong>AceMDCAT Prep Arena</strong>
+                  </div>
+                  <span className="ace-lp-preview-badge">2026 PMDC</span>
+                </div>
+                <div className="ace-lp-preview-stats">
+                  {statItems.map(([val, lbl]) => (
+                    <div key={lbl} className="ace-lp-preview-stat">
+                      <strong>{val}</strong>
+                      <span>{lbl}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="ace-lp-preview-subjects">
+                  <div className="ace-lp-preview-subhead">
+                    <span>Core Subject Banks</span>
+                    <Link to="/mcqs">Open All -&gt;</Link>
+                  </div>
+                  {[
+                    { name: 'Biology', weight: '34% Weight', color: '#18D6A3', pct: 88, to: '/mcqs/biology' },
+                    { name: 'Chemistry', weight: '27% Weight', color: '#A78BFA', pct: 76, to: '/mcqs/chemistry' },
+                    { name: 'Physics', weight: '27% Weight', color: '#3285FF', pct: 72, to: '/mcqs/physics' },
+                    { name: 'English', weight: '9% Weight', color: '#FFC857', pct: 80, to: '/mcqs/english' },
+                  ].map((item) => (
+                    <Link key={item.name} to={item.to} className="ace-lp-preview-subj-row">
+                      <div className="ace-lp-preview-subj-meta">
+                        <span className="ace-lp-preview-dot" style={{ background: item.color }} />
+                        <strong>{item.name}</strong>
+                        <small>{item.weight}</small>
+                      </div>
+                      <div className="ace-lp-preview-bar">
+                        <span style={{ width: `${item.pct}%`, background: item.color }} />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
       )}
 
       {seo.subject && (

@@ -4057,9 +4057,9 @@ function QuizResult() {
         </div>
         <div className="ace-study-banner-copy">
           <div className="ace-study-kicker">
-            {result.subject} &gt; {result.chapter?.name}
+            <span className="ace-result-trophy" aria-hidden="true">🏆</span> {result.subject} &gt; {result.chapter?.name}
           </div>
-          <h1 className="ace-study-title">Quiz Result</h1>
+          <h1 className="ace-study-title">Test Completed!</h1>
           <p className="ace-study-sub">{motivation}</p>
         </div>
         <div className="ace-study-actions">

@@ -767,7 +767,16 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
   padding: 26px 28px;
   background:
     radial-gradient(circle at 14% 50%, rgba(24, 214, 163, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(255, 200, 87, 0.12), transparent 42%),
     var(--ace-bg-card-glass, var(--ace-bg-card));
+}
+
+.ace-result-trophy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  filter: drop-shadow(0 0 8px rgba(255, 200, 87, 0.5));
 }
 
 .ace-result-score-ring {
