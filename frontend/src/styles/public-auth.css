@@ -1319,7 +1319,9 @@ html:not([data-theme="dark"]) .ace-auth-bg {
     linear-gradient(145deg, #f5f9ff 0%, #eaf2fd 55%, #f2f8ff 100%);
 }
 
-.ace-auth-topbar {
+.ace-auth-topbar,
+html[data-theme="dark"] .ace-auth-topbar,
+html:not([data-theme="dark"]) .ace-auth-topbar {
   position: relative;
   z-index: 2;
   max-width: 1200px;
@@ -1328,6 +1330,9 @@ html:not([data-theme="dark"]) .ace-auth-bg {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .ace-auth-logo {
@@ -1809,13 +1814,23 @@ html:not([data-theme="dark"]) .ace-auth-input-icon {
 }
 
 .ace-auth-input-box input,
+.ace-auth-input-box input:hover,
+.ace-auth-input-box input:focus,
+.ace-auth-input-box input:focus-visible,
 html[data-theme="dark"] .ace-auth-input-box input,
-html:not([data-theme="dark"]) .ace-auth-input-box input {
+html[data-theme="dark"] .ace-auth-input-box input:hover,
+html[data-theme="dark"] .ace-auth-input-box input:focus,
+html[data-theme="dark"] .ace-auth-input-box input:focus-visible,
+html:not([data-theme="dark"]) .ace-auth-input-box input,
+html:not([data-theme="dark"]) .ace-auth-input-box input:hover,
+html:not([data-theme="dark"]) .ace-auth-input-box input:focus,
+html:not([data-theme="dark"]) .ace-auth-input-box input:focus-visible {
   width: 100%;
   min-width: 0;
   height: 100% !important;
   padding: 0 !important;
   border: 0 !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   outline: none !important;
   background: transparent !important;
@@ -1824,6 +1839,19 @@ html:not([data-theme="dark"]) .ace-auth-input-box input {
   -webkit-text-fill-color: #f4f8ff !important;
   font-size: 14px;
   font-weight: 500;
+}
+
+.ace-auth-input-box input:-webkit-autofill,
+.ace-auth-input-box input:-webkit-autofill:hover,
+.ace-auth-input-box input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f8ff !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill,
+html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:hover,
+html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a !important;
 }
 
 .ace-auth-input-box input::placeholder {

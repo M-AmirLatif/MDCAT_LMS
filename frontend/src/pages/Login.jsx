@@ -273,7 +273,14 @@ export default function Login() {
             to={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : '/register'}
             className="ace-auth-bottom-cta"
           >
-            <span className="ace-auth-bottom-cta-icon" aria-hidden="true">👥</span>
+            <span className="ace-auth-bottom-cta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <circle cx="9" cy="8" r="3" stroke="#18d6a3" strokeWidth="2" />
+                <path d="M3.5 19c0-2.8 2.4-4.8 5.5-4.8s5.5 2 5.5 4.8" stroke="#18d6a3" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="16.5" cy="9" r="2.4" stroke="#38bdf8" strokeWidth="1.8" />
+                <path d="M16 14.5c2.4.2 4.5 1.8 4.5 4.2" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </span>
             <span className="ace-auth-bottom-cta-text">
               Join Thousands of Students
               <small>on AceMDCAT</small>
