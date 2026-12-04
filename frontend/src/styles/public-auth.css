@@ -723,7 +723,8 @@ html:not([data-theme="dark"]) .ace-lp-how-card h3,
 html:not([data-theme="dark"]) .ace-lp-stat-card strong,
 html:not([data-theme="dark"]) .ace-lp-preview-head strong,
 html:not([data-theme="dark"]) .ace-lp-preview-stat strong,
-html:not([data-theme="dark"]) .ace-lp-preview-subj-meta strong {
+html:not([data-theme="dark"]) .ace-lp-preview-subj-meta strong,
+html:not([data-theme="dark"]) .landing .lp-stat strong {
   color: #0f172a !important;
 }
 
@@ -745,7 +746,8 @@ html:not([data-theme="dark"]) .ace-lp-how-card p,
 html:not([data-theme="dark"]) .ace-lp-stat-card span,
 html:not([data-theme="dark"]) .ace-lp-preview-stat span,
 html:not([data-theme="dark"]) .ace-lp-preview-subj-meta small,
-html:not([data-theme="dark"]) .ace-lp-preview-subhead {
+html:not([data-theme="dark"]) .ace-lp-preview-subhead,
+html:not([data-theme="dark"]) .landing .lp-stat span {
   color: #475569 !important;
 }
 
@@ -762,7 +764,8 @@ html:not([data-theme="dark"]) .landing .lp-flp-card,
 html:not([data-theme="dark"]) .landing .lp-tool-card,
 html:not([data-theme="dark"]) .landing .lp-paper-card,
 html:not([data-theme="dark"]) .landing .lp-subject-card,
-html:not([data-theme="dark"]) .landing .lp-faq-item {
+html:not([data-theme="dark"]) .landing .lp-faq-item,
+html:not([data-theme="dark"]) .landing .lp-stat {
   background: #ffffff !important;
   border-color: rgba(15, 23, 42, 0.1) !important;
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06) !important;
@@ -772,6 +775,16 @@ html:not([data-theme="dark"]) .landing .lp-flp-badge {
   background: rgba(37, 99, 235, 0.1) !important;
   border: 1px solid rgba(37, 99, 235, 0.25) !important;
   color: #1d4ed8 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-flp-breakdown {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  color: #1e3a8a !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-flp-breakdown b {
+  color: #1e3a8a !important;
 }
 
 html:not([data-theme="dark"]) .ace-lp-preview-stat,
@@ -800,6 +813,17 @@ html:not([data-theme="dark"]) .landing .lp-final-cta {
 
 html:not([data-theme="dark"]) .landing .lp-final-cta h2,
 html:not([data-theme="dark"]) .landing .lp-final-cta p {
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
   color: #ffffff !important;
 }
 
