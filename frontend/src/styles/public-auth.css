@@ -988,8 +988,39 @@ html[data-theme="dark"] .auth-field input {
   box-shadow: 0 0 0 3px rgba(24, 214, 163, 0.16) !important;
 }
 
-.auth-inline-toggle {
+.auth-page .auth-password-field input,
+.auth-page .ace-auth-pass-wrap input {
+  padding-right: 76px !important;
+}
+
+.auth-page .auth-inline-toggle {
+  right: 10px !important;
+  min-width: auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: rgba(13, 155, 118, 0.1) !important;
+  color: #0b8766 !important;
+}
+
+.auth-page .auth-inline-toggle:hover {
+  background: rgba(13, 155, 118, 0.16) !important;
+  color: #096d52 !important;
+}
+
+html[data-theme="dark"] .auth-page .auth-inline-toggle {
   background: rgba(24, 214, 163, 0.14) !important;
+  color: #18d6a3 !important;
+}
+
+html[data-theme="dark"] .auth-page .auth-inline-toggle:hover {
+  background: rgba(24, 214, 163, 0.22) !important;
   color: #18d6a3 !important;
 }
 
@@ -1067,6 +1098,35 @@ html[data-theme="dark"] .auth-field input {
 .ace-auth-prep-grid span {
   font-size: 11.5px;
   color: #93abc9;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-head {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-head strong {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #9a5b00 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-grid > div {
+  background: #f8fafd !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-grid strong {
+  color: #0f172a !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-prep-grid span {
+  color: #475569 !important;
 }
 
 .auth-primary,
@@ -1165,10 +1225,24 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
   justify-content: center;
   align-items: center;
   width: 100%;
+  background: transparent !important;
 }
 
 .auth-google-rendered-button > div {
   margin: 0 auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: flex;
+  justify-content: center;
+  background: transparent !important;
+}
+
+.auth-google-rendered-button iframe {
+  width: auto !important;
+  max-width: 100% !important;
+  color-scheme: light;
+  border-radius: 8px !important;
+  background: transparent !important;
 }
 
 html[data-theme="dark"] .auth-google-custom-btn {
