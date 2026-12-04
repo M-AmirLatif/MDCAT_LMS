@@ -119,7 +119,7 @@ export default function Sidebar({
   const roleLabel = getRoleLabel(role)
   const initials = `${user?.firstName?.[0] || 'A'}${user?.lastName?.[0] || ''}`.toUpperCase()
   const profilePicture = getUserProfilePicture(user)
-  const realStreak = role === 'student' && Number(user?.currentStreak) > 0 ? Number(user.currentStreak) : 0
+  const realStreak = role === 'student' ? Number(user?.currentStreak) || 0 : null
 
   const sidebarClass = useMemo(() => {
     const classes = ['ace-sidebar']
@@ -147,20 +147,30 @@ export default function Sidebar({
           onClick={() => go(user ? '/dashboard' : '/')}
         >
           <div className="ace-sidebar-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
               <path
-                d="M12 3 4.5 6.2v5.4c0 4.9 3.2 8.8 7.5 10.1 4.3-1.3 7.5-5.2 7.5-10.1V6.2L12 3Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
+                d="M14 4 3.5 9.2 14 14.4l10.5-5.2L14 4Z"
+                fill="url(#aceCapGrad)"
               />
               <path
-                d="M8 12.5h2.3l1.3-3 1.7 5.2 1.2-2.2H16"
+                d="M7.5 12.2v5.1c0 2.1 2.9 3.9 6.5 3.9s6.5-1.8 6.5-3.9v-5.1L14 15.4l-6.5-3.2Z"
+                fill="rgba(24, 214, 163, 0.35)"
                 stroke="#18D6A3"
-                strokeWidth="2"
-                strokeLinecap="round"
+                strokeWidth="1.6"
                 strokeLinejoin="round"
               />
+              <path
+                d="M23 10.5v6"
+                stroke="#FFC857"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <defs>
+                <linearGradient id="aceCapGrad" x1="3.5" y1="4" x2="24.5" y2="14.4" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#22D3EE" />
+                  <stop offset="1" stopColor="#18D6A3" />
+                </linearGradient>
+              </defs>
             </svg>
           </div>
           <div className="ace-sidebar-brand-copy">
@@ -201,11 +211,6 @@ export default function Sidebar({
 
       <div className="ace-sidebar-role-strip">
         <span className={`ace-badge ${roleMeta.badgeClass}`}>{roleLabel}</span>
-        {realStreak > 0 ? (
-          <span className="ace-badge ace-badge--gold" title="Current practice streak">
-            {realStreak}d Streak
-          </span>
-        ) : null}
       </div>
 
       <nav className="ace-sidebar-nav">
@@ -270,6 +275,21 @@ export default function Sidebar({
       </nav>
 
       <div className="ace-sidebar-footer">
+        {user && realStreak !== null ? (
+          <div className="ace-sidebar-streak-card" title="Your practice streak">
+            <span className="ace-sidebar-streak-trophy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" fill="rgba(255, 200, 87, 0.25)" stroke="#FFC857" strokeWidth="1.8" />
+                <path d="M8 6H5.5a1.5 1.5 0 0 0 0 3H8M16 6h2.5a1.5 1.5 0 0 1 0 3H16M12 13v4M8.5 20h7" stroke="#FFC857" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </span>
+            <div className="ace-sidebar-streak-copy">
+              <span>Your Streak</span>
+              <strong>{realStreak} {realStreak === 1 ? 'Day' : 'Days'}</strong>
+            </div>
+          </div>
+        ) : null}
+
         {user ? (
           <>
             <button

@@ -15,10 +15,11 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Cards ── */
 .ace-card {
-  background: var(--ace-bg-card);
-  border: 1px solid var(--ace-border);
+  background: var(--ace-bg-card-glass, var(--ace-bg-card));
+  border: 1px solid var(--ace-border-strong, var(--ace-border));
   border-radius: var(--ace-radius-lg);
-  box-shadow: var(--ace-shadow-card);
+  box-shadow: var(--ace-shadow-card-glow, var(--ace-shadow-card));
+  backdrop-filter: blur(12px);
   color: var(--ace-text-primary);
 }
 
@@ -85,14 +86,30 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ace-btn--emerald {
-  background: linear-gradient(135deg, var(--ace-emerald) 0%, var(--ace-emerald-dark) 100%);
-  color: #041d17;
-  box-shadow: 0 4px 14px rgba(24, 214, 163, 0.28);
+  background: var(--ace-grad-emerald, linear-gradient(135deg, var(--ace-emerald) 0%, var(--ace-emerald-dark) 100%));
+  color: #03221a;
+  box-shadow: 0 4px 16px rgba(24, 214, 163, 0.34);
 }
 
 .ace-btn--emerald:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--ace-emerald-hover) 0%, var(--ace-emerald) 100%);
   box-shadow: var(--ace-glow-emerald);
+}
+
+.ace-btn--glass {
+  background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
+  color: var(--ace-text-primary);
+  border-color: var(--ace-border-strong, var(--ace-border));
+  backdrop-filter: blur(10px);
+}
+
+.ace-btn--glass:hover:not(:disabled) {
+  border-color: var(--ace-emerald-border);
+  background: var(--ace-bg-elevated);
+}
+
+.ace-btn--pill {
+  border-radius: var(--ace-radius-full);
 }
 
 .ace-btn--gold {

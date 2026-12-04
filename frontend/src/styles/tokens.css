@@ -13,9 +13,13 @@
 
   --ace-emerald: #18d6a3;
   --ace-emerald-hover: #22e3af;
-  --ace-emerald-dark: #0fb387;
+  --ace-emerald-dark: #0ea58a;
   --ace-emerald-soft: rgba(24, 214, 163, 0.14);
-  --ace-emerald-border: rgba(24, 214, 163, 0.35);
+  --ace-emerald-border: rgba(24, 214, 163, 0.4);
+  --ace-grad-emerald: linear-gradient(135deg, #18d6a3 0%, #0ea58a 100%);
+
+  --ace-cyan: #22d3ee;
+  --ace-cyan-soft: rgba(34, 211, 238, 0.14);
 
   --ace-gold: #ffc857;
   --ace-gold-dark: #e5a935;
@@ -86,14 +90,16 @@
 /* ── Dark Theme (Primary AceMDCAT Aesthetic) ── */
 html[data-theme="dark"],
 [data-theme="dark"] {
-  --ace-bg-canvas: #06152f;
-  --ace-bg-surface: #0c2347;
-  --ace-bg-card: #102b52;
-  --ace-bg-elevated: #17365f;
-  --ace-bg-input: #0a1d3d;
-  --ace-bg-input-hover: #102b52;
-  --ace-bg-topbar: rgba(12, 35, 71, 0.9);
-  --ace-bg-sidebar: linear-gradient(180deg, #0c2347 0%, #06152f 100%);
+  --ace-bg-canvas: #041024;
+  --ace-bg-surface: #0a1e3d;
+  --ace-bg-card: rgba(12, 34, 68, 0.82);
+  --ace-bg-card-glass: rgba(12, 34, 68, 0.72);
+  --ace-bg-elevated: rgba(20, 49, 92, 0.86);
+  --ace-bg-elevated-glass: rgba(22, 54, 100, 0.78);
+  --ace-bg-input: rgba(8, 25, 52, 0.9);
+  --ace-bg-input-hover: rgba(16, 43, 82, 0.92);
+  --ace-bg-topbar: rgba(7, 22, 47, 0.86);
+  --ace-bg-sidebar: linear-gradient(180deg, #0b2246 0%, #041024 100%);
 
   --ace-text-primary: #f4f8ff;
   --ace-text-secondary: #cfe0f5;
@@ -101,8 +107,10 @@ html[data-theme="dark"],
   --ace-text-subtle: #7f97b8;
 
   --ace-border: #24466d;
-  --ace-border-strong: #335f91;
+  --ace-border-strong: rgba(56, 152, 210, 0.38);
+  --ace-border-glow: rgba(45, 165, 200, 0.42);
   --ace-border-subtle: rgba(169, 186, 211, 0.14);
+  --ace-shadow-card-glow: 0 10px 32px rgba(2, 10, 24, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   /* Harmonize existing legacy tokens in dark mode */
   --bg-page: #06152f;
@@ -147,7 +155,9 @@ html:not([data-theme="dark"]),
   --ace-bg-canvas: #eef2f8;
   --ace-bg-surface: #ffffff;
   --ace-bg-card: #ffffff;
+  --ace-bg-card-glass: rgba(255, 255, 255, 0.92);
   --ace-bg-elevated: #f8fafc;
+  --ace-bg-elevated-glass: #f1f5f9;
   --ace-bg-input: #ffffff;
   --ace-bg-input-hover: #f1f5f9;
   --ace-bg-topbar: rgba(255, 255, 255, 0.92);
@@ -160,7 +170,9 @@ html:not([data-theme="dark"]),
 
   --ace-border: #cbd5e1;
   --ace-border-strong: #94a3b8;
+  --ace-border-glow: #94a3b8;
   --ace-border-subtle: rgba(15, 23, 42, 0.08);
+  --ace-shadow-card-glow: 0 4px 16px rgba(6, 21, 47, 0.08);
 
   --ace-shadow-sm: 0 1px 4px rgba(6, 21, 47, 0.06);
   --ace-shadow-card: 0 4px 16px rgba(6, 21, 47, 0.08);

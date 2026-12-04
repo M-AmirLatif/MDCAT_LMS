@@ -50,11 +50,28 @@ export default function ThemeToggle({ className = '', variant = 'legacy' }) {
 
   const isDark = theme === 'dark'
 
-  const baseClass = variant === 'ace' ? 'ace-theme-toggle' : 'theme-toggle'
+  if (variant === 'ace') {
+    return (
+      <button
+        className={`ace-theme-pill ${className}`.trim()}
+        type="button"
+        onClick={toggleTheme}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      >
+        <span className={`ace-theme-pill-opt ${!isDark ? 'ace-theme-pill-opt--active' : ''}`} aria-hidden="true">
+          <SunIcon />
+        </span>
+        <span className={`ace-theme-pill-opt ${isDark ? 'ace-theme-pill-opt--active' : ''}`} aria-hidden="true">
+          <MoonIcon />
+        </span>
+      </button>
+    )
+  }
 
   return (
     <button
-      className={`${baseClass} ${className}`.trim()}
+      className={`theme-toggle ${className}`.trim()}
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

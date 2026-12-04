@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AceMDCAT Topbar — Clean Context Header, Search, Actions & Profile
+   AceMDCAT Topbar — Search with Ctrl+K, Role Pill, Segmented Toggle & Profile
    ========================================================================== */
 
 .ace-topbar {
@@ -7,9 +7,9 @@
   top: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px) auto;
+  grid-template-columns: auto minmax(260px, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   height: var(--ace-topbar-height);
   padding: 0 28px;
   background: var(--ace-bg-topbar);
@@ -24,7 +24,7 @@
 .ace-topbar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -51,14 +51,13 @@
 .ace-topbar-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
   min-width: 0;
 }
 
 .ace-topbar-page-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ace-text-primary);
@@ -67,13 +66,11 @@
   text-overflow: ellipsis;
 }
 
-.ace-topbar-role-pill {
-  flex-shrink: 0;
-}
-
 /* ── Search ── */
 .ace-topbar-center {
   min-width: 0;
+  max-width: 520px;
+  width: 100%;
 }
 
 .ace-topbar-search {
@@ -84,9 +81,9 @@
 
 .ace-topbar-search input {
   width: 100%;
-  height: 42px;
-  padding: 0 36px 0 42px;
-  border-radius: var(--ace-radius-full);
+  height: 40px;
+  padding: 0 74px 0 40px;
+  border-radius: 12px;
   border: 1px solid var(--ace-border);
   background: var(--ace-bg-input);
   color: var(--ace-text-primary);
@@ -108,10 +105,26 @@
 .ace-topbar-search-icon {
   position: absolute;
   top: 50%;
-  left: 15px;
+  left: 14px;
   transform: translateY(-50%);
   color: var(--ace-text-muted);
   display: inline-flex;
+  pointer-events: none;
+}
+
+.ace-topbar-kbd {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--ace-border);
+  background: var(--ace-bg-elevated);
+  color: var(--ace-text-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -138,7 +151,7 @@
   background: var(--ace-bg-elevated);
 }
 
-/* ── Right Actions ── */
+/* ── Right Cluster ── */
 .ace-topbar-right {
   display: flex;
   align-items: center;
@@ -146,20 +159,50 @@
   gap: 10px;
 }
 
+.ace-topbar-role-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--ace-radius-full);
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ace-topbar-role-badge--student {
+  background: linear-gradient(135deg, #18d6a3 0%, #0ea58a 100%);
+  color: #03221a;
+  box-shadow: 0 0 16px rgba(24, 214, 163, 0.28);
+}
+
+.ace-topbar-role-badge--teacher {
+  background: linear-gradient(135deg, #3285ff 0%, #1d6ef2 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(50, 133, 255, 0.28);
+}
+
+.ace-topbar-role-badge--admin {
+  background: linear-gradient(135deg, #ffc857 0%, #e5a935 100%);
+  color: #1c1200;
+  box-shadow: 0 0 16px rgba(255, 200, 87, 0.28);
+}
+
 .ace-topbar-community-btn {
   position: relative;
-  height: 40px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: var(--ace-radius-full);
   border: 1px solid rgba(24, 214, 163, 0.35);
   background: rgba(24, 214, 163, 0.12);
   color: var(--ace-emerald);
   font-family: var(--font-heading);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   cursor: pointer;
   white-space: nowrap;
   transition: background var(--ace-ease-fast), box-shadow var(--ace-ease-fast);
@@ -177,17 +220,16 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
 }
 
 .ace-topbar-community-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--ace-emerald);
 }
 
-.ace-topbar-action,
-.ace-theme-toggle {
+.ace-topbar-action {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -200,8 +242,7 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
   transition: background var(--ace-ease-fast), border-color var(--ace-ease-fast), color var(--ace-ease-fast);
 }
 
-.ace-topbar-action:hover,
-.ace-theme-toggle:hover {
+.ace-topbar-action:hover {
   background: var(--ace-bg-elevated);
   border-color: var(--ace-emerald-border);
   color: var(--ace-text-primary);
@@ -209,34 +250,75 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
 
 .ace-topbar-action-dot {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 7px;
+  right: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--ace-gold);
-  box-shadow: 0 0 0 2px var(--ace-bg-card);
+  background: #ff6b6b;
+  box-shadow: 0 0 0 2px var(--ace-bg-surface);
 }
 
-/* ── User Profile Pill ── */
-.ace-topbar-user {
-  display: flex;
+/* ── Dual Sun/Moon Segmented Pill Toggle ── */
+.ace-theme-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 12px 4px 4px;
-  min-width: 0;
-  max-width: 240px;
+  gap: 2px;
+  height: 38px;
+  padding: 3px;
+  border-radius: var(--ace-radius-full);
+  border: 1px solid var(--ace-border);
+  background: var(--ace-bg-input);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--ace-ease-fast);
+}
+
+.ace-theme-pill:hover {
+  border-color: var(--ace-emerald-border);
+}
+
+.ace-theme-pill-opt {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ace-text-muted);
+  transition: background var(--ace-ease-fast), color var(--ace-ease-fast);
+}
+
+.ace-theme-pill-opt svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ace-theme-pill-opt--active {
+  background: var(--ace-bg-elevated);
+  color: var(--ace-gold);
+  box-shadow: var(--ace-shadow-sm);
+}
+
+/* ── Compact Avatar + Chevron ── */
+.ace-topbar-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
   border-radius: var(--ace-radius-full);
   border: 1px solid var(--ace-border);
   background: var(--ace-bg-card);
+  color: var(--ace-text-muted);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background var(--ace-ease-fast), border-color var(--ace-ease-fast);
+  transition: background var(--ace-ease-fast), border-color var(--ace-ease-fast), color var(--ace-ease-fast);
 }
 
 .ace-topbar-user:hover {
   background: var(--ace-bg-elevated);
-  border-color: var(--ace-blue-border);
+  border-color: var(--ace-emerald-border);
+  color: var(--ace-text-primary);
 }
 
 .ace-topbar-avatar {
@@ -257,23 +339,6 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
 .ace-topbar-avatar--image {
   object-fit: cover;
   display: block;
-}
-
-.ace-topbar-user-info {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.ace-topbar-user-name {
-  font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ace-text-primary);
-  white-space: nowrap;
-  max-width: 170px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .ace-topbar-auth-actions {
@@ -309,7 +374,8 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
     font-size: 16px;
   }
 
-  .ace-topbar-role-pill {
+  .ace-topbar-role-badge,
+  .ace-topbar-user-chevron {
     display: none;
   }
 
@@ -318,8 +384,8 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
   }
 
   .ace-topbar-community-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     justify-content: center;
     border-radius: 12px;
@@ -333,31 +399,30 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
     position: absolute;
     top: 6px;
     right: 6px;
-    width: 6px;
-    height: 6px;
   }
 
-  .ace-topbar-action,
-  .ace-theme-toggle {
-    width: 38px;
-    height: 38px;
+  .ace-topbar-action {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ace-theme-pill {
+    height: 36px;
+  }
+
+  .ace-theme-pill-opt {
+    width: 28px;
+    height: 28px;
   }
 
   .ace-topbar-user {
     padding: 0;
-    width: 38px;
-    height: 38px;
     border: none;
     background: transparent;
-    justify-content: center;
-  }
-
-  .ace-topbar-user-info {
-    display: none;
   }
 
   .ace-topbar-avatar {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 }

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useSearch } from '../../context/SearchContext'
@@ -43,9 +43,9 @@ function WhatsAppIcon({ size = 17 }) {
 }
 
 const ROLE_PILL_CLASSES = {
-  student: 'ace-badge--emerald',
-  teacher: 'ace-badge--blue',
-  admin: 'ace-badge--gold',
+  student: 'ace-topbar-role-badge--student',
+  teacher: 'ace-topbar-role-badge--teacher',
+  admin: 'ace-topbar-role-badge--admin',
 }
 
 export default function Topbar({ onMenuClick }) {
@@ -53,12 +53,24 @@ export default function Topbar({ onMenuClick }) {
   const navigate = useNavigate()
   const { user } = useAuth()
   const { searchQuery, setSearchQuery, searchPlaceholder } = useSearch()
+  const searchInputRef = useRef(null)
 
   const role = typeof user?.role === 'string' ? user.role : user?.role?.name || 'student'
   const title = useMemo(
     () => getPageTitle(location.pathname, role),
     [location.pathname, role],
   )
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        searchInputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   const initials = `${user?.firstName?.[0] || 'A'}${user?.lastName?.[0] || ''}`.toUpperCase()
   const profilePicture = getUserProfilePicture(user)
@@ -78,11 +90,6 @@ export default function Topbar({ onMenuClick }) {
 
         <div className="ace-topbar-heading">
           <h2 className="ace-topbar-page-title">{title}</h2>
-          {user ? (
-            <span className={`ace-badge ace-topbar-role-pill ${ROLE_PILL_CLASSES[role] || 'ace-badge--emerald'}`}>
-              {getRoleLabel(role)}
-            </span>
-          ) : null}
         </div>
       </div>
 
@@ -92,8 +99,9 @@ export default function Topbar({ onMenuClick }) {
             <SearchIcon />
           </span>
           <input
+            ref={searchInputRef}
             type="text"
-            placeholder={searchPlaceholder || 'Search subjects, chapters, MCQs...'}
+            placeholder={searchPlaceholder || 'Search anything... (e.g. Biology, MCQs)'}
             aria-label="Search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -108,7 +116,9 @@ export default function Topbar({ onMenuClick }) {
             >
               ✕
             </button>
-          ) : null}
+          ) : (
+            <kbd className="ace-topbar-kbd" aria-hidden="true">Ctrl + K</kbd>
+          )}
         </div>
       </div>
 
@@ -121,10 +131,16 @@ export default function Topbar({ onMenuClick }) {
             title="Join Official WhatsApp Channel & Groups"
             aria-label="Join Official WhatsApp Channel and Groups"
           >
-            <WhatsAppIcon size={17} />
-            <span className="ace-topbar-community-text">WhatsApp &amp; Socials</span>
+            <WhatsAppIcon size={16} />
+            <span className="ace-topbar-community-text">WhatsApp</span>
             <span className="ace-topbar-community-dot" />
           </button>
+        ) : null}
+
+        {user ? (
+          <span className={`ace-topbar-role-badge ${ROLE_PILL_CLASSES[role] || 'ace-topbar-role-badge--student'}`}>
+            {getRoleLabel(role)}
+          </span>
         ) : null}
 
         <button
@@ -145,7 +161,8 @@ export default function Topbar({ onMenuClick }) {
             className="ace-topbar-user"
             onClick={() => navigate('/profile/edit')}
             type="button"
-            title="Profile Settings"
+            title={user?.firstName ? `${user.firstName} ${user?.lastName || ''} — Profile Settings`.trim() : 'Profile Settings'}
+            aria-label="Profile Settings"
           >
             {profilePicture ? (
               <img
@@ -156,11 +173,9 @@ export default function Topbar({ onMenuClick }) {
             ) : (
               <div className="ace-topbar-avatar">{initials}</div>
             )}
-            <div className="ace-topbar-user-info">
-              <span className="ace-topbar-user-name">
-                {user?.firstName ? `${user.firstName} ${user?.lastName || ''}`.trim() : 'Student'}
-              </span>
-            </div>
+            <svg className="ace-topbar-user-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         ) : (
           <div className="ace-topbar-auth-actions">
