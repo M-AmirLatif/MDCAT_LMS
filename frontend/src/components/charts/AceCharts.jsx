@@ -40,6 +40,34 @@ function getAceSubjectColor(name, fallbackIndex = 0) {
   return ACE_SUBJECT_COLORS[name] || ACE_SERIES_PALETTE[fallbackIndex % ACE_SERIES_PALETTE.length]
 }
 
+function getSmartPercentScale(data = [], keys = [], referenceValue = 0) {
+  let maxVal = Number.isFinite(Number(referenceValue)) ? Number(referenceValue) : 0
+  data.forEach((row) => {
+    keys.forEach((key) => {
+      const raw = row?.[key]
+      if (raw !== null && raw !== undefined && raw !== '') {
+        const num = Number(raw)
+        if (Number.isFinite(num) && num > maxVal) {
+          maxVal = num
+        }
+      }
+    })
+  })
+
+  if (maxVal <= 18) return { domain: [0, 20], ticks: [0, 5, 10, 15, 20] }
+  if (maxVal <= 28) return { domain: [0, 30], ticks: [0, 10, 20, 30] }
+  if (maxVal <= 48) return { domain: [0, 50], ticks: [0, 10, 25, 40, 50] }
+  if (maxVal <= 72) return { domain: [0, 75], ticks: [0, 25, 50, 75] }
+  return { domain: [0, 100], ticks: [0, 25, 50, 75, 100] }
+}
+
+function countSeriesPoints(data = [], key) {
+  return data.reduce((count, row) => {
+    const raw = row?.[key]
+    return raw !== null && raw !== undefined && Number.isFinite(Number(raw)) ? count + 1 : count
+  }, 0)
+}
+
 export function AceChartTooltip({ active, label, payload, suffix = '%', labelOverride }) {
   if (!active || !payload?.length) return null
 
@@ -54,23 +82,27 @@ export function AceChartTooltip({ active, label, payload, suffix = '%', labelOve
 
   return (
     <div className="ace-chart-tooltip">
-      <div className="ace-chart-tooltip-title">{title}</div>
-      {subtitle ? <div className="ace-chart-tooltip-sub">{subtitle}</div> : null}
-      {validEntries.map((entry) => (
-        <div className="ace-chart-tooltip-row" key={`${entry.dataKey}-${entry.name}`}>
-          <span className="ace-chart-tooltip-name">
-            <span
-              className="ace-chart-tooltip-dot"
-              style={{ background: entry.color || entry.stroke || entry.fill || '#18D6A3' }}
-            />
-            <span>{entry.name || entry.dataKey}</span>
-          </span>
-          <strong>
-            {Math.round(Number(entry.value) || 0)}
-            {suffix}
-          </strong>
-        </div>
-      ))}
+      <div className="ace-chart-tooltip-head">
+        <span className="ace-chart-tooltip-title">{title}</span>
+        {subtitle ? <span className="ace-chart-tooltip-sub">{subtitle}</span> : null}
+      </div>
+      <div className="ace-chart-tooltip-list">
+        {validEntries.map((entry) => (
+          <div className="ace-chart-tooltip-row" key={`${entry.dataKey}-${entry.name}`}>
+            <span className="ace-chart-tooltip-name">
+              <span
+                className="ace-chart-tooltip-dot"
+                style={{ background: entry.color || entry.stroke || entry.fill || '#18D6A3' }}
+              />
+              <span>{entry.name || entry.dataKey}</span>
+            </span>
+            <strong>
+              {Math.round(Number(entry.value) || 0)}
+              {suffix}
+            </strong>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -79,7 +111,7 @@ export function AceSubjectTrendChart({
   data = [],
   subjects = ['Biology', 'Chemistry', 'Physics', 'English'],
   overallAccuracy = 0,
-  height = 280,
+  height = 260,
 }) {
   const uid = useId().replace(/:/g, '')
   const chartTheme = useThemeMode()
@@ -108,7 +140,12 @@ export function AceSubjectTrendChart({
     return map
   }, [data, subjects])
 
-  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.12)' : 'rgba(15, 23, 42, 0.08)'
+  const yScale = useMemo(
+    () => getSmartPercentScale(data, activeSubjects, overallAccuracy),
+    [data, activeSubjects, overallAccuracy],
+  )
+
+  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
 
   return (
@@ -118,17 +155,18 @@ export function AceSubjectTrendChart({
           const color = getAceSubjectColor(name, idx)
           const isMuted = Boolean(hiddenSeries[name])
           const latest = latestValues[name]
+          const hasData = latest !== null
           return (
             <button
               key={name}
               type="button"
-              className={`ace-chart-legend-pill ${isMuted ? 'is-muted' : ''}`}
+              className={`ace-chart-legend-pill ${isMuted ? 'is-muted' : ''} ${!hasData ? 'is-unavailable' : ''}`}
               onClick={() => toggleSeries(name)}
               aria-pressed={!isMuted}
             >
               <span className="ace-chart-legend-dot" style={{ background: color, color }} />
               <span>{name}</span>
-              {latest !== null ? <span className="ace-chart-legend-val">{latest}%</span> : null}
+              {hasData ? <span className="ace-chart-legend-val">{latest}%</span> : null}
             </button>
           )
         })}
@@ -136,45 +174,50 @@ export function AceSubjectTrendChart({
 
       <div className="ace-chart-canvas" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 12, right: 12, left: -16, bottom: 2 }}>
+          <AreaChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 2 }}>
             <defs>
               {subjects.map((name, idx) => {
                 const color = getAceSubjectColor(name, idx)
                 return (
                   <linearGradient key={name} id={`ace-subj-${uid}-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={color} stopOpacity={0.2} />
+                    <stop offset="0%" stopColor={color} stopOpacity={0.14} />
                     <stop offset="100%" stopColor={color} stopOpacity={0.0} />
                   </linearGradient>
                 )
               })}
             </defs>
-            <CartesianGrid strokeDasharray="4 5" vertical={false} stroke={gridStroke} />
+            <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
             <XAxis
               dataKey="attemptLabel"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
-              minTickGap={18}
+              tick={{ fill: axisFill, fontSize: 11 }}
+              minTickGap={22}
             />
             <YAxis
-              domain={[0, 100]}
-              ticks={[0, 25, 50, 75, 100]}
+              domain={yScale.domain}
+              ticks={yScale.ticks}
+              width={42}
               tickFormatter={(v) => `${v}%`}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
+              tick={{ fill: axisFill, fontSize: 11 }}
             />
-            <Tooltip content={<AceChartTooltip suffix="%" />} />
+            <Tooltip
+              allowEscapeViewBox={{ x: false, y: false }}
+              cursor={{ stroke: 'rgba(138, 174, 224, 0.35)', strokeWidth: 1, strokeDasharray: '3 3' }}
+              content={<AceChartTooltip suffix="%" />}
+            />
             {overallAccuracy > 0 ? (
               <ReferenceLine
                 y={overallAccuracy}
-                stroke="rgba(255, 200, 87, 0.55)"
-                strokeDasharray="5 5"
+                stroke="rgba(255, 200, 87, 0.5)"
+                strokeDasharray="4 4"
                 label={{
                   value: `Avg ${overallAccuracy}%`,
                   position: 'insideTopRight',
                   fill: '#FFC857',
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 700,
                 }}
               />
@@ -182,6 +225,7 @@ export function AceSubjectTrendChart({
             {activeSubjects.map((name) => {
               const idx = subjects.indexOf(name)
               const color = getAceSubjectColor(name, idx)
+              const pointCount = countSeriesPoints(data, name)
               return (
                 <Area
                   key={name}
@@ -189,11 +233,11 @@ export function AceSubjectTrendChart({
                   dataKey={name}
                   name={name}
                   stroke={color}
-                  strokeWidth={2.5}
+                  strokeWidth={2.25}
                   fill={`url(#ace-subj-${uid}-${idx})`}
-                  connectNulls
-                  dot={{ r: 3, fill: color, strokeWidth: 0 }}
-                  activeDot={{ r: 5.5, fill: color, stroke: '#041024', strokeWidth: 2 }}
+                  connectNulls={false}
+                  dot={pointCount === 1 ? { r: 3.5, fill: color, strokeWidth: 0 } : false}
+                  activeDot={{ r: 4.5, fill: color, stroke: '#041024', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               )
@@ -205,50 +249,60 @@ export function AceSubjectTrendChart({
   )
 }
 
-export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 280 }) {
+export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 260 }) {
   const uid = useId().replace(/:/g, '')
   const chartTheme = useThemeMode()
-  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.12)' : 'rgba(15, 23, 42, 0.08)'
+  const yScale = useMemo(
+    () => getSmartPercentScale(data, ['Overall'], overallAccuracy),
+    [data, overallAccuracy],
+  )
+  const pointCount = useMemo(() => countSeriesPoints(data, 'Overall'), [data])
+  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
 
   return (
     <div className="ace-chart-shell">
       <div className="ace-chart-canvas" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 14, right: 12, left: -16, bottom: 2 }}>
+          <AreaChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 2 }}>
             <defs>
               <linearGradient id={`ace-overall-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.34} />
-                <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.26} />
+                <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.01} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="4 5" vertical={false} stroke={gridStroke} />
+            <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
             <XAxis
               dataKey="attemptLabel"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
-              minTickGap={18}
+              tick={{ fill: axisFill, fontSize: 11 }}
+              minTickGap={22}
             />
             <YAxis
-              domain={[0, 100]}
-              ticks={[0, 25, 50, 75, 100]}
+              domain={yScale.domain}
+              ticks={yScale.ticks}
+              width={42}
               tickFormatter={(v) => `${v}%`}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
+              tick={{ fill: axisFill, fontSize: 11 }}
             />
-            <Tooltip content={<AceChartTooltip suffix="%" />} />
+            <Tooltip
+              allowEscapeViewBox={{ x: false, y: false }}
+              cursor={{ stroke: 'rgba(24, 214, 163, 0.4)', strokeWidth: 1, strokeDasharray: '3 3' }}
+              content={<AceChartTooltip suffix="%" />}
+            />
             {overallAccuracy > 0 ? (
               <ReferenceLine
                 y={overallAccuracy}
-                stroke="rgba(255, 200, 87, 0.65)"
-                strokeDasharray="5 5"
+                stroke="rgba(255, 200, 87, 0.55)"
+                strokeDasharray="4 4"
                 label={{
                   value: `Overall ${overallAccuracy}%`,
                   position: 'insideTopRight',
                   fill: '#FFC857',
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 700,
                 }}
               />
@@ -258,10 +312,11 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
               dataKey="Overall"
               name="Combined Accuracy"
               stroke="#18D6A3"
-              strokeWidth={3}
+              strokeWidth={2.5}
               fill={`url(#ace-overall-${uid})`}
-              dot={{ r: 3.5, fill: '#18D6A3', strokeWidth: 0 }}
-              activeDot={{ r: 6, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
+              connectNulls={false}
+              dot={pointCount === 1 ? { r: 3.5, fill: '#18D6A3', strokeWidth: 0 } : false}
+              activeDot={{ r: 5, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
               isAnimationActive={false}
             />
           </AreaChart>
@@ -271,37 +326,39 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
   )
 }
 
-export function AceBarDistributionChart({ data = [], height = 260 }) {
+export function AceBarDistributionChart({ data = [], height = 250 }) {
   const uid = useId().replace(/:/g, '')
   const chartTheme = useThemeMode()
-  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.12)' : 'rgba(15, 23, 42, 0.08)'
+  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
 
   return (
     <div className="ace-chart-shell">
       <div className="ace-chart-canvas" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 12, right: 10, left: -18, bottom: 2 }}>
+          <BarChart data={data} margin={{ top: 10, right: 10, left: -14, bottom: 2 }}>
             <defs>
               <linearGradient id={`ace-bar-${uid}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.95} />
-                <stop offset="100%" stopColor="#3285FF" stopOpacity={0.75} />
+                <stop offset="100%" stopColor="#3285FF" stopOpacity={0.72} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="4 5" vertical={false} stroke={gridStroke} />
+            <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
             <XAxis
               dataKey="band"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
+              tick={{ fill: axisFill, fontSize: 11 }}
             />
             <YAxis
               allowDecimals={false}
+              width={36}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
+              tick={{ fill: axisFill, fontSize: 11 }}
             />
             <Tooltip
+              allowEscapeViewBox={{ x: false, y: false }}
               cursor={{ fill: 'rgba(24, 214, 163, 0.08)' }}
               content={<AceChartTooltip suffix=" students" />}
             />
@@ -310,7 +367,7 @@ export function AceBarDistributionChart({ data = [], height = 260 }) {
               name="Attempts"
               fill={`url(#ace-bar-${uid})`}
               radius={[8, 8, 0, 0]}
-              maxBarSize={48}
+              maxBarSize={44}
               isAnimationActive={false}
             />
           </BarChart>
@@ -320,7 +377,7 @@ export function AceBarDistributionChart({ data = [], height = 260 }) {
   )
 }
 
-export function AceMultiSeriesLineChart({ data = [], lines = [], height = 280 }) {
+export function AceMultiSeriesLineChart({ data = [], lines = [], height = 265 }) {
   const uid = useId().replace(/:/g, '')
   const chartTheme = useThemeMode()
   const [hiddenLines, setHiddenLines] = useState({})
@@ -338,7 +395,8 @@ export function AceMultiSeriesLineChart({ data = [], lines = [], height = 280 })
     })
   }
 
-  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.12)' : 'rgba(15, 23, 42, 0.08)'
+  const yScale = useMemo(() => getSmartPercentScale(data, activeLines, 0), [data, activeLines])
+  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
 
   return (
@@ -363,38 +421,44 @@ export function AceMultiSeriesLineChart({ data = [], lines = [], height = 280 })
 
       <div className="ace-chart-canvas" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 12, right: 12, left: -16, bottom: 2 }}>
+          <AreaChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 2 }}>
             <defs>
               {lines.map((name, idx) => {
                 const color = ACE_SERIES_PALETTE[idx % ACE_SERIES_PALETTE.length]
                 return (
                   <linearGradient key={name} id={`ace-ms-${uid}-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={color} stopOpacity={0.16} />
+                    <stop offset="0%" stopColor={color} stopOpacity={0.14} />
                     <stop offset="100%" stopColor={color} stopOpacity={0} />
                   </linearGradient>
                 )
               })}
             </defs>
-            <CartesianGrid strokeDasharray="4 5" vertical={false} stroke={gridStroke} />
+            <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
             <XAxis
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
-              minTickGap={18}
+              tick={{ fill: axisFill, fontSize: 11 }}
+              minTickGap={22}
             />
             <YAxis
-              domain={[0, 100]}
-              ticks={[0, 25, 50, 75, 100]}
+              domain={yScale.domain}
+              ticks={yScale.ticks}
+              width={42}
               tickFormatter={(v) => `${v}%`}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: axisFill, fontSize: 11.5 }}
+              tick={{ fill: axisFill, fontSize: 11 }}
             />
-            <Tooltip content={<AceChartTooltip suffix="%" />} />
+            <Tooltip
+              allowEscapeViewBox={{ x: false, y: false }}
+              cursor={{ stroke: 'rgba(138, 174, 224, 0.35)', strokeWidth: 1, strokeDasharray: '3 3' }}
+              content={<AceChartTooltip suffix="%" />}
+            />
             {activeLines.map((name) => {
               const idx = lines.indexOf(name)
               const color = ACE_SERIES_PALETTE[idx % ACE_SERIES_PALETTE.length]
+              const pointCount = countSeriesPoints(data, name)
               return (
                 <Area
                   key={name}
@@ -402,11 +466,11 @@ export function AceMultiSeriesLineChart({ data = [], lines = [], height = 280 })
                   dataKey={name}
                   name={name}
                   stroke={color}
-                  strokeWidth={2.5}
+                  strokeWidth={2.25}
                   fill={`url(#ace-ms-${uid}-${idx})`}
-                  connectNulls
-                  dot={{ r: 3, fill: color, strokeWidth: 0 }}
-                  activeDot={{ r: 5.5, fill: color, stroke: '#041024', strokeWidth: 2 }}
+                  connectNulls={false}
+                  dot={pointCount === 1 ? { r: 3.5, fill: color, strokeWidth: 0 } : false}
+                  activeDot={{ r: 4.5, fill: color, stroke: '#041024', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               )
@@ -418,42 +482,49 @@ export function AceMultiSeriesLineChart({ data = [], lines = [], height = 280 })
   )
 }
 
-export function AceSingleTrendChart({ data = [], height = 200 }) {
+export function AceSingleTrendChart({ data = [], height = 190 }) {
   const uid = useId().replace(/:/g, '')
   const chartTheme = useThemeMode()
-  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.12)' : 'rgba(15, 23, 42, 0.08)'
+  const yScale = useMemo(() => getSmartPercentScale(data, ['score'], 0), [data])
+  const pointCount = useMemo(() => countSeriesPoints(data, 'score'), [data])
+  const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
 
   return (
     <div className="ace-chart-canvas" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 10, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id={`ace-single-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.3} />
-              <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.02} />
+              <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.26} />
+              <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="4 5" vertical={false} stroke={gridStroke} />
-          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: axisFill, fontSize: 11.5 }} />
+          <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
+          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: axisFill, fontSize: 11 }} />
           <YAxis
-            domain={[0, 100]}
-            ticks={[0, 25, 50, 75, 100]}
+            domain={yScale.domain}
+            ticks={yScale.ticks}
+            width={42}
             tickFormatter={(v) => `${v}%`}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: axisFill, fontSize: 11.5 }}
+            tick={{ fill: axisFill, fontSize: 11 }}
           />
-          <Tooltip content={<AceChartTooltip suffix="%" />} />
+          <Tooltip
+            allowEscapeViewBox={{ x: false, y: false }}
+            content={<AceChartTooltip suffix="%" />}
+          />
           <Area
             type="monotone"
             dataKey="score"
             name="Score"
             stroke="#18D6A3"
-            strokeWidth={2.5}
+            strokeWidth={2.25}
             fill={`url(#ace-single-${uid})`}
-            dot={{ r: 3, fill: '#18D6A3', strokeWidth: 0 }}
-            activeDot={{ r: 5.5, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
+            connectNulls={false}
+            dot={pointCount === 1 ? { r: 3.5, fill: '#18D6A3', strokeWidth: 0 } : false}
+            activeDot={{ r: 4.5, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>
@@ -462,7 +533,7 @@ export function AceSingleTrendChart({ data = [], height = 200 }) {
   )
 }
 
-export function AceSubjectPieChart({ data = [], height = 250 }) {
+export function AceSubjectPieChart({ data = [], height = 240 }) {
   const total = data.reduce((sum, item) => sum + (Number(item.value) || 0), 0)
 
   return (
@@ -475,7 +546,7 @@ export function AceSubjectPieChart({ data = [], height = 250 }) {
               dataKey="value"
               nameKey="name"
               innerRadius={56}
-              outerRadius={90}
+              outerRadius={88}
               paddingAngle={4}
               stroke="none"
               isAnimationActive={false}
@@ -484,7 +555,10 @@ export function AceSubjectPieChart({ data = [], height = 250 }) {
                 <Cell key={entry.name} fill={entry.fill || getAceSubjectColor(entry.name, idx)} />
               ))}
             </Pie>
-            <Tooltip content={<AceChartTooltip suffix=" MCQs" />} />
+            <Tooltip
+              allowEscapeViewBox={{ x: false, y: false }}
+              content={<AceChartTooltip suffix=" MCQs" />}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>
