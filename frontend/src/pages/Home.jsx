@@ -253,8 +253,8 @@ export default function Home() {
       
       <header className="lp-nav">
         <Link className="lp-brand" to="/">
-          <span className="lp-mark">M</span>
-          <span>MDCAT LMS</span>
+          <span className="lp-mark">A</span>
+          <span>AceMDCAT</span>
         </Link>
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>

@@ -180,8 +180,8 @@ export default function Login() {
         <section className="auth-brand-panel">
           <div className="auth-dark-grid" />
           <div className="auth-brand auth-brand--dark">
-            <span className="auth-mark">M</span>
-            <span className="auth-brand-name">MDCAT LMS</span>
+            <span className="auth-mark">A</span>
+            <span className="auth-brand-name">AceMDCAT</span>
           </div>
           <div className="auth-mobile-stat">
             <i />

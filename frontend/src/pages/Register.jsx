@@ -40,6 +40,7 @@ export default function Register() {
     assignedSubjects: [],
   })
   const [submitting, setSubmitting] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const [pendingMessage, setPendingMessage] = useState('')
 
   const setField = (field, value) => {
@@ -100,8 +101,8 @@ export default function Register() {
         <section className="auth-brand-panel">
           <div className="auth-dark-grid" />
           <div className="auth-brand auth-brand--dark">
-            <span className="auth-mark">M</span>
-            <span className="auth-brand-name">MDCAT LMS</span>
+            <span className="auth-mark">A</span>
+            <span className="auth-brand-name">AceMDCAT</span>
           </div>
           <div className="auth-mobile-stat"><i />MDCAT Prep</div>
           <div className="auth-brand-content">
@@ -129,22 +130,22 @@ export default function Register() {
               <h1 className="auth-title">Create your account</h1>
               <p className="auth-subtitle">Select your role and complete registration.</p>
 
-              <label className="auth-field">
+              <div className="auth-field">
                 <span>Register as</span>
-                <span className="auth-select-wrap">
-                  <select value={role} onChange={(event) => setRole(event.target.value)}>
-                    {roles.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
-                  </select>
-                </span>
-              </label>
-
-              <div className="auth-role-switcher auth-role-switcher--mobile" aria-label="Choose registration role">
-                {roles.map((item) => (
-                  <button key={item.key} className={`auth-role-option ${role === item.key ? 'auth-role-option--active' : ''}`} type="button" onClick={() => setRole(item.key)}>
-                    <strong>{item.label}</strong>
-                    <span>{item.hint}</span>
-                  </button>
-                ))}
+                <div className="ace-auth-role-pills" role="group" aria-label="Choose registration role">
+                  {roles.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className={`ace-auth-role-pill ${role === item.key ? 'is-active' : ''}`}
+                      onClick={() => setRole(item.key)}
+                      aria-pressed={role === item.key}
+                    >
+                      <strong>{item.label}</strong>
+                      <span>{item.hint}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {pendingMessage ? (
@@ -157,11 +158,11 @@ export default function Register() {
                   <div className="auth-grid-two">
                     <label className="auth-field">
                       <span>First name</span>
-                      <input value={form.firstName} onChange={(event) => setField('firstName', event.target.value)} placeholder="Enter your first name" autoComplete="given-name" required />
+                      <input value={form.firstName} onChange={(event) => setField('firstName', event.target.value)} placeholder="First name" autoComplete="given-name" required />
                     </label>
                     <label className="auth-field">
                       <span>Last name</span>
-                      <input value={form.lastName} onChange={(event) => setField('lastName', event.target.value)} placeholder="Enter your last name" autoComplete="family-name" />
+                      <input value={form.lastName} onChange={(event) => setField('lastName', event.target.value)} placeholder="Last name" autoComplete="family-name" />
                     </label>
                   </div>
                   <label className="auth-field">
@@ -170,7 +171,24 @@ export default function Register() {
                   </label>
                   <label className="auth-field">
                     <span>Password</span>
-                    <input type="password" value={form.password} onChange={(event) => setField('password', event.target.value)} placeholder="Enter your password" autoComplete="new-password" minLength={6} required />
+                    <div className="ace-auth-pass-wrap">
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={form.password}
+                        onChange={(event) => setField('password', event.target.value)}
+                        placeholder="Enter your password"
+                        autoComplete="new-password"
+                        minLength={6}
+                        required
+                      />
+                      <button
+                        className="auth-inline-toggle"
+                        type="button"
+                        onClick={() => setShowPassword((current) => !current)}
+                      >
+                        {showPassword ? 'Hide' : 'Show'}
+                      </button>
+                    </div>
                   </label>
                   {role === 'teacher' ? (
                     <div className="auth-field">
@@ -199,23 +217,21 @@ export default function Register() {
                 </form>
               )}
 
-              {role === 'student' && !pendingMessage ? (
-                <div className="auth-google-block auth-google-block--register">
-                  {googleSignIn.configured ? (
-                    <>
-                      <div className="auth-google-role-hint">Continue with Google</div>
-                      <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button auth-google-rendered-button--large" />
-                      {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-up...</span> : null}
-                      {googleSignIn.error ? <span className="auth-google-error-text">{googleSignIn.error}</span> : null}
-                    </>
-                  ) : (
-                    <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
-                      <GoogleIcon />
-                      <span>Continue with Google is not configured</span>
-                    </button>
-                  )}
-                </div>
-              ) : null}
+              <div className="auth-google-block auth-google-block--register" hidden={role !== 'student' || Boolean(pendingMessage)}>
+                {googleSignIn.configured ? (
+                  <>
+                    <div className="auth-google-role-hint">Continue with Google</div>
+                    <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button auth-google-rendered-button--large" />
+                    {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-up...</span> : null}
+                    {googleSignIn.error ? <span className="auth-google-error-text">{googleSignIn.error}</span> : null}
+                  </>
+                ) : (
+                  <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
+                    <GoogleIcon />
+                    <span>Continue with Google is not configured</span>
+                  </button>
+                )}
+              </div>
 
               <p className="auth-footer" style={{ marginTop: '1.5rem' }}>
                 Already have an account? <Link to={nextPath ? `/login?next=${encodeURIComponent(nextPath)}` : '/login'}>Log in</Link>
