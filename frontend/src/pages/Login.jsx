@@ -49,6 +49,39 @@ function LockIcon() {
   )
 }
 
+function EyeIcon({ open }) {
+  if (open) {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2 2l20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function AceBrandLogo() {
+  return (
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+      <path d="M20 4 6 10.5 20 17l14-6.5L20 4Z" fill="#18d6a3" />
+      <path d="M11 13.5v5.5c0 2.6 4 4.8 9 4.8s9-2.2 9-4.8v-5.5" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M10 34 20 14l10 20h-4.5l-5.5-11.5L14.5 34H10Z" fill="url(#aceLogoGradLogin)" />
+      <defs>
+        <linearGradient id="aceLogoGradLogin" x1="10" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#18d6a3" />
+          <stop offset="1" stopColor="#2563eb" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -176,213 +209,216 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-page">
-      <div className={`auth-shell ${accentClass}`}>
-        <section className="auth-brand-panel">
-          <div className="auth-dark-grid" />
-          <div className="auth-brand auth-brand--dark">
-            <span className="auth-mark">A</span>
-            <span className="auth-brand-name">AceMDCAT</span>
-          </div>
-          <div className="auth-mobile-stat">
-            <i />
-            MDCAT Prep
-          </div>
-          <div className="auth-brand-content">
-            <div className="label-xs auth-kicker">Your MDCAT Prep Companion</div>
-            <h1>Sign in to continue</h1>
-            <p>
-              Access your prep workspace, progress metrics, and role-specific
-              tools.
-            </p>
+    <div className={`ace-auth-page ${accentClass}`}>
+      <div className="ace-auth-bg" aria-hidden="true" />
+      <header className="ace-auth-topbar">
+        <Link to="/" className="ace-auth-logo">
+          <AceBrandLogo />
+          <span className="ace-auth-logo-text">AceMDCAT</span>
+        </Link>
+        <ThemeToggle variant="auth-label" />
+      </header>
 
-            <div className="auth-role-switcher" aria-label="Choose login role">
+      <main className="ace-auth-main">
+        <section className="ace-auth-hero">
+          <div className="ace-auth-badge">
+            <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
+          </div>
+          <h1 className="ace-auth-headline">
+            Your MDCAT
+            <br />
+            Success <span>Partner</span>
+          </h1>
+          <p className="ace-auth-lead">
+            Prepare smart. Practice more.
+            <br />
+            Achieve your dream.
+          </p>
+
+          <div className="ace-auth-hero-stage">
+            <ul className="ace-auth-feature-list">
+              <li>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--teal" aria-hidden="true">📘</span>
+                <span>Expert Content</span>
+              </li>
+              <li>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--blue" aria-hidden="true">📝</span>
+                <span>Real MCQs</span>
+              </li>
+              <li>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--purple" aria-hidden="true">📊</span>
+                <span>Detailed Analytics</span>
+              </li>
+              <li>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--cyan" aria-hidden="true">📈</span>
+                <span>Track Progress</span>
+              </li>
+            </ul>
+
+            <div className="ace-auth-visual" aria-hidden="true">
+              <img
+                src="/ace-auth-login-dark.jpg"
+                alt=""
+                className="ace-auth-visual-img ace-auth-visual-img--dark"
+              />
+              <img
+                src="/ace-auth-login-light.jpg"
+                alt=""
+                className="ace-auth-visual-img ace-auth-visual-img--light"
+              />
+            </div>
+          </div>
+
+          <Link
+            to={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : '/register'}
+            className="ace-auth-bottom-cta"
+          >
+            <span className="ace-auth-bottom-cta-icon" aria-hidden="true">👥</span>
+            <span className="ace-auth-bottom-cta-text">
+              Join Thousands of Students
+              <small>on AceMDCAT</small>
+            </span>
+            <span className="ace-auth-bottom-cta-arrow" aria-hidden="true">→</span>
+          </Link>
+        </section>
+
+        <section className="ace-auth-card-col">
+          <div className="ace-auth-card">
+            <h2 className="ace-auth-card-title">Welcome Back!</h2>
+            <p className="ace-auth-card-sub">Sign in to continue your journey</p>
+
+            <div className="ace-auth-seg-tabs" role="tablist" aria-label="Choose login role">
               {loginRoles.map((role) => (
                 <button
                   key={role.key}
-                  className={`auth-role-option ${requestedRole === role.key ? 'auth-role-option--active' : ''}`}
                   type="button"
+                  role="tab"
+                  aria-selected={requestedRole === role.key}
+                  className={`ace-auth-seg-tab ${requestedRole === role.key ? 'is-active' : ''}`}
                   onClick={() => switchRole(role.key)}
                 >
-                  <strong>{role.label}</strong>
-                  <span>{role.hint}</span>
+                  {role.label}
                 </button>
               ))}
             </div>
 
-            <div className="ace-auth-prep-card">
-              <div className="ace-auth-prep-head">
-                <span className="ace-auth-prep-dot" />
-                <span>AceMDCAT Workspace</span>
-                <strong>2026 Ready</strong>
-              </div>
-              <div className="ace-auth-prep-grid">
-                <div>
-                  <strong>Biology &amp; Chem</strong>
-                  <span>Chapter-wise Banks</span>
-                </div>
-                <div>
-                  <strong>FLPs &amp; Past Papers</strong>
-                  <span>Timed Exam Mode</span>
-                </div>
-                <div>
-                  <strong>Flashcards</strong>
-                  <span>Spaced Repetition</span>
-                </div>
-                <div>
-                  <strong>Live Analytics</strong>
-                  <span>Subject Momentum</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="auth-form-panel">
-          <ThemeToggle className="theme-toggle--auth" />
-          <div className="auth-left-inner">
-            <div className="auth-card auth-card--platform">
-              <div className="auth-role-switcher auth-role-switcher--mobile" aria-label="Choose login role">
-                {loginRoles.map((role) => (
-                  <button
-                    key={role.key}
-                    className={`auth-role-option ${requestedRole === role.key ? 'auth-role-option--active' : ''}`}
-                    type="button"
-                    onClick={() => switchRole(role.key)}
-                  >
-                    <strong>{role.label}</strong>
-                    <span>{role.hint}</span>
-                  </button>
-                ))}
+            <form
+              className="ace-auth-form"
+              onSubmit={handleSubmit}
+              autoComplete="on"
+              onMouseEnter={() => setInputsLocked(false)}
+              onTouchStart={() => setInputsLocked(false)}
+            >
+              <div className={`ace-auth-input-box ${emailValid ? 'is-valid' : ''}`}>
+                <span className="ace-auth-input-icon" aria-hidden="true">
+                  <MailIcon />
+                </span>
+                <input
+                  ref={emailInputRef}
+                  id="email"
+                  name="email"
+                  type="email"
+                  aria-label="Email Address"
+                  value={formData.email}
+                  readOnly={inputsLocked}
+                  onChange={(event) =>
+                    setFormData((current) => ({ ...current, email: event.target.value }))
+                  }
+                  placeholder="Email Address"
+                  autoComplete="username"
+                  required
+                />
               </div>
 
-              <h1 className="auth-title">Sign in to continue</h1>
-              <p className="auth-subtitle">
-                Access your prep workspace, progress metrics, and role-specific
-                tools.
-              </p>
-
-              <form 
-                className="auth-form" 
-                onSubmit={handleSubmit} 
-                autoComplete="on"
-                onMouseEnter={() => setInputsLocked(false)}
-                onTouchStart={() => setInputsLocked(false)}
-              >
-                <div
-                  className={`floating-field auth-input-shell ${formData.email ? 'auth-input-shell--filled' : ''} ${emailValid ? 'auth-input-shell--valid' : ''}`}
+              <div className={`ace-auth-input-box ${passwordValid ? 'is-valid' : ''}`}>
+                <span className="ace-auth-input-icon" aria-hidden="true">
+                  <LockIcon />
+                </span>
+                <input
+                  ref={passwordInputRef}
+                  id="password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  aria-label="Password"
+                  value={formData.password}
+                  readOnly={inputsLocked}
+                  onChange={(event) =>
+                    setFormData((current) => ({ ...current, password: event.target.value }))
+                  }
+                  placeholder="Password"
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  className="ace-auth-eye-btn"
+                  type="button"
+                  onClick={() => setShowPassword((current) => !current)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  <span className="auth-input-icon" aria-hidden="true">
-                    <MailIcon />
-                  </span>
-                  <label htmlFor="email">Email</label>
-                  <input
-                    ref={emailInputRef}
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    readOnly={inputsLocked}
-                    onChange={(event) =>
-                      setFormData((current) => ({ ...current, email: event.target.value }))
-                    }
-                    placeholder="Enter your email"
-                    autoComplete="username"
-                    required
-                  />
-                  {emailValid ? <span className="auth-valid-dot" aria-hidden="true" /> : null}
-                </div>
-
-                <div
-                  className={`floating-field auth-input-shell auth-password-field ${formData.password ? 'auth-input-shell--filled' : ''} ${passwordValid ? 'auth-input-shell--valid' : ''}`}
-                >
-                  <span className="auth-input-icon" aria-hidden="true">
-                    <LockIcon />
-                  </span>
-                  <label htmlFor="password">Password</label>
-                  <input
-                    ref={passwordInputRef}
-                    id="password"
-                    name="password"
-                    type={showPassword ? 'text' : 'password'}
-                    value={formData.password}
-                    readOnly={inputsLocked}
-                    onChange={(event) =>
-                      setFormData((current) => ({ ...current, password: event.target.value }))
-                    }
-                    placeholder="Enter your password"
-                    autoComplete="current-password"
-                    required
-                  />
-                  <button
-                    className="auth-inline-toggle"
-                    type="button"
-                    onClick={() => setShowPassword((current) => !current)}
-                  >
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
-                  {passwordValid ? (
-                    <span className="auth-valid-dot auth-valid-dot--password" aria-hidden="true" />
-                  ) : null}
-                </div>
-
-                <div className="auth-row">
-                  <label className="checkbox auth-checkbox">
-                    <input
-                      className="auth-remember-checkbox"
-                      type="checkbox"
-                      checked={remember}
-                      onChange={(event) => setRemember(event.target.checked)}
-                    />
-                    <span>Remember this device</span>
-                  </label>
-                  <Link className="auth-link" to="/forgot-password">
-                    Forgot password
-                  </Link>
-                </div>
-
-                <button className="auth-primary" type="submit" disabled={loading}>
-                  {loading ? 'Signing in...' : 'Sign In'}
+                  <EyeIcon open={showPassword} />
                 </button>
-                {loginStatus && (
-                  <p className="auth-login-status" style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-secondary)', marginTop: '8px', animation: 'fadeIn 0.3s ease' }}>
-                    {loginStatus}
-                  </p>
+              </div>
+
+              <div className="ace-auth-options-row">
+                <label className="ace-auth-check">
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(event) => setRemember(event.target.checked)}
+                  />
+                  <span>Remember this device</span>
+                </label>
+                <Link className="ace-auth-forgot" to="/forgot-password">
+                  Forgot password?
+                </Link>
+              </div>
+
+              <button className="ace-auth-submit-btn" type="submit" disabled={loading}>
+                {loading ? 'Signing in...' : 'Sign In →'}
+              </button>
+
+              {loginStatus ? (
+                <p className="ace-auth-status-msg">{loginStatus}</p>
+              ) : null}
+
+              <div className="auth-google-block">
+                <div className="ace-auth-divider">or continue with</div>
+                {googleSignIn.configured ? (
+                  <>
+                    <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button" />
+                    {googleSignIn.loading ? (
+                      <span className="auth-google-loading">Preparing Google sign-in...</span>
+                    ) : null}
+                    {googleSignIn.error ? (
+                      <button
+                        className="auth-secondary auth-google-retry"
+                        type="button"
+                        onClick={googleSignIn.retry}
+                        disabled={googleSignIn.loading}
+                      >
+                        Retry Google sign-in
+                      </button>
+                    ) : null}
+                  </>
+                ) : (
+                  <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
+                    <GoogleIcon />
+                    <span>Continue with Google</span>
+                  </button>
                 )}
+              </div>
 
-                <div className="auth-google-block">
-                  <div className="auth-divider">or</div>
-                  {googleSignIn.configured ? (
-                    <>
-                      <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button" />
-                      {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-in...</span> : null}
-                      {googleSignIn.error ? (
-                        <button
-                          className="auth-secondary auth-google-retry"
-                          type="button"
-                          onClick={googleSignIn.retry}
-                          disabled={googleSignIn.loading}
-                        >
-                          Retry Google sign-in
-                        </button>
-                      ) : null}
-                    </>
-                  ) : (
-                    <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
-                      <GoogleIcon />
-                      <span>Google sign-in is not configured</span>
-                    </button>
-                  )}
-                </div>
-
-                <p className="auth-footer">
-                  New here? <Link to="/register">Create account</Link>
-                </p>
-              </form>
-            </div>
+              <p className="ace-auth-card-footer">
+                Don&apos;t have an account?{' '}
+                <Link to={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : '/register'}>
+                  Register now
+                </Link>
+              </p>
+            </form>
           </div>
         </section>
-      </div>
+      </main>
     </div>
   )
 }

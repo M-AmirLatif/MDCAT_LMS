@@ -69,6 +69,21 @@ export default function ThemeToggle({ className = '', variant = 'legacy' }) {
     )
   }
 
+  if (variant === 'auth-label') {
+    return (
+      <button
+        className={`ace-auth-theme-pill ${className}`.trim()}
+        type="button"
+        onClick={toggleTheme}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      >
+        {isDark ? <MoonIcon /> : <SunIcon />}
+        <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+      </button>
+    )
+  }
+
   return (
     <button
       className={`theme-toggle ${className}`.trim()}
@@ -81,4 +96,3 @@ export default function ThemeToggle({ className = '', variant = 'legacy' }) {
     </button>
   )
 }
-

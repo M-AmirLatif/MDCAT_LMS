@@ -15,6 +15,66 @@ const roles = [
 
 const subjects = ['Biology', 'Chemistry', 'Physics', 'English']
 
+function UserIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
+      <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M4 7h16v10H4V7Zm0 0 8 6 8-6" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M7 10V8a5 5 0 1 1 10 0v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <rect x="5" y="10" width="14" height="10" rx="3" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="15" r="1.4" fill="currentColor" />
+    </svg>
+  )
+}
+
+function EyeIcon({ open }) {
+  if (open) {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2 2l20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function AceBrandLogo() {
+  return (
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+      <path d="M20 4 6 10.5 20 17l14-6.5L20 4Z" fill="#18d6a3" />
+      <path d="M11 13.5v5.5c0 2.6 4 4.8 9 4.8s9-2.2 9-4.8v-5.5" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M10 34 20 14l10 20h-4.5l-5.5-11.5L14.5 34H10Z" fill="url(#aceLogoGradReg)" />
+      <defs>
+        <linearGradient id="aceLogoGradReg" x1="10" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#18d6a3" />
+          <stop offset="1" stopColor="#2563eb" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -97,157 +157,217 @@ export default function Register() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-shell auth-shell--register">
-        <section className="auth-brand-panel">
-          <div className="auth-dark-grid" />
-          <div className="auth-brand auth-brand--dark">
-            <span className="auth-mark">A</span>
-            <span className="auth-brand-name">AceMDCAT</span>
+    <div className="ace-auth-page ace-auth-page--register">
+      <div className="ace-auth-bg" aria-hidden="true" />
+      <header className="ace-auth-topbar">
+        <Link to="/" className="ace-auth-logo">
+          <AceBrandLogo />
+          <span className="ace-auth-logo-text">AceMDCAT</span>
+        </Link>
+        <ThemeToggle variant="auth-label" />
+      </header>
+
+      <main className="ace-auth-main">
+        <section className="ace-auth-hero">
+          <div className="ace-auth-badge">
+            <span aria-hidden="true">🚀</span> Start Your Journey Today
           </div>
-          <div className="auth-mobile-stat"><i />MDCAT Prep</div>
-          <div className="auth-brand-content">
-            <h1>Create Your Account</h1>
-            <p>Register as a student immediately, or request teacher access for selected MDCAT subjects.</p>
-            <div className="ace-auth-prep-card">
-              <div className="ace-auth-prep-head">
-                <span className="ace-auth-prep-dot" />
-                <span>AceMDCAT Onboarding</span>
-                <strong>Free Access</strong>
-              </div>
-              <div className="auth-register-steps">
-                {[
-                  ['1', 'Choose Role', 'Student access is instant. Teacher access requires admin approval.'],
-                  ['2', 'Enter Details', 'Teachers choose assigned subjects during registration.'],
-                  ['3', 'Start Practicing', 'Track accuracy, flashcards, and FLPs from one dashboard.'],
-                ].map(([number, title, body]) => (
-                  <div className="auth-register-step" key={title}>
-                    <span className="auth-register-step-number">{number}</span>
-                    <div><strong>{title}</strong><p>{body}</p></div>
-                  </div>
-                ))}
-              </div>
+          <h1 className="ace-auth-headline">
+            Create Your
+            <br />
+            <span>AceMDCAT</span> Account
+          </h1>
+          <p className="ace-auth-lead">
+            Join thousands of students preparing
+            <br />
+            for MDCAT with confidence.
+          </p>
+
+          <div className="ace-auth-hero-stage">
+            <ul className="ace-auth-check-list">
+              <li>
+                <span className="ace-auth-check-badge" aria-hidden="true">✓</span>
+                <span>Access premium MCQs</span>
+              </li>
+              <li>
+                <span className="ace-auth-check-badge" aria-hidden="true">✓</span>
+                <span>Track your performance</span>
+              </li>
+              <li>
+                <span className="ace-auth-check-badge" aria-hidden="true">✓</span>
+                <span>Get personalized insights</span>
+              </li>
+            </ul>
+
+            <div className="ace-auth-visual ace-auth-visual--register" aria-hidden="true">
+              <img
+                src="/ace-auth-register-dark.jpg"
+                alt=""
+                className="ace-auth-visual-img ace-auth-visual-img--dark"
+              />
+              <img
+                src="/ace-auth-register-light.jpg"
+                alt=""
+                className="ace-auth-visual-img ace-auth-visual-img--light"
+              />
             </div>
           </div>
         </section>
 
-        <section className="auth-form-panel">
-          <ThemeToggle className="theme-toggle--auth" />
-          <div className="auth-left-inner">
-            <div className="auth-card auth-card--platform">
-              <h1 className="auth-title">Create your account</h1>
-              <p className="auth-subtitle">Select your role and complete registration.</p>
+        <section className="ace-auth-card-col">
+          <div className="ace-auth-card">
+            <h2 className="ace-auth-card-title">Create Account</h2>
+            <p className="ace-auth-card-sub">Choose your role to get started</p>
 
-              <div className="auth-field">
-                <span>Register as</span>
-                <div className="ace-auth-role-pills" role="group" aria-label="Choose registration role">
-                  {roles.map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      className={`ace-auth-role-pill ${role === item.key ? 'is-active' : ''}`}
-                      onClick={() => setRole(item.key)}
-                      aria-pressed={role === item.key}
-                    >
-                      <strong>{item.label}</strong>
-                      <span>{item.hint}</span>
-                    </button>
-                  ))}
-                </div>
+            <div className="ace-auth-seg-tabs ace-auth-seg-tabs--two" role="tablist" aria-label="Choose registration role">
+              {roles.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={role === item.key}
+                  className={`ace-auth-seg-tab ${role === item.key ? 'is-active' : ''}`}
+                  onClick={() => setRole(item.key)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {pendingMessage ? (
+              <div className="ace-auth-form">
+                <div className="auth-success-message">{pendingMessage}</div>
+                <Link className="ace-auth-submit-btn" to="/login">
+                  Go to login →
+                </Link>
               </div>
-
-              {pendingMessage ? (
-                <div className="auth-form">
-                  <div className="auth-success-message">{pendingMessage}</div>
-                  <Link className="auth-submit" to="/login">Go to login</Link>
+            ) : (
+              <form className="ace-auth-form" onSubmit={submit} autoComplete="off">
+                <div className="ace-auth-name-row">
+                  <div className="ace-auth-input-box">
+                    <span className="ace-auth-input-icon" aria-hidden="true">
+                      <UserIcon />
+                    </span>
+                    <input
+                      aria-label="First Name"
+                      value={form.firstName}
+                      onChange={(event) => setField('firstName', event.target.value)}
+                      placeholder="First Name"
+                      autoComplete="given-name"
+                      required
+                    />
+                  </div>
+                  <div className="ace-auth-input-box">
+                    <span className="ace-auth-input-icon" aria-hidden="true">
+                      <UserIcon />
+                    </span>
+                    <input
+                      aria-label="Last Name"
+                      value={form.lastName}
+                      onChange={(event) => setField('lastName', event.target.value)}
+                      placeholder="Last Name"
+                      autoComplete="family-name"
+                    />
+                  </div>
                 </div>
+
+                <div className="ace-auth-input-box">
+                  <span className="ace-auth-input-icon" aria-hidden="true">
+                    <MailIcon />
+                  </span>
+                  <input
+                    type="email"
+                    aria-label="Email Address"
+                    value={form.email}
+                    onChange={(event) => setField('email', event.target.value)}
+                    placeholder="Email Address"
+                    autoComplete="off"
+                    required
+                  />
+                </div>
+
+                <div className="ace-auth-input-box">
+                  <span className="ace-auth-input-icon" aria-hidden="true">
+                    <LockIcon />
+                  </span>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    aria-label="Password"
+                    value={form.password}
+                    onChange={(event) => setField('password', event.target.value)}
+                    placeholder="Password"
+                    autoComplete="new-password"
+                    minLength={6}
+                    required
+                  />
+                  <button
+                    className="ace-auth-eye-btn"
+                    type="button"
+                    onClick={() => setShowPassword((current) => !current)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    title={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    <EyeIcon open={showPassword} />
+                  </button>
+                </div>
+
+                {role === 'teacher' ? (
+                  <div className="ace-auth-subjects-box">
+                    <span>Assigned subjects</span>
+                    <div className="auth-subject-checkgrid">
+                      {subjects.map((subject) => {
+                        const checked = form.assignedSubjects.includes(subject)
+                        return (
+                          <button
+                            key={subject}
+                            className={`auth-subject-chip ${checked ? 'auth-subject-chip--active' : ''}`}
+                            type="button"
+                            onClick={() => toggleTeacherSubject(subject)}
+                            aria-pressed={checked}
+                          >
+                            {subject}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+
+                <button className="ace-auth-submit-btn" type="submit" disabled={submitting}>
+                  {submitting
+                    ? 'Creating...'
+                    : role === 'teacher'
+                      ? 'Request Teacher Access →'
+                      : 'Register Account →'}
+                </button>
+              </form>
+            )}
+
+            <div className="auth-google-block auth-google-block--register" hidden={role !== 'student' || Boolean(pendingMessage)}>
+              <div className="ace-auth-divider">or sign up with</div>
+              {googleSignIn.configured ? (
+                <>
+                  <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button auth-google-rendered-button--large" />
+                  {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-up...</span> : null}
+                  {googleSignIn.error ? <span className="auth-google-error-text">{googleSignIn.error}</span> : null}
+                </>
               ) : (
-                <form className="auth-form" onSubmit={submit} autoComplete="off">
-                  <div className="auth-grid-two">
-                    <label className="auth-field">
-                      <span>First name</span>
-                      <input value={form.firstName} onChange={(event) => setField('firstName', event.target.value)} placeholder="First name" autoComplete="given-name" required />
-                    </label>
-                    <label className="auth-field">
-                      <span>Last name</span>
-                      <input value={form.lastName} onChange={(event) => setField('lastName', event.target.value)} placeholder="Last name" autoComplete="family-name" />
-                    </label>
-                  </div>
-                  <label className="auth-field">
-                    <span>Email</span>
-                    <input type="email" value={form.email} onChange={(event) => setField('email', event.target.value)} placeholder="Enter your email" autoComplete="off" required />
-                  </label>
-                  <label className="auth-field">
-                    <span>Password</span>
-                    <div className="ace-auth-pass-wrap">
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        value={form.password}
-                        onChange={(event) => setField('password', event.target.value)}
-                        placeholder="Enter your password"
-                        autoComplete="new-password"
-                        minLength={6}
-                        required
-                      />
-                      <button
-                        className="auth-inline-toggle"
-                        type="button"
-                        onClick={() => setShowPassword((current) => !current)}
-                      >
-                        {showPassword ? 'Hide' : 'Show'}
-                      </button>
-                    </div>
-                  </label>
-                  {role === 'teacher' ? (
-                    <div className="auth-field">
-                      <span>Assigned subjects</span>
-                      <div className="auth-subject-checkgrid">
-                        {subjects.map((subject) => {
-                          const checked = form.assignedSubjects.includes(subject)
-                          return (
-                            <button
-                              key={subject}
-                              className={`auth-subject-chip ${checked ? 'auth-subject-chip--active' : ''}`}
-                              type="button"
-                              onClick={() => toggleTeacherSubject(subject)}
-                              aria-pressed={checked}
-                            >
-                              {subject}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
-                  <button className="auth-submit" type="submit" disabled={submitting}>
-                    {submitting ? 'Creating...' : role === 'teacher' ? 'Request teacher access' : 'Create student account'}
-                  </button>
-                </form>
+                <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
+                  <GoogleIcon />
+                  <span>Continue with Google</span>
+                </button>
               )}
-
-              <div className="auth-google-block auth-google-block--register" hidden={role !== 'student' || Boolean(pendingMessage)}>
-                {googleSignIn.configured ? (
-                  <>
-                    <div className="auth-google-role-hint">Continue with Google</div>
-                    <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button auth-google-rendered-button--large" />
-                    {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-up...</span> : null}
-                    {googleSignIn.error ? <span className="auth-google-error-text">{googleSignIn.error}</span> : null}
-                  </>
-                ) : (
-                  <button className="auth-google-custom-btn auth-google-custom-btn--disabled" type="button" disabled>
-                    <GoogleIcon />
-                    <span>Continue with Google is not configured</span>
-                  </button>
-                )}
-              </div>
-
-              <p className="auth-footer" style={{ marginTop: '1.5rem' }}>
-                Already have an account? <Link to={nextPath ? `/login?next=${encodeURIComponent(nextPath)}` : '/login'}>Log in</Link>
-              </p>
             </div>
+
+            <p className="ace-auth-card-footer">
+              Already have an account?{' '}
+              <Link to={nextPath ? `/login?next=${encodeURIComponent(nextPath)}` : '/login'}>
+                Login here
+              </Link>
+            </p>
           </div>
         </section>
-      </div>
+      </main>
     </div>
   )
 }

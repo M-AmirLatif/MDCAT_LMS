@@ -67,17 +67,14 @@ export function useGoogleSignIn({
     if (!containerRef.current) return
 
     const width = Math.min(
-      Math.max(containerRef.current.getBoundingClientRect().width || 0, 260),
-      400,
+      Math.max(Math.floor(containerRef.current.getBoundingClientRect().width || 320), 240),
+      370,
     )
 
     containerRef.current.replaceChildren()
     window.google.accounts.id.renderButton(containerRef.current, {
       type: 'standard',
-      theme:
-        document.documentElement.getAttribute('data-theme') === 'dark'
-          ? 'filled_black'
-          : 'outline',
+      theme: 'outline',
       size: 'large',
       text: mode === 'signup' ? 'signup_with' : 'continue_with',
       shape: 'rectangular',
