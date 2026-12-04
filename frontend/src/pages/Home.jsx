@@ -7,6 +7,7 @@ import { API_BASE_URL } from '../services/api'
 import { getAuthUser } from '../services/authStorage'
 import { openSocialCommunityModal } from '../components/SocialCommunityModal'
 import './Home.css'
+import '../styles/public-auth.css'
 
 const PUBLIC_STATS_CACHE_KEY = 'mdcat-public-stats-v1'
 

@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import API, { getUserFriendlyErrorMessage } from '../services/api'
 import ThemeToggle from '../components/ThemeToggle'
 import './Auth.css'
+import '../styles/public-auth.css'
 
 const roles = [
   { key: 'student', label: 'Student', hint: 'Practice MCQs' },

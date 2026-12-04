@@ -12,6 +12,7 @@ import {
 } from '../services/authStorage'
 import ThemeToggle from '../components/ThemeToggle'
 import './Auth.css'
+import '../styles/public-auth.css'
 
 const loginRoles = [
   { key: 'student', label: 'Student', hint: 'Practice MCQs' },
