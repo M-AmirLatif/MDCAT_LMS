@@ -576,8 +576,46 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .nums-key-page {
+    padding-bottom: 84px;
+  }
+  .nums-nav {
+    padding: 0.65rem 0.9rem;
+  }
+  .nums-nav-inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nums-nav-actions {
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nums-nav-actions a,
+  .nums-nav-actions button {
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap;
+  }
   .nums-hero {
     padding: 1.75rem 1rem 1.5rem;
+  }
+  .nums-hero-ctas a {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    line-height: 1.35;
+  }
+  .nums-floating-action {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    flex-direction: row;
+    gap: 0.45rem;
+  }
+  .nums-float-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
   }
   .nums-quick-key-card {
     margin: 0 1rem 2rem;
