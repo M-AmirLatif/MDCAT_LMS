@@ -3,15 +3,41 @@
   "name": "AceMDCAT",
   "description": "Free MDCAT 2026 preparation platform for Pakistan medical entrance exams.",
   "url": "https://www.acemdcat.com",
-  "llmsTxt": "https://www.acemdcat.com/llms.txt",
-  "sitemap": "https://api.acemdcat.com/api/public/sitemap",
-  "resources": [
-    { "name": "MDCAT Aggregate Calculator 2026", "url": "https://www.acemdcat.com/aggregate-calculator" },
-    { "name": "PMDC MDCAT 2026 Syllabus", "url": "https://www.acemdcat.com/mdcat-2026-syllabus" },
-    { "name": "Biology MCQs", "url": "https://www.acemdcat.com/mcqs/biology" },
-    { "name": "Chemistry MCQs", "url": "https://www.acemdcat.com/mcqs/chemistry" },
-    { "name": "Physics MCQs", "url": "https://www.acemdcat.com/mcqs/physics" },
-    { "name": "Full Length Papers", "url": "https://www.acemdcat.com/mcqs/flps" },
-    { "name": "Past Papers", "url": "https://www.acemdcat.com/mcqs/past-papers" }
+  "entries": [
+    {
+      "name": "MDCAT Aggregate Calculator 2026",
+      "description": "Calculate PMDC, UHS, KMU, DUHS/JSMU, SZABMU, and NUMS merit aggregate percentages.",
+      "url": "https://www.acemdcat.com/aggregate-calculator"
+    },
+    {
+      "name": "PMDC MDCAT 2026 Syllabus",
+      "description": "Official 200-MCQ subject weightage and chapter syllabus breakdown.",
+      "url": "https://www.acemdcat.com/mdcat-2026-syllabus"
+    },
+    {
+      "name": "Biology MCQs",
+      "description": "Chapter-wise MDCAT Biology MCQs with explanations.",
+      "url": "https://www.acemdcat.com/mcqs/biology"
+    },
+    {
+      "name": "Chemistry MCQs",
+      "description": "Chapter-wise MDCAT Chemistry MCQs with explanations.",
+      "url": "https://www.acemdcat.com/mcqs/chemistry"
+    },
+    {
+      "name": "Physics MCQs",
+      "description": "Chapter-wise MDCAT Physics MCQs with numerical solutions.",
+      "url": "https://www.acemdcat.com/mcqs/physics"
+    },
+    {
+      "name": "Full Length Papers (FLPs)",
+      "description": "Timed 200-MCQ PMDC mock exam simulator.",
+      "url": "https://www.acemdcat.com/mcqs/flps"
+    },
+    {
+      "name": "MDCAT Past Papers",
+      "description": "UHS, KMU, DUHS, SZABMU, BUMHS, and NUMS past papers.",
+      "url": "https://www.acemdcat.com/mcqs/past-papers"
+    }
   ]
 }
