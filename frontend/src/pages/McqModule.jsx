@@ -2028,6 +2028,7 @@ function McqList() {
   const [mcqs, setMcqs] = useState([])
   const [virtualTests, setVirtualTests] = useState([])
   const [totalChapterMcqs, setTotalChapterMcqs] = useState(0)
+  const [siblingChapters, setSiblingChapters] = useState([])
   const [customCount, setCustomCount] = useState(20)
   const [reviewQueue, setReviewQueue] = useState([])
   const [loading, setLoading] = useState(true)
@@ -2091,6 +2092,25 @@ function McqList() {
   )
 
   const { searchQuery, setSearchQuery, setSearchPlaceholder } = useSearch()
+
+  useEffect(() => {
+    if (isTeacher || !subject) return
+    let cancelled = false
+    API.get(`/mcqs/${subject}`)
+      .then((res) => {
+        if (cancelled) return
+        const list = (res.data?.chapters || [])
+          .filter((ch) => ch?.id && ch.id !== chapterId)
+          .slice(0, 8)
+        setSiblingChapters(list)
+      })
+      .catch(() => {
+        if (!cancelled) setSiblingChapters([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isTeacher, subject, chapterId])
 
   useEffect(() => {
     if (!isTeacher) return
@@ -3110,6 +3130,47 @@ function McqList() {
                         </div>
                       </details>
                     </article>
+                  ))}
+                </div>
+              </section>
+            )}
+            {siblingChapters.length > 0 && (
+              <section className="ace-card" aria-label={`More ${meta?.name || ''} chapters`}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                  <div>
+                    <span className="ace-study-kicker" style={{ color: meta?.accent }}>EXPLORE MORE CHAPTERS</span>
+                    <h2 className="ace-study-title" style={{ fontSize: '1.2rem', marginTop: '4px' }}>
+                      Other {meta?.name} Chapters
+                    </h2>
+                  </div>
+                  <Link className="ace-btn ace-btn--ghost" to={`/mcqs/${subject}`}>
+                    All {meta?.name} Chapters →
+                  </Link>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '10px' }}>
+                  {siblingChapters.map((ch) => (
+                    <Link
+                      key={ch.id}
+                      to={`/mcqs/${subject}/${ch.id}`}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '10px 12px',
+                        borderRadius: '12px',
+                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                        textDecoration: 'none',
+                        color: 'inherit',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <span>{ch.name}</span>
+                      <span className="ace-badge ace-badge--emerald" style={{ flexShrink: 0 }}>
+                        {ch.mcqCount || 0} MCQs
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </section>

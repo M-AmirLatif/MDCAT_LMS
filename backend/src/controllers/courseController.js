@@ -1,5 +1,30 @@
 const Course = require('../models/Course')
 const User = require('../models/User')
+const { pingIndexNow } = require('../utils/indexNow')
+
+const SUBJECT_SLUG_MAP = {
+  Biology: 'biology',
+  Chemistry: 'chemistry',
+  Physics: 'physics',
+  English: 'english',
+  'Logical Reasoning': 'logical-reasoning',
+  FLPs: 'flps',
+  'Full Length Papers': 'flps',
+  'Past Papers': 'past-papers',
+}
+
+function collectCourseIndexPaths(course) {
+  if (!course?.isPublished) return []
+  const slug = SUBJECT_SLUG_MAP[course.subject || course.category]
+  if (!slug) return []
+  const paths = [`/mcqs/${slug}`]
+  ;(course.chapters || []).forEach((ch) => {
+    if (!ch?.id) return
+    paths.push(`/mcqs/${slug}/${ch.id}`)
+    if (slug === 'past-papers') paths.push(/past-papers/ + ch.id)
+  })
+  return paths
+}
 
 // ==================== CREATE COURSE (Teacher/Admin) ====================
 exports.createCourse = async (req, res) => {
@@ -22,6 +47,8 @@ exports.createCourse = async (req, res) => {
       createdBy: req.user.id,
       isPublished: typeof isPublished === 'boolean' ? isPublished : false,
     })
+
+    void pingIndexNow(collectCourseIndexPaths(course))
 
     res.status(201).json({
       success: true,
@@ -118,6 +145,8 @@ exports.updateCourse = async (req, res) => {
       { name, description, category, subject: subject || category, topics, chapters, isPublished },
       { new: true, runValidators: true },
     )
+
+    void pingIndexNow(collectCourseIndexPaths(course))
 
     res.status(200).json({
       success: true,

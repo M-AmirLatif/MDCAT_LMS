@@ -9,6 +9,7 @@ const {
   getTeacherSubjects,
   canTeacherAccessSubject,
 } = require('../utils/teacherSubjects')
+const { pingIndexNow } = require('../utils/indexNow')
 
 const SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning', 'FLPs', 'Past Papers']
 const SUBJECT_SLUGS = {
@@ -1594,6 +1595,12 @@ exports.createChapter = async (req, res) => {
       { $push: { chapters: newChapter } },
     )
 
+    if (course.isPublished) {
+      const paths = [`/mcqs/${req.params.subject}`, `/mcqs/${req.params.subject}/${chapterId}`]
+      if (subject === 'Past Papers') paths.push(`/past-papers/${chapterId}`)
+      void pingIndexNow(paths)
+    }
+
     res.status(201).json({
       success: true,
       message: 'Chapter created successfully',
@@ -1652,6 +1659,12 @@ exports.updateChapter = async (req, res) => {
       },
       { topic: name },
     )
+
+    if (course.isPublished) {
+      const paths = [`/mcqs/${req.params.subject}`, `/mcqs/${req.params.subject}/${chapter.id}`]
+      if (subject === 'Past Papers') paths.push(`/past-papers/${chapter.id}`)
+      void pingIndexNow(paths)
+    }
 
     res.status(200).json({
       success: true,

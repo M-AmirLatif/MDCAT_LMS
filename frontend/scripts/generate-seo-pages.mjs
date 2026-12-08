@@ -182,15 +182,102 @@ const ROUTES = [
 ]
 
 function escapeHtml(value) {
-  return value
+  return String(value || '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 }
 
+const API_BASE = process.env.VITE_API_URL || 'https://api.acemdcat.com/api'
+const SUBJECT_LIST = [
+  { slug: 'biology', name: 'Biology' },
+  { slug: 'chemistry', name: 'Chemistry' },
+  { slug: 'physics', name: 'Physics' },
+  { slug: 'english', name: 'English' },
+  { slug: 'logical-reasoning', name: 'Logical Reasoning' },
+  { slug: 'flps', name: 'Full Length Papers' },
+  { slug: 'past-papers', name: 'Past Papers' },
+]
+
+async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const res = await fetch(url, { signal: controller.signal })
+    if (!res.ok) return null
+    return await res.json()
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function collectDynamicRoutes() {
+  const dynamicRoutes = []
+  const seen = new Set(ROUTES.map((r) => r.route))
+
+  const [blogsRes, ...chapterResponses] = await Promise.all([
+    fetchJsonWithTimeout(`${API_BASE}/blog`),
+    ...SUBJECT_LIST.map((s) => fetchJsonWithTimeout(`${API_BASE}/mcqs/${s.slug}`)),
+  ])
+
+  const blogs = Array.isArray(blogsRes?.data) ? blogsRes.data : []
+  for (const blog of blogs) {
+    const slug = String(blog?.slug || '').trim()
+    if (!slug || /[\\/?#]/.test(slug)) continue
+    const route = `/mdcat-tips/${slug}`
+    if (seen.has(route)) continue
+    seen.add(route)
+    const rawTitle = String(blog.title || 'MDCAT 2026 Guide').trim()
+    const rawDesc = String(blog.excerpt || `Read ${rawTitle} on AceMDCAT.`).trim()
+    dynamicRoutes.push({
+      route,
+      title: rawTitle.includes('AceMDCAT') ? rawTitle : `${rawTitle} | AceMDCAT`,
+      description: rawDesc,
+    })
+  }
+
+  chapterResponses.forEach((data, idx) => {
+    const subj = SUBJECT_LIST[idx]
+    const chapters = Array.isArray(data?.chapters) ? data.chapters : []
+    for (const ch of chapters) {
+      const chId = String(ch?.id || '').trim()
+      if (!chId || /[\\/?#]/.test(chId)) continue
+      const chName = String(ch?.name || chId).trim()
+      const countText = ch?.mcqCount ? `${ch.mcqCount} ` : ''
+      const route = `/mcqs/${subj.slug}/${chId}`
+      if (!seen.has(route)) {
+        seen.add(route)
+        dynamicRoutes.push({
+          route,
+          title: `${chName} — ${subj.name} MCQs | AceMDCAT`,
+          description: `Practice ${countText}${chName} MCQs for ${subj.name} MDCAT 2026 with instant feedback, timer, and step-by-step explanations on AceMDCAT.`,
+        })
+      }
+      if (subj.slug === 'past-papers') {
+        const paperRoute = `/past-papers/${chId}`
+        if (!seen.has(paperRoute)) {
+          seen.add(paperRoute)
+          dynamicRoutes.push({
+            route: paperRoute,
+            title: `${chName} — MDCAT Past Paper & Answer Key | AceMDCAT`,
+            description: `Solve ${chName} (${countText}MCQs) online with answer key and detailed explanations on AceMDCAT.`,
+          })
+        }
+      }
+    }
+  })
+
+  return dynamicRoutes
+}
+
+const dynamicRoutes = await collectDynamicRoutes()
+const allRoutes = [...ROUTES, ...dynamicRoutes]
+
 let generatedCount = 0
-for (const item of ROUTES) {
+for (const item of allRoutes) {
   const canonical = `${BASE_URL}${item.route}`
   const safeTitle = escapeHtml(item.title)
   const safeDesc = escapeHtml(item.description)
@@ -232,4 +319,4 @@ for (const item of ROUTES) {
   generatedCount += 1
 }
 
-console.log(`Generated ${generatedCount} static SEO route HTML files in dist/`)
+console.log(`Generated ${generatedCount} static SEO route HTML files in dist/ (${ROUTES.length} static + ${dynamicRoutes.length} dynamic)`)
