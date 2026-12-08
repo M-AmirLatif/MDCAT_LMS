@@ -2485,8 +2485,46 @@ function McqList() {
   const totalSeconds = mcqs.length * 50
   const formattedTime = `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
 
+  const chapterTitle = chapter?.name ? `${chapter.name} — ${meta.name} MCQs | AceMDCAT` : `${meta.name} MCQs | AceMDCAT`
+  const chapterDesc = `Practice ${totalBankCount || ''} ${chapter?.name || meta.name} MCQs for MDCAT 2026 with instant feedback, timer, and step-by-step explanations on AceMDCAT.`.trim()
+  const chapterCanonical = `https://www.acemdcat.com/mcqs/${subject}/${chapterId}`
+  const previewMcqs = Array.isArray(mcqs) ? mcqs.slice(0, 3) : []
+
   return (
     <div className="ace-study-page ace-page">
+      <Helmet>
+        <title>{chapterTitle}</title>
+        <meta name="description" content={chapterDesc} />
+        <link rel="canonical" href={chapterCanonical} />
+        <meta property="og:title" content={chapterTitle} />
+        <meta property="og:description" content={chapterDesc} />
+        <meta property="og:url" content={chapterCanonical} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.acemdcat.com/' },
+              { '@type': 'ListItem', position: 2, name: `${meta.name} MCQs`, item: `https://www.acemdcat.com/mcqs/${subject}` },
+              { '@type': 'ListItem', position: 3, name: chapter?.name || 'Chapter', item: chapterCanonical },
+            ],
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Quiz',
+            name: `${chapter?.name || meta.name} MCQs`,
+            description: chapterDesc,
+            numberOfQuestions: totalBankCount || mcqs.length || 0,
+            educationalAlignment: {
+              '@type': 'AlignmentObject',
+              alignmentType: 'educationalSubject',
+              targetName: meta.name,
+            },
+          })}
+        </script>
+      </Helmet>
       <section className="ace-card ace-page-hero">
         <div className="ace-page-hero-copy">
           <div className="ace-kicker" style={{ color: meta.accent }}>
@@ -3025,6 +3063,56 @@ function McqList() {
                   />
                 </div>
               </div>
+            )}
+
+            {previewMcqs.length > 0 && (
+              <section className="ace-card" aria-label="Sample practice MCQs preview">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                  <div>
+                    <span className="ace-study-kicker" style={{ color: meta?.accent }}>SAMPLE QUESTIONS (AEO / QUICK PREVIEW)</span>
+                    <h2 className="ace-study-title" style={{ fontSize: '1.25rem', marginTop: '4px' }}>
+                      {chapter?.name || meta.name} — Sample Solved MCQs
+                    </h2>
+                  </div>
+                  <Link className="ace-btn ace-btn--emerald" to={`/mcqs/${subject}/${chapterId}/attempt`}>
+                    Practice All {totalBankCount} MCQs →
+                  </Link>
+                </div>
+                <div style={{ display: 'grid', gap: '14px' }}>
+                  {previewMcqs.map((item, idx) => (
+                    <article
+                      key={item.id || idx}
+                      style={{
+                        padding: '14px 16px',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                        background: 'rgba(15, 23, 42, 0.18)',
+                      }}
+                    >
+                      <p style={{ margin: '0 0 8px', fontWeight: 700, lineHeight: 1.5 }}>
+                        Q{idx + 1}. {item.question}
+                      </p>
+                      <ul style={{ margin: '0 0 10px', paddingLeft: '18px', display: 'grid', gap: '4px', fontSize: '0.92rem' }}>
+                        {['A', 'B', 'C', 'D'].map((optKey) => {
+                          const optVal = item[`option${optKey}`]
+                          return optVal ? <li key={optKey}><strong>{optKey}:</strong> {optVal}</li> : null
+                        })}
+                      </ul>
+                      <details style={{ fontSize: '0.9rem' }}>
+                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#18d6a3' }}>
+                          Show Answer &amp; Explanation
+                        </summary>
+                        <div style={{ marginTop: '8px', lineHeight: 1.5 }}>
+                          <p style={{ margin: '0 0 4px' }}>
+                            <strong>Correct Answer:</strong> {item.correctAnswer}
+                          </p>
+                          {item.explanation ? <p style={{ margin: 0 }}>{item.explanation}</p> : null}
+                        </div>
+                      </details>
+                    </article>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         )
