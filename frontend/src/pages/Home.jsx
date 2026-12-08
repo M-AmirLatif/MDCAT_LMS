@@ -416,11 +416,19 @@ export default function Home() {
             <img
               src="/ace-home-hero-dark.jpg"
               alt="Medical student preparing on AceMDCAT"
+              width="840"
+              height="627"
+              fetchPriority="high"
+              decoding="async"
               className="ace-home-hero-img ace-home-hero-img--dark"
             />
             <img
               src="/ace-home-hero-light.jpg"
               alt="Medical student preparing on AceMDCAT"
+              width="840"
+              height="627"
+              fetchPriority="high"
+              decoding="async"
               className="ace-home-hero-img ace-home-hero-img--light"
             />
           </aside>
@@ -487,7 +495,15 @@ export default function Home() {
                   </Link>
                 </div>
                 <div className="ace-home-omr-media" aria-hidden="true">
-                  <img src="/ace-home-omr-light.jpg" alt="" className="ace-home-omr-img" />
+                  <img
+                    src="/ace-home-omr-light.jpg"
+                    alt=""
+                    width="760"
+                    height="546"
+                    loading="lazy"
+                    decoding="async"
+                    className="ace-home-omr-img"
+                  />
                 </div>
               </div>
             </div>
@@ -1048,7 +1064,7 @@ export default function Home() {
           </div>
 
           <div className="ace-home-footer-col">
-            <h4>Quick Links</h4>
+            <h3>Quick Links</h3>
             <Link to="/">Home</Link>
             <Link to="/mcqs">Subjects</Link>
             <Link to="/mcqs">MCQs</Link>
@@ -1056,7 +1072,7 @@ export default function Home() {
           </div>
 
           <div className="ace-home-footer-col">
-            <h4>Resources</h4>
+            <h3>Resources</h3>
             <Link to="/aggregate-calculator">Aggregate Calculator</Link>
             <Link to="/mdcat-2026-syllabus">PMDC 2026 Syllabus</Link>
             <Link to="/mcqs/past-papers">Past Papers</Link>
@@ -1064,7 +1080,7 @@ export default function Home() {
           </div>
 
           <div className="ace-home-footer-col">
-            <h4>Stay Connected</h4>
+            <h3>Stay Connected</h3>
             <p className="ace-home-footer-note">Get latest updates, solved keys, and daily study tips.</p>
             <div className="ace-home-footer-actions">
               <button type="button" className="lp-btn lp-btn-primary lp-btn-sm" onClick={openSocialCommunityModal}>

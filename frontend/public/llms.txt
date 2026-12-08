@@ -1,0 +1,19 @@
+# AceMDCAT
+
+> Pakistan's free MDCAT 2026 preparation platform with chapter-wise MCQs, Full Length Papers (FLPs), solved past papers, aggregate calculator, and study analytics.
+
+## Core Practice & Tools
+- [Homepage](https://www.acemdcat.com/): Overview of AceMDCAT features, live stats, and subject banks.
+- [MDCAT Aggregate Calculator 2026](https://www.acemdcat.com/aggregate-calculator): Calculate PMDC, UHS, KMU, DUHS/JSMU, SZABMU, and NUMS merit aggregate percentages.
+- [PMDC MDCAT 2026 Syllabus](https://www.acemdcat.com/mdcat-2026-syllabus): Official 200-MCQ subject weightage and chapter syllabus breakdown.
+- [Full Length Papers (FLPs)](https://www.acemdcat.com/mcqs/flps): Timed 200-MCQ mock exam simulator.
+- [MDCAT Past Papers](https://www.acemdcat.com/mcqs/past-papers): UHS, KMU, DUHS, SZABMU, BUMHS, and NUMS past papers.
+- [NUMS MDCAT 2026 Solved Key](https://www.acemdcat.com/past-papers/nums-2026-answer-key): Solved paper and official answer key.
+
+## Subject MCQ Banks
+- [Biology MCQs](https://www.acemdcat.com/mcqs/biology)
+- [Chemistry MCQs](https://www.acemdcat.com/mcqs/chemistry)
+- [Physics MCQs](https://www.acemdcat.com/mcqs/physics)
+- [English MCQs](https://www.acemdcat.com/mcqs/english)
+- [Logical Reasoning MCQs](https://www.acemdcat.com/mcqs/logical-reasoning)
+- [MDCAT Tips & Guides](https://www.acemdcat.com/mdcat-tips)

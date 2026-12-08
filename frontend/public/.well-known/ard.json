@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "AceMDCAT",
+  "description": "Free MDCAT 2026 preparation platform for Pakistan medical entrance exams.",
+  "url": "https://www.acemdcat.com",
+  "llmsTxt": "https://www.acemdcat.com/llms.txt",
+  "sitemap": "https://api.acemdcat.com/api/public/sitemap",
+  "resources": [
+    { "name": "MDCAT Aggregate Calculator 2026", "url": "https://www.acemdcat.com/aggregate-calculator" },
+    { "name": "PMDC MDCAT 2026 Syllabus", "url": "https://www.acemdcat.com/mdcat-2026-syllabus" },
+    { "name": "Biology MCQs", "url": "https://www.acemdcat.com/mcqs/biology" },
+    { "name": "Chemistry MCQs", "url": "https://www.acemdcat.com/mcqs/chemistry" },
+    { "name": "Physics MCQs", "url": "https://www.acemdcat.com/mcqs/physics" },
+    { "name": "Full Length Papers", "url": "https://www.acemdcat.com/mcqs/flps" },
+    { "name": "Past Papers", "url": "https://www.acemdcat.com/mcqs/past-papers" }
+  ]
+}

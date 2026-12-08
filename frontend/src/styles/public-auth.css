@@ -2666,6 +2666,7 @@ html:not([data-theme="dark"]) .ace-home-footer-tagline {
   gap: 8px;
 }
 
+.ace-home-footer-col h3,
 .ace-home-footer-col h4 {
   margin: 0 0 4px;
   font-size: 14px;
@@ -2683,6 +2684,7 @@ html:not([data-theme="dark"]) .ace-home-footer-tagline {
   color: #18d6a3 !important;
 }
 
+html:not([data-theme="dark"]) .ace-home-footer-col h3,
 html:not([data-theme="dark"]) .ace-home-footer-col h4 {
   color: #0b1c36;
 }
