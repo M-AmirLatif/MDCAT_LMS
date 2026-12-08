@@ -2917,6 +2917,8 @@ html:not([data-theme="dark"]) .ace-calc-preset-btn {
 }
 
 html:not([data-theme="dark"]) .ace-calc-preset-btn.is-active {
+  background: linear-gradient(135deg, #18d6a3 0%, #0ea87e 100%);
+  border-color: transparent;
   color: #ffffff;
 }
 
