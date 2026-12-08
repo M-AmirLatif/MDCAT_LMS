@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import NumsPaperKey2026 from './pages/NumsPaperKey2026'
+import AggregateCalculator from './pages/AggregateCalculator'
 import './App.css'
 
 import './theme.css'
@@ -153,6 +154,7 @@ function App() {
           <Route path="/contact" element={<Home />} />
           <Route path="/privacy-policy" element={<Home />} />
           <Route path="/terms" element={<Home />} />
+          <Route path="/aggregate-calculator" element={<AggregateCalculator />} />
           <Route path="/mdcat-tips" element={<BlogList />} />
           <Route path="/mdcat-tips/:slug" element={<BlogPost />} />
           <Route path="/login" element={<Login />} />

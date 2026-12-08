@@ -1057,10 +1057,10 @@ export default function Home() {
 
           <div className="ace-home-footer-col">
             <h4>Resources</h4>
+            <Link to="/aggregate-calculator">Aggregate Calculator</Link>
             <Link to="/mcqs/past-papers">Past Papers</Link>
             <Link to="/flashcards">Flashcards</Link>
-            <Link to="/leaderboard">Leaderboard</Link>
-            <Link to="/about">About</Link>
+            <Link to="/mdcat-tips">MDCAT Tips</Link>
           </div>
 
           <div className="ace-home-footer-col">

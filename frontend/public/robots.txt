@@ -1,18 +1,24 @@
 User-agent: *
 Allow: /
+Allow: /mcqs/
 Allow: /past-papers/
+Allow: /mdcat-tips
+Allow: /aggregate-calculator
 Disallow: /dashboard
 Disallow: /courses
-Disallow: /mcqs
 Disallow: /student/
 Disallow: /teacher/
+Disallow: /admin/
 Disallow: /performance
-Disallow: /leaderboard
 Disallow: /payments
 Disallow: /profile/
+Disallow: /notifications
+Disallow: /live-sessions
+Disallow: /test-review
 Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 Disallow: /verify-email
+Disallow: /set-password
 
 Sitemap: https://api.acemdcat.com/api/public/sitemap

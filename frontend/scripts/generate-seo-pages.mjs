@@ -1,0 +1,193 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
+const distDir = path.resolve(process.cwd(), 'dist')
+const indexPath = path.join(distDir, 'index.html')
+
+if (!fs.existsSync(indexPath)) {
+  console.error('dist/index.html not found. Run vite build first.')
+  process.exit(1)
+}
+
+const baseHtml = fs.readFileSync(indexPath, 'utf8')
+const BASE_URL = 'https://www.acemdcat.com'
+
+const ROUTES = [
+  {
+    route: '/aggregate-calculator',
+    title: 'MDCAT Aggregate Calculator 2026 (PMDC, UHS, KMU, NUMS) | AceMDCAT',
+    description:
+      'Calculate your exact PMDC MDCAT 2026, UHS, KMU, DUHS, SZABMU, and NUMS merit aggregate percentage instantly using the official 50% MDCAT, 40% FSc, 10% Matric formula.',
+  },
+  {
+    route: '/mcqs/biology',
+    title: 'MDCAT Biology MCQs 2026 — Chapter-wise Free Practice | AceMDCAT',
+    description:
+      'Practice chapter-wise MDCAT Biology MCQs (Cell Biology, Genetics, Bioenergetics, Physiology) aligned with PMDC 2026 syllabus with step-by-step explanations.',
+  },
+  {
+    route: '/mcqs/chemistry',
+    title: 'MDCAT Chemistry MCQs 2026 — Organic & Inorganic Practice | AceMDCAT',
+    description:
+      'Master MDCAT Chemistry MCQs across Atomic Structure, Chemical Bonding, Thermochemistry, and Organic Reactions with free timed chapter tests.',
+  },
+  {
+    route: '/mcqs/physics',
+    title: 'MDCAT Physics MCQs 2026 — Numericals & Concepts | AceMDCAT',
+    description:
+      'Practice MDCAT Physics MCQs with step-by-step numerical solutions covering Mechanics, Thermodynamics, Electrostatics, and Modern Physics.',
+  },
+  {
+    route: '/mcqs/english',
+    title: 'MDCAT English MCQs 2026 — Grammar & Vocabulary | AceMDCAT',
+    description:
+      'Prepare MDCAT English MCQs covering Subject-Verb Agreement, Tenses, Sentence Correction, Prepositions, and High-Yield Vocabulary.',
+  },
+  {
+    route: '/mcqs/logical-reasoning',
+    title: 'MDCAT Logical Reasoning MCQs 2026 | AceMDCAT',
+    description:
+      'Practice PMDC MDCAT Logical Reasoning MCQs including Critical Thinking, Syllogisms, Deduction, and Letter & Symbol Series.',
+  },
+  {
+    route: '/mcqs/flps',
+    title: 'MDCAT Full Length Papers (FLPs) 2026 — 200-MCQ Mock Simulator | AceMDCAT',
+    description:
+      'Simulate real PMDC MDCAT exam conditions with free 200-MCQ Full Length Papers, 210-minute timer, negative marking insights, and detailed review.',
+  },
+  {
+    route: '/mcqs/past-papers',
+    title: 'MDCAT Past Papers (UHS, KMU, DUHS, SZABMU, NUMS, BUMHS) | AceMDCAT',
+    description:
+      'Solve authentic MDCAT past papers from UHS Punjab, KMU KPK, DUHS/JSMU Sindh, SZABMU Federal, BUMHS Balochistan, and NUMS online for free.',
+  },
+  {
+    route: '/past-papers/nums-2026-answer-key',
+    title: 'NUMS MDCAT 2026 Solved Paper & Official Answer Key | AceMDCAT',
+    description:
+      'Check the NUMS MDCAT 2026 solved paper, official answer key, and full step-by-step explanations online for free on AceMDCAT.',
+  },
+  {
+    route: '/past-papers/nums-mdcat-2026-paper',
+    title: 'NUMS MDCAT 2026 Question Paper & Solutions | AceMDCAT',
+    description:
+      'Practice the NUMS MDCAT 2026 question paper online with instant scoring and detailed explanations.',
+  },
+  {
+    route: '/start-free-mdcat-2026',
+    title: 'Start Free MDCAT 2026 Preparation Online | AceMDCAT',
+    description:
+      'Join AceMDCAT for free MDCAT 2026 preparation: chapter-wise MCQs, Full Length Papers, solved past papers, flashcards, and progress analytics.',
+  },
+  {
+    route: '/free-mdcat-preparation',
+    title: 'Free MDCAT Preparation Platform Pakistan 2026 | AceMDCAT',
+    description:
+      'Complete free MDCAT preparation platform for Pakistani medical aspirants with 4,000+ MCQs, timed FLPs, and performance tracking.',
+  },
+  {
+    route: '/mdcat-biology-mcqs',
+    title: 'MDCAT Biology Chapter-wise MCQs 2026 | AceMDCAT',
+    description:
+      'Free chapter-wise MDCAT Biology MCQs (68-question PMDC weightage) with instant explanations and revision flashcards.',
+  },
+  {
+    route: '/mdcat-chemistry-mcqs',
+    title: 'MDCAT Chemistry Chapter-wise MCQs 2026 | AceMDCAT',
+    description:
+      'Free chapter-wise MDCAT Chemistry MCQs (54-question PMDC weightage) covering Physical, Inorganic, and Organic Chemistry.',
+  },
+  {
+    route: '/mdcat-physics-mcqs',
+    title: 'MDCAT Physics Chapter-wise MCQs 2026 | AceMDCAT',
+    description:
+      'Free chapter-wise MDCAT Physics MCQs (54-question PMDC weightage) with formulas and numerical step-by-step solutions.',
+  },
+  {
+    route: '/mdcat-english-mcqs',
+    title: 'MDCAT English Grammar & Vocabulary MCQs 2026 | AceMDCAT',
+    description:
+      'Free MDCAT English MCQs (18-question PMDC weightage) for grammar, punctuation, tenses, and vocabulary mastery.',
+  },
+  {
+    route: '/mdcat-tips',
+    title: 'MDCAT 2026 Study Tips, Guides & Strategy Blog | AceMDCAT',
+    description:
+      'High-yield MDCAT 2026 preparation guides, timetable strategies, syllabus weightage breakdowns, and merit tips from AceMDCAT.',
+  },
+  {
+    route: '/about',
+    title: 'About AceMDCAT — Free Medical Entrance Prep Platform',
+    description:
+      'Learn about AceMDCAT, Pakistan’s free MDCAT 2026 preparation platform built to make quality MCQs, FLPs, and past papers accessible to every aspirant.',
+  },
+  {
+    route: '/contact',
+    title: 'Contact AceMDCAT Support & Community',
+    description:
+      'Get in touch with AceMDCAT for support, MCQ feedback, teacher onboarding, or official WhatsApp study groups.',
+  },
+  {
+    route: '/privacy-policy',
+    title: 'Privacy Policy | AceMDCAT',
+    description: 'Read how AceMDCAT protects your student account, quiz analytics, and personal data.',
+  },
+  {
+    route: '/terms',
+    title: 'Terms of Service | AceMDCAT',
+    description: 'Review the terms of service for using the AceMDCAT learning platform.',
+  },
+]
+
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+}
+
+let generatedCount = 0
+for (const item of ROUTES) {
+  const canonical = `${BASE_URL}${item.route}`
+  const safeTitle = escapeHtml(item.title)
+  const safeDesc = escapeHtml(item.description)
+
+  let html = baseHtml
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+  html = html.replace(
+    /<meta\s+name="description"[\s\S]*?\/>/,
+    `<meta name="description" content="${safeDesc}" />`,
+  )
+  html = html.replace(
+    /<meta\s+property="og:title"[\s\S]*?\/>/,
+    `<meta property="og:title" content="${safeTitle}" />`,
+  )
+  html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?\/>/,
+    `<meta property="og:description" content="${safeDesc}" />`,
+  )
+  html = html.replace(
+    /<meta\s+property="og:url"[\s\S]*?\/>/,
+    `<meta property="og:url" content="${canonical}" />`,
+  )
+  html = html.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/>/,
+    `<meta name="twitter:title" content="${safeTitle}" />`,
+  )
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+    `<meta name="twitter:description" content="${safeDesc}" />`,
+  )
+  html = html.replace(
+    /<link\s+rel="canonical"[\s\S]*?\/>/,
+    `<link rel="canonical" href="${canonical}" />`,
+  )
+
+  const targetDir = path.join(distDir, item.route.replace(/^\/+/, ''))
+  fs.mkdirSync(targetDir, { recursive: true })
+  fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8')
+  generatedCount += 1
+}
+
+console.log(`Generated ${generatedCount} static SEO route HTML files in dist/`)

@@ -5,24 +5,30 @@ exports.generateSitemap = async (req, res) => {
   try {
     const baseUrl = 'https://www.acemdcat.com'
     
-    // Static routes merged from old sitemap.xml
+    // Static indexable routes (excludes /login and /register since robots.txt disallows them)
     const staticRoutes = [
       { path: '/', priority: '1.0', freq: 'daily' },
+      { path: '/aggregate-calculator', priority: '0.95', freq: 'weekly' },
+      { path: '/mcqs/biology', priority: '0.95', freq: 'daily' },
+      { path: '/mcqs/chemistry', priority: '0.95', freq: 'daily' },
+      { path: '/mcqs/physics', priority: '0.95', freq: 'daily' },
+      { path: '/mcqs/english', priority: '0.9', freq: 'daily' },
+      { path: '/mcqs/logical-reasoning', priority: '0.9', freq: 'daily' },
+      { path: '/mcqs/flps', priority: '0.95', freq: 'daily' },
+      { path: '/mcqs/past-papers', priority: '0.95', freq: 'daily' },
       { path: '/past-papers/nums-2026-answer-key', priority: '1.0', freq: 'hourly' },
       { path: '/past-papers/nums-mdcat-2026-paper', priority: '1.0', freq: 'hourly' },
       { path: '/start-free-mdcat-2026', priority: '0.9', freq: 'weekly' },
       { path: '/free-mdcat-preparation', priority: '0.9', freq: 'weekly' },
       { path: '/mdcat-tips', priority: '0.9', freq: 'daily' },
-      { path: '/mdcat-biology-mcqs', priority: '0.8', freq: 'weekly' },
-      { path: '/mdcat-chemistry-mcqs', priority: '0.8', freq: 'weekly' },
-      { path: '/mdcat-physics-mcqs', priority: '0.8', freq: 'weekly' },
-      { path: '/mdcat-english-mcqs', priority: '0.8', freq: 'weekly' },
+      { path: '/mdcat-biology-mcqs', priority: '0.85', freq: 'weekly' },
+      { path: '/mdcat-chemistry-mcqs', priority: '0.85', freq: 'weekly' },
+      { path: '/mdcat-physics-mcqs', priority: '0.85', freq: 'weekly' },
+      { path: '/mdcat-english-mcqs', priority: '0.85', freq: 'weekly' },
       { path: '/about', priority: '0.5', freq: 'monthly' },
       { path: '/contact', priority: '0.5', freq: 'monthly' },
       { path: '/privacy-policy', priority: '0.3', freq: 'monthly' },
       { path: '/terms', priority: '0.3', freq: 'monthly' },
-      { path: '/login', priority: '0.3', freq: 'monthly' },
-      { path: '/register', priority: '0.3', freq: 'monthly' },
     ]
 
     // Fetch dynamic blog posts and past paper courses in parallel
