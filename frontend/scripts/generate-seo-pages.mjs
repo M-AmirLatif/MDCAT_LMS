@@ -32,6 +32,36 @@ const ROUTES = [
       'Explore reference MBBS & BDS closing merit aggregate ranges across UHS Punjab, KMU KPK, DUHS/JSMU Sindh, SZABMU Federal, and NUMS medical colleges.',
   },
   {
+    route: '/uhs-mdcat-punjab',
+    title: 'UHS MDCAT 2026 Preparation, Past Papers & Merit (Punjab) | AceMDCAT',
+    description:
+      'Free UHS MDCAT 2026 preparation for Punjab students in Lahore, Multan, Rawalpindi, and Faisalabad. Practice UHS past papers, 200-MCQ FLPs, and calculate UHS merit.',
+  },
+  {
+    route: '/kmu-mdcat-kpk',
+    title: 'KMU MDCAT 2026 Preparation, Past Papers & Merit (KPK) | AceMDCAT',
+    description:
+      'Free KMU MDCAT 2026 preparation for KPK students in Peshawar, Abbottabad, Swat, and Mardan. Practice KMU past papers, chapter MCQs, and check KMC closing merit.',
+  },
+  {
+    route: '/duhs-sindh-mdcat',
+    title: 'Sindh MDCAT 2026 Preparation — DUHS, JSMU & LUMHS Past Papers | AceMDCAT',
+    description:
+      'Free Sindh MDCAT 2026 preparation for Karachi, Hyderabad, Jamshoro, and Sukkur students. Practice DUHS, JSMU, LUMHS past papers and calculate Sindh merit.',
+  },
+  {
+    route: '/szabmu-mdcat-islamabad',
+    title: 'SZABMU MDCAT 2026 Preparation, Past Papers & Merit (Islamabad) | AceMDCAT',
+    description:
+      'Free SZABMU MDCAT 2026 preparation for Islamabad, Federal Board (FBISE), AJK, and GB students. Practice SZABMU past papers, Federal MCQs, and calculate merit.',
+  },
+  {
+    route: '/bumhs-mdcat-balochistan',
+    title: 'BUMHS MDCAT 2026 Preparation, Past Papers & Merit (Balochistan) | AceMDCAT',
+    description:
+      'Free BUMHS MDCAT 2026 preparation for Quetta and Balochistan students. Practice BUMHS past papers, chapter-wise MCQs, and 200-MCQ timed FLPs.',
+  },
+  {
     route: '/mcqs/biology',
     title: 'MDCAT Biology MCQs 2026 — Chapter-wise Free Practice | AceMDCAT',
     description:

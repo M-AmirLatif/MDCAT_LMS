@@ -7,6 +7,11 @@
 - [MDCAT Aggregate Calculator 2026](https://www.acemdcat.com/aggregate-calculator): Calculate PMDC, UHS, KMU, DUHS/JSMU, SZABMU, and NUMS merit aggregate percentages.
 - [PMDC MDCAT 2026 Syllabus](https://www.acemdcat.com/mdcat-2026-syllabus): Official 200-MCQ subject weightage and chapter syllabus breakdown.
 - [MDCAT Closing Merit Lists](https://www.acemdcat.com/mdcat-merit-lists): UHS, KMU, DUHS, SZABMU, and NUMS closing aggregate benchmarks.
+- [UHS MDCAT Punjab](https://www.acemdcat.com/uhs-mdcat-punjab): Punjab & UHS Lahore preparation and closing merits.
+- [KMU MDCAT KPK](https://www.acemdcat.com/kmu-mdcat-kpk): KPK & KMU Peshawar preparation and closing merits.
+- [Sindh MDCAT (DUHS/JSMU/LUMHS)](https://www.acemdcat.com/duhs-sindh-mdcat): Karachi, Hyderabad & Sindh preparation.
+- [SZABMU MDCAT Islamabad](https://www.acemdcat.com/szabmu-mdcat-islamabad): Federal, Islamabad, AJK & GB preparation.
+- [BUMHS MDCAT Balochistan](https://www.acemdcat.com/bumhs-mdcat-balochistan): Quetta & Balochistan preparation.
 - [Full Length Papers (FLPs)](https://www.acemdcat.com/mcqs/flps): Timed 200-MCQ mock exam simulator.
 - [MDCAT Past Papers](https://www.acemdcat.com/mcqs/past-papers): UHS, KMU, DUHS, SZABMU, BUMHS, and NUMS past papers.
 - [NUMS MDCAT 2026 Solved Key](https://www.acemdcat.com/past-papers/nums-2026-answer-key): Solved paper and official answer key.

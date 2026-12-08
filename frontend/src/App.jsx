@@ -78,6 +78,7 @@ const AdminBlog = lazyWithRetry(() => import('./pages/AdminBlog'), 'admin-blog')
 const AggregateCalculator = lazyWithRetry(() => import('./pages/AggregateCalculator'), 'aggregate-calc')
 const MdcatSyllabus2026 = lazyWithRetry(() => import('./pages/MdcatSyllabus2026'), 'syllabus-2026')
 const MdcatMeritLists = lazyWithRetry(() => import('./pages/MdcatMeritLists'), 'merit-lists')
+const RegionalMdcatPage = lazyWithRetry(() => import('./pages/RegionalMdcatPage'), 'regional-mdcat')
 
 // ==================== SUSPENSE FALLBACK ====================
 function RouteFallback() {
@@ -172,6 +173,11 @@ function App() {
           <Route path="/aggregate-calculator" element={<AggregateCalculator />} />
           <Route path="/mdcat-2026-syllabus" element={<MdcatSyllabus2026 />} />
           <Route path="/mdcat-merit-lists" element={<MdcatMeritLists />} />
+          <Route path="/uhs-mdcat-punjab" element={<RegionalMdcatPage board="uhs" />} />
+          <Route path="/kmu-mdcat-kpk" element={<RegionalMdcatPage board="kmu" />} />
+          <Route path="/duhs-sindh-mdcat" element={<RegionalMdcatPage board="sindh" />} />
+          <Route path="/szabmu-mdcat-islamabad" element={<RegionalMdcatPage board="szabmu" />} />
+          <Route path="/bumhs-mdcat-balochistan" element={<RegionalMdcatPage board="bumhs" />} />
           <Route path="/mdcat-tips" element={<BlogList />} />
           <Route path="/mdcat-tips/:slug" element={<BlogPost />} />
           <Route path="/login" element={<Login />} />

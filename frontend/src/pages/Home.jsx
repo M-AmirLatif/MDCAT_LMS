@@ -848,7 +848,7 @@ export default function Home() {
                   <span className="lp-pastpaper-link">Check Solved Key & Score →</span>
                 </Link>
 
-                <Link to="/mcqs/past-papers" className="lp-pastpaper-card">
+                <Link to="/uhs-mdcat-punjab" className="lp-pastpaper-card">
                   <div className="lp-pastpaper-tag">Punjab Board</div>
                   <h3 className="lp-pastpaper-title">UHS MDCAT Past Papers</h3>
                   <p className="lp-pastpaper-desc">
@@ -857,7 +857,7 @@ export default function Home() {
                   <span className="lp-pastpaper-link">Practice UHS Papers →</span>
                 </Link>
 
-                <Link to="/mcqs/past-papers" className="lp-pastpaper-card">
+                <Link to="/szabmu-mdcat-islamabad" className="lp-pastpaper-card">
                   <div className="lp-pastpaper-tag">Federal / ICT</div>
                   <h3 className="lp-pastpaper-title">SZABMU MDCAT Past Papers</h3>
                   <p className="lp-pastpaper-desc">
@@ -866,7 +866,7 @@ export default function Home() {
                   <span className="lp-pastpaper-link">Practice SZABMU Papers →</span>
                 </Link>
 
-                <Link to="/mcqs/past-papers" className="lp-pastpaper-card">
+                <Link to="/duhs-sindh-mdcat" className="lp-pastpaper-card">
                   <div className="lp-pastpaper-tag">Sindh Board</div>
                   <h3 className="lp-pastpaper-title">DUHS / JSMU MDCAT Past Papers</h3>
                   <p className="lp-pastpaper-desc">
@@ -875,7 +875,7 @@ export default function Home() {
                   <span className="lp-pastpaper-link">Practice Sindh Papers →</span>
                 </Link>
 
-                <Link to="/mcqs/past-papers" className="lp-pastpaper-card">
+                <Link to="/kmu-mdcat-kpk" className="lp-pastpaper-card">
                   <div className="lp-pastpaper-tag">KPK Board</div>
                   <h3 className="lp-pastpaper-title">KMU MDCAT Past Papers</h3>
                   <p className="lp-pastpaper-desc">
@@ -884,7 +884,7 @@ export default function Home() {
                   <span className="lp-pastpaper-link">Practice KMU Papers →</span>
                 </Link>
 
-                <Link to="/mcqs/past-papers" className="lp-pastpaper-card">
+                <Link to="/bumhs-mdcat-balochistan" className="lp-pastpaper-card">
                   <div className="lp-pastpaper-tag">Balochistan</div>
                   <h3 className="lp-pastpaper-title">BUMHS MDCAT Past Papers</h3>
                   <p className="lp-pastpaper-desc">

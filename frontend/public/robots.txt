@@ -6,6 +6,11 @@ Allow: /mdcat-tips
 Allow: /aggregate-calculator
 Allow: /mdcat-2026-syllabus
 Allow: /mdcat-merit-lists
+Allow: /uhs-mdcat-punjab
+Allow: /kmu-mdcat-kpk
+Allow: /duhs-sindh-mdcat
+Allow: /szabmu-mdcat-islamabad
+Allow: /bumhs-mdcat-balochistan
 Disallow: /dashboard
 Disallow: /courses
 Disallow: /student/

@@ -186,6 +186,14 @@ export default function MdcatMeritLists() {
               Practice 200-MCQ Mock FLP
             </Link>
           </div>
+
+          <div className="ace-calc-presets" style={{ justifyContent: 'center', marginTop: '20px' }}>
+            <Link className="ace-calc-preset-btn" to="/uhs-mdcat-punjab">UHS Punjab Guide →</Link>
+            <Link className="ace-calc-preset-btn" to="/kmu-mdcat-kpk">KMU KPK Guide →</Link>
+            <Link className="ace-calc-preset-btn" to="/duhs-sindh-mdcat">Sindh DUHS Guide →</Link>
+            <Link className="ace-calc-preset-btn" to="/szabmu-mdcat-islamabad">SZABMU Federal Guide →</Link>
+            <Link className="ace-calc-preset-btn" to="/bumhs-mdcat-balochistan">BUMHS Balochistan Guide →</Link>
+          </div>
         </div>
       </section>
 
