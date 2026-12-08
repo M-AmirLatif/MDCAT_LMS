@@ -3029,3 +3029,38 @@ html:not([data-theme="dark"]) .ace-calc-breakdown strong {
     grid-template-columns: 1fr;
   }
 }
+
+.ace-syllabus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.ace-syllabus-grid .lp-subject-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ace-syllabus-grid .lp-subject-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ace-syllabus-grid .lp-subject-weight {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ace-syllabus-grid .lp-subject-card-footer {
+  margin-top: auto;
+}
+
+.ace-syllabus-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}

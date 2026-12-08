@@ -176,7 +176,7 @@ export default function MdcatSyllabus2026() {
             </p>
           </div>
 
-          <div className="lp-subjects-grid" style={{ marginTop: '24px' }}>
+          <div className="ace-syllabus-grid">
             {SYLLABUS_SUBJECTS.map((subj) => (
               <article key={subj.name} className="lp-subject-card">
                 <div className="lp-subject-card-top">
@@ -192,8 +192,8 @@ export default function MdcatSyllabus2026() {
                   ))}
                 </ul>
                 <div className="lp-subject-card-footer">
-                  <Link className="lp-btn lp-btn-primary lp-btn-sm" to={subj.route}>
-                    Practice {subj.name} MCQs →
+                  <Link className="lp-btn lp-btn-primary lp-btn-sm ace-syllabus-btn" to={subj.route}>
+                    Practice {subj.name} →
                   </Link>
                 </div>
               </article>
