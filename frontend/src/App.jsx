@@ -3,7 +3,7 @@ import GoogleAnalytics from './components/GoogleAnalytics'
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
-import NumsPaperKey2026 from './pages/NumsPaperKey2026'
+const NumsPaperKey2026 = lazyWithRetry(() => import('./pages/NumsPaperKey2026'), 'nums-key-2026')
 import './App.css'
 
 import './theme.css'
@@ -98,10 +98,23 @@ function ScrollToTop() {
   return null
 }
 
-// ==================== EAGER IMPORTS ====================
-import { CourseSelection as LazyMcqCourseSelection, ChapterList as LazyMcqChapterList, McqList as LazyMcqMcqList, QuizAttempt as LazyMcqQuizAttempt, QuizResult as LazyMcqQuizResult } from './pages/McqModule'
-import { AdminCoursesPage as LazyAdminCoursesPage, AdminStudentsPage as LazyAdminStudentsPage, AdminTeachersPage as LazyAdminTeachersPage, AdminAnnouncementsPage as LazyAdminAnnouncementsPage, AdminReportsPage as LazyAdminReportsPage, AdminSettingsPage as LazyAdminSettingsPage, TeacherStudentsPage as LazyTeacherStudentsPage, TeacherAnalyticsPage as LazyTeacherAnalyticsPage, AdminActivityPage as LazyAdminActivityPage } from './pages/PlatformRolePages'
-import TeacherReportedMcqsPage from './pages/TeacherReportedMcqsPage'
+// Lazy-loaded MCQ & Role-Specific pages (keeps KaTeX, MCQRenderer & Admin code off the homepage)
+const LazyMcqCourseSelection = lazyWithRetry(() => import('./pages/McqModule').then((m) => ({ default: m.CourseSelection })), 'mcq-courses')
+const LazyMcqChapterList = lazyWithRetry(() => import('./pages/McqModule').then((m) => ({ default: m.ChapterList })), 'mcq-chapters')
+const LazyMcqMcqList = lazyWithRetry(() => import('./pages/McqModule').then((m) => ({ default: m.McqList })), 'mcq-list')
+const LazyMcqQuizAttempt = lazyWithRetry(() => import('./pages/McqModule').then((m) => ({ default: m.QuizAttempt })), 'mcq-attempt')
+const LazyMcqQuizResult = lazyWithRetry(() => import('./pages/McqModule').then((m) => ({ default: m.QuizResult })), 'mcq-result')
+
+const LazyAdminCoursesPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminCoursesPage })), 'admin-courses')
+const LazyAdminStudentsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminStudentsPage })), 'admin-students')
+const LazyAdminTeachersPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminTeachersPage })), 'admin-teachers')
+const LazyAdminAnnouncementsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminAnnouncementsPage })), 'admin-announcements')
+const LazyAdminReportsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminReportsPage })), 'admin-reports')
+const LazyAdminSettingsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminSettingsPage })), 'admin-settings')
+const LazyTeacherStudentsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.TeacherStudentsPage })), 'teacher-students')
+const LazyTeacherAnalyticsPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.TeacherAnalyticsPage })), 'teacher-analytics')
+const LazyAdminActivityPage = lazyWithRetry(() => import('./pages/PlatformRolePages').then((m) => ({ default: m.AdminActivityPage })), 'admin-activity')
+const TeacherReportedMcqsPage = lazyWithRetry(() => import('./pages/TeacherReportedMcqsPage'), 'teacher-reported')
 
 function PastPaperRedirect() {
   const { chapterId } = useParams()
