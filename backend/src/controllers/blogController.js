@@ -1,4 +1,5 @@
 const Blog = require('../models/Blog')
+const { pingIndexNow } = require('../utils/indexNow')
 
 exports.getBlogs = async (req, res, next) => {
   try {
@@ -33,6 +34,9 @@ exports.createBlog = async (req, res, next) => {
     req.body.author = req.user.id
     if (req.body.isPublished) req.body.publishedAt = Date.now()
     const blog = await Blog.create(req.body)
+    if (blog.isPublished && blog.slug) {
+      void pingIndexNow([`/mdcat-tips/${blog.slug}`, '/mdcat-tips'])
+    }
     res.status(201).json({ success: true, data: blog })
   } catch (error) {
     console.error(error)
@@ -52,6 +56,9 @@ exports.updateBlog = async (req, res, next) => {
     }
 
     blog = await Blog.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true })
+    if (blog?.isPublished && blog?.slug) {
+      void pingIndexNow([`/mdcat-tips/${blog.slug}`, '/mdcat-tips'])
+    }
     res.status(200).json({ success: true, data: blog })
   } catch (error) {
     console.error(error)
