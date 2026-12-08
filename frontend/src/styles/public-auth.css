@@ -2656,6 +2656,40 @@ html:not([data-theme="dark"]) .ace-home-footer-brand strong {
   max-width: 280px;
 }
 
+.ace-home-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ace-home-footer-socials a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #cbd5e1 !important;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.ace-home-footer-socials a:hover {
+  color: #18d6a3 !important;
+  border-color: rgba(24, 214, 163, 0.45);
+}
+
+html:not([data-theme="dark"]) .ace-home-footer-socials a {
+  color: #334155 !important;
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not([data-theme="dark"]) .ace-home-footer-socials a:hover {
+  color: #0b8766 !important;
+  border-color: rgba(13, 155, 118, 0.35);
+}
+
 html:not([data-theme="dark"]) .ace-home-footer-tagline {
   color: #475569 !important;
 }

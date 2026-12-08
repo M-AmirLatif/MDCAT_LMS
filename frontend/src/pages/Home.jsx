@@ -1061,6 +1061,32 @@ export default function Home() {
             <p className="ace-home-footer-tagline">
               Your trusted partner for MDCAT preparation with smart tools and expert content.
             </p>
+            <div className="ace-home-footer-socials" aria-label="Official AceMDCAT social channels">
+              <a
+                href="https://www.facebook.com/share/1GEujVrgrf/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AceMDCAT on Facebook"
+              >
+                Facebook
+              </a>
+              <a
+                href="https://www.instagram.com/acemdcatofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AceMDCAT on Instagram"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029Vb8KYZK9RZAUyyUEIf1C"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AceMDCAT WhatsApp Channel"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
 
           <div className="ace-home-footer-col">
