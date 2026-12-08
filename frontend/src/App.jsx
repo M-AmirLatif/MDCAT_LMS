@@ -4,7 +4,6 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import NumsPaperKey2026 from './pages/NumsPaperKey2026'
-import AggregateCalculator from './pages/AggregateCalculator'
 import './App.css'
 
 import './theme.css'
@@ -57,25 +56,27 @@ import VerifyEmail from './pages/VerifyEmail'
 import ForgotPassword from './pages/ForgotPassword'
 import SetPassword from './pages/SetPassword'
 
-// Platform pages (authenticated)
-import PlatformDashboard from './pages/PlatformDashboard'
-import PlatformPerformance from './pages/PlatformPerformance'
-import PlatformFlashcards from './components/PlatformFlashcards'
-import PlatformLeaderboard from './pages/PlatformLeaderboard'
-import PlatformLiveClasses from './pages/PlatformLiveClasses'
-import PlatformPayments from './pages/PlatformPayments'
-import PlatformNotifications from './pages/PlatformNotifications'
-import PlatformProfile from './pages/PlatformProfile'
+// Lazy-loaded authenticated & secondary routes for faster mobile Core Web Vitals (LCP/INP)
+const PlatformDashboard = lazyWithRetry(() => import('./pages/PlatformDashboard'), 'dashboard')
+const PlatformPerformance = lazyWithRetry(() => import('./pages/PlatformPerformance'), 'performance')
+const PlatformFlashcards = lazyWithRetry(() => import('./components/PlatformFlashcards'), 'flashcards')
+const PlatformLeaderboard = lazyWithRetry(() => import('./pages/PlatformLeaderboard'), 'leaderboard')
+const PlatformLiveClasses = lazyWithRetry(() => import('./pages/PlatformLiveClasses'), 'live-classes')
+const PlatformPayments = lazyWithRetry(() => import('./pages/PlatformPayments'), 'payments')
+const PlatformNotifications = lazyWithRetry(() => import('./pages/PlatformNotifications'), 'notifications')
+const PlatformProfile = lazyWithRetry(() => import('./pages/PlatformProfile'), 'profile')
 
-// Individual course/lecture/test pages
-import CourseDetail from './pages/CourseDetail'
-import LecturePlayer from './pages/LecturePlayer'
-import MCQTest from './pages/MCQTest'
-import TestReview from './pages/TestReview'
-import NotFound from './pages/NotFound'
-import BlogList from './pages/BlogList'
-import BlogPost from './pages/BlogPost'
-import AdminBlog from './pages/AdminBlog'
+// Individual course/lecture/test & secondary pages
+const CourseDetail = lazyWithRetry(() => import('./pages/CourseDetail'), 'course-detail')
+const LecturePlayer = lazyWithRetry(() => import('./pages/LecturePlayer'), 'lecture-player')
+const MCQTest = lazyWithRetry(() => import('./pages/MCQTest'), 'mcq-test')
+const TestReview = lazyWithRetry(() => import('./pages/TestReview'), 'test-review')
+const NotFound = lazyWithRetry(() => import('./pages/NotFound'), 'not-found')
+const BlogList = lazyWithRetry(() => import('./pages/BlogList'), 'blog-list')
+const BlogPost = lazyWithRetry(() => import('./pages/BlogPost'), 'blog-post')
+const AdminBlog = lazyWithRetry(() => import('./pages/AdminBlog'), 'admin-blog')
+const AggregateCalculator = lazyWithRetry(() => import('./pages/AggregateCalculator'), 'aggregate-calc')
+const MdcatSyllabus2026 = lazyWithRetry(() => import('./pages/MdcatSyllabus2026'), 'syllabus-2026')
 
 // ==================== SUSPENSE FALLBACK ====================
 function RouteFallback() {
@@ -155,6 +156,7 @@ function App() {
           <Route path="/privacy-policy" element={<Home />} />
           <Route path="/terms" element={<Home />} />
           <Route path="/aggregate-calculator" element={<AggregateCalculator />} />
+          <Route path="/mdcat-2026-syllabus" element={<MdcatSyllabus2026 />} />
           <Route path="/mdcat-tips" element={<BlogList />} />
           <Route path="/mdcat-tips/:slug" element={<BlogPost />} />
           <Route path="/login" element={<Login />} />

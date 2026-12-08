@@ -984,23 +984,31 @@ function ChapterList() {
       <Helmet>
         <title>{meta.name} MDCAT MCQs & Past Papers | ACE MDCAT</title>
         <meta name="description" content={`Practice chapter-wise ${meta.name} MCQs for MDCAT. Free online tests, past papers, and detailed explanations.`} />
-        <link rel="canonical" href={`https://acemdcat.com/mcqs/${subject}`} />
-        <meta property="og:title" content={`${meta.name} MDCAT MCQs & Past Papers | ACE MDCAT`} />
+        <link rel="canonical" href={`https://www.acemdcat.com/mcqs/${subject}`} />
+        <meta property="og:title" content={`${meta.name} MDCAT MCQs & Past Papers | AceMDCAT`} />
         <meta property="og:description" content={`Practice chapter-wise ${meta.name} MCQs for MDCAT. Free online tests, past papers, and detailed explanations.`} />
         <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Course",
-              "name": "${meta.name} MDCAT Preparation",
-              "description": "Comprehensive chapter-wise MCQs and past papers for MDCAT ${meta.name}.",
-              "provider": {
-                "@type": "Organization",
-                "name": "ACE MDCAT",
-                "sameAs": "https://acemdcat.com"
-              }
-            }
-          `}
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: `${meta.name} MDCAT Preparation`,
+            description: `Comprehensive chapter-wise MCQs and past papers for MDCAT ${meta.name}.`,
+            provider: {
+              '@type': 'Organization',
+              name: 'AceMDCAT',
+              sameAs: 'https://www.acemdcat.com',
+            },
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.acemdcat.com/' },
+              { '@type': 'ListItem', position: 2, name: `${meta.name} MCQs`, item: `https://www.acemdcat.com/mcqs/${subject}` },
+            ],
+          })}
         </script>
       </Helmet>
       <section className="ace-card ace-study-banner">
@@ -2443,7 +2451,7 @@ function McqList() {
       <Helmet>
         <title>{chapter?.name} - {meta?.name} MCQs | ACE MDCAT</title>
         <meta name="description" content={`Solve ${chapter?.name} MCQs for ${meta?.name} MDCAT preparation. Get instant feedback and detailed explanations.`} />
-        <link rel="canonical" href={`https://acemdcat.com/mcqs/${subject}/${chapterId}`} />
+        <link rel="canonical" href={`https://www.acemdcat.com/mcqs/${subject}/${chapterId}`} />
         <meta property="og:title" content={`${chapter?.name} - ${meta?.name} MCQs | ACE MDCAT`} />
         <meta property="og:description" content={`Solve ${chapter?.name} MCQs for ${meta?.name} MDCAT preparation. Get instant feedback and detailed explanations.`} />
         <script type="application/ld+json">

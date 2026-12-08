@@ -20,6 +20,12 @@ const ROUTES = [
       'Calculate your exact PMDC MDCAT 2026, UHS, KMU, DUHS, SZABMU, and NUMS merit aggregate percentage instantly using the official 50% MDCAT, 40% FSc, 10% Matric formula.',
   },
   {
+    route: '/mdcat-2026-syllabus',
+    title: 'PMDC MDCAT 2026 Syllabus & Subject Weightage Breakdown | AceMDCAT',
+    description:
+      'Complete PMDC MDCAT 2026 syllabus, 200-MCQ weightage breakdown (Biology 68, Chemistry 54, Physics 54, English 18, Logic 6), and free chapter-wise practice links.',
+  },
+  {
     route: '/mcqs/biology',
     title: 'MDCAT Biology MCQs 2026 — Chapter-wise Free Practice | AceMDCAT',
     description:

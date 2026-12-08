@@ -9,6 +9,7 @@ exports.generateSitemap = async (req, res) => {
     const staticRoutes = [
       { path: '/', priority: '1.0', freq: 'daily' },
       { path: '/aggregate-calculator', priority: '0.95', freq: 'weekly' },
+      { path: '/mdcat-2026-syllabus', priority: '0.95', freq: 'weekly' },
       { path: '/mcqs/biology', priority: '0.95', freq: 'daily' },
       { path: '/mcqs/chemistry', priority: '0.95', freq: 'daily' },
       { path: '/mcqs/physics', priority: '0.95', freq: 'daily' },
@@ -31,8 +32,8 @@ exports.generateSitemap = async (req, res) => {
       { path: '/terms', priority: '0.3', freq: 'monthly' },
     ]
 
-    // Fetch dynamic blog posts and past paper courses in parallel
-    const [blogs, pastPaperCourses] = await Promise.all([
+    // Fetch dynamic blog posts, past paper courses, and all published subject courses in parallel
+    const [blogs, pastPaperCourses, publishedCourses] = await Promise.all([
       Blog.find({ isPublished: true }).select('slug updatedAt publishedAt').lean(),
       Course.find({
         $or: [
@@ -41,6 +42,7 @@ exports.generateSitemap = async (req, res) => {
           { name: /past paper/i },
         ],
       }).select('chapters updatedAt').lean(),
+      Course.find({ isPublished: true }).select('category subject chapters updatedAt').lean(),
     ])
 
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -79,6 +81,37 @@ exports.generateSitemap = async (req, res) => {
           xml += '    <priority>0.9</priority>\n'
           xml += '  </url>\n'
         }
+      })
+    })
+
+    // Add dynamic published subject/FLP chapter routes (/mcqs/:subject/:chapterId)
+    const subjectSlugMap = {
+      Biology: 'biology',
+      Chemistry: 'chemistry',
+      Physics: 'physics',
+      English: 'english',
+      'Logical Reasoning': 'logical-reasoning',
+      FLPs: 'flps',
+      'Full Length Papers': 'flps',
+      'Past Papers': 'past-papers',
+    }
+    const seenChapterPaths = new Set()
+    publishedCourses.forEach((course) => {
+      const subjectKey = course.subject || course.category
+      const subjectSlug = subjectSlugMap[subjectKey]
+      if (!subjectSlug) return
+      const lastmod = course.updatedAt ? new Date(course.updatedAt).toISOString().split('T')[0] : null
+      ;(course.chapters || []).forEach((chapter) => {
+        if (!chapter?.id) return
+        const chapterPath = `/mcqs/${subjectSlug}/${chapter.id}`
+        if (seenChapterPaths.has(chapterPath)) return
+        seenChapterPaths.add(chapterPath)
+        xml += '  <url>\n'
+        xml += `    <loc>${baseUrl}${chapterPath}</loc>\n`
+        if (lastmod) xml += `    <lastmod>${lastmod}</lastmod>\n`
+        xml += '    <changefreq>weekly</changefreq>\n'
+        xml += '    <priority>0.85</priority>\n'
+        xml += '  </url>\n'
       })
     })
 

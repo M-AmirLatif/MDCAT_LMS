@@ -44,43 +44,53 @@ export default function BlogPost() {
         <meta property="og:title" content={blog.seoTitle || blog.title} />
         <meta property="og:description" content={blog.seoDescription || blog.excerpt} />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:site_name" content="MDCAT LMS" />
+        <meta property="og:site_name" content="AceMDCAT" />
         {/* Default image if no blog specific image exists */}
-        <meta property="og:image" content="https://www.acemdcat.com/mdcat-lms-home-july-2026.png" />
+        <meta property="og:image" content="https://www.acemdcat.com/og-acemdcat-2026.jpg" />
         
         {/* Twitter / X */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={blog.seoTitle || blog.title} />
         <meta name="twitter:description" content={blog.seoDescription || blog.excerpt} />
-        <meta name="twitter:image" content="https://www.acemdcat.com/mdcat-lms-home-july-2026.png" />
+        <meta name="twitter:image" content="https://www.acemdcat.com/og-acemdcat-2026.jpg" />
 
         <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Article",
-              "headline": "${(blog.seoTitle || blog.title).replace(/"/g, '\\"')}",
-              "description": "${(blog.seoDescription || blog.excerpt || '').replace(/"/g, '\\"')}",
-              "datePublished": "${blog.publishedAt}",
-              "dateModified": "${blog.updatedAt || blog.publishedAt}",
-              "author": {
-                "@type": "Person",
-                "name": "${blog.author?.firstName || 'MDCAT'} ${blog.author?.lastName || 'Expert'}"
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: blog.seoTitle || blog.title,
+            description: blog.seoDescription || blog.excerpt || '',
+            image: 'https://www.acemdcat.com/og-acemdcat-2026.jpg',
+            datePublished: blog.publishedAt,
+            dateModified: blog.updatedAt || blog.publishedAt,
+            author: {
+              '@type': 'Person',
+              name: `${blog.author?.firstName || 'AceMDCAT'} ${blog.author?.lastName || 'Editorial'}`.trim(),
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'AceMDCAT',
+              logo: {
+                '@type': 'ImageObject',
+                url: 'https://www.acemdcat.com/favicon.svg',
               },
-              "publisher": {
-                "@type": "Organization",
-                "name": "MDCAT LMS",
-                "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://www.acemdcat.com/favicon.svg"
-                }
-              },
-              "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "${canonicalUrl}"
-              }
-            }
-          `}
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': canonicalUrl,
+            },
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.acemdcat.com/' },
+              { '@type': 'ListItem', position: 2, name: 'MDCAT Tips', item: 'https://www.acemdcat.com/mdcat-tips' },
+              { '@type': 'ListItem', position: 3, name: blog.title, item: canonicalUrl },
+            ],
+          })}
         </script>
       </Helmet>
 
