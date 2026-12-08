@@ -4,6 +4,8 @@ Allow: /mcqs/
 Allow: /past-papers/
 Allow: /mdcat-tips
 Allow: /aggregate-calculator
+Allow: /mdcat-2026-syllabus
+Allow: /mdcat-merit-lists
 Disallow: /dashboard
 Disallow: /courses
 Disallow: /student/

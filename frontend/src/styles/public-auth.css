@@ -3100,3 +3100,91 @@ html:not([data-theme="dark"]) .ace-calc-breakdown strong {
   text-align: center;
   white-space: nowrap;
 }
+
+/* ── Medical College Closing Merit Table ── */
+.ace-merit-table-wrap {
+  margin-top: 22px;
+  border-radius: 18px;
+  overflow-x: auto;
+  background: rgba(10, 26, 52, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 20px 46px rgba(2, 8, 23, 0.45);
+}
+
+html:not([data-theme="dark"]) .ace-merit-table-wrap {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+}
+
+.ace-merit-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  text-align: left;
+}
+
+.ace-merit-table th,
+.ace-merit-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 14px;
+}
+
+.ace-merit-table th {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #93abc9;
+  background: rgba(4, 15, 34, 0.55);
+}
+
+.ace-merit-table td {
+  color: #e2e8f0;
+}
+
+.ace-merit-table tr:last-child td {
+  border-bottom: 0;
+}
+
+html:not([data-theme="dark"]) .ace-merit-table th {
+  color: #475569;
+  background: #f8fafd;
+}
+
+html:not([data-theme="dark"]) .ace-merit-table td {
+  color: #1e293b;
+}
+
+.ace-merit-board-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+html:not([data-theme="dark"]) .ace-merit-board-tag {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.ace-merit-range {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(24, 214, 163, 0.14);
+  color: #18d6a3;
+  white-space: nowrap;
+}
+
+html:not([data-theme="dark"]) .ace-merit-range {
+  background: rgba(13, 155, 118, 0.12);
+  color: #0b8766;
+}

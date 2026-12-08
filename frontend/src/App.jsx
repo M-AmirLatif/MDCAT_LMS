@@ -77,6 +77,7 @@ const BlogPost = lazyWithRetry(() => import('./pages/BlogPost'), 'blog-post')
 const AdminBlog = lazyWithRetry(() => import('./pages/AdminBlog'), 'admin-blog')
 const AggregateCalculator = lazyWithRetry(() => import('./pages/AggregateCalculator'), 'aggregate-calc')
 const MdcatSyllabus2026 = lazyWithRetry(() => import('./pages/MdcatSyllabus2026'), 'syllabus-2026')
+const MdcatMeritLists = lazyWithRetry(() => import('./pages/MdcatMeritLists'), 'merit-lists')
 
 // ==================== SUSPENSE FALLBACK ====================
 function RouteFallback() {
@@ -170,6 +171,7 @@ function App() {
           <Route path="/terms" element={<Home />} />
           <Route path="/aggregate-calculator" element={<AggregateCalculator />} />
           <Route path="/mdcat-2026-syllabus" element={<MdcatSyllabus2026 />} />
+          <Route path="/mdcat-merit-lists" element={<MdcatMeritLists />} />
           <Route path="/mdcat-tips" element={<BlogList />} />
           <Route path="/mdcat-tips/:slug" element={<BlogPost />} />
           <Route path="/login" element={<Login />} />

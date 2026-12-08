@@ -256,6 +256,9 @@ export default function AggregateCalculator() {
                   >
                     Share on WhatsApp
                   </a>
+                  <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/mdcat-merit-lists">
+                    Compare Closing Merits →
+                  </Link>
                 </div>
               </div>
             </div>

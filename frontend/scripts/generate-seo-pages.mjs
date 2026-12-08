@@ -26,6 +26,12 @@ const ROUTES = [
       'Complete PMDC MDCAT 2026 syllabus, 200-MCQ weightage breakdown (Biology 68, Chemistry 54, Physics 54, English 18, Logic 6), and free chapter-wise practice links.',
   },
   {
+    route: '/mdcat-merit-lists',
+    title: 'MDCAT Closing Merit Lists 2025–2026 (UHS, KMU, DUHS, SZABMU, NUMS) | AceMDCAT',
+    description:
+      'Explore reference MBBS & BDS closing merit aggregate ranges across UHS Punjab, KMU KPK, DUHS/JSMU Sindh, SZABMU Federal, and NUMS medical colleges.',
+  },
+  {
     route: '/mcqs/biology',
     title: 'MDCAT Biology MCQs 2026 — Chapter-wise Free Practice | AceMDCAT',
     description:

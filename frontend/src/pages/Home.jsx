@@ -1101,6 +1101,7 @@ export default function Home() {
             <h3>Resources</h3>
             <Link to="/aggregate-calculator">Aggregate Calculator</Link>
             <Link to="/mdcat-2026-syllabus">PMDC 2026 Syllabus</Link>
+            <Link to="/mdcat-merit-lists">Closing Merit Lists</Link>
             <Link to="/mcqs/past-papers">Past Papers</Link>
             <Link to="/mdcat-tips">MDCAT Tips</Link>
           </div>

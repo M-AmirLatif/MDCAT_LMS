@@ -10,6 +10,7 @@ exports.generateSitemap = async (req, res) => {
       { path: '/', priority: '1.0', freq: 'daily' },
       { path: '/aggregate-calculator', priority: '0.95', freq: 'weekly' },
       { path: '/mdcat-2026-syllabus', priority: '0.95', freq: 'weekly' },
+      { path: '/mdcat-merit-lists', priority: '0.95', freq: 'weekly' },
       { path: '/mcqs/biology', priority: '0.95', freq: 'daily' },
       { path: '/mcqs/chemistry', priority: '0.95', freq: 'daily' },
       { path: '/mcqs/physics', priority: '0.95', freq: 'daily' },

@@ -6,6 +6,7 @@
 - [Homepage](https://www.acemdcat.com/): Overview of AceMDCAT features, live stats, and subject banks.
 - [MDCAT Aggregate Calculator 2026](https://www.acemdcat.com/aggregate-calculator): Calculate PMDC, UHS, KMU, DUHS/JSMU, SZABMU, and NUMS merit aggregate percentages.
 - [PMDC MDCAT 2026 Syllabus](https://www.acemdcat.com/mdcat-2026-syllabus): Official 200-MCQ subject weightage and chapter syllabus breakdown.
+- [MDCAT Closing Merit Lists](https://www.acemdcat.com/mdcat-merit-lists): UHS, KMU, DUHS, SZABMU, and NUMS closing aggregate benchmarks.
 - [Full Length Papers (FLPs)](https://www.acemdcat.com/mcqs/flps): Timed 200-MCQ mock exam simulator.
 - [MDCAT Past Papers](https://www.acemdcat.com/mcqs/past-papers): UHS, KMU, DUHS, SZABMU, BUMHS, and NUMS past papers.
 - [NUMS MDCAT 2026 Solved Key](https://www.acemdcat.com/past-papers/nums-2026-answer-key): Solved paper and official answer key.
