@@ -723,7 +723,7 @@ export function formatFormulasInText(text) {
   }).join('')
 
   // Pass 3: standalone tokens (subscripts, superscripts, math operators)
-  const tokenPattern = /(?:^|(?<=[;:(,\s]))([A-Za-z0-9\)]+_[A-Za-z0-9\{]+(?:\^[A-Za-z0-9\{\-]+)?|(?:\\([A-Za-z0-9_+\- ]+\\)|[A-Za-z0-9_]+)\^(?:\{[^}]+\}|[A-Za-z0-9+\-]+)|\\(?:times|div|pm|approx|neq|leq|geq|infty)\b)(?=[;:,.)\s]|$)/g
+  const tokenPattern = /(?:^|(?<=[;:(,\s]))([A-Za-z0-9\)]+_[A-Za-z0-9\{]+(?:\^[A-Za-z0-9\{\-]+)?|(?:\\([A-Za-z0-9_+\- ]+\\)|[A-Za-z0-9_]+)\^(?:\{[^}]+\}|[A-Za-z0-9+\-]+)|\\(?:times|div|pm|approx|neq|leq|geq|infty)\b)(?=[;:,.)?!\s]|$)/g
 
   let pass3 = splitByMathDelimiters(pass2).map((seg) => {
     if (seg.type === 'math') return seg.content
@@ -739,6 +739,7 @@ export function formatFormulasInText(text) {
   // Pass 4: Standalone LaTeX commands left in text without dollar signs (e.g. \times, \pm, \div, \mu, \Delta, \text{...})
   let pass4 = mapNonMath(pass3, (s) => {
     let res = s
+    res = res.replace(/\\(epsilon|varepsilon|mu)\s*[_ ]?(0|r)\b/g, (m, sym, sub) => `$\\${sym === 'varepsilon' ? 'epsilon' : sym}_{${sub}}$`)
     res = res.replace(/\\(?:times|pm|div|approx|neq|leq|geq|infty)\b/g, (m) => `$${m}$`)
     res = res.replace(/\\(?:Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\b/g, (m) => `$${m}$`)
     res = res.replace(/(?<![A-Za-z0-9$])(\d+(?:\.\d+)?\s*)?\\text\{([^}]+)\}(?!\$)/g, (m) => `$${m}$`)
