@@ -153,6 +153,7 @@ export function unicodeToLatex(str) {
     'ω': '\\omega ',
     'ρ': '\\rho ',
     'ε': '\\epsilon ',
+    'ϵ': '\\epsilon ',
     'φ': '\\phi ',
     'τ': '\\tau ',
     'η': '\\eta ',
@@ -169,7 +170,7 @@ export function unicodeToLatex(str) {
     '∑': '\\sum ',
     '√': '\\sqrt ',
   }
-  return str.replace(/[Δλθαβγμπσωρεφηνη∞±×÷≈≠≤≥Σ∑√]/g, (ch) => map[ch] || ch)
+  return str.replace(/[Δλθαβγμπσωρεϵφηνη∞±×÷≈≠≤≥Σ∑√]/g, (ch) => map[ch] || ch)
 }
 
 export function sanitizeLatexForKaTeX(expr) {
@@ -184,6 +185,7 @@ export function sanitizeLatexForKaTeX(expr) {
   res = res.replace(/([A-Za-z0-9\)])_([A-Za-z0-9]+)(?![_{])/g, '$1_{$2}')
   res = res.replace(/\^\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([a-zA-Z0-9])/g, '^{\\$1 $2}')
   res = res.replace(/\^\(([^)]+)\)/g, '^{$1}')
+  res = res.replace(/\^([+-]?[A-Za-z0-9]+|[+-])(?![A-Za-z0-9{])/g, '^{$1}')
   res = res.replace(/\(([A-Za-z]{2,})\)/g, '(\\text{$1})')
   res = res.replace(/\\sqrt\s*\(([^)]+)\)/g, (m, inner) => {
     if (inner.includes('/')) {
@@ -365,6 +367,13 @@ export function formatFormulasInText(text) {
     return res
   })
 
+  // 0f. Normalize permittivity/permeability constants early: e.g. "\epsilon 0", "ϵ r", "εr", "\mu 0"
+  str = mapNonMath(str, (s) =>
+    s
+      .replace(/(?:\\epsilon|\\varepsilon|[εϵ])\s*_?\s*(0|r)\b/g, (m, sub) => `$\\epsilon_{${sub}}$`)
+      .replace(/(?:\\mu|μ)\s*_?\s*(0|r)\b/g, (m, sub) => `$\\mu_{${sub}}$`)
+  )
+
   // 1. Convert temperature: e.g. "+273.16°C", "-273.16°C", "2°C", "0°C", "2^\circ C"
   str = str.replace(/(?<![A-Za-z0-9])([+-]?\d+(?:\.\d+)?)\s*(?:°|(?:\^\\circ|\^o|\^0))\s*([CFK])\b/g, (m, val, unit) => {
     return `$${val}^\\circ\\text{${unit}}$`
@@ -385,8 +394,8 @@ export function formatFormulasInText(text) {
   )
 
   // 4. Scientific notation with coefficient:
-  // e.g. "1.6×10⁻22 J", "1.6 \times 10^-19 J", "4×10⁻3 C", "26.4 × 10⁻12 C/m²", "1.6\times 10^-22"
-  const fullSciRegex = /(?<![A-Za-z0-9])([+-]?\d+(?:\.\d+)?)\s*(?:[×*·]|\\times|\\cdot|\bx\b)\s*10(?:\^|\s*\^)?\s*([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻−–\d{}]+|[+-]?\d+)(?:\s*([A-Za-z°Ωμ][A-Za-z0-9_/\^⁺⁻−–²³·*\-]*))?/g
+  // e.g. "1.6×10⁻22 J", "1.6 \times 10^-19 J", "2x10^-9 C", "4×10⁻3 C", "26.4 × 10⁻12 C/m²"
+  const fullSciRegex = /(?<![A-Za-z0-9])([+-]?\d+(?:\.\d+)?)\s*(?:[×*·xX]|\\times|\\cdot)\s*10(?:\^|\s*\^)?\s*([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻−–\d{}]+|[+-]?\d+)(?:\s*([A-Za-z°Ωμ][A-Za-z0-9_/\^⁺⁻−–²³·*\-]*))?/g
   str = mapNonMath(str, (s) =>
     s.replace(fullSciRegex, (match, coeff, expRaw, unitRaw) => {
       const exp = normalizeSuperscriptString(expRaw)
@@ -1222,7 +1231,10 @@ export function parseLatexText(text) {
 function KatexMath({ math, displayMode = false }) {
   const html = useMemo(() => {
     try {
-      return katex.renderToString(math, {
+      const normalizedMath = String(math || '')
+        .replace(/\^\(([^)]+)\)/g, '^{$1}')
+        .replace(/\^([+-]?\d+|[+-])(?![\d{])/g, '^{$1}')
+      return katex.renderToString(normalizedMath, {
         displayMode,
         throwOnError: false,
         output: 'html',

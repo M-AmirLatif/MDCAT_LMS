@@ -7122,6 +7122,12 @@ html:not([data-theme="dark"]) [class*="badge--logic"],
   box-sizing: content-box !important;
 }
 
+.mcq-renderer-inline-math {
+  display: inline-block;
+  margin: 0 0.12em;
+  vertical-align: middle;
+}
+
 .katex {
   font-size: 1.15em !important;
   line-height: 1.2 !important;
