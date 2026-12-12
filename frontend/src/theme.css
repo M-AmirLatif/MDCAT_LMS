@@ -7175,7 +7175,6 @@ html:not([data-theme="dark"]) [class*="badge--logic"],
 .katex .vlist > span > .pstrut {
   overflow: hidden !important;
   width: 0 !important;
-  height: 3em !important;
   display: inline-block !important;
 }
 

@@ -431,9 +431,15 @@ export function formatFormulasInText(text) {
   // e.g. "C/m", "C/m2", "C/m-1", "C/m-2", "m/s2", "C² N^-1 m^-2", "N·m² C^-1", "N·m C^-2"
   str = mapNonMath(str, (s) => {
     let res = s
-    // Entire string is a unit expression (common in MCQ options like "C/m2" or "C/m-1")
-    if (/^\s*[A-Za-z°Ωμ](?:[²³]|\^[+-]?\d+)?(?:\s*[\/·\s]\s*[A-Za-z°Ωμ]+(?:[-−–]?\d+|\^[+-]?\d+|[²³⁻¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)?)+\s*$/.test(res.trim())) {
-      const cleanUnit = res.trim()
+    const leadingWs = res.match(/^\s*/)?.[0] || ''
+    const trailingWs = res.match(/\s*$/)?.[0] || ''
+    const trimmedRes = res.trim()
+    // Entire string is a unit expression (must contain unit punctuation/exponent and short unit tokens, never plain English prose)
+    if (
+      /[\/·\^²³⁻¹²³⁴⁵⁶⁷⁸⁹⁺⁻\d]/.test(trimmedRes) &&
+      /^[A-Za-z°Ωμ]{1,4}(?:[²³]|\^[+-]?\d+)?(?:\s*[\/·\s]\s*[A-Za-z°Ωμ]{1,4}(?:[-−–]?\d+|\^[+-]?\d+|[²³⁻¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)?)+$/.test(trimmedRes)
+    ) {
+      const cleanUnit = trimmedRes
         .replace(/([A-Za-z°Ωμ]+)\/([A-Za-z°Ωμ]+)([-−–]?\d+)?/g, (m, num, den, exp) => {
           if (!exp) return `\\text{${num}/${den}}`
           const cleanExp = exp.replace(/[⁻−–]/g, '-')
@@ -442,15 +448,15 @@ export function formatFormulasInText(text) {
         .replace(/([A-Za-z°Ωμ]+)\^?([+-]?\d+)/g, '\\text{$1}^{$2}')
         .replace(/([A-Za-z°Ωμ]+)([²³])/g, (m, u, p) => `\\text{${u}}^${p === '²' ? '2' : '3'}`)
         .replace(/·/g, '\\cdot ')
-      return `$${cleanUnit}$`
+      return `${leadingWs}$${cleanUnit}$${trailingWs}`
     }
 
     // Single unit with slash and exponent like "C/m", "C/m2", "C/m-1", "C/m-2", "m/s2", "V/cm"
-    if (/^\s*([A-Za-z°Ωμ]+)\/([A-Za-z°Ωμ]+)([-−–]?\d+)?\s*$/.test(res.trim())) {
-      const m = res.trim().match(/^([A-Za-z°Ωμ]+)\/([A-Za-z°Ωμ]+)([-−–]?\d+)?$/)
+    if (/^([A-Za-z°Ωμ]{1,4})\/([A-Za-z°Ωμ]{1,4})([-−–]?\d+)?$/.test(trimmedRes)) {
+      const m = trimmedRes.match(/^([A-Za-z°Ωμ]{1,4})\/([A-Za-z°Ωμ]{1,4})([-−–]?\d+)?$/)
       if (m) {
         const exp = m[3] ? `^{${m[3].replace(/[⁻−–]/g, '-')}}` : ''
-        return `$\\text{${m[1]}/${m[2]}}${exp}$`
+        return `${leadingWs}$\\text{${m[1]}/${m[2]}}${exp}$${trailingWs}`
       }
     }
 
