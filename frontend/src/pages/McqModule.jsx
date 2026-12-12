@@ -3348,7 +3348,7 @@ function QuizAttempt() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const { user } = useAuth()
+  const { user, loading: authLoading, updateUser } = useAuth()
   const meta = subjectById(subject)
   const isPastPapers = subject === 'past-papers' || meta?.name === 'Past Papers'
   const isFlp = subject === 'flps' || subject === 'flp' || meta?.id === 'flps'
@@ -3399,6 +3399,8 @@ function QuizAttempt() {
   const [showExitConfirm, setShowExitConfirm] = useState(false)
   const [reportingMcq, setReportingMcq] = useState(null)
   const currentIndexRef = useRef(0)
+  const draftHydratedRef = useRef(false)
+  const visitedHistoryRef = useRef([])
   const quizUserKey = useMemo(
     () => user?.email || user?._id || user?.id || 'guest',
     [user?.email, user?._id, user?.id],
@@ -3414,8 +3416,14 @@ function QuizAttempt() {
     let alive = true
 
     const loadQuiz = async () => {
+      if (authLoading) return
+      draftHydratedRef.current = false
       setLoading(true)
       try {
+        const navEntry = typeof performance !== 'undefined' ? performance.getEntriesByType?.('navigation')?.[0] : null
+        const isPageReload = navEntry?.type === 'reload'
+        const effectiveRetake = Boolean(location.state?.retake && !isPageReload)
+
         let activeDraft = null
         try {
           activeDraft = JSON.parse(localStorage.getItem(quizStorageKey) || 'null')
@@ -3441,7 +3449,7 @@ function QuizAttempt() {
         // If there is NO active draft, check if previous result exists to redirect to result
         if (!activeDraft) {
           const storedResult = readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
-          if (storedResult && !location.state?.retake) {
+          if (storedResult && !effectiveRetake) {
             navigate(`/mcqs/${subject}/${chapterId}/result${testPartQuery}`, {
               replace: true,
               state: { result: storedResult },
@@ -3457,11 +3465,14 @@ function QuizAttempt() {
           const now = Date.now()
           setChapter(location.state.chapter || { id: chapterId, name: 'Random Practice' })
           setMcqs(preloaded)
+          currentIndexRef.current = 0
+          visitedHistoryRef.current = []
           setCurrentIndex(0)
           setAnswers({})
           setSkipped({})
           setQuizTiming({ startedAt: now, expiresAt: now + defaultRemaining * 1000 })
           setRemaining(defaultRemaining)
+          draftHydratedRef.current = true
           setLoading(false)
           return
         }
@@ -3470,7 +3481,7 @@ function QuizAttempt() {
         // returning-student lookup instead of creating a two-request waterfall.
         const questionsRequest = API.get(`/mcqs/${subject}/${chapterId}${testPartQuery}`, { skipQueryCache: isRandom || isFlp })
           .catch((error) => ({ loadError: error }))
-        if (!location.state?.retake && !isRandom && !activeDraft) {
+        if (!effectiveRetake && !isRandom && !activeDraft) {
           const previousAttempt = await API.get(`/mcqs/${subject}/${chapterId}/latest-attempt${testPartQuery}`)
           if (!alive) return
           if (previousAttempt.data?.result) {
@@ -3559,16 +3570,20 @@ function QuizAttempt() {
           ? Math.max(0, Math.min(Number(savedDraft.currentIndex) || 0, loadedMcqs.length - 1))
           : 0
         currentIndexRef.current = restoredIndex
+        visitedHistoryRef.current = canRestore && Array.isArray(savedDraft?.visitedHistory)
+          ? savedDraft.visitedHistory.filter((idx) => Number.isInteger(idx) && idx >= 0 && idx < loadedMcqs.length)
+          : []
         setCurrentIndex(restoredIndex)
         setAnswers(canRestore ? savedAnswers : {})
         setSkipped(canRestore ? savedSkipped : {})
         setQuizTiming({ startedAt, expiresAt })
         setRemaining(remainingTime)
+        draftHydratedRef.current = true
       } catch (error) {
         if (alive)
           toast.error(getUserFriendlyErrorMessage(error, 'We could not load the quiz right now.'))
       } finally {
-        if (alive) setLoading(false)
+        if (alive && !authLoading) setLoading(false)
       }
     }
 
@@ -3576,14 +3591,15 @@ function QuizAttempt() {
     return () => {
       alive = false
     }
-  }, [chapterAttemptId, chapterId, location.state?.retake, navigate, quizStorageKey, quizUserKey, subject, testPartQuery])
+  }, [authLoading, chapterAttemptId, chapterId, location.state?.retake, navigate, quizStorageKey, quizUserKey, subject, testPartQuery])
 
   useEffect(() => {
-    if (loading || !mcqs.length) return
+    if (!draftHydratedRef.current || loading || !mcqs.length) return
     const draft = {
       ownerKey: quizUserKey,
       mcqIds: mcqs.map((mcq) => mcq._id),
       currentIndex,
+      visitedHistory: visitedHistoryRef.current,
       answers,
       skipped,
       remaining,
@@ -3595,11 +3611,27 @@ function QuizAttempt() {
   }, [answers, currentIndex, loading, mcqs, quizStorageKey, quizTiming, quizUserKey, remaining, skipped])
 
   useEffect(() => {
-    if (loading || !mcqs.length) return undefined
-    const savePausedDraft = () => localStorage.setItem(quizStorageKey, JSON.stringify({
-      ownerKey: quizUserKey, mcqIds: mcqs.map((mcq) => mcq._id), currentIndex, answers, skipped, remaining,
-      startedAt: quizTiming.startedAt, expiresAt: null, updatedAt: new Date().toISOString(),
-    }))
+    if (!draftHydratedRef.current || loading || !mcqs.length) return undefined
+    const getLiveRemaining = () => (
+      quizTiming.expiresAt
+        ? Math.max(0, Math.ceil((Number(quizTiming.expiresAt) - Date.now()) / 1000))
+        : remaining
+    )
+    const savePausedDraft = () => {
+      if (!draftHydratedRef.current) return
+      localStorage.setItem(quizStorageKey, JSON.stringify({
+        ownerKey: quizUserKey,
+        mcqIds: mcqs.map((mcq) => mcq._id),
+        currentIndex: currentIndexRef.current,
+        visitedHistory: visitedHistoryRef.current,
+        answers,
+        skipped,
+        remaining: getLiveRemaining(),
+        startedAt: quizTiming.startedAt,
+        expiresAt: null,
+        updatedAt: new Date().toISOString(),
+      }))
+    }
     const handleVisibilityChange = () => {
       if (document.hidden) {
         savePausedDraft()
@@ -3616,18 +3648,30 @@ function QuizAttempt() {
       window.removeEventListener('pagehide', savePausedDraft)
       window.removeEventListener('beforeunload', savePausedDraft)
     }
-  }, [answers, currentIndex, loading, mcqs, quizStorageKey, quizTiming.startedAt, quizUserKey, remaining, skipped])
+  }, [answers, currentIndex, loading, mcqs, quizStorageKey, quizTiming.expiresAt, quizTiming.startedAt, quizUserKey, remaining, skipped])
 
   useEffect(() => {
     if (loading || !mcqs.length) return undefined
 
-    // Push dummy state so back button doesn't leave the page immediately
+    // Push dummy state so back button steps back through solved MCQs instead of leaving the tab
     window.history.pushState({ mcqQuizActive: true }, '')
 
     const handlePopState = () => {
-      // Re-push history entry so the trap stays alive and user doesn't jump backwards or exit website
-      window.history.pushState({ mcqQuizActive: true }, '')
       setShowQuestionPanel(false)
+      // Always re-push guard entry so multiple back clicks never exit the quiz accidentally
+      window.history.pushState({ mcqQuizActive: true }, '')
+      if (visitedHistoryRef.current.length > 0) {
+        const prevIndex = visitedHistoryRef.current.pop()
+        currentIndexRef.current = prevIndex
+        setCurrentIndex(prevIndex)
+        return
+      }
+      if (currentIndexRef.current > 0) {
+        const prevIndex = Math.max(0, currentIndexRef.current - 1)
+        currentIndexRef.current = prevIndex
+        setCurrentIndex(prevIndex)
+        return
+      }
       setShowExitConfirm(true)
     }
 
@@ -3777,6 +3821,15 @@ function QuizAttempt() {
     }))
   }
 
+  const navigateToQuestion = (nextIndex, { recordHistory = true } = {}) => {
+    const clamped = Math.max(0, Math.min(mcqs.length - 1, nextIndex))
+    if (recordHistory && clamped !== currentIndexRef.current) {
+      visitedHistoryRef.current = [...visitedHistoryRef.current.slice(-199), currentIndexRef.current]
+    }
+    currentIndexRef.current = clamped
+    setCurrentIndex(clamped)
+  }
+
   const skipQuestion = () => {
     setSkipped((currentSkipped) => ({ ...currentSkipped, [current._id]: true }))
     setAnswers((currentAnswers) => {
@@ -3784,7 +3837,7 @@ function QuizAttempt() {
       delete nextAnswers[current._id]
       return nextAnswers
     })
-    setCurrentIndex((index) => Math.min(mcqs.length - 1, index + 1))
+    navigateToQuestion(currentIndex + 1)
   }
 
   const nextQuestion = () => {
@@ -3794,7 +3847,7 @@ function QuizAttempt() {
         [current._id]: true,
       }))
     }
-    setCurrentIndex((index) => Math.min(mcqs.length - 1, index + 1))
+    navigateToQuestion(currentIndex + 1)
   }
 
   const pauseAndExitQuiz = () => {
@@ -3905,7 +3958,7 @@ function QuizAttempt() {
                 className="ace-btn ace-btn--ghost"
                 type="button"
                 disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((index) => index - 1)}
+                onClick={() => navigateToQuestion(currentIndex - 1)}
               >
                 ← Previous
               </button>
@@ -3973,7 +4026,7 @@ function QuizAttempt() {
                   className={`ace-exam-dot ${index === currentIndex ? 'ace-exam-dot--active' : ''} ${answered ? 'ace-exam-dot--answered' : ''} ${isSkipped ? 'ace-exam-dot--skipped' : ''}`}
                   type="button"
                   onClick={() => {
-                    setCurrentIndex(index)
+                    navigateToQuestion(index)
                     setShowQuestionPanel(false)
                   }}
                 >
@@ -4071,7 +4124,7 @@ function QuizResult() {
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   const navigate = useNavigate()
-  const { user } = useAuth()
+  const { user, loading: authLoading, updateUser } = useAuth()
   const meta = location.state?.meta || location.state?.result?.meta
   const isFlp = subject === 'flps' || subject === 'flp' || meta?.id === 'flps'
   const testPart = searchParams.get('testPart')

@@ -99,16 +99,34 @@ export default function MCQTest() {
 
   const [showExitConfirm, setShowExitConfirm] = useState(false)
   const [reportingMcq, setReportingMcq] = useState(null)
+  const currentIndexRef = useRef(currentIndex)
+  const visitedHistoryRef = useRef([])
+
+  useEffect(() => {
+    currentIndexRef.current = currentIndex
+  }, [currentIndex])
 
   useEffect(() => {
     if (!mcqs.length || submitted) return undefined
 
-    // Push dummy state to catch mobile back button
+    // Push dummy state so back button steps back through solved MCQs instead of leaving the tab
     window.history.pushState({ mcqCourseTestActive: true }, '')
 
     const handlePopState = () => {
-      // Re-push history entry so back button doesn't exit website
+      // Re-push history entry so multiple back clicks never exit website
       window.history.pushState({ mcqCourseTestActive: true }, '')
+      if (visitedHistoryRef.current.length > 0) {
+        const prevIndex = visitedHistoryRef.current.pop()
+        currentIndexRef.current = prevIndex
+        setCurrentIndex(prevIndex)
+        return
+      }
+      if (currentIndexRef.current > 0) {
+        const prevIndex = Math.max(0, currentIndexRef.current - 1)
+        currentIndexRef.current = prevIndex
+        setCurrentIndex(prevIndex)
+        return
+      }
       setShowExitConfirm(true)
     }
 
@@ -117,6 +135,15 @@ export default function MCQTest() {
       window.removeEventListener('popstate', handlePopState)
     }
   }, [mcqs.length, submitted])
+
+  const navigateToQuestion = (nextIndex) => {
+    const clamped = Math.max(0, Math.min(mcqs.length - 1, nextIndex))
+    if (clamped !== currentIndexRef.current) {
+      visitedHistoryRef.current = [...visitedHistoryRef.current.slice(-199), currentIndexRef.current]
+    }
+    currentIndexRef.current = clamped
+    setCurrentIndex(clamped)
+  }
 
   useEffect(() => {
     if (!mcqs.length) return
@@ -278,7 +305,7 @@ export default function MCQTest() {
             </div>
 
             <div className="mcq-nav-actions" style={{ flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-              <button className="btn btn-secondary" type="button" disabled={currentIndex === 0} onClick={() => setCurrentIndex((current) => current - 1)}>Previous</button>
+              <button className="btn btn-secondary" type="button" disabled={currentIndex === 0} onClick={() => navigateToQuestion(currentIndex - 1)}>Previous</button>
               <button
                 type="button"
                 onClick={() => setReportingMcq(currentMcq)}
@@ -299,7 +326,7 @@ export default function MCQTest() {
                 🚩 Report Question
               </button>
               {currentIndex < mcqs.length - 1 ? (
-                <button className="btn btn-primary" type="button" onClick={() => setCurrentIndex((current) => current + 1)}>Next</button>
+                <button className="btn btn-primary" type="button" onClick={() => navigateToQuestion(currentIndex + 1)}>Next</button>
               ) : (
                 <button className="btn btn-primary" type="button" onClick={submit}>Submit</button>
               )}
