@@ -17572,7 +17572,7 @@ html[data-theme="dark"] .workspace-page--notifications .notification-feed-card .
   html body .mcq-practice-page .mcq-question-title .mcq-rich-content,
   html body .mcq-practice-page .mcq-question-title .mcq-rich-text,
   html body .mcq-practice-page .mcq-question-title .mcq-renderer,
-  html body .mcq-practice-page .mcq-question-title .mcq-renderer * {
+  html body .mcq-practice-page .mcq-question-title .mcq-renderer *:not(.katex):not(.katex *):not(sub):not(sup) {
     margin: 0 !important;
     font-size: inherit !important;
     line-height: inherit !important;
@@ -17601,7 +17601,7 @@ html[data-theme="dark"] .workspace-page--notifications .notification-feed-card .
   }
 
   html body .mcq-practice-page .mcq-option-text,
-  html body .mcq-practice-page .mcq-option-text * {
+  html body .mcq-practice-page .mcq-option-text *:not(.katex):not(.katex *):not(sub):not(sup) {
     font-size: clamp(12px, 3.4vw, 14px) !important;
     line-height: 1.1 !important;
   }
