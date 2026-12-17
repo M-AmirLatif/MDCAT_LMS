@@ -1424,12 +1424,12 @@ html:not([data-theme="dark"]) .ace-auth-main {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 12px 24px 24px;
+  padding: 28px 24px 32px;
   min-height: calc(100vh - 58px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 410px);
   gap: 32px;
-  align-items: center;
+  align-items: start;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
