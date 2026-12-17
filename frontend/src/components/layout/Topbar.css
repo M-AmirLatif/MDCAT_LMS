@@ -17,6 +17,40 @@
   backdrop-filter: blur(14px);
 }
 
+html:not([data-theme="dark"]) .ace-topbar {
+  background: #003a2d;
+  border-bottom: 2px solid #D4F34A;
+  backdrop-filter: none;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-page-title {
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(212, 243, 74, 0.45);
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-search input {
+  background: #ffffff;
+  border: 2px solid rgba(212, 243, 74, 0.55);
+  color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-search input:focus {
+  border-color: #D4F34A;
+  box-shadow: 0 0 0 3px rgba(212, 243, 74, 0.25);
+}
+
+html:not([data-theme="dark"]) .ace-topbar-kbd {
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
+  font-weight: 800;
+}
+
 .theme-switching .ace-topbar {
   backdrop-filter: none;
 }
@@ -190,10 +224,10 @@
 }
 
 html:not([data-theme="dark"]) .ace-topbar-role-badge--student {
-  background: #004B3A;
-  color: #D4F34A;
-  border: 1px solid #003a2d;
-  box-shadow: none;
+  background: #FF5A36;
+  color: #ffffff;
+  border: 1px solid #FF5A36;
+  box-shadow: 0 4px 12px rgba(255, 90, 54, 0.28);
 }
 
 html:not([data-theme="dark"]) .ace-topbar-role-badge--teacher {
@@ -230,9 +264,55 @@ html:not([data-theme="dark"]) .ace-topbar-role-badge--admin {
 }
 
 html:not([data-theme="dark"]) .ace-topbar-community-btn {
-  color: #004B3A;
-  background: rgba(0, 75, 58, 0.08);
-  border-color: rgba(0, 75, 58, 0.28);
+  color: #003a2d;
+  background: #D4F34A;
+  border-color: #D4F34A;
+  font-weight: 800;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-community-dot {
+  background: #004B3A;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-action {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(212, 243, 74, 0.45);
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-action-dot {
+  background: #FF5A36;
+  box-shadow: 0 0 0 2px #003a2d;
+}
+
+html:not([data-theme="dark"]) .ace-theme-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(212, 243, 74, 0.45);
+}
+
+html:not([data-theme="dark"]) .ace-theme-pill-opt {
+  color: #d9ebe5;
+}
+
+html:not([data-theme="dark"]) .ace-theme-pill-opt--active {
+  background: #D4F34A;
+  color: #003a2d;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-user {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(212, 243, 74, 0.5);
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-avatar {
+  background: #FF5A36;
+  color: #ffffff;
 }
 
 .ace-topbar-community-btn:hover {

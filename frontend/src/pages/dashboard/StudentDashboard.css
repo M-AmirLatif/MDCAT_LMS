@@ -242,11 +242,15 @@ html:not([data-theme="dark"]) .ace-sd-hero-ring-center span {
 }
 
 html:not([data-theme="dark"]) .ace-sd-mini-icon--blue {
-  color: #1d4ed8;
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
 }
 
 html:not([data-theme="dark"]) .ace-sd-mini-icon--gold {
-  color: #b45309;
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
 }
 
 .ace-sd-mini-copy {
@@ -321,7 +325,22 @@ html:not([data-theme="dark"]) .ace-sd-alert span {
 html:not([data-theme="dark"]) .ace-sd-resume {
   background: #ffffff;
   border: 2px solid #D4F34A;
+  border-left: 6px solid #FF5A36;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+html:not([data-theme="dark"]) .ace-sd-resume .ace-btn--primary {
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-sd-panel {
+  border-top: 4px solid #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-sd-panel:nth-child(even) {
+  border-top: 4px solid #FF5A36;
 }
 
 .ace-sd-resume-copy {

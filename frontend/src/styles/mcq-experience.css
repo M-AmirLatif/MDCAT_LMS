@@ -151,6 +151,24 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-study-title {
   color: var(--ace-text-secondary);
 }
 
+html:not([data-theme="dark"]) .ace-study-flow span {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(212, 243, 74, 0.4);
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-study-flow span:first-child {
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
+}
+
+html:not([data-theme="dark"]) .ace-study-flow span:last-child {
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
+}
+
 /* ── Subject Hub Grid (/mcqs) ── */
 .ace-subject-grid {
   display: grid;
@@ -166,6 +184,23 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-study-title {
   text-decoration: none;
   color: inherit;
   border-color: var(--ace-border-strong, var(--ace-border));
+}
+
+html:not([data-theme="dark"]) .ace-subject-card:nth-child(odd),
+html:not([data-theme="dark"]) .ace-chapter-card:nth-child(odd) {
+  border-top: 4px solid #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-subject-card:nth-child(even),
+html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) {
+  border-top: 4px solid #FF5A36;
+}
+
+html:not([data-theme="dark"]) .ace-subject-card:nth-child(even) .ace-btn--primary,
+html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) .ace-btn--primary {
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
 }
 
 .ace-subject-card-top {
@@ -728,7 +763,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected:hover,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
   border: 2px solid #004b3a;
-  background: rgba(0, 75, 58, 0.08);
+  background: rgba(212, 243, 74, 0.22);
   box-shadow: none;
   outline: none;
 }
