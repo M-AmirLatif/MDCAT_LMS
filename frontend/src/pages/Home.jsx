@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import ThemeToggle from '../components/ThemeToggle'
+import AceBrandLogo from '../components/AceBrandLogo'
 import { API_BASE_URL } from '../services/api'
 import { getAuthUser } from '../services/authStorage'
 import { openSocialCommunityModal } from '../components/SocialCommunityModal'
@@ -272,18 +273,7 @@ export default function Home() {
 
       <header className="lp-nav ace-home-nav">
         <Link className="lp-brand" to="/">
-          <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
-            <path d="M20 4 6 10.5 20 17l14-6.5L20 4Z" fill="#18d6a3" />
-            <path d="M11 13.5v5.5c0 2.6 4 4.8 9 4.8s9-2.2 9-4.8v-5.5" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M10 34 20 14l10 20h-4.5l-5.5-11.5L14.5 34H10Z" fill="url(#aceNavGrad)" />
-            <defs>
-              <linearGradient id="aceNavGrad" x1="10" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#18d6a3" />
-                <stop offset="1" stopColor="#2563eb" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <span>AceMDCAT</span>
+          <AceBrandLogo variant="nav" height={42} />
         </Link>
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
@@ -1077,21 +1067,7 @@ export default function Home() {
         <div className="lp-container ace-home-footer-grid">
           <div className="ace-home-footer-brand">
             <Link className="lp-brand" to="/">
-              <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
-                <path d="M20 4 6 10.5 20 17l14-6.5L20 4Z" fill="#18d6a3" />
-                <path d="M11 13.5v5.5c0 2.6 4 4.8 9 4.8s9-2.2 9-4.8v-5.5" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
-                <path d="M10 34 20 14l10 20h-4.5l-5.5-11.5L14.5 34H10Z" fill="url(#aceFootGrad)" />
-                <defs>
-                  <linearGradient id="aceFootGrad" x1="10" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#18d6a3" />
-                    <stop offset="1" stopColor="#2563eb" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div>
-                <strong>AceMDCAT</strong>
-                <small>Prepare • Practice • Excel</small>
-              </div>
+              <AceBrandLogo variant="footer" height={46} />
             </Link>
             <p className="ace-home-footer-tagline">
               Your trusted partner for MDCAT preparation with smart tools and expert content.

@@ -11,6 +11,7 @@ import {
   setRememberedCredentials,
 } from '../services/authStorage'
 import ThemeToggle from '../components/ThemeToggle'
+import AceBrandLogo from '../components/AceBrandLogo'
 import './Auth.css'
 import '../styles/public-auth.css'
 
@@ -62,22 +63,6 @@ function EyeIcon({ open }) {
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
       <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M2 2l20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function AceBrandLogo() {
-  return (
-    <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
-      <path d="M20 4 6 10.5 20 17l14-6.5L20 4Z" fill="#18d6a3" />
-      <path d="M11 13.5v5.5c0 2.6 4 4.8 9 4.8s9-2.2 9-4.8v-5.5" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M10 34 20 14l10 20h-4.5l-5.5-11.5L14.5 34H10Z" fill="url(#aceLogoGradLogin)" />
-      <defs>
-        <linearGradient id="aceLogoGradLogin" x1="10" y1="14" x2="30" y2="34" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#18d6a3" />
-          <stop offset="1" stopColor="#2563eb" />
-        </linearGradient>
-      </defs>
     </svg>
   )
 }
@@ -212,8 +197,7 @@ export default function Login() {
       <div className="ace-auth-bg" aria-hidden="true" />
       <header className="ace-auth-topbar">
         <Link to="/" className="ace-auth-logo">
-          <AceBrandLogo />
-          <span className="ace-auth-logo-text">AceMDCAT</span>
+          <AceBrandLogo variant="auth" height={42} />
         </Link>
         <ThemeToggle variant="auth-label" />
       </header>

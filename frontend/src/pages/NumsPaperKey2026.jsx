@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import MCQRenderer from '../components/MCQRenderer'
+import AceBrandLogo from '../components/AceBrandLogo'
 import API from '../services/api'
 import './NumsPaperKey2026.css'
 
@@ -228,9 +229,8 @@ export default function NumsPaperKey2026() {
       <nav className="nums-nav" aria-label="Main">
         <div className="nums-nav-inner">
           <Link to="/" className="nums-nav-brand" title="AceMDCAT Home">
-            <div className="nums-nav-logo-badge">A</div>
+            <AceBrandLogo variant="nav" height={40} />
             <div>
-              <div className="nums-nav-brand-title">AceMDCAT</div>
               <div className="nums-nav-brand-tag">Pakistan's #1 MDCAT Platform</div>
             </div>
           </Link>

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { getNavigationForRole, getRoleLabel } from '../../lib/platform'
 import { getUserProfilePicture } from '../../utils/assetUrl'
+import AceBrandLogo from '../AceBrandLogo'
 import './Sidebar.css'
 
 const ICONS = {
@@ -146,35 +147,12 @@ export default function Sidebar({
           type="button"
           onClick={() => go(user ? '/dashboard' : '/')}
         >
-          <div className="ace-sidebar-logo" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
-              <path
-                d="M14 4 3.5 9.2 14 14.4l10.5-5.2L14 4Z"
-                fill="url(#aceCapGrad)"
-              />
-              <path
-                d="M7.5 12.2v5.1c0 2.1 2.9 3.9 6.5 3.9s6.5-1.8 6.5-3.9v-5.1L14 15.4l-6.5-3.2Z"
-                fill="rgba(24, 214, 163, 0.35)"
-                stroke="#18D6A3"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M23 10.5v6"
-                stroke="#FFC857"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient id="aceCapGrad" x1="3.5" y1="4" x2="24.5" y2="14.4" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#22D3EE" />
-                  <stop offset="1" stopColor="#18D6A3" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
+          <AceBrandLogo
+            variant="sidebar"
+            height={36}
+            style={{ backgroundColor: '#ffffff', padding: '2px 6px', borderRadius: '8px' }}
+          />
           <div className="ace-sidebar-brand-copy">
-            <div className="ace-sidebar-brand-title">AceMDCAT</div>
             <div className="ace-sidebar-brand-subtitle">{roleMeta.subtitle}</div>
           </div>
         </button>
