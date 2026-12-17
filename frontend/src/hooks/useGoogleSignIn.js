@@ -67,7 +67,7 @@ export function useGoogleSignIn({
     if (!containerRef.current) return
 
     const measuredWidth = Math.floor(containerRef.current.getBoundingClientRect().width || 0)
-    const width = Math.min(Math.max(measuredWidth || 354, 240), 400)
+    const width = Math.min(Math.max(measuredWidth || 340, 240), 342)
 
     containerRef.current.replaceChildren()
     window.google.accounts.id.renderButton(containerRef.current, {
