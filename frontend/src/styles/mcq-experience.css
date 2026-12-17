@@ -49,6 +49,26 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-btn--primary {
   color: #003a2d;
 }
 
+html:not([data-theme="dark"]) .ace-study-banner .ace-badge--emerald {
+  background: #D4F34A;
+  color: #003a2d;
+  border-color: #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-badge--gold,
+html:not([data-theme="dark"]) .ace-study-banner .ace-badge--coral {
+  background: #FF5A36;
+  color: #ffffff;
+  border-color: #FF5A36;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-badge--neutral,
+html:not([data-theme="dark"]) .ace-study-banner .ace-badge--blue {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
 .ace-study-banner-copy {
   display: grid;
   gap: 6px;

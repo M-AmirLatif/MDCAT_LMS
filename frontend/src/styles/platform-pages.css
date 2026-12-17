@@ -45,6 +45,26 @@ html:not([data-theme="dark"]) .ace-page-hero .ace-stat-card strong {
   color: #11161f;
 }
 
+html:not([data-theme="dark"]) .ace-page-hero .ace-badge--emerald {
+  background: #D4F34A;
+  color: #003a2d;
+  border-color: #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-page-hero .ace-badge--gold,
+html:not([data-theme="dark"]) .ace-page-hero .ace-badge--coral {
+  background: #FF5A36;
+  color: #ffffff;
+  border-color: #FF5A36;
+}
+
+html:not([data-theme="dark"]) .ace-page-hero .ace-badge--neutral,
+html:not([data-theme="dark"]) .ace-page-hero .ace-badge--blue {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
 html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary {
   background: #D4F34A;
   border-color: #D4F34A;
