@@ -1711,6 +1711,8 @@ html:not([data-theme="dark"]) .ace-auth-card-col {
 
 .ace-auth-card {
   width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   padding: 30px 28px;
   border-radius: 22px;
   background: rgba(8, 22, 46, 0.78);
@@ -1804,6 +1806,8 @@ html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
 
 .ace-auth-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   gap: 13px;
 }
 
@@ -1818,6 +1822,9 @@ html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   height: 46px;
   padding: 0 14px;
   border-radius: 10px;
@@ -2239,10 +2246,15 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
     border-radius: 16px;
   }
 
+  .ace-auth-options-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
   .ace-auth-check,
   .ace-auth-forgot,
   html:not([data-theme="dark"]) .ace-auth-forgot {
-    font-size: 12px;
+    font-size: 11.5px;
   }
 
   .ace-auth-name-row {
