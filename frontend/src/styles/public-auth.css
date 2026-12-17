@@ -3209,6 +3209,15 @@ html:not([data-theme="dark"]) .ace-auth-page {
   color: #f2efe8 !important;
 }
 
+[data-theme="dark"] .landing section,
+[data-theme="dark"] .landing .lp-section {
+  background: #101317 !important;
+}
+
+[data-theme="dark"] .landing .ace-home-how-section {
+  background: #14181f !important;
+}
+
 html:not([data-theme="dark"]) .landing .lp-nav,
 html:not([data-theme="dark"]) .ace-auth-topbar {
   background: rgba(248, 245, 238, 0.94) !important;
