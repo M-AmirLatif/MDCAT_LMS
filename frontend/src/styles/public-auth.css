@@ -2128,6 +2128,12 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   background: #11161f !important;
 }
 
+@media (max-width: 768px) {
+  .landing .ace-home-hero {
+    padding: 84px 0 32px !important;
+  }
+}
+
 @media (max-width: 960px) {
   .ace-auth-main,
   html[data-theme="dark"] .ace-auth-main,
@@ -3558,6 +3564,12 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle {
 
 html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   background: #11161f !important;
+}
+
+@media (max-width: 768px) {
+  .landing .ace-home-hero {
+    padding: 84px 0 32px !important;
+  }
 }
 
 @media (max-width: 960px) {

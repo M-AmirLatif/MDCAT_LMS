@@ -321,7 +321,7 @@ export default function Home() {
       <section id="home" className="lp-hero ace-lp-hero ace-home-hero">
         <div className="ace-home-bg-glow" aria-hidden="true" />
         <div className="lp-container ace-home-hero-grid">
-          <div className="ace-home-hero-left reveal">
+          <div className="ace-home-hero-left">
             <div className="lp-hero-pills">
               <div className="ace-home-badge">
                 <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
@@ -425,7 +425,7 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="ace-home-hero-visual ace-gazette-ledger reveal" aria-label="2026 PMDC Syllabus Ledger">
+          <aside className="ace-home-hero-visual ace-gazette-ledger" aria-label="2026 PMDC Syllabus Ledger">
             <div className="ace-gazette-ledger-head">2026 PMDC Syllabus Ledger — 200 MCQs</div>
             <div className="ace-gazette-ledger-rows">
               {[
