@@ -329,7 +329,6 @@ export default function Login() {
                   type="email"
                   aria-label="Email Address"
                   value={formData.email}
-                  readOnly={inputsLocked}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, email: event.target.value }))
                   }
@@ -350,7 +349,6 @@ export default function Login() {
                   type={showPassword ? 'text' : 'password'}
                   aria-label="Password"
                   value={formData.password}
-                  readOnly={inputsLocked}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, password: event.target.value }))
                   }

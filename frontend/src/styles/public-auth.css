@@ -1836,7 +1836,8 @@ html:not([data-theme="dark"]) .ace-auth-input-box {
 
 html:not([data-theme="dark"]) .ace-auth-input-box:focus-within {
   background: #ffffff;
-  border-color: #0ea87e;
+  border-color: #0b6e58;
+  box-shadow: 0 0 0 3px rgba(11, 110, 88, 0.14);
 }
 
 .ace-auth-input-icon {
@@ -1905,9 +1906,13 @@ html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:active 
   -webkit-text-fill-color: rgba(168, 189, 220, 0.62) !important;
 }
 
-html:not([data-theme="dark"]) .ace-auth-input-box input {
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
+html:not([data-theme="dark"]) .ace-auth-input-box input,
+html:not([data-theme="dark"]) .ace-auth-input-box input:hover,
+html:not([data-theme="dark"]) .ace-auth-input-box input:focus,
+html:not([data-theme="dark"]) .ace-auth-input-box input:focus-visible {
+  color: #11161f !important;
+  -webkit-text-fill-color: #11161f !important;
+  caret-color: #11161f !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-input-box input::placeholder {
