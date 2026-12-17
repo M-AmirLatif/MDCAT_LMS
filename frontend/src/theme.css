@@ -522,11 +522,11 @@ html[data-theme="dark"] .form-panel {
 
 html[data-theme="dark"] .navbar,
 html[data-theme="dark"] .topbar,
-html[data-theme="dark"] nav,
+html[data-theme="dark"] nav:not(.lp-links),
 html[data-theme="dark"] header {
-  background: rgba(12,10,30,0.95) !important;
-  backdrop-filter: blur(20px) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  background: rgba(16, 19, 23, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 html[data-theme="dark"] .navbar *,
@@ -1686,9 +1686,12 @@ html[data-theme="dark"] .landing .lp-brand span:not(.lp-mark) {
 
 /* Keep desktop/tablet inline nav links transparent; only open mobile drawer gets card background */
 html[data-theme="dark"] .landing .lp-links:not(.lp-links--open),
-html:not([data-theme="dark"]) .landing .lp-links:not(.lp-links--open) {
+html:not([data-theme="dark"]) .landing .lp-links:not(.lp-links--open),
+html[data-theme="dark"] nav.lp-links:not(.lp-links--open) {
   background: transparent !important;
   background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
