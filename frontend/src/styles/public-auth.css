@@ -4178,25 +4178,98 @@ html:not([data-theme="dark"]) .landing .lp-footer a:hover {
   color: #D4F34A !important;
 }
 
-/* Consistent Auth Pages (Login / Register) with Emerald + Lime + Coral */
+/* Consistent Auth Pages (Login / Register) with Deep Emerald + Electric Lime + Sunset Coral */
 html:not([data-theme="dark"]) .ace-auth-page,
 html:not([data-theme="dark"]) .ace-auth-bg {
-  background: #f4f6f4 !important;
+  background: #004B3A !important;
+  background-image: none !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-logo-text {
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-theme-pill {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(212, 243, 74, 0.45) !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-badge {
   background: #D4F34A !important;
-  color: #004B3A !important;
-  border-color: rgba(0, 75, 58, 0.28) !important;
+  color: #003a2d !important;
+  border: 1px solid #D4F34A !important;
+  font-weight: 800 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-headline {
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-headline span {
-  color: #004B3A !important;
-  -webkit-text-fill-color: #004B3A !important;
+  color: #D4F34A !important;
+  -webkit-text-fill-color: #D4F34A !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-lead {
+  color: #d9ebe5 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-feature-list li {
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-feat-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(212, 243, 74, 0.4) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-visual-img--light {
+  display: none !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-visual-img--dark {
+  display: block !important;
+  mix-blend-mode: lighten !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-bottom-cta {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(212, 243, 74, 0.65) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-bottom-cta-text,
+html:not([data-theme="dark"]) .ace-auth-bottom-cta-text small {
+  color: #11161f !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-bottom-cta-arrow {
+  background: #FF5A36 !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-card {
+  background: #ffffff !important;
+  border: 2px solid rgba(212, 243, 74, 0.55) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.26) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-card-title {
+  color: #11161f !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-card-sub {
+  color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-seg-tabs {
+  background: #f4f6f4 !important;
   border-color: #dce2df !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-seg-tab {
+  color: #334155 !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
@@ -4205,17 +4278,44 @@ html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
   box-shadow: none !important;
 }
 
+html:not([data-theme="dark"]) .ace-auth-input-box {
+  background: #ffffff !important;
+  border-color: #cbd5d1 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-input-box:focus-within {
+  border-color: #004B3A !important;
+  box-shadow: 0 0 0 3px rgba(0, 75, 58, 0.14) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-check {
+  color: #11161f !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-check input {
+  accent-color: #004B3A !important;
+}
+
 html:not([data-theme="dark"]) .ace-auth-submit-btn {
   background: #FF5A36 !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 20px rgba(255, 90, 54, 0.24) !important;
+  box-shadow: 0 8px 20px rgba(255, 90, 54, 0.26) !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-submit-btn:hover:not(:disabled) {
   background: #e94b28 !important;
 }
 
+html:not([data-theme="dark"]) .ace-auth-divider {
+  color: #475569 !important;
+}
+
 html:not([data-theme="dark"]) .ace-auth-forgot,
 html:not([data-theme="dark"]) .ace-auth-card-footer a {
   color: #004B3A !important;
+  font-weight: 700 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-card-footer {
+  color: #475569 !important;
 }
