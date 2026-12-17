@@ -110,13 +110,30 @@ export default function SocialCommunityModal() {
     } catch {
       return
     }
-    const timer = setTimeout(() => {
+    let opened = false
+    let timer = null
+    const triggerOpen = () => {
+      if (opened) return
+      opened = true
+      cleanup()
       try {
         localStorage.setItem(FIRST_VISIT_POPUP_KEY, '1')
       } catch {}
       setIsOpen(true)
-    }, 1200)
-    return () => clearTimeout(timer)
+    }
+    const cleanup = () => {
+      if (timer) clearTimeout(timer)
+      window.removeEventListener('scroll', triggerOpen)
+      window.removeEventListener('pointerdown', triggerOpen)
+      window.removeEventListener('keydown', triggerOpen)
+    }
+
+    // Defer past initial LCP window: open on first user interaction or after 5.5s
+    window.addEventListener('scroll', triggerOpen, { passive: true, once: true })
+    window.addEventListener('pointerdown', triggerOpen, { passive: true, once: true })
+    window.addEventListener('keydown', triggerOpen, { passive: true, once: true })
+    timer = setTimeout(triggerOpen, 5500)
+    return cleanup
   }, [isNonStudentRole])
 
   // 2. Clean up any legacy post-login / post-submit popup flags without re-opening after first visit:
