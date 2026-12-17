@@ -830,7 +830,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text *
   align-items: center;
   justify-content: center;
   background: var(--ace-bg-input);
-  border: none;
+  border: 1.5px solid var(--ace-border-strong, var(--ace-border));
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 800;
@@ -839,18 +839,19 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text *
 
 html:not([data-theme="dark"]) .ace-exam-option-letter {
   background: #ebf0ed;
+  border: 1.5px solid #94a3b8;
   color: #004B3A;
 }
 
 .ace-exam-option--selected .ace-exam-option-letter {
   background: var(--ace-emerald);
-  border: none;
+  border: 1.5px solid var(--ace-emerald);
   color: #03221a;
 }
 
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter {
   background: #D4F34A;
-  border: none;
+  border: 1.5px solid #D4F34A;
   color: #003a2d;
 }
 
