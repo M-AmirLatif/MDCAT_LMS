@@ -1035,7 +1035,8 @@ html:not([data-theme="dark"]) .lp-hero {
     left: 0;
     right: 0;
     bottom: 0;
-    max-height: none;
+    height: calc(100dvh - 64px);
+    max-height: calc(100dvh - 64px);
     background: #f8f5ee;
     border-top: 1px solid #d9d2c3 !important;
     border-left: 0 !important;
