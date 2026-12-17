@@ -130,14 +130,16 @@ html:not([data-theme="dark"]) .ace-btn--emerald:hover:not(:disabled) {
 }
 
 html:not([data-theme="dark"]) .ace-btn--glass {
-  background: #f4f6f4;
+  background: #ebf0ed;
   color: #004B3A;
-  border-color: #c5d0ca;
+  border-color: #004B3A;
+  font-weight: 700;
 }
 
 html:not([data-theme="dark"]) .ace-btn--glass:hover:not(:disabled) {
-  background: #ebf0ed;
+  background: #004B3A;
   border-color: #004B3A;
+  color: #D4F34A;
 }
 
 .ace-btn--pill {

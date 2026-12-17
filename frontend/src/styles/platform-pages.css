@@ -296,19 +296,20 @@ html:not([data-theme="dark"]) .ace-card .ace-btn--primary:hover:not(:disabled) {
 }
 
 html:not([data-theme="dark"]) .ace-tab {
-  background: #ffffff;
-  border-color: #dce2df;
-  color: #11161f;
+  background: #f4f6f4;
+  border-color: #c5d0ca;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-tab:hover {
+  background: #004B3A;
   border-color: #004B3A;
-  color: #004B3A;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-tab.is-active {
   background: #D4F34A;
-  border-color: #D4F34A;
+  border-color: #004B3A;
   color: #003a2d;
   font-weight: 800;
 }
@@ -773,9 +774,20 @@ html:not([data-theme="dark"]) .ace-input[type="file"]::file-selector-button:hove
   background: var(--ace-emerald);
 }
 
+html:not([data-theme="dark"]) .ace-toggle-row {
+  background: #f8faf9;
+  border-color: #dce2df;
+  transition: border-color var(--ace-ease-fast), background var(--ace-ease-fast);
+}
+
+html:not([data-theme="dark"]) .ace-toggle-row:hover {
+  border-color: #004B3A;
+  background: #f1f5f3;
+}
+
 html:not([data-theme="dark"]) .ace-toggle {
-  background: #dce2df;
-  border-color: #c5d0ca;
+  background: #cbd5e1;
+  border-color: #94a3b8;
 }
 
 html:not([data-theme="dark"]) .ace-toggle::after {
