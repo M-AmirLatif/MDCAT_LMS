@@ -262,6 +262,14 @@ export default function Home() {
         )}
       </Helmet>
       
+      {menuOpen ? (
+        <div
+          className="lp-menu-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      ) : null}
+
       <header className="lp-nav ace-home-nav">
         <Link className="lp-brand" to="/">
           <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
@@ -277,13 +285,6 @@ export default function Home() {
           </svg>
           <span>AceMDCAT</span>
         </Link>
-        {menuOpen ? (
-          <div
-            className="lp-menu-backdrop"
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
-          />
-        ) : null}
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#subjects" onClick={() => setMenuOpen(false)}>Subjects</a>

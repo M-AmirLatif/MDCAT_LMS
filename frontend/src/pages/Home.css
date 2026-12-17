@@ -1018,7 +1018,7 @@ html:not([data-theme="dark"]) .lp-hero {
   .lp-menu-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 990;
+    z-index: 75;
     background: rgba(17, 22, 31, 0.35);
     backdrop-filter: blur(2px);
     touch-action: none;

@@ -6865,26 +6865,29 @@ html[data-theme="dark"] body .mcq-attempt-layout .mcq-question-card .mcq-option-
   }
 }
 
-/* Light-mode mobile navigation: keep all three menu links clearly visible. */
+/* Light-mode mobile navigation: compact Academic Gazette drawer. */
 @media (max-width: 1024px) {
   html:not([data-theme="dark"]) .landing .lp-links {
-    background: #ffffff !important;
-    border-color: rgba(108, 71, 255, 0.32) !important;
+    background: #f8f5ee !important;
+    border-color: #d9d2c3 !important;
   }
   html:not([data-theme="dark"]) .landing .lp-links > a {
-    background: #f3f0ff !important;
-    border: 1px solid rgba(108, 71, 255, 0.24) !important;
-    color: #17132f !important;
-    -webkit-text-fill-color: #17132f !important;
+    background: #ffffff !important;
+    border: 1px solid #e5dfd1 !important;
+    color: #11161f !important;
+    -webkit-text-fill-color: #11161f !important;
+    padding: 9px 12px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
     opacity: 1 !important;
     text-shadow: none !important;
   }
   html:not([data-theme="dark"]) .landing .lp-links > a:hover,
   html:not([data-theme="dark"]) .landing .lp-links > a:focus-visible {
-    background: #e9e2ff !important;
-    border-color: #6c47ff !important;
-    color: #3f24b8 !important;
-    -webkit-text-fill-color: #3f24b8 !important;
+    background: #f2ede2 !important;
+    border-color: #0b6e58 !important;
+    color: #0b6e58 !important;
+    -webkit-text-fill-color: #0b6e58 !important;
   }
 }
 
@@ -6892,19 +6895,22 @@ html[data-theme="dark"] body .mcq-attempt-layout .mcq-question-card .mcq-option-
 @media (max-width: 1024px) {
   html:not([data-theme="dark"]) .landing .lp-links .lp-mobile-actions {
     display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
     width: 100% !important;
-    margin-top: 8px !important;
+    margin-top: 4px !important;
   }
   html:not([data-theme="dark"]) .landing .lp-links .lp-mobile-actions .lp-btn-primary,
   html:not([data-theme="dark"]) .landing .lp-links .lp-mobile-actions .lp-btn-primary:visited,
   html:not([data-theme="dark"]) .landing .lp-links .lp-mobile-actions .lp-btn-primary:hover,
   html:not([data-theme="dark"]) .landing .lp-links .lp-mobile-actions .lp-btn-primary:focus-visible {
     display: inline-flex !important;
-    width: 100% !important;
-    min-height: 48px !important;
-    background: linear-gradient(135deg, #6c47ff, #4a90e2) !important;
-    background-color: #6c47ff !important;
-    border-color: transparent !important;
+    flex: 1 1 0 !important;
+    min-height: 40px !important;
+    background: #0b6e58 !important;
+    background-color: #0b6e58 !important;
+    border-color: #0b6e58 !important;
+    border-radius: 8px !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
