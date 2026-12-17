@@ -136,7 +136,7 @@ html:not([data-theme="dark"]) .ace-stat-card--blue { border-top: 3px solid #3d45
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ace-grid-split {

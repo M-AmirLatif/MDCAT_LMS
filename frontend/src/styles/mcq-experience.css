@@ -282,6 +282,15 @@ html:not([data-theme="dark"]) .ace-flp-chip strong {
   flex: 1 1 160px;
 }
 
+.ace-chapter-actions:has(> :nth-child(3)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ace-chapter-actions:has(> :nth-child(3)) > :first-child {
+  grid-column: 1 / -1;
+}
+
 /* ── FLP Subject Modal ── */
 .ace-modal-overlay {
   position: fixed;

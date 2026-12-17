@@ -337,16 +337,16 @@ export default function TeacherReportedMcqsPage() {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fca5a5' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#b91c1c' }}>
                       👤 Student Report ({report.studentName || 'Anonymous'}) {report.studentEmail ? `• ${report.studentEmail}` : ''}:
                     </span>
                     {report.selectedOption && (
-                      <span style={{ fontSize: '0.82rem', color: '#34d399', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--ace-emerald, #0b6e58)', fontWeight: 700 }}>
                         Student thinks Option {report.selectedOption} is correct
                       </span>
                     )}
                   </div>
-                  <div style={{ fontSize: '0.92rem', color: '#f8fafc', lineHeight: 1.5, fontWeight: 500 }}>
+                  <div style={{ fontSize: '0.92rem', color: 'var(--ace-text-primary, #11161f)', lineHeight: 1.5, fontWeight: 500 }}>
                     "{report.description}"
                   </div>
                 </div>
@@ -354,16 +354,16 @@ export default function TeacherReportedMcqsPage() {
                 {/* Question & Options Display */}
                 <div
                   style={{
-                    background: 'rgba(0, 0, 0, 0.4)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    background: 'var(--ace-bg-elevated, #f8f5ee)',
+                    border: '1px solid var(--ace-border, #d9d2c3)',
                     borderRadius: '12px',
                     padding: '16px',
                   }}
                 >
-                  <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#94a3b8', fontWeight: 700, marginBottom: '8px' }}>
+                  <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--ace-text-muted, #5e6778)', fontWeight: 700, marginBottom: '8px' }}>
                     MCQ Question:
                   </div>
-                  <div style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', marginBottom: '14px' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--ace-text-primary, #11161f)', marginBottom: '14px' }}>
                     <MCQRenderer text={mcq.questionText || mcq.question || report.questionSnapshot || 'Question text not available'} />
                   </div>
 
@@ -382,9 +382,9 @@ export default function TeacherReportedMcqsPage() {
                               gap: '10px',
                               padding: '10px 14px',
                               borderRadius: '8px',
-                              background: isCorrect ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-                              border: isCorrect ? '1.5px solid #10b981' : '1px solid rgba(255, 255, 255, 0.08)',
-                              color: isCorrect ? '#34d399' : '#cbd5e1',
+                              background: isCorrect ? 'rgba(11, 110, 88, 0.1)' : 'var(--ace-bg-card, #ffffff)',
+                              border: isCorrect ? '1.5px solid #0b6e58' : '1px solid var(--ace-border, #d9d2c3)',
+                              color: isCorrect ? '#0b6e58' : 'var(--ace-text-primary, #11161f)',
                             }}
                           >
                             <span
@@ -392,8 +392,8 @@ export default function TeacherReportedMcqsPage() {
                                 width: '24px',
                                 height: '24px',
                                 borderRadius: '50%',
-                                background: isCorrect ? '#10b981' : 'rgba(255, 255, 255, 0.1)',
-                                color: isCorrect ? '#ffffff' : '#94a3b8',
+                                background: isCorrect ? '#0b6e58' : 'var(--ace-bg-elevated, #f2ede2)',
+                                color: isCorrect ? '#ffffff' : 'var(--ace-text-secondary, #3d4554)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -407,7 +407,7 @@ export default function TeacherReportedMcqsPage() {
                               <MCQRenderer text={opt.text || ''} />
                             </div>
                             {isCorrect && (
-                              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#10b981' }}>
+                              <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#0b6e58' }}>
                                 ✓ Official Key
                               </span>
                             )}
@@ -415,17 +415,17 @@ export default function TeacherReportedMcqsPage() {
                         )
                       })
                     ) : (
-                      <div style={{ color: '#64748b', fontSize: '0.85rem' }}>No options data found for this MCQ.</div>
+                      <div style={{ color: 'var(--ace-text-muted, #5e6778)', fontSize: '0.85rem' }}>No options data found for this MCQ.</div>
                     )}
                   </div>
 
                   {/* Explanation if any */}
                   {(mcq.explanationText || mcq.explanation) && (
-                    <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8', marginBottom: '4px' }}>
+                    <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--ace-border, #d9d2c3)' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0b6e58', marginBottom: '4px' }}>
                         💡 Current Explanation:
                       </div>
-                      <div style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '0.86rem', color: 'var(--ace-text-secondary, #3d4554)' }}>
                         <MCQRenderer text={mcq.explanationText || mcq.explanation} />
                       </div>
                     </div>
@@ -540,15 +540,15 @@ export default function TeacherReportedMcqsPage() {
             </div>
 
             {/* Student Note reminder */}
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.25)', padding: '10px 14px', borderRadius: '8px', fontSize: '0.84rem' }}>
-              <span style={{ fontWeight: 700, color: '#fca5a5' }}>Student Reported Issue: </span>
-              <span style={{ color: '#f8fafc' }}>"{editingReport.description}"</span>
+            <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.25)', padding: '10px 14px', borderRadius: '8px', fontSize: '0.84rem' }}>
+              <span style={{ fontWeight: 700, color: '#b91c1c' }}>Student Reported Issue: </span>
+              <span style={{ color: 'var(--ace-text-primary, #11161f)' }}>"{editingReport.description}"</span>
             </div>
 
             <form onSubmit={handleSaveAndResolve} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {/* Question Text */}
               <div>
-                <label htmlFor="edit-question-text" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', color: '#cbd5e1', marginBottom: '6px' }}>
+                <label htmlFor="edit-question-text" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--ace-text-secondary, #3d4554)', marginBottom: '6px' }}>
                   Question Text:
                 </label>
                 <textarea
