@@ -84,7 +84,7 @@ export function useGoogleSignIn({
 
   const handleCredentialResponse = useCallback(
     async (response) => {
-      if (!response?.credential) {
+      if (!response?.credential && !response?.access_token) {
         toast.error('Google sign-in could not be completed. Please try again.')
         return
       }
@@ -92,7 +92,8 @@ export function useGoogleSignIn({
       setLoading(true)
       try {
         const res = await API.post('/auth/google', {
-          credential: response.credential,
+          ...(response?.credential ? { credential: response.credential } : {}),
+          ...(response?.access_token ? { accessToken: response.access_token } : {}),
           mode,
         }, {
           timeout: AUTH_REQUEST_TIMEOUT_MS,
@@ -207,9 +208,30 @@ export function useGoogleSignIn({
     if (!configured) return
 
     setError('')
+    setLoading(true)
     try {
-      if (!initializedRef.current) {
-        await initializeGoogle()
+      await loadGoogleScript()
+
+      if (window.google?.accounts?.oauth2?.initTokenClient) {
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: 'openid email profile',
+          callback: (tokenResponse) => {
+            if (tokenResponse?.error || !tokenResponse?.access_token) {
+              setLoading(false)
+              if (tokenResponse?.error !== 'access_denied' && tokenResponse?.error !== 'popup_closed_by_user') {
+                toast.error('Google sign-in could not be completed. Please try again.')
+              }
+              return
+            }
+            handleCredentialResponse(tokenResponse)
+          },
+          error_callback: () => {
+            setLoading(false)
+          },
+        })
+        tokenClient.requestAccessToken({ prompt: 'select_account' })
+        return
       }
 
       if (!window.google?.accounts?.id) {
@@ -221,14 +243,16 @@ export function useGoogleSignIn({
           notification?.isNotDisplayed?.() ||
           notification?.isSkippedMoment?.()
         ) {
+          setLoading(false)
           setError('Google sign-in is not available in this browser session. Please try again.')
         }
       })
     } catch (signInError) {
+      setLoading(false)
       console.error('Google Sign-In prompt error:', signInError)
       setError('Google sign-in is temporarily unavailable. Please retry.')
     }
-  }, [configured, initializeGoogle])
+  }, [configured, handleCredentialResponse])
 
   useEffect(() => {
     if (!configured || !ready) return

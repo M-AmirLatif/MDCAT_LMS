@@ -394,8 +394,9 @@ exports.resetPassword = async (req, res) => {
 exports.googleLogin = async (req, res) => {
   try {
     const credential = normalizeString(req.body.credential)
+    const accessToken = normalizeString(req.body.accessToken)
 
-    if (!credential) {
+    if (!credential && !accessToken) {
       return res.status(400).json({ error: 'Missing Google credential' })
     }
 
@@ -407,11 +408,32 @@ exports.googleLogin = async (req, res) => {
 
     let payload
     try {
-      const ticket = await googleClient.verifyIdToken({
-        idToken: credential,
-        audience: googleClientIds,
-      })
-      payload = ticket.getPayload()
+      if (credential) {
+        const ticket = await googleClient.verifyIdToken({
+          idToken: credential,
+          audience: googleClientIds,
+        })
+        payload = ticket.getPayload()
+      } else {
+        const tokenInfoRes = await fetch(
+          `https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(accessToken)}`,
+        )
+        if (!tokenInfoRes.ok) {
+          throw new Error('Google access token rejected')
+        }
+        const tokenInfo = await tokenInfoRes.json()
+        const tokenAudience = String(tokenInfo?.aud || tokenInfo?.azp || '').trim()
+        if (!tokenAudience || !googleClientIds.includes(tokenAudience)) {
+          throw new Error('Google access token audience mismatch')
+        }
+        const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        })
+        if (!userInfoRes.ok) {
+          throw new Error('Failed to load Google user profile')
+        }
+        payload = await userInfoRes.json()
+      }
     } catch (verifyError) {
       console.error('Google token verification failed:', verifyError.message)
       return res

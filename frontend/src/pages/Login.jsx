@@ -390,10 +390,15 @@ export default function Login() {
                 <div className="ace-auth-divider">or continue with</div>
                 {googleSignIn.configured ? (
                   <>
-                    <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button" />
-                    {googleSignIn.loading ? (
-                      <span className="auth-google-loading">Preparing Google sign-in...</span>
-                    ) : null}
+                    <button
+                      className="auth-google-custom-btn"
+                      type="button"
+                      onClick={googleSignIn.signIn}
+                      disabled={googleSignIn.loading}
+                    >
+                      <GoogleIcon />
+                      <span>{googleSignIn.loading ? 'Connecting to Google...' : 'Continue with Google'}</span>
+                    </button>
                     {googleSignIn.error ? (
                       <button
                         className="auth-secondary auth-google-retry"

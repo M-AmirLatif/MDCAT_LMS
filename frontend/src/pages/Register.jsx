@@ -349,8 +349,15 @@ export default function Register() {
               <div className="ace-auth-divider">or sign up with</div>
               {googleSignIn.configured ? (
                 <>
-                  <div ref={googleSignIn.buttonRef} className="auth-google-rendered-button auth-google-rendered-button--large" />
-                  {googleSignIn.loading ? <span className="auth-google-loading">Preparing Google sign-up...</span> : null}
+                  <button
+                    className="auth-google-custom-btn"
+                    type="button"
+                    onClick={googleSignIn.signIn}
+                    disabled={googleSignIn.loading}
+                  >
+                    <GoogleIcon />
+                    <span>{googleSignIn.loading ? 'Connecting to Google...' : 'Sign up with Google'}</span>
+                  </button>
                   {googleSignIn.error ? <span className="auth-google-error-text">{googleSignIn.error}</span> : null}
                 </>
               ) : (
