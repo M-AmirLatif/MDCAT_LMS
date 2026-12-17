@@ -151,7 +151,15 @@
   color: #a9bad3;
   text-align: left;
   cursor: pointer;
-  transition: background var(--ace-ease-fast), color var(--ace-ease-fast), border-color var(--ace-ease-fast);
+  outline: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ace-sidebar-item:focus,
+.ace-sidebar-item:focus-visible,
+.ace-sidebar-item--active:focus,
+.ace-sidebar-item--active:focus-visible {
+  outline: none !important;
 }
 
 .ace-sidebar-item:hover {
