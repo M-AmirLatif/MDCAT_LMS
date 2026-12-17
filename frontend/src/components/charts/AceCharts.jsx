@@ -285,6 +285,7 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
   const pointCount = useMemo(() => countSeriesPoints(data, 'Overall'), [data])
   const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
+  const primaryColor = chartTheme.isDark ? '#18D6A3' : '#004B3A'
 
   return (
     <div className="ace-chart-shell">
@@ -293,8 +294,8 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
           <AreaChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 2 }}>
             <defs>
               <linearGradient id={`ace-overall-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.26} />
-                <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.01} />
+                <stop offset="0%" stopColor={primaryColor} stopOpacity={0.26} />
+                <stop offset="100%" stopColor={primaryColor} stopOpacity={0.01} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
@@ -331,12 +332,12 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
               type="monotone"
               dataKey="Overall"
               name="Combined Accuracy"
-              stroke="#18D6A3"
+              stroke={primaryColor}
               strokeWidth={2.5}
               fill={`url(#ace-overall-${uid})`}
               connectNulls={false}
-              dot={pointCount === 1 ? { r: 3.5, fill: '#18D6A3', strokeWidth: 0 } : false}
-              activeDot={{ r: 5, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
+              dot={pointCount === 1 ? { r: 3.5, fill: primaryColor, strokeWidth: 0 } : false}
+              activeDot={{ r: 5, fill: primaryColor, stroke: chartTheme.isDark ? '#041024' : '#ffffff', strokeWidth: 2 }}
               isAnimationActive={false}
             />
           </AreaChart>
@@ -351,6 +352,8 @@ export function AceBarDistributionChart({ data = [], height = 250 }) {
   const chartTheme = useThemeMode()
   const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
+  const barStart = chartTheme.isDark ? '#18D6A3' : '#004B3A'
+  const barEnd = chartTheme.isDark ? '#3285FF' : '#FF5A36'
 
   return (
     <div className="ace-chart-shell">
@@ -359,8 +362,8 @@ export function AceBarDistributionChart({ data = [], height = 250 }) {
           <BarChart data={data} margin={{ top: 10, right: 10, left: -14, bottom: 2 }}>
             <defs>
               <linearGradient id={`ace-bar-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.95} />
-                <stop offset="100%" stopColor="#3285FF" stopOpacity={0.72} />
+                <stop offset="0%" stopColor={barStart} stopOpacity={0.95} />
+                <stop offset="100%" stopColor={barEnd} stopOpacity={0.78} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
@@ -509,6 +512,7 @@ export function AceSingleTrendChart({ data = [], height = 190 }) {
   const pointCount = useMemo(() => countSeriesPoints(data, 'score'), [data])
   const gridStroke = chartTheme.isDark ? 'rgba(138, 174, 224, 0.1)' : 'rgba(15, 23, 42, 0.08)'
   const axisFill = chartTheme.isDark ? '#8B9FC2' : '#475569'
+  const singleColor = chartTheme.isDark ? '#18D6A3' : '#004B3A'
 
   return (
     <div className="ace-chart-canvas" style={{ height }}>
@@ -516,8 +520,8 @@ export function AceSingleTrendChart({ data = [], height = 190 }) {
         <AreaChart data={data} margin={{ top: 10, right: 10, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id={`ace-single-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#18D6A3" stopOpacity={0.26} />
-              <stop offset="100%" stopColor="#18D6A3" stopOpacity={0.01} />
+              <stop offset="0%" stopColor={singleColor} stopOpacity={0.26} />
+              <stop offset="100%" stopColor={singleColor} stopOpacity={0.01} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 5" vertical={false} stroke={gridStroke} />
@@ -539,12 +543,12 @@ export function AceSingleTrendChart({ data = [], height = 190 }) {
             type="monotone"
             dataKey="score"
             name="Score"
-            stroke="#18D6A3"
+            stroke={singleColor}
             strokeWidth={2.25}
             fill={`url(#ace-single-${uid})`}
             connectNulls={false}
-            dot={pointCount === 1 ? { r: 3.5, fill: '#18D6A3', strokeWidth: 0 } : false}
-            activeDot={{ r: 4.5, fill: '#18D6A3', stroke: '#041024', strokeWidth: 2 }}
+            dot={pointCount === 1 ? { r: 3.5, fill: singleColor, strokeWidth: 0 } : false}
+            activeDot={{ r: 4.5, fill: singleColor, stroke: chartTheme.isDark ? '#041024' : '#ffffff', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>

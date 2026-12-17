@@ -244,7 +244,7 @@ export default function PlatformPerformance() {
           <div className="ace-progress-list">
             {visibleSubjects.map((subject) => {
               const pct = isStudent ? subject.accuracy : (totalMcqs ? Math.round(((subject.totalMcqs || 0) / totalMcqs) * 100) : 0)
-              const fillColor = subject.name === 'Biology' ? '#18D6A3' : subject.name === 'Chemistry' ? '#3285FF' : subject.name === 'Physics' ? '#FFC857' : '#A78BFA'
+              const fillColor = subject.name === 'Biology' ? '#004B3A' : subject.name === 'Chemistry' ? '#1D4ED8' : subject.name === 'Physics' ? '#FF5A36' : '#7C3AED'
               return (
                 <div key={subject.id} className="ace-progress-row">
                   <div className="ace-progress-meta">

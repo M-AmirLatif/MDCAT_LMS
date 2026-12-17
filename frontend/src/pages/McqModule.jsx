@@ -3108,7 +3108,7 @@ function McqList() {
                         })}
                       </ul>
                       <details style={{ fontSize: '0.9rem' }}>
-                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--ace-emerald, #0b6e58)' }}>
+                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--ace-emerald, #004B3A)' }}>
                           Show Answer &amp; Explanation
                         </summary>
                         <div style={{ marginTop: '8px', lineHeight: 1.5 }}>

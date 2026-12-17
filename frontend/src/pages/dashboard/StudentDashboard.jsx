@@ -17,13 +17,13 @@ const KNOWN_SUBJECT_SLUGS = [
 ]
 
 const SUBJECT_ACCENTS = {
-  Biology: '#18D6A3',
-  Chemistry: '#3285FF',
-  Physics: '#FFC857',
-  English: '#A78BFA',
-  'Logical Reasoning': '#22D3EE',
-  FLPs: '#18D6A3',
-  'Past Papers': '#F472B6',
+  Biology: '#004B3A',
+  Chemistry: '#1D4ED8',
+  Physics: '#FF5A36',
+  English: '#7C3AED',
+  'Logical Reasoning': '#0E7490',
+  FLPs: '#004B3A',
+  'Past Papers': '#FF5A36',
 }
 
 const MOMENTUM_SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English']
@@ -65,8 +65,8 @@ function HeroAccuracyRing({ value = 0, loading = false }) {
       <svg viewBox="0 0 112 112" width="112" height="112">
         <defs>
           <linearGradient id="aceHeroRingGrad" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#18D6A3" />
-            <stop offset="100%" stopColor="#22D3EE" />
+            <stop offset="0%" stopColor="#D4F34A" />
+            <stop offset="100%" stopColor="#7BE495" />
           </linearGradient>
         </defs>
         <circle className="ace-sd-hero-ring-track" cx="56" cy="56" r={radius} />
