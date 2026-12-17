@@ -125,12 +125,6 @@ export default function Login() {
     return () => window.clearTimeout(timer)
   }, [loading])
 
-  const [passwordLocked, setPasswordLocked] = useState(true)
-  const unlockPassword = () => {
-    if (passwordLocked) setPasswordLocked(false)
-    passwordInputRef.current?.removeAttribute('readonly')
-  }
-
   // Show toast if user was forcibly logged out from another device
   useMemo(() => {
     if (sessionStorage.getItem('session_superseded')) {
@@ -328,8 +322,6 @@ export default function Login() {
                   type="email"
                   aria-label="Email Address"
                   value={formData.email}
-                  onPointerDown={unlockPassword}
-                  onFocus={unlockPassword}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, email: event.target.value }))
                   }
@@ -350,9 +342,6 @@ export default function Login() {
                   type={showPassword ? 'text' : 'password'}
                   aria-label="Password"
                   value={formData.password}
-                  readOnly={passwordLocked}
-                  onPointerDown={unlockPassword}
-                  onFocus={unlockPassword}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, password: event.target.value }))
                   }
