@@ -460,33 +460,33 @@
   }
 }
 
-/* ── Light Mode (Deep Emerald, Electric Lime & Sunset Coral) ── */
+/* ── Light Mode (Crisp White Rail contrasting with Deep Emerald Canvas) ── */
 html:not([data-theme="dark"]) .ace-sidebar {
-  background: #003a2d;
-  color: #e2f2ec;
+  background: #ffffff;
+  color: #334155;
   border-right: 2px solid #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-brand-title {
-  color: #ffffff;
+  color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-brand-subtitle {
-  color: #D4F34A;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-collapse,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(212, 243, 74, 0.45);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-collapse:hover,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close:hover {
-  background: #D4F34A;
-  border-color: #D4F34A;
-  color: #003a2d;
+  background: #004B3A;
+  border-color: #004B3A;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-nav {
@@ -495,7 +495,7 @@ html:not([data-theme="dark"]) .ace-sidebar-nav {
 
 html:not([data-theme="dark"]) .ace-sidebar-role-strip,
 html:not([data-theme="dark"]) .ace-sidebar-footer {
-  border-color: rgba(212, 243, 74, 0.24);
+  border-color: #e2e8f0;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-role-strip .ace-badge {
@@ -505,30 +505,30 @@ html:not([data-theme="dark"]) .ace-sidebar-role-strip .ace-badge {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-section-label {
-  color: #D4F34A;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item {
-  color: #d9ebe5;
+  color: #334155;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(212, 243, 74, 0.35);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active,
 html:not([data-theme="dark"]) .ace-sidebar-item--active:hover {
-  background: #D4F34A;
-  border-color: #D4F34A;
-  color: #003a2d;
+  background: #004B3A;
+  border-color: #004B3A;
+  color: #ffffff;
   font-weight: 800;
-  box-shadow: 0 6px 16px rgba(212, 243, 74, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 75, 58, 0.22);
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active .ace-sidebar-item-icon {
-  color: #003a2d;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item-badge {
@@ -537,8 +537,8 @@ html:not([data-theme="dark"]) .ace-sidebar-item-badge {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(212, 243, 74, 0.38);
+  background: #f4f6f4;
+  border-color: #D4F34A;
   box-shadow: none;
 }
 
@@ -548,22 +548,22 @@ html:not([data-theme="dark"]) .ace-sidebar-streak-trophy {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-copy span {
-  color: #d9ebe5;
+  color: #52606d;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-copy strong {
-  color: #D4F34A;
+  color: #FF5A36;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(212, 243, 74, 0.35);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #D4F34A;
+  background: #ebf0ed;
+  border-color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-avatar {
@@ -572,15 +572,15 @@ html:not([data-theme="dark"]) .ace-sidebar-usercard-avatar {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-name {
-  color: #ffffff;
+  color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-role {
-  color: #D4F34A;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--logout {
-  color: #ffb4a2;
+  color: #c2410c;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--logout:hover {

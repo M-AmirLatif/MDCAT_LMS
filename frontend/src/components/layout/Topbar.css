@@ -18,34 +18,35 @@
 }
 
 html:not([data-theme="dark"]) .ace-topbar {
-  background: #003a2d;
+  background: #ffffff;
   border-bottom: 2px solid #D4F34A;
   backdrop-filter: none;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-page-title {
-  color: #ffffff;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-toggle {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(212, 243, 74, 0.45);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-search input {
-  background: #ffffff;
-  border: 2px solid rgba(212, 243, 74, 0.55);
+  background: #f4f6f4;
+  border: 1.5px solid #dce2df;
   color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-search input:focus {
-  border-color: #D4F34A;
-  box-shadow: 0 0 0 3px rgba(212, 243, 74, 0.25);
+  background: #ffffff;
+  border-color: #004B3A;
+  box-shadow: 0 0 0 3px rgba(0, 75, 58, 0.12);
 }
 
 html:not([data-theme="dark"]) .ace-topbar-kbd {
-  background: #ebf0ed;
+  background: #ffffff;
   border-color: #dce2df;
   color: #52606d;
   font-weight: 700;
@@ -275,39 +276,39 @@ html:not([data-theme="dark"]) .ace-topbar-community-dot {
 }
 
 html:not([data-theme="dark"]) .ace-topbar-action {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(212, 243, 74, 0.45);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-action:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #D4F34A;
+  background: #ebf0ed;
+  border-color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-action-dot {
   background: #FF5A36;
-  box-shadow: 0 0 0 2px #003a2d;
+  box-shadow: 0 0 0 2px #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-theme-pill {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(212, 243, 74, 0.45);
+  background: #f4f6f4;
+  border-color: #dce2df;
 }
 
 html:not([data-theme="dark"]) .ace-theme-pill-opt {
-  color: #d9ebe5;
+  color: #52606d;
 }
 
 html:not([data-theme="dark"]) .ace-theme-pill-opt--active {
-  background: #D4F34A;
-  color: #003a2d;
+  background: #004B3A;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-user {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(212, 243, 74, 0.5);
-  color: #ffffff;
+  background: #f4f6f4;
+  border-color: #dce2df;
+  color: #004B3A;
 }
 
 html:not([data-theme="dark"]) .ace-topbar-avatar {
