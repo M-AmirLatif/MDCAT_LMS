@@ -3074,8 +3074,8 @@ function McqList() {
             )}
 
             {previewMcqs.length > 0 && (
-              <section className="ace-card" aria-label="Sample practice MCQs preview">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+              <section className="ace-card" aria-label="Sample practice MCQs preview" style={{ padding: '20px 22px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
                   <div>
                     <span className="ace-study-kicker" style={{ color: meta?.accent }}>SAMPLE QUESTIONS (AEO / QUICK PREVIEW)</span>
                     <h2 className="ace-study-title" style={{ fontSize: '1.25rem', marginTop: '4px' }}>
