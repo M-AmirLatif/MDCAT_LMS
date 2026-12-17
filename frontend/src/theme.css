@@ -1684,20 +1684,19 @@ html[data-theme="dark"] .landing .lp-brand span:not(.lp-mark) {
   text-shadow: none !important;
 }
 
-/* Fix dark background box showing behind public navigation links in dark mode */
-@media (min-width: 1025px) {
-  html[data-theme="dark"] .landing .lp-links {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-  }
+/* Keep desktop/tablet inline nav links transparent; only open mobile drawer gets card background */
+html[data-theme="dark"] .landing .lp-links:not(.lp-links--open),
+html:not([data-theme="dark"]) .landing .lp-links:not(.lp-links--open) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
-/* Ensure mobile links drawer has a solid background and high stack order in both themes */
 @media (max-width: 1024px) {
-  .landing .lp-links {
-    background: var(--bg-card, #FFFFFF) !important;
-    background-color: var(--bg-card, #FFFFFF) !important;
+  .landing .lp-links.lp-links--open {
+    background: var(--bg-card, #ffffff) !important;
+    background-color: var(--bg-card, #ffffff) !important;
     z-index: 150 !important;
   }
 }
