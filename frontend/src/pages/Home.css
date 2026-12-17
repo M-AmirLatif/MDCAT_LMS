@@ -236,7 +236,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #101317;
+  background: #141210;
 }
 
 html:not([data-theme="dark"]) .lp-hero {
@@ -1444,12 +1444,12 @@ html:not([data-theme="dark"]) .lp-hero {
 }
 
 [data-theme="dark"] .lp-subject-card {
-  background: #161b22;
-  border-color: #2a323d;
+  background: #1c1917;
+  border-color: #2e2924;
 }
 
 [data-theme="dark"] .lp-subject-card:hover {
-  background: #1b212a;
+  background: #24201c;
   border-color: #10b981;
 }
 

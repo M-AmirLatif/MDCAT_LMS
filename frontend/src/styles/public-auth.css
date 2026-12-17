@@ -1,13 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════
    AceMDCAT Public Homepage, Login & Registration Design System
-   Midnight Navy (#101317 / #14181f) + Emerald (#18D6A3) +
+   Midnight Navy (#141210 / #191614) + Emerald (#18D6A3) +
    Electric Blue (#3285FF) + Gold (#FFC857)
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Global Theme Toggle Override (Remove Legacy Purple Circle) ── */
 .theme-toggle--public,
 .theme-toggle--auth {
-  background: rgba(22, 27, 34, 0.85) !important;
+  background: rgba(28, 25, 23, 0.85) !important;
   border: 1px solid rgba(148, 163, 184, 0.28) !important;
   color: #18d6a3 !important;
   box-shadow: 0 8px 20px rgba(2, 8, 22, 0.35) !important;
@@ -22,8 +22,8 @@ html:not([data-theme="dark"]) .theme-toggle--auth {
 
 /* ── Homepage (.landing) ── */
 [data-theme="dark"] .landing {
-  background: #101317 !important;
-  color: #f2efe8 !important;
+  background: #141210 !important;
+  color: #ede8de !important;
 }
 
 [data-theme="dark"] .landing .lp-nav {
@@ -74,7 +74,7 @@ html:not([data-theme="dark"]) .landing .lp-btn-teal {
 }
 
 html[data-theme="dark"] .landing .lp-btn-ghost {
-  background: rgba(22, 27, 34, 0.65) !important;
+  background: rgba(28, 25, 23, 0.65) !important;
   border: 1px solid rgba(148, 163, 184, 0.22) !important;
   color: #e6f0ff !important;
 }
@@ -92,7 +92,7 @@ html:not([data-theme="dark"]) .landing .lp-btn-outline {
 }
 
 html[data-theme="dark"] .landing .lp-btn-outline {
-  background: rgba(22, 27, 34, 0.72) !important;
+  background: rgba(28, 25, 23, 0.72) !important;
   border: 1px solid rgba(24, 214, 163, 0.4) !important;
   color: #18d6a3 !important;
 }
@@ -103,7 +103,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
   padding: 108px 0 54px !important;
   display: block !important;
   text-align: left !important;
-  background: #101317 !important;
+  background: #141210 !important;
 }
 
 html:not([data-theme="dark"]) .ace-lp-hero {
@@ -234,7 +234,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(22, 27, 34, 0.8);
+  background: rgba(28, 25, 23, 0.8);
   border: 1px solid rgba(148, 163, 184, 0.22);
   color: #d6e4fa;
   font-size: 12.5px;
@@ -243,7 +243,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 
 .ace-lp-feature-strip {
   padding: 10px 0 32px;
-  background: #101317;
+  background: #141210;
 }
 
 .ace-lp-feature-grid {
@@ -255,7 +255,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 .ace-lp-feature-tile {
   padding: 20px 16px;
   border-radius: 18px;
-  background: rgba(22, 27, 34, 0.72);
+  background: rgba(28, 25, 23, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.18);
   text-decoration: none;
   display: grid;
@@ -356,7 +356,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 .ace-lp-hero-preview {
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(22, 27, 34, 0.88) 0%, rgba(6, 21, 47, 0.94) 100%);
+  background: linear-gradient(160deg, rgba(28, 25, 23, 0.88) 0%, rgba(6, 21, 47, 0.94) 100%);
   border: 1px solid rgba(24, 214, 163, 0.28);
   box-shadow: 0 26px 60px rgba(2, 8, 22, 0.58), 0 0 36px rgba(24, 214, 163, 0.08);
   backdrop-filter: blur(18px);
@@ -494,7 +494,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
   padding: 6px 11px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(22, 27, 34, 0.7);
+  background: rgba(28, 25, 23, 0.7);
   color: #d6e4fa;
   font-size: 11.5px;
   font-weight: 700;
@@ -510,7 +510,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 /* Live Stats Strip */
 .ace-lp-stats-strip {
   padding: 22px 0 38px;
-  background: #101317;
+  background: #141210;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
@@ -523,7 +523,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 .ace-lp-stat-card {
   padding: 16px 18px;
   border-radius: 16px;
-  background: rgba(22, 27, 34, 0.65);
+  background: rgba(28, 25, 23, 0.65);
   border: 1px solid rgba(148, 163, 184, 0.16);
   display: grid;
   gap: 3px;
@@ -573,12 +573,12 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 }
 
 [data-theme="dark"] .landing .lp-section-light {
-  background: #14181f !important;
+  background: #191614 !important;
   color: #eef5ff;
 }
 
 [data-theme="dark"] .landing .lp-section-dark {
-  background: #101317 !important;
+  background: #141210 !important;
   color: #eef5ff;
 }
 
@@ -598,7 +598,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 [data-theme="dark"] .landing .lp-paper-card,
 [data-theme="dark"] .landing .lp-tool-card,
 [data-theme="dark"] .landing .lp-faq-item {
-  background: rgba(22, 27, 34, 0.72) !important;
+  background: rgba(28, 25, 23, 0.72) !important;
   border: 1px solid rgba(148, 163, 184, 0.18) !important;
   box-shadow: 0 16px 36px rgba(2, 8, 22, 0.38) !important;
   backdrop-filter: blur(12px);
@@ -614,7 +614,7 @@ html:not([data-theme="dark"]) .ace-lp-hero {
 .ace-lp-how-card {
   padding: 24px;
   border-radius: 18px;
-  background: rgba(22, 27, 34, 0.72);
+  background: rgba(28, 25, 23, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.18);
   display: grid;
   gap: 10px;
@@ -866,10 +866,10 @@ html:not([data-theme="dark"]) .landing .lp-links a:hover {
 html[data-theme="dark"] .auth-page,
 html[data-theme="dark"] .auth-page .auth-shell,
 html[data-theme="dark"] .auth-page .auth-form-panel {
-  background-color: #101317 !important;
+  background-color: #141210 !important;
   background-image:
     radial-gradient(420px circle at 85% 15%, rgba(24, 214, 163, 0.09), transparent 70%),
-    linear-gradient(180deg, #14181f 0%, #101317 100%) !important;
+    linear-gradient(180deg, #191614 0%, #141210 100%) !important;
   color: #f0f6ff !important;
 }
 
@@ -1243,7 +1243,7 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
 }
 
 html[data-theme="dark"] .auth-google-custom-btn {
-  background: rgba(22, 27, 34, 0.9) !important;
+  background: rgba(28, 25, 23, 0.9) !important;
   border-color: rgba(148, 163, 184, 0.28) !important;
   color: #f4f8ff !important;
 }
@@ -2176,8 +2176,8 @@ html:not([data-theme="dark"]) .landing {
 }
 
 html[data-theme="dark"] .landing .ace-home-nav {
-  background: rgba(16, 19, 23, 0.94) !important;
-  border-bottom: 1px solid #2a323d !important;
+  background: rgba(20, 18, 16, 0.94) !important;
+  border-bottom: 1px solid #2e2924 !important;
 }
 
 html:not([data-theme="dark"]) .landing .ace-home-nav {
@@ -2188,7 +2188,7 @@ html:not([data-theme="dark"]) .landing .ace-home-nav {
 .ace-home-hero {
   position: relative;
   padding: 108px 0 42px !important;
-  background: #101317 !important;
+  background: #141210 !important;
   overflow: hidden;
 }
 
@@ -2272,7 +2272,7 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(22, 27, 34, 0.72);
+  background: rgba(28, 25, 23, 0.72);
   border: 1px solid rgba(56, 189, 248, 0.2);
   backdrop-filter: blur(12px);
 }
@@ -3197,7 +3197,7 @@ html[data-theme="dark"] .ace-merit-range {
 /* ═══════════════════════════════════════════════════════════════
    ACADEMIC GAZETTE DESIGN SYSTEM (DESIGN.md)
    Replaces generic midnight-blue/purple AI SaaS aesthetics with
-   warm archival paper (#f8f5ee) & matte obsidian (#101317),
+   warm archival paper (#f8f5ee) & matte obsidian (#141210),
    Newsreader display serif, surgical emerald (#0b6e58 / #10b981),
    and terracotta merit accents (#c2410c / #f59e0b).
    ═══════════════════════════════════════════════════════════════ */
@@ -3209,17 +3209,17 @@ html:not([data-theme="dark"]) .ace-auth-page {
 
 [data-theme="dark"] .landing,
 [data-theme="dark"] .ace-auth-page {
-  background: #101317 !important;
-  color: #f2efe8 !important;
+  background: #141210 !important;
+  color: #ede8de !important;
 }
 
 [data-theme="dark"] .landing section,
 [data-theme="dark"] .landing .lp-section {
-  background: #101317 !important;
+  background: #141210 !important;
 }
 
 [data-theme="dark"] .landing .ace-home-how-section {
-  background: #14181f !important;
+  background: #191614 !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav,
@@ -3231,8 +3231,8 @@ html:not([data-theme="dark"]) .ace-auth-topbar {
 
 [data-theme="dark"] .landing .lp-nav,
 [data-theme="dark"] .ace-auth-topbar {
-  background: rgba(16, 19, 23, 0.92) !important;
-  border-bottom: 1px solid #2a323d !important;
+  background: rgba(20, 18, 16, 0.92) !important;
+  border-bottom: 1px solid #2e2924 !important;
   backdrop-filter: blur(12px);
 }
 
@@ -3252,7 +3252,7 @@ html:not([data-theme="dark"]) .ace-home-h1 {
 }
 
 [data-theme="dark"] .ace-home-h1 {
-  color: #f2efe8 !important;
+  color: #ede8de !important;
 }
 
 html:not([data-theme="dark"]) .ace-home-h1-accent {
@@ -3331,9 +3331,9 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 }
 
 [data-theme="dark"] .ace-gazette-board-tag {
-  background: #161b22;
-  border-color: #2a323d;
-  color: #f2efe8;
+  background: #1c1917;
+  border-color: #2e2924;
+  color: #ede8de;
 }
 
 [data-theme="dark"] .ace-gazette-board-tag strong {
@@ -3357,8 +3357,8 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 }
 
 [data-theme="dark"] .ace-gazette-ledger {
-  background: #161b22;
-  border-color: #2a323d;
+  background: #1c1917;
+  border-color: #2e2924;
 }
 
 .ace-gazette-ledger-head {
@@ -3373,7 +3373,7 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 
 [data-theme="dark"] .ace-gazette-ledger-head {
   color: #f59e0b;
-  border-bottom-color: #2a323d;
+  border-bottom-color: #2e2924;
 }
 
 .ace-gazette-ledger-rows {
@@ -3392,7 +3392,7 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 }
 
 [data-theme="dark"] .ace-gazette-ledger-row {
-  border-bottom-color: #242c37;
+  border-bottom-color: #2b2621;
 }
 
 .ace-gazette-ledger-row:hover .ace-gazette-ledger-title {
@@ -3427,8 +3427,8 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 }
 
 [data-theme="dark"] .ace-gazette-sample {
-  background: #101317;
-  border-color: #2a323d;
+  background: #141210;
+  border-color: #2e2924;
 }
 
 .ace-gazette-sample-label {
@@ -3465,7 +3465,7 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
 }
 
 [data-theme="dark"] .ace-gazette-sample-opt {
-  border-color: #2a323d;
+  border-color: #2e2924;
 }
 
 .ace-gazette-sample-opt.is-correct {
@@ -3488,8 +3488,8 @@ html:not([data-theme="dark"]) .ace-home-stat-pill {
 }
 
 [data-theme="dark"] .ace-home-stat-pill {
-  background: #161b22 !important;
-  border: 1px solid #2a323d !important;
+  background: #1c1917 !important;
+  border: 1px solid #2e2924 !important;
 }
 
 html:not([data-theme="dark"]) .ace-home-step-card,
@@ -3503,8 +3503,8 @@ html:not([data-theme="dark"]) .ace-home-omr-banner {
 [data-theme="dark"] .ace-home-step-card,
 [data-theme="dark"] .ace-auth-card,
 [data-theme="dark"] .ace-home-omr-banner {
-  background: #161b22 !important;
-  border: 1px solid #2a323d !important;
+  background: #1c1917 !important;
+  border: 1px solid #2e2924 !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
 }
 

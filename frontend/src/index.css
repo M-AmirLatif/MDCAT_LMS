@@ -33,9 +33,9 @@
   --coral-subtle: rgba(255, 107, 107, 0.10);
 
   /* ── Neutrals ── */
-  --navy:         #101317;
+  --navy:         #141210;
   --navy-light:   #11161f;
-  --navy-muted:   #1b212a;
+  --navy-muted:   #24201c;
   --heading:      #11161f;
   --text-primary: #11161f;
   --text-secondary:#4B5563;
@@ -46,7 +46,7 @@
   --bg-page:      #f8f5ee;
   --bg-card:      #FFFFFF;
   --bg-elevated:  #FFFFFF;
-  --bg-sidebar:   #101317;
+  --bg-sidebar:   #141210;
   --bg-topbar:    #f2ede2;
   --bg-input:     #FFFFFF;
   --bg-hover:     #ece6d9;
@@ -68,7 +68,7 @@
   --grad-amber:     linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
   --grad-coral:     linear-gradient(135deg, #FF6B6B 0%, #FF8A8A 100%);
   --grad-hero:      linear-gradient(135deg, #0b6e58 0%, #0f766e 100%);
-  --grad-navy:      linear-gradient(180deg, #101317 0%, #11161f 100%);
+  --grad-navy:      linear-gradient(180deg, #141210 0%, #11161f 100%);
   --grad-card:      linear-gradient(145deg, #FFFFFF 0%, #FAFBFF 100%);
   --grad-text:      linear-gradient(135deg, #0b6e58, #0f766e);
 
@@ -177,7 +177,7 @@
   --bg-surface:       #F0F2F8;
   --bg-surface-2:     #ece6d9;
   --bg-surface-3:     #E2E5F0;
-  --bg-sidebar:       #101317;
+  --bg-sidebar:       #141210;
   --bg-navbar:        #f2ede2;
   --bg-input:         #FFFFFF;
   --bg-input-hover:   #F8F9FC;
@@ -207,7 +207,7 @@
 }
 
 [data-theme="dark"] {
-  --bg-page:          #101317;
+  --bg-page:          #141210;
   --bg-surface:       #12102A;
   --bg-surface-2:     #1A1640;
   --bg-surface-3:     #221E4A;
