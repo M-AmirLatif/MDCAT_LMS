@@ -482,15 +482,15 @@ html:not([data-theme="dark"]) .ace-sidebar-brand-subtitle {
 html:not([data-theme="dark"]) .ace-sidebar-collapse,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close {
   background: #ffffff;
-  border-color: #d9d2c3;
+  border-color: #dce2df;
   color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-collapse:hover,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close:hover {
-  background: #f8f5ee;
-  border-color: #0b6e58;
-  color: #0b6e58;
+  background: #ebf0ed;
+  border-color: #004b3a;
+  color: #004b3a;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-nav {
@@ -511,26 +511,26 @@ html:not([data-theme="dark"]) .ace-sidebar-item {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item:hover {
-  background: #ffffff;
-  border-color: #d9d2c3;
-  color: #11161f;
+  background: #ebf0ed;
+  border-color: #dce2df;
+  color: #004b3a;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active,
 html:not([data-theme="dark"]) .ace-sidebar-item--active:hover {
-  background: #0b6e58;
-  border-color: #0b6e58;
+  background: #004b3a;
+  border-color: #004b3a;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(11, 110, 88, 0.22);
+  box-shadow: 0 4px 12px rgba(0, 75, 58, 0.22);
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active .ace-sidebar-item-icon {
-  color: #ffffff;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item-badge {
-  background: rgba(194, 65, 12, 0.12);
-  color: #c2410c;
+  background: #FF5A36;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-card {

@@ -4064,3 +4064,45 @@ html:not([data-theme="dark"]) .landing .lp-footer a {
 html:not([data-theme="dark"]) .landing .lp-footer a:hover {
   color: #D4F34A !important;
 }
+
+/* Consistent Auth Pages (Login / Register) with Emerald + Lime + Coral */
+html:not([data-theme="dark"]) .ace-auth-page,
+html:not([data-theme="dark"]) .ace-auth-bg {
+  background: #f4f6f4 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-badge {
+  background: #D4F34A !important;
+  color: #004B3A !important;
+  border-color: rgba(0, 75, 58, 0.28) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-headline span {
+  color: #004B3A !important;
+  -webkit-text-fill-color: #004B3A !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-card {
+  border-color: #dce2df !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
+  background: #004B3A !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-submit-btn {
+  background: #FF5A36 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(255, 90, 54, 0.24) !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-submit-btn:hover:not(:disabled) {
+  background: #e94b28 !important;
+}
+
+html:not([data-theme="dark"]) .ace-auth-forgot,
+html:not([data-theme="dark"]) .ace-auth-card-footer a {
+  color: #004B3A !important;
+}

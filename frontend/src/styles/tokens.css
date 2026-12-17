@@ -148,78 +148,78 @@ html[data-theme="dark"],
   --shadow-card: 0 8px 28px rgba(4, 12, 28, 0.36);
 }
 
-/* ── Light Theme (Academic Gazette — Archival Paper & Emerald) ── */
+/* ── Light Theme (Deep Emerald, Electric Lime & Sunset Coral) ── */
 html[data-theme="light"],
 html:not([data-theme="dark"]),
 [data-theme="light"] {
-  --ace-bg-canvas: #f8f5ee;
+  --ace-bg-canvas: #f4f6f4;
   --ace-bg-surface: #ffffff;
   --ace-bg-card: #ffffff;
-  --ace-bg-card-glass: rgba(255, 255, 255, 0.96);
-  --ace-bg-elevated: #f2ede2;
-  --ace-bg-elevated-glass: #ece6d9;
+  --ace-bg-card-glass: rgba(255, 255, 255, 0.98);
+  --ace-bg-elevated: #ebf0ed;
+  --ace-bg-elevated-glass: #e3ebe6;
   --ace-bg-input: #ffffff;
-  --ace-bg-input-hover: #f8f5ee;
-  --ace-bg-topbar: rgba(248, 245, 238, 0.94);
-  --ace-bg-sidebar: #f2ede2;
+  --ace-bg-input-hover: #f4f6f4;
+  --ace-bg-topbar: rgba(255, 255, 255, 0.96);
+  --ace-bg-sidebar: #ffffff;
 
   --ace-text-primary: #11161f;
-  --ace-text-secondary: #3d4554;
-  --ace-text-muted: #5e6778;
-  --ace-text-subtle: #6b7280;
+  --ace-text-secondary: #334155;
+  --ace-text-muted: #52606d;
+  --ace-text-subtle: #64748b;
 
-  --ace-border: #d9d2c3;
-  --ace-border-strong: #c8bfae;
-  --ace-border-glow: #d9d2c3;
+  --ace-border: #dce2df;
+  --ace-border-strong: #c5d0ca;
+  --ace-border-glow: #dce2df;
   --ace-border-subtle: rgba(17, 22, 31, 0.08);
-  --ace-shadow-card-glow: 0 2px 10px rgba(17, 22, 31, 0.05);
+  --ace-shadow-card-glow: 0 4px 16px rgba(0, 75, 58, 0.06);
 
-  --ace-emerald: #0b6e58;
-  --ace-emerald-hover: #095947;
-  --ace-emerald-dark: #084b3c;
-  --ace-emerald-soft: rgba(11, 110, 88, 0.1);
-  --ace-emerald-border: #d9d2c3;
-  --ace-gold: #c2410c;
-  --ace-gold-dark: #9a3412;
-  --ace-gold-soft: rgba(194, 65, 12, 0.08);
-  --ace-gold-border: #d9d2c3;
-  --ace-blue: #3d4554;
-  --ace-blue-hover: #11161f;
+  --ace-emerald: #004b3a;
+  --ace-emerald-hover: #003a2d;
+  --ace-emerald-dark: #002e24;
+  --ace-emerald-soft: rgba(0, 75, 58, 0.1);
+  --ace-emerald-border: #c5d0ca;
+  --ace-gold: #ff5a36;
+  --ace-gold-dark: #e94b28;
+  --ace-gold-soft: rgba(255, 90, 54, 0.1);
+  --ace-gold-border: #fed7aa;
+  --ace-blue: #1d4ed8;
+  --ace-blue-hover: #1e40af;
   --ace-blue-dark: #11161f;
-  --ace-blue-soft: #f2ede2;
-  --ace-blue-border: #d9d2c3;
+  --ace-blue-soft: #eff6ff;
+  --ace-blue-border: #bfdbfe;
 
   --ace-shadow-sm: 0 1px 3px rgba(17, 22, 31, 0.05);
-  --ace-shadow-card: 0 2px 10px rgba(17, 22, 31, 0.05);
-  --ace-shadow-elevated: 0 10px 26px rgba(17, 22, 31, 0.09);
+  --ace-shadow-card: 0 4px 16px rgba(0, 75, 58, 0.05);
+  --ace-shadow-elevated: 0 12px 28px rgba(0, 75, 58, 0.1);
 
   /* Harmonize legacy tokens in light mode */
-  --bg-page: #f8f5ee;
+  --bg-page: #f4f6f4;
   --bg-surface: #ffffff;
-  --bg-surface-2: #f2ede2;
-  --bg-surface-3: #ece6d9;
-  --bg-sidebar: #f2ede2;
-  --bg-navbar: rgba(248, 245, 238, 0.94);
-  --bg-topbar: rgba(248, 245, 238, 0.94);
+  --bg-surface-2: #ebf0ed;
+  --bg-surface-3: #e3ebe6;
+  --bg-sidebar: #ffffff;
+  --bg-navbar: rgba(255, 255, 255, 0.96);
+  --bg-topbar: rgba(255, 255, 255, 0.96);
   --bg-card: #ffffff;
-  --bg-elevated: #f2ede2;
+  --bg-elevated: #ebf0ed;
   --bg-input: #ffffff;
-  --bg-input-hover: #f8f5ee;
-  --bg-hover: #f2ede2;
-  --border-default: #d9d2c3;
-  --border-card: #d9d2c3;
-  --border-input: #d9d2c3;
+  --bg-input-hover: #f4f6f4;
+  --bg-hover: #ebf0ed;
+  --border-default: #dce2df;
+  --border-card: #dce2df;
+  --border-input: #dce2df;
   --border-subtle: rgba(17, 22, 31, 0.08);
-  --border-hover: #0b6e58;
+  --border-hover: #004b3a;
   --text-primary: #11161f;
-  --text-secondary: #3d4554;
-  --text-muted: #5e6778;
+  --text-secondary: #334155;
+  --text-muted: #52606d;
   --heading: #11161f;
-  --color-teal: #0b6e58;
-  --teal: #0b6e58;
-  --teal-light: #10b981;
-  --teal-dark: #095947;
-  --color-amber: #c2410c;
-  --amber: #c2410c;
-  --shadow-card: 0 2px 10px rgba(17, 22, 31, 0.05);
+  --color-teal: #004b3a;
+  --teal: #004b3a;
+  --teal-light: #059669;
+  --teal-dark: #003a2d;
+  --color-amber: #ff5a36;
+  --amber: #ff5a36;
+  --shadow-card: 0 4px 16px rgba(0, 75, 58, 0.05);
 }
