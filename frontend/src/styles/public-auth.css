@@ -1346,7 +1346,8 @@ html:not([data-theme="dark"]) .ace-auth-topbar {
 }
 
 html:not([data-theme="dark"]) .ace-auth-logo-text {
-  color: #0b2244;
+  color: #11161f;
+  font-family: var(--font-display, 'Newsreader', Georgia, serif);
 }
 
 .ace-auth-theme-pill {
@@ -3245,15 +3246,13 @@ html:not([data-theme="dark"]) .ace-auth-page {
   background: #191614 !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-nav,
-html:not([data-theme="dark"]) .ace-auth-topbar {
+html:not([data-theme="dark"]) .landing .lp-nav {
   background: rgba(248, 245, 238, 0.94) !important;
   border-bottom: 1px solid #d9d2c3 !important;
   backdrop-filter: blur(12px);
 }
 
-[data-theme="dark"] .landing .lp-nav,
-[data-theme="dark"] .ace-auth-topbar {
+[data-theme="dark"] .landing .lp-nav {
   background: rgba(20, 18, 16, 0.92) !important;
   border-bottom: 1px solid #2e2924 !important;
   backdrop-filter: blur(12px);
