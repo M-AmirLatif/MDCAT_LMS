@@ -92,7 +92,9 @@ exports.serveUpload = async (req, res, next) => {
       : Buffer.from(upload.data.buffer || upload.data)
     res.setHeader('Content-Type', upload.contentType || 'application/octet-stream')
     res.setHeader('Content-Length', data.length)
-    res.setHeader('Cache-Control', 'public, max-age=604800, immutable')
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=31536000, immutable')
+    res.setHeader('Vercel-CDN-Cache-Control', 'public, s-maxage=31536000, immutable')
     res.end(data)
   } catch (error) {
     next(error)

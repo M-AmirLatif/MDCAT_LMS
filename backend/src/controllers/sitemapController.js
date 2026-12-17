@@ -124,6 +124,8 @@ exports.generateSitemap = async (req, res) => {
     xml += '</urlset>'
 
     res.header('Content-Type', 'application/xml')
+    res.header('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400')
+    res.header('CDN-Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400')
     res.send(xml)
   } catch (error) {
     console.error('Sitemap generation error:', error)
