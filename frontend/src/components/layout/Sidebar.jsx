@@ -147,11 +147,7 @@ export default function Sidebar({
           type="button"
           onClick={() => go(user ? '/dashboard' : '/')}
         >
-          <AceBrandLogo
-            variant="sidebar"
-            height={36}
-            style={{ backgroundColor: '#ffffff', padding: '2px 6px', borderRadius: '8px' }}
-          />
+          <AceBrandLogo variant="sidebar" height={38} />
           <div className="ace-sidebar-brand-copy">
             <div className="ace-sidebar-brand-subtitle">{roleMeta.subtitle}</div>
           </div>

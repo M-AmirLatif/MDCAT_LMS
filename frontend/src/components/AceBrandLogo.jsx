@@ -5,19 +5,19 @@ export default function AceBrandLogo({
   style = {},
 }) {
   const defaultHeights = {
-    nav: 40,
-    footer: 44,
-    auth: 40,
-    sidebar: 36,
-    compact: 32,
+    nav: 42,
+    footer: 48,
+    auth: 44,
+    sidebar: 38,
+    compact: 34,
   };
 
-  const resolvedHeight = height ?? defaultHeights[variant] ?? 40;
-  const onDark = variant === 'footer' || variant === 'auth';
+  const resolvedHeight = height ?? defaultHeights[variant] ?? 42;
+  const onDark = variant === 'footer' || variant === 'auth' || variant === 'sidebar';
 
   return (
     <img
-      src="/mdcatFinalLogo.jpg"
+      src="/mdcatFinalLogo.png"
       alt="AceMDCAT"
       className={className}
       style={{
@@ -25,10 +25,8 @@ export default function AceBrandLogo({
         width: 'auto',
         display: 'block',
         objectFit: 'contain',
-        borderRadius: onDark ? '10px' : '6px',
-        backgroundColor: onDark ? '#ffffff' : 'transparent',
-        padding: onDark ? '3px 8px' : '0',
-        boxShadow: onDark ? '0 4px 14px rgba(0, 0, 0, 0.14)' : 'none',
+        backgroundColor: 'transparent',
+        filter: onDark ? 'drop-shadow(0 2px 10px rgba(255, 255, 255, 0.24))' : 'none',
         flexShrink: 0,
         ...style,
       }}
