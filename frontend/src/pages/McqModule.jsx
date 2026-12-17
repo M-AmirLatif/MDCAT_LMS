@@ -1694,18 +1694,6 @@ function TeacherInlineMcqCard({ mcq, index, displayNumberOffset = 0, chapterId, 
           <span className="teacher-compact-qnum">
             QUESTION {getMcqDisplayNumber(mcq, index, displayNumberOffset)}
           </span>
-          {meta?.id === 'flps' && (
-            <select
-              className="teacher-subject-select"
-              value={form.subject || mcq.subject || 'Biology'}
-              onChange={(e) => setField('subject', e.target.value)}
-              title="Assign MCQ Subject"
-            >
-              {FLP_SUBJECTS.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-          )}
           {saving && <span className="teacher-compact-badge teacher-compact-badge--saving">Saving...</span>}
         </div>
 

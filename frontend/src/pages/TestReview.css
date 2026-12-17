@@ -2548,13 +2548,29 @@ html body .teacher-compact-card .teacher-compact-pill input:-webkit-autofill:foc
 }
 
 [data-theme="light"] .teacher-compact-header {
-  border-bottom-color: #f1f5f9 !important;
+  border-bottom-color: #e5dfd1 !important;
 }
 
 [data-theme="light"] .teacher-compact-qnum {
-  color: #0284c7 !important;
-  background: #e0f2fe !important;
-  border-color: #bae6fd !important;
+  color: #0b6e58 !important;
+  background: rgba(11, 110, 88, 0.1) !important;
+  border-color: rgba(11, 110, 88, 0.25) !important;
+}
+
+[data-theme="light"] .teacher-compact-toggle-btn {
+  background: #f2ede2 !important;
+  border-color: #d9d2c3 !important;
+  color: #11161f !important;
+}
+
+[data-theme="light"] .teacher-compact-toggle-btn:hover {
+  background: #ece6d9 !important;
+  border-color: #0b6e58 !important;
+  color: #0b6e58 !important;
+}
+
+[data-theme="light"] .teacher-compact-toggle-arrow {
+  color: #3d4554 !important;
 }
 
 [data-theme="light"] .teacher-compact-key-label {
@@ -2593,53 +2609,53 @@ html body .teacher-compact-card .teacher-compact-pill input:-webkit-autofill:foc
 
 [data-theme="light"] .teacher-compact-textarea:focus {
   background: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #0b6e58 !important;
 }
 
 [data-theme="light"] .teacher-compact-preview-box {
-  background: #f0f9ff !important;
-  border-color: #bae6fd !important;
-  color: #0f172a !important;
+  background: #f8f5ee !important;
+  border-color: #d9d2c3 !important;
+  color: #11161f !important;
 }
 
 [data-theme="light"] .teacher-compact-pill {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background: #f8f5ee !important;
+  border-color: #d9d2c3 !important;
 }
 
 [data-theme="light"] .teacher-compact-pill:hover {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
+  background: #f2ede2 !important;
+  border-color: #0b6e58 !important;
 }
 
 [data-theme="light"] .teacher-compact-pill--correct {
-  background: #ecfdf5 !important;
-  border-color: #10b981 !important;
+  background: rgba(11, 110, 88, 0.08) !important;
+  border-color: #0b6e58 !important;
 }
 
 [data-theme="light"] .teacher-compact-letter-btn {
-  background: #e2e8f0 !important;
-  color: #475569 !important;
+  background: #f2ede2 !important;
+  color: #3d4554 !important;
 }
 
 [data-theme="light"] .teacher-compact-option-input {
-  color: #0f172a !important;
+  color: #11161f !important;
 }
 
 [data-theme="light"] .teacher-compact-toggle-expl-btn {
-  background: #e0f2fe !important;
-  color: #0369a1 !important;
-  border-color: #bae6fd !important;
+  background: rgba(11, 110, 88, 0.1) !important;
+  color: #0b6e58 !important;
+  border-color: rgba(11, 110, 88, 0.25) !important;
 }
 
 [data-theme="light"] .teacher-compact-expl-box {
-  background: #f0f9ff !important;
-  border-left-color: #0284c7 !important;
+  background: #f8f5ee !important;
+  border-left-color: #0b6e58 !important;
 }
 
 [data-theme="light"] .teacher-compact-expl-textarea {
   background: #ffffff !important;
-  border-color: #bae6fd !important;
+  border-color: #d9d2c3 !important;
 }
 
 [data-theme="light"] .teacher-compact-actions {
