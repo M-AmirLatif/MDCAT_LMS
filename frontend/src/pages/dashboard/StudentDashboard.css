@@ -800,6 +800,19 @@ html:not([data-theme="dark"]) .ace-sd-badge-pill {
   .ace-sd-alert {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ace-sd-resume-copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ace-sd-resume .ace-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
