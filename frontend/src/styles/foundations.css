@@ -96,6 +96,21 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--ace-glow-emerald);
 }
 
+html:not([data-theme="dark"]) .ace-btn--primary,
+html:not([data-theme="dark"]) .ace-btn--emerald {
+  background: #0b6e58;
+  border-color: #0b6e58;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 110, 88, 0.2);
+}
+
+html:not([data-theme="dark"]) .ace-btn--primary:hover:not(:disabled),
+html:not([data-theme="dark"]) .ace-btn--emerald:hover:not(:disabled) {
+  background: #095947;
+  border-color: #095947;
+  box-shadow: 0 4px 12px rgba(11, 110, 88, 0.28);
+}
+
 .ace-btn--glass {
   background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
   color: var(--ace-text-primary);
@@ -176,15 +191,21 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--ace-border);
 }
 
-/* Light-mode badge legibility */
+/* Light-mode badge legibility (Academic Gazette) */
 html:not([data-theme="dark"]) .ace-badge--emerald {
-  color: #0b8766;
+  background: rgba(11, 110, 88, 0.1);
+  color: #0b6e58;
+  border-color: rgba(11, 110, 88, 0.28);
 }
 html:not([data-theme="dark"]) .ace-badge--gold {
-  color: #9a6700;
+  background: rgba(194, 65, 12, 0.1);
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.25);
 }
 html:not([data-theme="dark"]) .ace-badge--blue {
-  color: #1d4ed8;
+  background: #f2ede2;
+  color: #11161f;
+  border-color: #d9d2c3;
 }
 
 /* ── Inputs ── */

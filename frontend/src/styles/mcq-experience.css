@@ -258,8 +258,16 @@ html:not([data-theme="dark"]) .ace-study-title {
   font-weight: 800;
 }
 
+html:not([data-theme="dark"]) .ace-flp-chip {
+  background: #f8f5ee;
+  border-color: #d9d2c3;
+  color: #11161f;
+}
+
 html:not([data-theme="dark"]) .ace-flp-chip strong {
-  color: #0b8766;
+  background: #0b6e58;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
 }
 
 .ace-chapter-actions {
