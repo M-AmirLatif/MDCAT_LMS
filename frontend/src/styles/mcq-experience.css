@@ -648,12 +648,22 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
   min-height: 58px;
   padding: 12px 16px;
   border-radius: var(--ace-radius-md);
-  border: 1.5px solid var(--ace-border);
+  border: 2px solid var(--ace-border);
   background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
   color: var(--ace-text-primary);
   text-align: left;
   cursor: pointer;
-  transition: none;
+  outline: none;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ace-exam-option:focus,
+.ace-exam-option:focus-visible {
+  outline: none;
+}
+
+.ace-exam-option:focus-visible:not(.ace-exam-option--selected) {
+  border-color: var(--ace-emerald, #0b6e58);
 }
 
 .ace-exam-option:hover:not(:disabled) {
@@ -666,10 +676,14 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
   box-shadow: 0 0 0 1px var(--ace-emerald), 0 4px 18px rgba(24, 214, 163, 0.16);
 }
 
-html:not([data-theme="dark"]) .ace-exam-option--selected {
+html:not([data-theme="dark"]) .ace-exam-option--selected,
+html:not([data-theme="dark"]) .ace-exam-option--selected:hover,
+html:not([data-theme="dark"]) .ace-exam-option--selected:focus,
+html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
   border: 2px solid #0b6e58;
   background: rgba(11, 110, 88, 0.08);
   box-shadow: none;
+  outline: none;
 }
 
 .ace-exam-option-letter {
