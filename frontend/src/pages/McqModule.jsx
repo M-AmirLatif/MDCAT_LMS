@@ -3984,21 +3984,21 @@ function QuizAttempt() {
                 ← Previous
               </button>
               <button
-                className="ace-btn ace-btn--ghost ace-btn--sm"
-                type="button"
-                onClick={skipQuestion}
-              >
-                Skip
-              </button>
-            </div>
-            <div className="ace-exam-nav-group">
-              <button
                 className="ace-btn ace-btn--primary ace-btn--sm"
                 type="button"
                 disabled={currentIndex === mcqs.length - 1}
                 onClick={nextQuestion}
               >
                 Next →
+              </button>
+            </div>
+            <div className="ace-exam-nav-group">
+              <button
+                className="ace-btn ace-btn--ghost ace-btn--sm"
+                type="button"
+                onClick={skipQuestion}
+              >
+                Skip
               </button>
               <button
                 className="ace-btn ace-btn--emerald ace-btn--sm"
