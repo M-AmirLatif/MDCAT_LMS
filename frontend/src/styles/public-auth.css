@@ -4050,20 +4050,13 @@ html:not([data-theme="dark"]) .landing .lp-flp-breakdown b {
   color: #004B3A !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-pastpaper-card {
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card,
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card--featured {
+  border: 1.5px solid rgba(212, 243, 74, 0.35) !important;
   border-top: 4px solid #D4F34A !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-pastpaper-card--featured {
-  border: 1.5px solid rgba(255, 90, 54, 0.45) !important;
-  border-top: 4px solid #FF5A36 !important;
-}
-
-html:not([data-theme="dark"]) .landing .lp-pastpaper-card--featured .lp-pastpaper-tag {
-  background: #FF5A36 !important;
-  color: #ffffff !important;
-}
-
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card--featured .lp-pastpaper-tag,
 html:not([data-theme="dark"]) .landing .lp-pastpaper-tag {
   background: rgba(0, 75, 58, 0.1) !important;
   color: #004B3A !important;
@@ -4109,17 +4102,23 @@ html:not([data-theme="dark"]) .landing .lp-btn-primary:not(.ace-home-cta-primary
 }
 
 html:not([data-theme="dark"]) .landing .lp-btn-teal,
+html:not([data-theme="dark"]) .landing .lp-tool-card .lp-btn-teal,
 html:not([data-theme="dark"]) .landing .lp-btn-wide-cta {
   background: #D4F34A !important;
   border: 2px solid #D4F34A !important;
   color: #003a2d !important;
+  -webkit-text-fill-color: #003a2d !important;
   font-weight: 800 !important;
+  text-shadow: none !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-btn-teal:hover,
+html:not([data-theme="dark"]) .landing .lp-tool-card .lp-btn-teal:hover,
 html:not([data-theme="dark"]) .landing .lp-btn-wide-cta:hover {
   background: #e1f875 !important;
   border-color: #e1f875 !important;
+  color: #003a2d !important;
+  -webkit-text-fill-color: #003a2d !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-final-cta-card .lp-btn-ghost {
@@ -4134,9 +4133,8 @@ html:not([data-theme="dark"]) .landing .lp-footer {
   color: #e6f2ee !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-footer h4,
-html:not([data-theme="dark"]) .landing .lp-footer .lp-footer-col h4,
-html:not([data-theme="dark"]) .landing .lp-footer strong,
+html:not([data-theme="dark"]) .landing .lp-footer :is(h3, h4, h5, strong, b),
+html:not([data-theme="dark"]) .landing .lp-footer .lp-footer-col :is(h3, h4, h5, strong),
 html:not([data-theme="dark"]) .landing .lp-footer .lp-footer-brand span {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
