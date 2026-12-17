@@ -11,10 +11,11 @@
 }
 
 .blog-header h1 {
-  font-family: var(--font-heading);
+  font-family: var(--font-display, 'Newsreader', Georgia, serif);
   font-size: 2.5rem;
+  font-weight: 600;
   margin-bottom: 1rem;
-  color: var(--ace-text-primary, var(--text-dark));
+  color: var(--ace-text-primary, #11161f);
 }
 
 .blog-grid {
@@ -41,7 +42,7 @@
 }
 
 .blog-card h2 a {
-  color: var(--ace-emerald, var(--primary-color));
+  color: var(--color-teal, #0b6e58);
   text-decoration: none;
 }
 
@@ -54,7 +55,7 @@
 .blog-read-more {
   display: inline-block;
   margin-top: 1rem;
-  color: var(--ace-emerald, var(--primary-color));
+  color: var(--color-teal, #0b6e58);
   font-weight: 700;
   text-decoration: none;
 }

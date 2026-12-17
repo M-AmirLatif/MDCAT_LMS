@@ -1294,8 +1294,8 @@ html[data-theme="dark"] .auth-google-custom-btn {
 }
 
 html:not([data-theme="dark"]) .ace-auth-page {
-  color: #0f172a;
-  background: #eff5fd;
+  color: #11161f;
+  background: #f8f5ee;
 }
 
 .ace-auth-bg {
@@ -1311,11 +1311,7 @@ html:not([data-theme="dark"]) .ace-auth-page {
 }
 
 html:not([data-theme="dark"]) .ace-auth-bg {
-  background:
-    radial-gradient(680px 480px at 36% 62%, rgba(24, 214, 163, 0.14), transparent 70%),
-    radial-gradient(620px 440px at 82% 20%, rgba(16, 185, 129, 0.15), transparent 70%),
-    radial-gradient(500px 400px at 12% 18%, rgba(16, 185, 129, 0.12), transparent 70%),
-    linear-gradient(145deg, #f5f9ff 0%, #eaf2fd 55%, #f2f8ff 100%);
+  background: #f8f5ee;
 }
 
 .ace-auth-topbar,
@@ -2186,11 +2182,9 @@ html[data-theme="dark"] .landing {
 }
 
 html:not([data-theme="dark"]) .landing {
-  background:
-    radial-gradient(820px 560px at 78% 12%, rgba(24, 214, 163, 0.12), transparent 65%),
-    radial-gradient(760px 520px at 18% 18%, rgba(16, 185, 129, 0.13), transparent 65%),
-    linear-gradient(180deg, #f5f9ff 0%, #ecf3fc 50%, #f4f8ff 100%) !important;
-  color: #0f172a !important;
+  background: #f8f5ee !important;
+  background-image: none !important;
+  color: #11161f !important;
 }
 
 .landing .lp-section,

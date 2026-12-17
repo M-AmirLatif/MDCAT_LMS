@@ -25,6 +25,18 @@
   border-color: var(--ace-border-glow, var(--ace-border-strong));
 }
 
+html:not([data-theme="dark"]) .ace-page-hero {
+  background: #ffffff;
+  border-color: #d9d2c3;
+  box-shadow: 0 2px 10px rgba(17, 22, 31, 0.05);
+}
+
+html:not([data-theme="dark"]) .ace-page-title {
+  font-family: var(--font-display, 'Newsreader', Georgia, serif);
+  font-weight: 600;
+  color: #11161f;
+}
+
 .ace-page-hero-copy {
   display: grid;
   gap: 6px;
