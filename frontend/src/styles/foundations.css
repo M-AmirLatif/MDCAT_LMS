@@ -25,8 +25,8 @@ h1, h2, h3, h4, h5, h6 {
 
 html:not([data-theme="dark"]) .ace-card {
   background: #ffffff;
-  border: 1.5px solid rgba(212, 243, 74, 0.55);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  border: 1px solid #dce2df;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
 }
 
 .ace-card--elevated {
