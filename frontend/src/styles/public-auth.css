@@ -1313,6 +1313,7 @@ html[data-theme="dark"] .auth-google-custom-btn {
    ═══════════════════════════════════════════════════════════════ */
 .ace-auth-page {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: hidden;
   font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
@@ -1329,7 +1330,7 @@ html:not([data-theme="dark"]) .ace-auth-page {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background:
     radial-gradient(680px 480px at 36% 62%, rgba(24, 214, 163, 0.16), transparent 70%),
     radial-gradient(620px 440px at 82% 20%, rgba(11, 110, 88, 0.24), transparent 70%),
@@ -1411,7 +1412,6 @@ html:not([data-theme="dark"]) .ace-auth-theme-pill svg {
 html[data-theme="dark"] .ace-auth-main,
 html:not([data-theme="dark"]) .ace-auth-main {
   position: relative;
-  z-index: 2;
   max-width: 980px;
   margin: 0 auto;
   padding: 8px 24px 24px;
@@ -4215,7 +4215,8 @@ html:not([data-theme="dark"]) .ace-auth-lead {
   color: #d9ebe5 !important;
 }
 
-html:not([data-theme="dark"]) .ace-auth-feature-list li {
+html:not([data-theme="dark"]) .ace-auth-feature-list li,
+html:not([data-theme="dark"]) .ace-auth-check-list li {
   color: #ffffff !important;
 }
 
