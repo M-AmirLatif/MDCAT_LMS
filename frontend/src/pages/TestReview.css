@@ -2675,13 +2675,25 @@ html body .teacher-compact-card .teacher-compact-pill input:-webkit-autofill:foc
 }
 
 [data-theme="light"] .teacher-compact-actions {
-  border-top-color: #f1f5f9 !important;
+  border-top-color: #e5dfd1 !important;
 }
 
 [data-theme="light"] .teacher-compact-reset-btn {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-  color: #334155 !important;
+  background: #f2ede2 !important;
+  border-color: #d9d2c3 !important;
+  color: #11161f !important;
+}
+
+[data-theme="light"] .teacher-compact-delete-btn {
+  background: rgba(185, 28, 28, 0.08) !important;
+  border-color: rgba(185, 28, 28, 0.3) !important;
+  color: #b91c1c !important;
+}
+
+[data-theme="light"] .teacher-compact-delete-btn:hover {
+  background: rgba(185, 28, 28, 0.14) !important;
+  border-color: #b91c1c !important;
+  color: #991b1b !important;
 }
 
 .teacher-compact-option-input-col {
