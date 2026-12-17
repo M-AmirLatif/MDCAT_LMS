@@ -207,6 +207,11 @@ html:not([data-theme="dark"]) .ace-badge--blue {
   color: #11161f;
   border-color: #d9d2c3;
 }
+html:not([data-theme="dark"]) .ace-badge--neutral {
+  background: #ede7da;
+  color: #11161f;
+  border-color: #c8bfae;
+}
 
 /* ── Inputs ── */
 .ace-input {

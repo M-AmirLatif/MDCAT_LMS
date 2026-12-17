@@ -11,8 +11,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(108, 71, 255, 0.24);
+  background: rgba(17, 22, 31, 0.22);
   border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 110, 88, 0.45);
 }
 
 .landing {
