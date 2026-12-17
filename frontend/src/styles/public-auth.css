@@ -4038,12 +4038,19 @@ html:not([data-theme="dark"]) .landing .lp-flp-badge--purple {
   color: #ffffff !important;
 }
 
+html:not([data-theme="dark"]) .landing .lp-flp-breakdown {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  gap: 6px !important;
+}
+
 html:not([data-theme="dark"]) .landing .lp-flp-breakdown b {
   display: inline-flex !important;
   align-items: center !important;
-  padding: 3px 8px !important;
+  padding: 3px 7px !important;
   border-radius: 6px !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
   background: #f4f6f4 !important;
   border: 1px solid #dce2df !important;
