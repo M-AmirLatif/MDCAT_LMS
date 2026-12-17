@@ -36,6 +36,15 @@ html:not([data-theme="dark"]) .ace-page-hero p {
   color: #d9ebe5;
 }
 
+html:not([data-theme="dark"]) .ace-page-hero .ace-stat-card span,
+html:not([data-theme="dark"]) .ace-page-hero .ace-stat-card small {
+  color: #52606d;
+}
+
+html:not([data-theme="dark"]) .ace-page-hero .ace-stat-card strong {
+  color: #11161f;
+}
+
 html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary {
   background: #D4F34A;
   border-color: #D4F34A;
