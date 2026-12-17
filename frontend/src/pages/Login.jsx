@@ -125,10 +125,9 @@ export default function Login() {
     return () => window.clearTimeout(timer)
   }, [loading])
 
-  const [inputsLocked, setInputsLocked] = useState(true)
-  const unlockInputs = () => {
-    if (inputsLocked) setInputsLocked(false)
-    emailInputRef.current?.removeAttribute('readonly')
+  const [passwordLocked, setPasswordLocked] = useState(true)
+  const unlockPassword = () => {
+    if (passwordLocked) setPasswordLocked(false)
     passwordInputRef.current?.removeAttribute('readonly')
   }
 
@@ -317,8 +316,6 @@ export default function Login() {
               className="ace-auth-form"
               onSubmit={handleSubmit}
               autoComplete="on"
-              onMouseEnter={unlockInputs}
-              onTouchStart={unlockInputs}
             >
               <div className={`ace-auth-input-box ${emailValid ? 'is-valid' : ''}`}>
                 <span className="ace-auth-input-icon" aria-hidden="true">
@@ -331,9 +328,8 @@ export default function Login() {
                   type="email"
                   aria-label="Email Address"
                   value={formData.email}
-                  readOnly={inputsLocked}
-                  onPointerDown={unlockInputs}
-                  onFocus={unlockInputs}
+                  onPointerDown={unlockPassword}
+                  onFocus={unlockPassword}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, email: event.target.value }))
                   }
@@ -354,9 +350,9 @@ export default function Login() {
                   type={showPassword ? 'text' : 'password'}
                   aria-label="Password"
                   value={formData.password}
-                  readOnly={inputsLocked}
-                  onPointerDown={unlockInputs}
-                  onFocus={unlockInputs}
+                  readOnly={passwordLocked}
+                  onPointerDown={unlockPassword}
+                  onFocus={unlockPassword}
                   onChange={(event) =>
                     setFormData((current) => ({ ...current, password: event.target.value }))
                   }
