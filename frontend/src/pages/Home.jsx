@@ -338,10 +338,8 @@ export default function Home() {
         </button>
       </header>
 
-      <section id="home" className="lp-hero ace-lp-hero ace-home-hero ace-home-hero--colorblock">
+      <section id="home" className="lp-hero ace-lp-hero ace-home-hero">
         <div className="ace-home-bg-glow" aria-hidden="true" />
-        <div className="ace-hero-shape-green" aria-hidden="true" />
-        <div className="ace-hero-shape-cream" aria-hidden="true" />
         <div className="lp-container ace-home-hero-grid">
           <div className="ace-home-hero-left">
             <div className="lp-hero-pills">
@@ -476,7 +474,6 @@ export default function Home() {
             </div>
           </aside>
         </div>
-        <div className="ace-hero-checker" aria-hidden="true" />
       </section>
 
       {!seo.staticPage && (
