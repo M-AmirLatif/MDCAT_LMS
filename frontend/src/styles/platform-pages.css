@@ -888,4 +888,14 @@ html:not([data-theme="dark"]) .ace-badge--coral {
   .ace-podium {
     grid-template-columns: 1fr;
   }
+
+  .ace-tabs {
+    gap: 6px;
+  }
+
+  .ace-tab {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
 }
