@@ -3974,41 +3974,37 @@ function QuizAttempt() {
           </div>
 
           <div className="ace-exam-nav">
-            <div className="ace-exam-nav-group">
-              <button
-                className="ace-btn ace-btn--ghost ace-btn--sm"
-                type="button"
-                disabled={currentIndex === 0}
-                onClick={() => navigateToQuestion(currentIndex - 1)}
-              >
-                ← Previous
-              </button>
-              <button
-                className="ace-btn ace-btn--primary ace-btn--sm"
-                type="button"
-                disabled={currentIndex === mcqs.length - 1}
-                onClick={nextQuestion}
-              >
-                Next →
-              </button>
-            </div>
-            <div className="ace-exam-nav-group">
-              <button
-                className="ace-btn ace-btn--ghost ace-btn--sm"
-                type="button"
-                onClick={skipQuestion}
-              >
-                Skip
-              </button>
-              <button
-                className="ace-btn ace-btn--emerald ace-btn--sm"
-                type="button"
-                onClick={() => submit()}
-                disabled={submitting}
-              >
-                {submitting ? 'Submitting…' : 'Submit Test'}
-              </button>
-            </div>
+            <button
+              className="ace-btn ace-btn--ghost ace-btn--sm ace-exam-btn-prev"
+              type="button"
+              disabled={currentIndex === 0}
+              onClick={() => navigateToQuestion(currentIndex - 1)}
+            >
+              ← Previous
+            </button>
+            <button
+              className="ace-btn ace-btn--ghost ace-btn--sm ace-exam-btn-skip"
+              type="button"
+              onClick={skipQuestion}
+            >
+              Skip
+            </button>
+            <button
+              className="ace-btn ace-btn--emerald ace-btn--sm ace-exam-btn-submit"
+              type="button"
+              onClick={() => submit()}
+              disabled={submitting}
+            >
+              {submitting ? 'Submitting…' : 'Submit Test'}
+            </button>
+            <button
+              className="ace-btn ace-btn--primary ace-btn--sm ace-exam-btn-next"
+              type="button"
+              disabled={currentIndex === mcqs.length - 1}
+              onClick={nextQuestion}
+            >
+              Next →
+            </button>
           </div>
         </div>
 

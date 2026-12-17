@@ -865,11 +865,31 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
 .ace-exam-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--ace-border-subtle);
+}
+
+.ace-exam-btn-skip {
+  margin-left: auto;
+}
+
+.ace-exam-btn-next {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .ace-exam-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ace-exam-btn-prev { order: 1; width: 100%; }
+  .ace-exam-btn-next { order: 2; width: 100%; margin-left: 0; }
+  .ace-exam-btn-skip { order: 3; width: 100%; margin-left: 0; }
+  .ace-exam-btn-submit { order: 4; width: 100%; }
 }
 
 .ace-exam-nav--top {
