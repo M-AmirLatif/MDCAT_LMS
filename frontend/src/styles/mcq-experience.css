@@ -786,14 +786,14 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
 
 html:not([data-theme="dark"]) .ace-exam-option {
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #94a3b8;
   box-shadow: none;
   transition: none;
 }
 
 html:not([data-theme="dark"]) .ace-exam-option:focus-visible:not(.ace-exam-option--selected) {
   background: #f4f6f4;
-  border: 1.5px solid #004B3A;
+  border: 2px solid #004B3A;
   box-shadow: none;
 }
 
@@ -884,6 +884,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
 .ace-exam-palette {
   padding: 16px;
   display: grid;
+  align-content: start;
   gap: 12px;
   position: sticky;
   top: calc(var(--ace-topbar-height) + 16px);
@@ -922,13 +923,19 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
 .ace-exam-dot {
   height: 36px;
   border-radius: 9px;
-  border: 1px solid var(--ace-border);
+  border: 1.5px solid var(--ace-border-strong, var(--ace-border));
   background: var(--ace-bg-elevated);
   color: var(--ace-text-secondary);
   font-family: var(--font-heading);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+}
+
+html:not([data-theme="dark"]) .ace-exam-dot {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #11161f;
 }
 
 .ace-exam-dot--answered {

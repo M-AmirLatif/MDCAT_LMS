@@ -3948,7 +3948,32 @@ function QuizAttempt() {
             </button>
           </div>
 
-          <div className="ace-exam-nav ace-exam-nav--top">
+          <div className="ace-exam-stem">
+            <MCQRenderer text={current.questionText || current.question} images={mcqQuestionImages(current)} />
+          </div>
+          {current.needsReview ? (
+            <div className="ace-badge ace-badge--gold">Under Review</div>
+          ) : null}
+          <div className="ace-exam-options">
+            {current.options.map((option, index) => (
+              <button
+                key={`${current._id}-${index}`}
+                className={`ace-exam-option ${selected === index ? 'ace-exam-option--selected' : ''}`}
+                type="button"
+                onClick={() => selectAnswer(index)}
+                disabled={current.needsReview}
+              >
+                <span className="ace-exam-option-letter">
+                  {String.fromCharCode(65 + index)}
+                </span>
+                <div className="ace-exam-option-text">
+                  <MCQRenderer text={option.text || option} images={mcqOptionImages(current, option, String.fromCharCode(65 + index))} />
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="ace-exam-nav">
             <div className="ace-exam-nav-group">
               <button
                 className="ace-btn ace-btn--ghost ace-btn--sm"
@@ -3984,31 +4009,6 @@ function QuizAttempt() {
                 {submitting ? 'Submitting…' : 'Submit Test'}
               </button>
             </div>
-          </div>
-
-          <div className="ace-exam-stem">
-            <MCQRenderer text={current.questionText || current.question} images={mcqQuestionImages(current)} />
-          </div>
-          {current.needsReview ? (
-            <div className="ace-badge ace-badge--gold">Under Review</div>
-          ) : null}
-          <div className="ace-exam-options">
-            {current.options.map((option, index) => (
-              <button
-                key={`${current._id}-${index}`}
-                className={`ace-exam-option ${selected === index ? 'ace-exam-option--selected' : ''}`}
-                type="button"
-                onClick={() => selectAnswer(index)}
-                disabled={current.needsReview}
-              >
-                <span className="ace-exam-option-letter">
-                  {String.fromCharCode(65 + index)}
-                </span>
-                <div className="ace-exam-option-text">
-                  <MCQRenderer text={option.text || option} images={mcqOptionImages(current, option, String.fromCharCode(65 + index))} />
-                </div>
-              </button>
-            ))}
           </div>
         </div>
 
