@@ -460,37 +460,33 @@
   }
 }
 
-/* ── Light Mode (Academic Gazette Ledger Rail) ── */
+/* ── Light Mode (Deep Emerald, Electric Lime & Sunset Coral) ── */
 html:not([data-theme="dark"]) .ace-sidebar {
-  background: #f2ede2;
-  color: #3d4554;
-  border-right: 1px solid #d9d2c3;
-}
-
-html:not([data-theme="dark"]) .ace-sidebar-logo {
-  filter: none;
+  background: #003a2d;
+  color: #e2f2ec;
+  border-right: 2px solid #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-brand-title {
-  color: #11161f;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-brand-subtitle {
-  color: #0b6e58;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-collapse,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close {
-  background: #ffffff;
-  border-color: #dce2df;
-  color: #11161f;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(212, 243, 74, 0.45);
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-collapse:hover,
 html:not([data-theme="dark"]) .ace-sidebar-mobile-close:hover {
-  background: #ebf0ed;
-  border-color: #004b3a;
-  color: #004b3a;
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-nav {
@@ -499,33 +495,40 @@ html:not([data-theme="dark"]) .ace-sidebar-nav {
 
 html:not([data-theme="dark"]) .ace-sidebar-role-strip,
 html:not([data-theme="dark"]) .ace-sidebar-footer {
-  border-color: #d9d2c3;
+  border-color: rgba(212, 243, 74, 0.24);
+}
+
+html:not([data-theme="dark"]) .ace-sidebar-role-strip .ace-badge {
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-section-label {
-  color: #6b7280;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item {
-  color: #3d4554;
+  color: #d9ebe5;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item:hover {
-  background: #ebf0ed;
-  border-color: #dce2df;
-  color: #004b3a;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(212, 243, 74, 0.35);
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active,
 html:not([data-theme="dark"]) .ace-sidebar-item--active:hover {
-  background: #004b3a;
-  border-color: #004b3a;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 75, 58, 0.22);
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(212, 243, 74, 0.22);
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--active .ace-sidebar-item-icon {
-  color: #D4F34A;
+  color: #003a2d;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item-badge {
@@ -534,59 +537,60 @@ html:not([data-theme="dark"]) .ace-sidebar-item-badge {
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-card {
-  background: #ffffff;
-  border-color: #d9d2c3;
-  box-shadow: 0 1px 3px rgba(17, 22, 31, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(212, 243, 74, 0.38);
+  box-shadow: none;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-trophy {
-  background: rgba(194, 65, 12, 0.1);
+  background: #FF5A36;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-copy span {
-  color: #5e6778;
+  color: #d9ebe5;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-streak-copy strong {
-  color: #c2410c;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard {
-  background: #ffffff;
-  border-color: #d9d2c3;
-  color: #11161f;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(212, 243, 74, 0.35);
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard:hover {
-  background: #f8f5ee;
-  border-color: #0b6e58;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-avatar {
-  background: #0b6e58;
+  background: #FF5A36;
   color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-name {
-  color: #11161f;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-usercard-role {
-  color: #5e6778;
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--logout {
-  color: #b91c1c;
+  color: #ffb4a2;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--logout:hover {
-  background: rgba(185, 28, 28, 0.08);
-  border-color: rgba(185, 28, 28, 0.24);
-  color: #991b1b;
+  background: #FF5A36;
+  border-color: #FF5A36;
+  color: #ffffff;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-item--login {
-  color: #0b6e58;
-  background: rgba(11, 110, 88, 0.1);
-  border-color: rgba(11, 110, 88, 0.28);
+  color: #003a2d;
+  background: #D4F34A;
+  border-color: #D4F34A;
 }
