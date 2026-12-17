@@ -1155,6 +1155,38 @@ html[data-theme='dark'] .recharts-tooltip-wrapper .chart-tooltip-clean__row stro
   line-height: 1;
 }
 
+html:not([data-theme="dark"]) .student-quiz-summary-card {
+  background: #ffffff;
+  border: 1px solid #dce2df;
+  border-top: 4px solid #D4F34A;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+html:not([data-theme="dark"]) .student-quiz-summary-card:nth-child(2) {
+  border-top-color: #FF5A36;
+}
+
+html:not([data-theme="dark"]) .student-quiz-summary-card:nth-child(3) {
+  border-top-color: #004B3A;
+}
+
+html:not([data-theme="dark"]) .student-quiz-summary-card strong {
+  font-size: clamp(1.08rem, 1.45vw, 1.38rem);
+  line-height: 1.2;
+  color: #11161f;
+}
+
+html:not([data-theme="dark"]) .student-quiz-summary-icon {
+  background: #004B3A;
+  color: #D4F34A;
+  box-shadow: 0 6px 14px rgba(0, 75, 58, 0.18);
+}
+
+html:not([data-theme="dark"]) .student-quiz-summary-icon--timer {
+  background: #FF5A36;
+  color: #ffffff;
+}
+
 .student-quiz-motivation {
   position: relative;
   overflow: hidden;

@@ -425,7 +425,7 @@ function SubjectIcon({ subject }) {
 
 function LoadingCard({ label = 'Loading...' }) {
   return (
-    <div className="workspace-card">
+    <div className="ace-card ace-loading-card">
       <div className="workspace-card-body" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
         <div className="loading-spinner"></div>
       </div>

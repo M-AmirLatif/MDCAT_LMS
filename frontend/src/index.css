@@ -675,7 +675,7 @@ tr:hover td{background:var(--bg-hover)}
   left: 0 !important;
   height: 100% !important;
   width: 35% !important;
-  background: var(--purple, #0b6e58) !important;
+  background: #004B3A !important;
   animation: loading-bar-slide 1.5s infinite ease-in-out !important;
 }
 
@@ -699,7 +699,7 @@ tr:hover td{background:var(--bg-hover)}
   left: 0 !important;
   height: 100% !important;
   width: 35% !important;
-  background: var(--purple, #0b6e58) !important;
+  background: #004B3A !important;
   animation: loading-bar-slide 1.5s infinite ease-in-out !important;
   border-radius: 999px !important;
 }

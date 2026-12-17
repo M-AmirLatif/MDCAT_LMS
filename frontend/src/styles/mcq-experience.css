@@ -87,6 +87,10 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-badge--blue {
 }
 
 html:not([data-theme="dark"]) .ace-study-kicker {
+  color: #D4F34A;
+}
+
+html:not([data-theme="dark"]) .ace-card .ace-study-kicker {
   color: #004B3A;
 }
 
@@ -106,11 +110,27 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-study-kicker {
 html:not([data-theme="dark"]) .ace-study-title {
   font-family: var(--font-display, 'Newsreader', Georgia, serif);
   font-weight: 600;
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-study-sub {
+  color: #d9ebe5;
+}
+
+html:not([data-theme="dark"]) .ace-card .ace-study-title {
   color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-card .ace-study-sub {
+  color: #475569;
 }
 
 html:not([data-theme="dark"]) .ace-study-banner .ace-study-title {
   color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-study-sub {
+  color: #d9ebe5;
 }
 
 .ace-study-sub {
