@@ -190,8 +190,9 @@
 }
 
 html:not([data-theme="dark"]) .ace-topbar-role-badge--student {
-  background: #0b6e58;
-  color: #ffffff;
+  background: #004B3A;
+  color: #D4F34A;
+  border: 1px solid #003a2d;
   box-shadow: none;
 }
 
@@ -228,9 +229,9 @@ html:not([data-theme="dark"]) .ace-topbar-role-badge--admin {
 }
 
 html:not([data-theme="dark"]) .ace-topbar-community-btn {
-  color: #0b8766;
-  background: rgba(13, 155, 118, 0.1);
-  border-color: rgba(13, 155, 118, 0.32);
+  color: #004B3A;
+  background: rgba(0, 75, 58, 0.08);
+  border-color: rgba(0, 75, 58, 0.28);
 }
 
 .ace-topbar-community-btn:hover {

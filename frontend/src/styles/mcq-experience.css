@@ -28,9 +28,25 @@
 }
 
 html:not([data-theme="dark"]) .ace-study-banner {
-  background: #ffffff;
-  border-color: #d9d2c3;
-  box-shadow: 0 2px 10px rgba(17, 22, 31, 0.05);
+  background: #004B3A;
+  border: 2px solid rgba(212, 243, 74, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 75, 58, 0.16);
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-study-sub {
+  color: #d9ebe5;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-btn--glass {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(212, 243, 74, 0.45);
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-btn--primary {
+  background: #D4F34A;
+  border-color: #D4F34A;
+  color: #003a2d;
 }
 
 .ace-study-banner-copy {
@@ -50,7 +66,11 @@ html:not([data-theme="dark"]) .ace-study-banner {
 }
 
 html:not([data-theme="dark"]) .ace-study-kicker {
-  color: #0b6e58;
+  color: #004B3A;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-study-kicker {
+  color: #D4F34A;
 }
 
 .ace-study-title {
@@ -66,6 +86,10 @@ html:not([data-theme="dark"]) .ace-study-title {
   font-family: var(--font-display, 'Newsreader', Georgia, serif);
   font-weight: 600;
   color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-study-banner .ace-study-title {
+  color: #ffffff;
 }
 
 .ace-study-sub {
@@ -361,7 +385,9 @@ html:not([data-theme="dark"]) .ace-flp-chip strong {
 }
 
 html:not([data-theme="dark"]) .ace-flp-whole-btn.is-active {
-  color: #0b8766;
+  background: rgba(0, 75, 58, 0.1);
+  border-color: #004B3A;
+  color: #004B3A;
 }
 
 .ace-flp-modal-grid {
@@ -447,9 +473,9 @@ html:not([data-theme="dark"]) .ace-flp-whole-btn.is-active {
 }
 
 html:not([data-theme="dark"]) .ace-pill-btn.is-active {
-  background: #0b6e58;
-  border-color: #0b6e58;
-  color: #ffffff;
+  background: #004B3A;
+  border-color: #004B3A;
+  color: #D4F34A;
 }
 
 .ace-launcher-row {
@@ -709,9 +735,9 @@ html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
 }
 
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter {
-  background: #0b6e58;
-  border-color: #0b6e58;
-  color: #ffffff;
+  background: #004B3A;
+  border-color: #004B3A;
+  color: #D4F34A;
 }
 
 .ace-exam-option-text {
@@ -792,7 +818,9 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
 }
 
 html:not([data-theme="dark"]) .ace-exam-dot--answered {
-  color: #0b8766;
+  background: rgba(0, 75, 58, 0.12);
+  border-color: #004B3A;
+  color: #004B3A;
 }
 
 .ace-exam-dot--skipped {
@@ -802,7 +830,9 @@ html:not([data-theme="dark"]) .ace-exam-dot--answered {
 }
 
 html:not([data-theme="dark"]) .ace-exam-dot--skipped {
-  color: #9a6700;
+  background: rgba(255, 90, 54, 0.12);
+  border-color: rgba(255, 90, 54, 0.4);
+  color: #c2410c;
 }
 
 .ace-exam-dot--active {

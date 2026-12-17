@@ -98,17 +98,17 @@ h1, h2, h3, h4, h5, h6 {
 
 html:not([data-theme="dark"]) .ace-btn--primary,
 html:not([data-theme="dark"]) .ace-btn--emerald {
-  background: #0b6e58;
-  border-color: #0b6e58;
+  background: #004B3A;
+  border-color: #004B3A;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(11, 110, 88, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 75, 58, 0.22);
 }
 
 html:not([data-theme="dark"]) .ace-btn--primary:hover:not(:disabled),
 html:not([data-theme="dark"]) .ace-btn--emerald:hover:not(:disabled) {
-  background: #095947;
-  border-color: #095947;
-  box-shadow: 0 4px 12px rgba(11, 110, 88, 0.28);
+  background: #003a2d;
+  border-color: #003a2d;
+  box-shadow: 0 6px 16px rgba(0, 75, 58, 0.3);
 }
 
 .ace-btn--glass {
