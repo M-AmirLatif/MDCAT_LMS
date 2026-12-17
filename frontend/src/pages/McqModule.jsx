@@ -3781,6 +3781,15 @@ function QuizAttempt() {
     return () => clearInterval(timer)
   }, [mcqs.length, quizTiming.expiresAt, submitting]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!showQuestionPanel || typeof document === 'undefined') return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [showQuestionPanel])
+
   const current = mcqs[currentIndex]
   const selected = current ? answers[current._id] : undefined
   const mcqDisplayNumberOffset = useMemo(
@@ -3882,15 +3891,6 @@ function QuizAttempt() {
       : remaining <= 300
         ? 'ace-exam-timer--warn'
         : ''
-  useEffect(() => {
-    if (!showQuestionPanel || typeof document === 'undefined') return undefined
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prevOverflow
-    }
-  }, [showQuestionPanel])
-
   const examProgressPct = Math.round(((currentIndex + 1) / Math.max(1, mcqs.length)) * 100)
 
   return (
