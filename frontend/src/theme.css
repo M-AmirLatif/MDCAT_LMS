@@ -1798,8 +1798,31 @@ html[data-theme="dark"] .landing .lp-btn-white {
   background: var(--bg-card) !important;
 }
 
-.landing .lp-final-cta .lp-btn-ghost,
-.landing .lp-final-cta .lp-btn-ghost:visited {
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost,
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost:visited {
+  background: #ffffff !important;
+  border-color: #d9d2c3 !important;
+  color: #11161f !important;
+  -webkit-text-fill-color: #11161f !important;
+  filter: none !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost:hover,
+html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost:focus-visible {
+  background: #ffffff !important;
+  border-color: #0b6e58 !important;
+  color: #0b6e58 !important;
+  -webkit-text-fill-color: #0b6e58 !important;
+  box-shadow: 0 6px 18px rgba(17, 22, 31, 0.08) !important;
+  filter: none !important;
+  opacity: 1 !important;
+  outline: none;
+}
+
+html[data-theme="dark"] .landing .lp-final-cta .lp-btn-ghost,
+html[data-theme="dark"] .landing .lp-final-cta .lp-btn-ghost:visited {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.58) !important;
   color: #ffffff !important;
@@ -1809,8 +1832,8 @@ html[data-theme="dark"] .landing .lp-btn-white {
   text-shadow: none !important;
 }
 
-.landing .lp-final-cta .lp-btn-ghost:hover,
-.landing .lp-final-cta .lp-btn-ghost:focus-visible {
+html[data-theme="dark"] .landing .lp-final-cta .lp-btn-ghost:hover,
+html[data-theme="dark"] .landing .lp-final-cta .lp-btn-ghost:focus-visible {
   background: rgba(255, 255, 255, 0.22) !important;
   border-color: rgba(255, 255, 255, 0.86) !important;
   color: #ffffff !important;
