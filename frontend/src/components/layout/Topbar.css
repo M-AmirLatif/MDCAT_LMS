@@ -189,6 +189,25 @@
   box-shadow: 0 0 16px rgba(255, 200, 87, 0.28);
 }
 
+html:not([data-theme="dark"]) .ace-topbar-role-badge--student {
+  background: #0b6e58;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-role-badge--teacher {
+  background: #f2ede2;
+  color: #11161f;
+  border: 1px solid #d9d2c3;
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-role-badge--admin {
+  background: #c2410c;
+  color: #ffffff;
+  box-shadow: none;
+}
+
 .ace-topbar-community-btn {
   position: relative;
   height: 36px;
