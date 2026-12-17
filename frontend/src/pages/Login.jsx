@@ -125,11 +125,6 @@ export default function Login() {
     return () => window.clearTimeout(timer)
   }, [loading])
 
-  // Start inputs as readOnly to block Chrome's initial page load autofill.
-  // We unlock them instantly when the user's mouse hovers over the form,
-  // guaranteeing paired autofill works when they click!
-  const [inputsLocked, setInputsLocked] = useState(true)
-
   // Show toast if user was forcibly logged out from another device
   useMemo(() => {
     if (sessionStorage.getItem('session_superseded')) {
@@ -315,8 +310,6 @@ export default function Login() {
               className="ace-auth-form"
               onSubmit={handleSubmit}
               autoComplete="on"
-              onMouseEnter={() => setInputsLocked(false)}
-              onTouchStart={() => setInputsLocked(false)}
             >
               <div className={`ace-auth-input-box ${emailValid ? 'is-valid' : ''}`}>
                 <span className="ace-auth-input-icon" aria-hidden="true">
