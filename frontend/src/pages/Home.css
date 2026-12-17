@@ -286,15 +286,15 @@ html:not([data-theme="dark"]) .lp-hero {
 
 .lp-batch-pill--fire {
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(2, 132, 199, 0.18)) !important;
-  border-color: rgba(56, 189, 248, 0.45) !important;
-  color: #38bdf8 !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #10b981 !important;
   transition: all 0.2s ease;
 }
 
 .lp-batch-pill--fire:hover {
-  border-color: #38bdf8 !important;
+  border-color: #10b981 !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
 }
 
 .lp-batch-pill i,
@@ -1532,7 +1532,7 @@ html:not([data-theme="dark"]) .lp-hero {
 }
 
 .lp-flp-breakdown b {
-  color: #38bdf8;
+  color: #10b981;
   font-weight: 700;
 }
 
@@ -1567,7 +1567,7 @@ html:not([data-theme="dark"]) .lp-hero {
 
 .lp-pastpaper-card--featured {
   border-color: rgba(239, 68, 68, 0.4);
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(14, 165, 233, 0.04) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%);
 }
 
 [data-theme="dark"] .lp-pastpaper-card {
@@ -1587,14 +1587,14 @@ html:not([data-theme="dark"]) .lp-hero {
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(14, 165, 233, 0.12);
-  color: #0284c7;
+  background: rgba(16, 185, 129, 0.12);
+  color: #0b6e58;
   margin-bottom: 10px;
 }
 
 [data-theme="dark"] .lp-pastpaper-tag {
-  background: rgba(14, 165, 233, 0.2);
-  color: #38bdf8;
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
 }
 
 .lp-pastpaper-title {
