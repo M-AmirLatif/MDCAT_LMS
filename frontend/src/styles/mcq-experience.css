@@ -43,7 +43,8 @@ html:not([data-theme="dark"]) .ace-study-banner .ace-btn--glass {
   color: #ffffff;
 }
 
-html:not([data-theme="dark"]) .ace-study-banner .ace-btn--primary {
+html:not([data-theme="dark"]) .ace-study-banner .ace-btn--primary,
+html:not([data-theme="dark"]) .ace-study-banner .ace-btn--emerald {
   background: #D4F34A;
   border-color: #D4F34A;
   color: #003a2d;

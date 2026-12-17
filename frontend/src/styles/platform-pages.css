@@ -65,10 +65,19 @@ html:not([data-theme="dark"]) .ace-page-hero .ace-badge--blue {
   border-color: rgba(255, 255, 255, 0.36);
 }
 
-html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary {
+html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary,
+html:not([data-theme="dark"]) .ace-page-hero .ace-btn--emerald {
   background: #D4F34A;
   border-color: #D4F34A;
   color: #003a2d;
+}
+
+html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary:disabled,
+html:not([data-theme="dark"]) .ace-page-hero .ace-btn--emerald:disabled {
+  opacity: 1;
+  background: rgba(212, 243, 74, 0.22);
+  border-color: rgba(212, 243, 74, 0.45);
+  color: #D4F34A;
 }
 
 html:not([data-theme="dark"]) .ace-page-hero .ace-btn--glass {
