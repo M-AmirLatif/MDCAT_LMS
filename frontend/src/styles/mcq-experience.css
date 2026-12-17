@@ -742,6 +742,12 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
   gap: 8px;
 }
 
+.ace-exam-option,
+.ace-exam-option * {
+  transition: none !important;
+  animation: none !important;
+}
+
 .ace-exam-option {
   display: flex;
   align-items: center;
@@ -756,7 +762,7 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
   text-align: left;
   cursor: pointer;
   outline: none;
-  transition: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ace-exam-option:focus,
@@ -791,9 +797,11 @@ html:not([data-theme="dark"]) .ace-exam-option:focus-visible:not(.ace-exam-optio
   box-shadow: none;
 }
 
-html:not([data-theme="dark"]) .ace-exam-option:hover:not(:disabled) {
-  border: 1.5px solid #004B3A;
-  background: #f4f6f4;
+@media (hover: hover) {
+  html:not([data-theme="dark"]) .ace-exam-option:hover:not(:disabled):not(.ace-exam-option--selected) {
+    border: 1.5px solid #004B3A;
+    background: #f4f6f4;
+  }
 }
 
 html:not([data-theme="dark"]) .ace-exam-option--selected,
