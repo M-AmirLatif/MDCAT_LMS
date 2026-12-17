@@ -107,6 +107,38 @@ export function AceChartTooltip({ active, label, payload, suffix = '%', labelOve
   )
 }
 
+const renderReferencePill = (text) => ({ viewBox }) => {
+  if (!viewBox) return null
+  const pillWidth = Math.max(54, text.length * 6.5 + 14)
+  const pillHeight = 18
+  const x = viewBox.x + viewBox.width - pillWidth - 4
+  const y = viewBox.y - pillHeight / 2
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={x}
+        y={y}
+        width={pillWidth}
+        height={pillHeight}
+        rx={9}
+        fill="#fffbeb"
+        stroke="#d97706"
+        strokeWidth={1}
+      />
+      <text
+        x={x + pillWidth / 2}
+        y={y + pillHeight / 2 + 3.5}
+        textAnchor="middle"
+        fill="#92400e"
+        fontSize={10.5}
+        fontWeight={700}
+      >
+        {text}
+      </text>
+    </g>
+  )
+}
+
 export function AceSubjectTrendChart({
   data = [],
   subjects = ['Biology', 'Chemistry', 'Physics', 'English'],
@@ -211,15 +243,9 @@ export function AceSubjectTrendChart({
             {overallAccuracy > 0 ? (
               <ReferenceLine
                 y={overallAccuracy}
-                stroke="rgba(255, 200, 87, 0.5)"
+                stroke="rgba(217, 119, 6, 0.55)"
                 strokeDasharray="4 4"
-                label={{
-                  value: `Avg ${overallAccuracy}%`,
-                  position: 'insideTopRight',
-                  fill: '#FFC857',
-                  fontSize: 10.5,
-                  fontWeight: 700,
-                }}
+                label={renderReferencePill(`Avg ${overallAccuracy}%`)}
               />
             ) : null}
             {activeSubjects.map((name) => {
@@ -296,15 +322,9 @@ export function AceOverallTrendChart({ data = [], overallAccuracy = 0, height = 
             {overallAccuracy > 0 ? (
               <ReferenceLine
                 y={overallAccuracy}
-                stroke="rgba(255, 200, 87, 0.55)"
+                stroke="rgba(217, 119, 6, 0.55)"
                 strokeDasharray="4 4"
-                label={{
-                  value: `Overall ${overallAccuracy}%`,
-                  position: 'insideTopRight',
-                  fill: '#FFC857',
-                  fontSize: 10.5,
-                  fontWeight: 700,
-                }}
+                label={renderReferencePill(`Overall ${overallAccuracy}%`)}
               />
             ) : null}
             <Area
