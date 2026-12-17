@@ -68,7 +68,7 @@ export function useGoogleSignIn({
     if (!containerRef.current) return
 
     const measuredWidth = Math.floor(containerRef.current.getBoundingClientRect().width || 0)
-    const width = Math.min(Math.max(measuredWidth || 300, 210), 342)
+    const width = Math.min(Math.max(measuredWidth ? measuredWidth - 16 : 280, 210), 320)
     lastWidthRef.current = width
 
     containerRef.current.replaceChildren()

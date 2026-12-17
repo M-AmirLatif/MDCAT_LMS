@@ -1869,11 +1869,12 @@ html[data-theme="dark"] .auth-form .floating-field {
 .auth-google-rendered-button {
   width: 100% !important;
   max-width: 100% !important;
+  overflow: visible !important;
 }
 
 .auth-google-rendered-button > div,
 .auth-google-rendered-button iframe {
-  max-width: 100% !important;
+  max-width: none !important;
 }
 
 .auth-google-hidden-render {

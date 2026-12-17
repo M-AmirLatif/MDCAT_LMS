@@ -1261,21 +1261,24 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
   justify-content: center;
   align-items: center;
   width: 100%;
+  min-height: 52px;
+  overflow: visible;
   background: transparent !important;
 }
 
 .auth-google-rendered-button > div {
   margin: 0 auto !important;
-  max-width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
   display: flex;
   justify-content: center;
   background: transparent !important;
 }
 
 .auth-google-rendered-button iframe {
-  max-width: 100% !important;
+  max-width: none !important;
   color-scheme: light;
-  border-radius: 8px !important;
+  border-radius: 0 !important;
   background: transparent !important;
 }
 
@@ -1590,17 +1593,17 @@ html:not([data-theme="dark"]) .ace-auth-check-list li {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 190px;
+  min-height: 240px;
 }
 
 .ace-auth-visual-img {
   width: 100%;
-  max-width: 280px;
+  max-width: 340px;
   height: auto;
   object-fit: contain;
   border-radius: 20px;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 74%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 86%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 86%);
   pointer-events: none;
   user-select: none;
 }
@@ -2117,7 +2120,7 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 .ace-auth-card .auth-google-rendered-button {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 52px;
+  min-height: 56px;
   overflow: visible !important;
   display: flex !important;
   justify-content: center !important;
@@ -2132,8 +2135,8 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
   justify-content: center !important;
   align-items: center !important;
   width: auto !important;
-  max-width: 100% !important;
-  min-height: 48px !important;
+  max-width: none !important;
+  min-height: 52px !important;
   overflow: visible !important;
   margin: 0 auto !important;
   position: relative !important;
@@ -2149,11 +2152,11 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 }
 
 .ace-auth-card .auth-google-rendered-button iframe {
-  max-width: 100% !important;
+  max-width: none !important;
   min-height: 44px !important;
   display: block !important;
   color-scheme: light;
-  border-radius: 10px !important;
+  border-radius: 0 !important;
 }
 
 .landing .theme-toggle--public,
@@ -2198,18 +2201,18 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   }
 
   .ace-auth-hero-stage {
-    grid-template-columns: 1fr auto;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
     align-items: center;
   }
 
   .ace-auth-visual {
     display: flex;
-    min-height: 140px;
+    min-height: 170px;
   }
 
   .ace-auth-visual-img {
-    max-width: 170px;
+    max-width: 220px;
   }
 
   .ace-auth-card-col {
