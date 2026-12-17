@@ -3701,3 +3701,231 @@ html[data-theme="dark"] .landing .ace-gazette-sample {
   background-color: #141210 !important;
   border-color: #38322a !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   HOMEPAGE VIBRANT HIGH-CONTRAST THEME
+   Deep Emerald (#004B3A) · Electric Lime (#D4F34A) · Sunset Coral (#FF5A36)
+   ═══════════════════════════════════════════════════════════════ */
+html:not([data-theme="dark"]) .landing {
+  background: #f4f6f4 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-nav {
+  background: #ffffff !important;
+  border-bottom: 1px solid #dce2df !important;
+  backdrop-filter: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-brand,
+html:not([data-theme="dark"]) .landing .lp-brand span {
+  color: #004B3A !important;
+}
+
+@media (min-width: 1025px) {
+  html:not([data-theme="dark"]) .landing .lp-links a {
+    color: #11161f !important;
+  }
+
+  html:not([data-theme="dark"]) .landing .lp-links a:hover {
+    color: #004B3A !important;
+  }
+}
+
+html:not([data-theme="dark"]) .landing .lp-community-pill {
+  background: rgba(5, 150, 105, 0.12) !important;
+  border: 1px solid rgba(0, 75, 58, 0.28) !important;
+  color: #004B3A !important;
+  font-weight: 700 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-ghost {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5d1 !important;
+  color: #11161f !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-primary {
+  background: #FF5A36 !important;
+  border: 1.5px solid #FF5A36 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(255, 90, 54, 0.28) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-primary:hover {
+  background: #e94b28 !important;
+  border-color: #e94b28 !important;
+}
+
+/* Full-width Deep Emerald Hero */
+html:not([data-theme="dark"]) .landing .ace-home-hero {
+  background: #004B3A !important;
+  background-image: none !important;
+  border-bottom: 4px solid #D4F34A !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-bg-glow {
+  display: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(212, 243, 74, 0.45) !important;
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .lp-batch-pill--fire {
+  background: #FF5A36 !important;
+  border: 1.5px solid #FF5A36 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-h1,
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-h1 span {
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-h1 .ace-home-h1-accent {
+  color: #D4F34A !important;
+  -webkit-text-fill-color: #D4F34A !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-lp-hero-desc {
+  color: #e6f2ee !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-cta-primary {
+  background: #D4F34A !important;
+  border: 2px solid #D4F34A !important;
+  color: #004B3A !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-cta-primary:hover {
+  background: #e1f875 !important;
+  border-color: #e1f875 !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-cta-secondary {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-gazette-board-tag {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #f3f7f5 !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-gazette-board-tag strong {
+  color: #D4F34A !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-inline-stat {
+  background: #ffffff !important;
+  border-color: rgba(0, 75, 58, 0.15) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-inline-stat strong {
+  color: #004B3A !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-inline-stat span {
+  color: #475569 !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-gazette-ledger {
+  background: #ffffff !important;
+  border: 2px solid rgba(212, 243, 74, 0.65) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24) !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-gazette-ledger-head {
+  color: #004B3A !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-hero .ace-gazette-ledger-row:hover {
+  border-color: #FF5A36 !important;
+  background: #fff7f5 !important;
+}
+
+/* Below-Hero Sections & Color-Coded Subject Cards */
+html:not([data-theme="dark"]) .landing .lp-section,
+html:not([data-theme="dark"]) .landing .lp-section-dark,
+html:not([data-theme="dark"]) .landing .lp-section-light {
+  background: #f4f6f4 !important;
+  background-image: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .ace-home-how-section {
+  background: #ebf0ed !important;
+  border-top: 1px solid #dce2df !important;
+  border-bottom: 1px solid #dce2df !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-section-tag,
+html:not([data-theme="dark"]) .landing .ace-home-how-kicker {
+  background: #D4F34A !important;
+  color: #004B3A !important;
+  border: 1px solid rgba(0, 75, 58, 0.25) !important;
+  font-weight: 800 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card,
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card,
+html:not([data-theme="dark"]) .landing .lp-feature-card,
+html:not([data-theme="dark"]) .landing .lp-testimonial-card,
+html:not([data-theme="dark"]) .landing .ace-home-step-card,
+html:not([data-theme="dark"]) .landing .lp-final-cta-card {
+  background: #ffffff !important;
+  border: 1.5px solid #dce2df !important;
+  box-shadow: 0 4px 16px rgba(17, 22, 31, 0.05) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:nth-child(1) {
+  border-top: 4px solid #059669 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:nth-child(2) {
+  border-top: 4px solid #FF5A36 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:nth-child(3) {
+  border-top: 4px solid #1D4ED8 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:nth-child(4) {
+  border-top: 4px solid #7E22CE !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:nth-child(5) {
+  border-top: 4px solid #D97706 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-subject-card:hover,
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 75, 58, 0.1) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-final-cta-card .lp-btn-primary,
+html:not([data-theme="dark"]) .landing .lp-section .lp-btn-primary {
+  background: #FF5A36 !important;
+  border-color: #FF5A36 !important;
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-final-cta-card .lp-btn-primary:hover,
+html:not([data-theme="dark"]) .landing .lp-section .lp-btn-primary:hover {
+  background: #e94b28 !important;
+  border-color: #e94b28 !important;
+}
