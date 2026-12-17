@@ -1895,10 +1895,10 @@ html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill,
 html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:hover,
 html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:focus,
 html:not([data-theme="dark"]) .ace-auth-input-box input:-webkit-autofill:active {
-  -webkit-text-fill-color: #0f172a !important;
-  -webkit-box-shadow: 0 0 0 1000px #f8fafd inset !important;
-  box-shadow: 0 0 0 1000px #f8fafd inset !important;
-  caret-color: #0f172a !important;
+  -webkit-text-fill-color: #11161f !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #11161f !important;
 }
 
 .ace-auth-input-box input::placeholder {
