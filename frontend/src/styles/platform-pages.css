@@ -141,9 +141,19 @@ html:not([data-theme="dark"]) .ace-stat-card--blue { border-top: 3px solid #3d45
 
 .ace-grid-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
   gap: 18px;
   align-items: start;
+}
+
+.ace-grid-split > * {
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .ace-grid-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ace-panel {
@@ -275,6 +285,12 @@ html:not([data-theme="dark"]) .ace-table th {
 html:not([data-theme="dark"]) .ace-table td {
   padding: 10px 10px;
   font-size: 13px;
+}
+
+.ace-table td select.ace-input {
+  min-width: 96px;
+  width: auto;
+  white-space: nowrap;
 }
 
 .ace-table {
@@ -755,6 +771,12 @@ html:not([data-theme="dark"]) .ace-input[type="file"]::file-selector-button:hove
   background: rgba(255, 92, 122, 0.14);
   border: 1px solid rgba(255, 92, 122, 0.35);
   color: var(--ace-coral);
+}
+
+html:not([data-theme="dark"]) .ace-badge--coral {
+  background: rgba(185, 28, 28, 0.1);
+  border-color: rgba(185, 28, 28, 0.25);
+  color: #b91c1c;
 }
 
 /* ── Scoped Teacher CMS Harmonization inside McqModule (.ace-study-page) ── */
