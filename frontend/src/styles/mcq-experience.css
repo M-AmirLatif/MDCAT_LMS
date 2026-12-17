@@ -778,12 +778,22 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
   box-shadow: 0 0 0 1px var(--ace-emerald), 0 4px 18px rgba(24, 214, 163, 0.16);
 }
 
+html:not([data-theme="dark"]) .ace-exam-option {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+}
+
+html:not([data-theme="dark"]) .ace-exam-option:hover:not(:disabled) {
+  border-color: #004B3A;
+  background: #f4f6f4;
+}
+
 html:not([data-theme="dark"]) .ace-exam-option--selected,
 html:not([data-theme="dark"]) .ace-exam-option--selected:hover,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
-  border: 2px solid #004b3a;
-  background: rgba(212, 243, 74, 0.22);
+  border: 2px solid #004B3A;
+  background: #ecfdf5;
   box-shadow: none;
   outline: none;
 }
@@ -871,6 +881,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
+  padding-right: 6px;
   max-height: 380px;
   overflow-y: auto;
 }

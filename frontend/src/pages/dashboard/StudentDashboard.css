@@ -40,16 +40,19 @@ html:not([data-theme="dark"]) .ace-sd-hero-sub {
   color: #d9ebe5;
 }
 
-html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--primary {
+html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--primary,
+html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--emerald {
   background: #D4F34A;
   border-color: #D4F34A;
   color: #003a2d;
   box-shadow: 0 6px 18px rgba(212, 243, 74, 0.28);
 }
 
-html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--primary:hover:not(:disabled) {
+html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--primary:hover:not(:disabled),
+html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--emerald:hover:not(:disabled) {
   background: #c5e638;
-  border-color: #c5e638;
+  border-color: #D4F34A;
+  color: #003a2d;
 }
 
 html:not([data-theme="dark"]) .ace-sd-hero .ace-btn--glass {
