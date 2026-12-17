@@ -63,7 +63,9 @@ const ENGLISH_STOPWORDS = new Set([
 export const COMPARISON_PROSE_REGEX = /\b(is|was|are|were|becomes|become|equal to|equals|greater than|less than|lesser than|more than|half of|half|twice|times|double|triple|doubled|tripled|halved|quadrupled|proportional to|inversely proportional to|directly proportional to)\b/i
 
 export function isEnglishWord(word) {
-  const clean = String(word || '').toLowerCase().replace(/[^a-z]/g, '')
+  const raw = String(word || '').trim()
+  if (!raw || /[\\^_{}=<>]/.test(raw)) return false
+  const clean = raw.toLowerCase().replace(/[^a-z]/g, '')
   if (clean.length >= 4) return true
   return clean.length >= 2 && ENGLISH_STOPWORDS.has(clean)
 }
