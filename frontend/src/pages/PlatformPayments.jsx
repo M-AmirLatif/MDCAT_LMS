@@ -147,12 +147,28 @@ function StudentPayments() {
         <div className="ace-stat-grid">
           {subjects.map((subject) => {
             const isActive = activeSubjects.includes(subject)
+            const isPicked = selectedSubjects.includes(subject)
             return (
-              <div className={`ace-card ace-stat-card ${isActive ? 'ace-stat-card--emerald' : ''}`} key={subject}>
-                <span>{subject}</span>
-                <strong>{isActive ? 'Active' : 'Not active'}</strong>
-                <small>{isActive ? 'Full access unlocked' : 'Select below to subscribe'}</small>
-              </div>
+              <button
+                type="button"
+                onClick={() => !isActive && toggleSubject(subject)}
+                className={`ace-card ace-stat-card ${isActive ? 'ace-stat-card--emerald' : ''}`}
+                key={subject}
+                style={{
+                  textAlign: 'left',
+                  cursor: isActive ? 'default' : 'pointer',
+                  outline: isPicked && !isActive ? '2px solid #004B3A' : 'none',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', width: '100%' }}>
+                  <span>{subject}</span>
+                  <span className={`ace-badge ${isActive ? 'ace-badge--emerald' : isPicked ? 'ace-badge--gold' : 'ace-badge--neutral'}`}>
+                    {isActive ? 'Active' : isPicked ? 'Selected' : 'Rs ' + subjectFee}
+                  </span>
+                </div>
+                <strong>{isActive ? 'Unlocked' : isPicked ? 'Added to Cart' : 'Not active'}</strong>
+                <small>{isActive ? 'Full access unlocked' : isPicked ? 'Click to remove' : 'Click to select below'}</small>
+              </button>
             )
           })}
         </div>
@@ -165,6 +181,7 @@ function StudentPayments() {
               <div className="ace-kicker">Manual Payment</div>
               <h2 className="ace-panel-title">Submit payment request</h2>
             </div>
+            <span className="ace-badge ace-badge--gold">Rs {subjectFee} / subject</span>
           </div>
 
           <form className="ace-form" onSubmit={submit}>
