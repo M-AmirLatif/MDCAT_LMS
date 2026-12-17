@@ -1358,7 +1358,7 @@ html:not([data-theme="dark"]) .ace-auth-topbar {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 14px 24px 0;
+  padding: 10px 24px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1424,8 +1424,8 @@ html:not([data-theme="dark"]) .ace-auth-main {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 28px 24px 32px;
-  min-height: calc(100vh - 58px);
+  padding: 12px 24px 24px;
+  min-height: calc(100vh - 50px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 410px);
   gap: 32px;
