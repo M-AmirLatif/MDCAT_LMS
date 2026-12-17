@@ -651,120 +651,114 @@ export default function Home() {
               </div>
 
               <div className="lp-subjects-grid">
-                {/* Biology Card */}
-                <article className="lp-subject-card lp-subject-card--bio">
-                  <div className="lp-subject-card-top">
-                    <span className="lp-subject-icon">🧬</span>
-                    <span className="lp-subject-weight">68 MCQs · 34%</span>
-                  </div>
-                  <h3 className="lp-subject-title">Biology</h3>
-                  <p className="lp-subject-desc">
-                    Cell Biology, Biological Molecules, Human Physiology, Genetics, Bioenergetics, Coordination & Evolution.
-                  </p>
-                  <div className="lp-subject-tags">
-                    <span>Cell Structure</span>
-                    <span>Physiology</span>
-                    <span>Genetics</span>
-                    <span>Bioenergetics</span>
-                  </div>
-                  <div className="lp-subject-card-footer">
-                    <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/biology">
-                      Practice Biology →
-                    </Link>
-                  </div>
-                </article>
-
-                {/* Chemistry Card */}
-                <article className="lp-subject-card lp-subject-card--chem">
-                  <div className="lp-subject-card-top">
-                    <span className="lp-subject-icon">⚗️</span>
-                    <span className="lp-subject-weight">54 MCQs · 27%</span>
-                  </div>
-                  <h3 className="lp-subject-title">Chemistry</h3>
-                  <p className="lp-subject-desc">
-                    Physical Chemistry, Atomic Structure, Chemical Bonding, Organic Reaction Mechanisms, Hydrocarbons & Biomolecules.
-                  </p>
-                  <div className="lp-subject-tags">
-                    <span>Organic Chem</span>
-                    <span>Chemical Bonding</span>
-                    <span>Equilibrium</span>
-                    <span>Reactions</span>
-                  </div>
-                  <div className="lp-subject-card-footer">
-                    <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/chemistry">
-                      Practice Chemistry →
-                    </Link>
-                  </div>
-                </article>
-
-                {/* Physics Card */}
-                <article className="lp-subject-card lp-subject-card--phy">
-                  <div className="lp-subject-card-top">
-                    <span className="lp-subject-icon">⚡</span>
-                    <span className="lp-subject-weight">54 MCQs · 27%</span>
-                  </div>
-                  <h3 className="lp-subject-title">Physics</h3>
-                  <p className="lp-subject-desc">
-                    Mechanics, Work & Energy, Thermodynamics, Electrostatics, Current Electricity, Electromagnetism & Modern Physics.
-                  </p>
-                  <div className="lp-subject-tags">
-                    <span>Force & Motion</span>
-                    <span>Thermodynamics</span>
-                    <span>Electrostatics</span>
-                    <span>Circuits</span>
-                  </div>
-                  <div className="lp-subject-card-footer">
-                    <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/physics">
-                      Practice Physics →
-                    </Link>
-                  </div>
-                </article>
-
-                {/* English Card */}
-                <article className="lp-subject-card lp-subject-card--eng">
-                  <div className="lp-subject-card-top">
-                    <span className="lp-subject-icon">📖</span>
-                    <span className="lp-subject-weight">18 MCQs · 9%</span>
-                  </div>
-                  <h3 className="lp-subject-title">English</h3>
-                  <p className="lp-subject-desc">
-                    High-yield Vocabulary in context, Subject-Verb Agreement, Tenses, Sentence Correction, Prepositions & Punctuation.
-                  </p>
-                  <div className="lp-subject-tags">
-                    <span>Vocabulary</span>
-                    <span>Grammar Rules</span>
-                    <span>Sentence Completion</span>
-                    <span>Tenses</span>
-                  </div>
-                  <div className="lp-subject-card-footer">
-                    <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/english">
-                      Practice English →
-                    </Link>
-                  </div>
-                </article>
-
-                {/* Logical Reasoning Card */}
-                <article className="lp-subject-card lp-subject-card--logic">
-                  <div className="lp-subject-card-top">
-                    <span className="lp-subject-icon">🧠</span>
-                    <span className="lp-subject-weight">6 MCQs · 3%</span>
-                  </div>
-                  <h3 className="lp-subject-title">Logical Reasoning</h3>
-                  <p className="lp-subject-desc">
-                    Critical Thinking, Syllogisms, Deduction, Course of Action, Letter & Symbol Series, Cause & Effect problems.
-                  </p>
-                  <div className="lp-subject-tags">
-                    <span>Critical Thinking</span>
-                    <span>Syllogisms</span>
-                    <span>Deduction</span>
-                    <span>Series</span>
-                  </div>
-                  <div className="lp-subject-card-footer">
-                    <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/logical-reasoning">
-                      Practice Logic →
-                    </Link>
-                  </div>
-                </article>
+                {[
+                  {
+                    mod: 'lp-subject-card--bio',
+                    num: '01',
+                    title: 'Biology',
+                    weight: '68 MCQs · 34%',
+                    unitNote: 'PMDC 2026 Core Units',
+                    chapters: [
+                      'Cell Structure & Function',
+                      'Biological Molecules & Enzymes',
+                      'Bioenergetics & Respiration',
+                      'Human Physiology & Coordination',
+                      'Inheritance, Genetics & Evolution',
+                    ],
+                    extra: '+12 more PMDC chapters',
+                    to: '/mcqs/biology',
+                    cta: 'Practice Biology →',
+                  },
+                  {
+                    mod: 'lp-subject-card--chem',
+                    num: '02',
+                    title: 'Chemistry',
+                    weight: '54 MCQs · 27%',
+                    unitNote: 'Physical, Organic & Inorganic',
+                    chapters: [
+                      'Atomic Structure & Gases',
+                      'Chemical Bonding & Solids',
+                      'Equilibrium & Reaction Kinetics',
+                      'Electrochemistry & Energetics',
+                      'Hydrocarbons & Biomolecules',
+                    ],
+                    extra: '+10 more PMDC chapters',
+                    to: '/mcqs/chemistry',
+                    cta: 'Practice Chemistry →',
+                  },
+                  {
+                    mod: 'lp-subject-card--phy',
+                    num: '03',
+                    title: 'Physics',
+                    weight: '54 MCQs · 27%',
+                    unitNote: 'Numerical & Conceptual Bank',
+                    chapters: [
+                      'Force, Motion & Work/Energy',
+                      'Waves & Thermodynamics',
+                      'Electrostatics & Current',
+                      'Electromagnetism & Induction',
+                      'Electronics & Nuclear Physics',
+                    ],
+                    extra: '+8 more PMDC chapters',
+                    to: '/mcqs/physics',
+                    cta: 'Practice Physics →',
+                  },
+                  {
+                    mod: 'lp-subject-card--eng',
+                    num: '04',
+                    title: 'English',
+                    weight: '18 MCQs · 9%',
+                    unitNote: 'Grammar & Comprehension',
+                    chapters: [
+                      'Contextual Vocabulary',
+                      'Subject-Verb Agreement',
+                      'Tenses & Verb Forms',
+                      'Sentence Correction & Clauses',
+                      'Prepositions & Punctuation',
+                    ],
+                    extra: 'Full PMDC grammar bank',
+                    to: '/mcqs/english',
+                    cta: 'Practice English →',
+                  },
+                  {
+                    mod: 'lp-subject-card--logic',
+                    num: '05',
+                    title: 'Logical Reasoning',
+                    weight: '6 MCQs · 3%',
+                    unitNote: 'Analytical & Critical Skills',
+                    chapters: [
+                      'Critical Thinking & Assumptions',
+                      'Letter & Symbol Series',
+                      'Logical Deduction & Syllogisms',
+                      'Cause & Effect Analysis',
+                      'Course of Action Problems',
+                    ],
+                    extra: 'All 6 PMDC reasoning types',
+                    to: '/mcqs/logical-reasoning',
+                    cta: 'Practice Logic →',
+                  },
+                ].map((subj) => (
+                  <article key={subj.num} className={`lp-subject-card ${subj.mod}`}>
+                    <div className="lp-subject-card-top">
+                      <span className="lp-subject-num">UNIT {subj.num}</span>
+                      <span className="lp-subject-weight">{subj.weight}</span>
+                    </div>
+                    <h3 className="lp-subject-title">{subj.title}</h3>
+                    <p className="lp-subject-unit-note">{subj.unitNote}</p>
+                    <div className="lp-subject-chapters-label">Included Chapters</div>
+                    <ul className="lp-subject-chapters">
+                      {subj.chapters.map((ch) => (
+                        <li key={ch}>{ch}</li>
+                      ))}
+                    </ul>
+                    <div className="lp-subject-extra">{subj.extra}</div>
+                    <div className="lp-subject-card-footer">
+                      <Link className="lp-btn lp-btn-primary lp-btn-sm" to={subj.to}>
+                        {subj.cta}
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
 
               <div className="lp-section-cta">
