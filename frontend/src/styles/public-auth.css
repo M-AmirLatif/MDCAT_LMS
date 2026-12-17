@@ -1499,10 +1499,10 @@ html:not([data-theme="dark"]) .ace-auth-lead {
 .ace-auth-hero-stage {
   width: 100%;
   display: grid;
-  grid-template-columns: auto minmax(180px, 1fr);
-  gap: 14px;
+  grid-template-columns: max-content minmax(180px, 1fr);
+  gap: 28px;
   align-items: center;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .ace-auth-feature-list,
@@ -2192,8 +2192,8 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   }
 
   .ace-auth-hero-stage {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 22px;
     align-items: center;
   }
 
@@ -2203,7 +2203,7 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   }
 
   .ace-auth-visual-img {
-    max-width: 220px;
+    max-width: 200px;
   }
 
   .ace-auth-card-col {
@@ -2233,6 +2233,19 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   .ace-auth-options-row {
     flex-wrap: wrap;
     row-gap: 6px;
+  }
+
+  .ace-auth-hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .ace-auth-visual {
+    min-height: 150px;
+  }
+
+  .ace-auth-visual-img {
+    max-width: 210px;
   }
 
   .ace-auth-check,
