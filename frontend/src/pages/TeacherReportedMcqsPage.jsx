@@ -263,8 +263,9 @@ export default function TeacherReportedMcqsPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span
                       style={{
-                        background: 'rgba(99, 102, 241, 0.2)',
-                        color: '#a5b4fc',
+                        background: 'rgba(11, 110, 88, 0.1)',
+                        color: '#0b6e58',
+                        border: '1px solid rgba(11, 110, 88, 0.25)',
                         padding: '4px 10px',
                         borderRadius: '6px',
                         fontSize: '0.78rem',
@@ -277,8 +278,9 @@ export default function TeacherReportedMcqsPage() {
                     {report.chapterName && (
                       <span
                         style={{
-                          background: 'rgba(255, 255, 255, 0.06)',
-                          color: '#cbd5e1',
+                          background: 'var(--ace-bg-elevated, #f2ede2)',
+                          color: 'var(--ace-text-primary, #11161f)',
+                          border: '1px solid var(--ace-border, #d9d2c3)',
                           padding: '4px 10px',
                           borderRadius: '6px',
                           fontSize: '0.78rem',
@@ -319,7 +321,7 @@ export default function TeacherReportedMcqsPage() {
                     </span>
                   </div>
 
-                  <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--ace-text-muted, #5e6778)' }}>
                     Reported on {new Date(report.createdAt).toLocaleDateString()} at {new Date(report.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>

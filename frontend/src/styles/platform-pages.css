@@ -659,6 +659,25 @@ html:not([data-theme="dark"]) .ace-input[type="file"]::file-selector-button:hove
   background: var(--ace-emerald);
 }
 
+html:not([data-theme="dark"]) .ace-toggle {
+  background: #e5dfd1;
+  border-color: #c8bfae;
+}
+
+html:not([data-theme="dark"]) .ace-toggle::after {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 22, 31, 0.22);
+}
+
+html:not([data-theme="dark"]) .ace-toggle.is-on {
+  background: #0b6e58;
+  border-color: #0b6e58;
+}
+
+html:not([data-theme="dark"]) .ace-toggle.is-on::after {
+  background: #ffffff;
+}
+
 .ace-profile-header {
   display: flex;
   align-items: center;
