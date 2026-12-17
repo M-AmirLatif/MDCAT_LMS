@@ -2180,12 +2180,9 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
    HOMEPAGE REDESIGN — UNIFIED DARK & LIGHT MODES
    ═══════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] .landing {
-  background:
-    radial-gradient(820px 560px at 78% 12%, rgba(24, 214, 163, 0.14), transparent 65%),
-    radial-gradient(760px 520px at 18% 18%, rgba(11, 110, 88, 0.18), transparent 65%),
-    radial-gradient(900px 600px at 50% 60%, rgba(16, 185, 129, 0.08), transparent 70%),
-    linear-gradient(180deg, #041021 0%, #06162d 50%, #030c1a 100%) !important;
-  color: #f4f8ff !important;
+  background: #141210 !important;
+  background-image: none !important;
+  color: #ede8de !important;
 }
 
 html:not([data-theme="dark"]) .landing {
@@ -3577,4 +3574,20 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 24px !important;
   }
+}
+
+html[data-theme="dark"] .landing,
+html[data-theme="dark"] .landing .lp-hero,
+html[data-theme="dark"] .landing .lp-section,
+html[data-theme="dark"] .landing .lp-section-dark,
+html[data-theme="dark"] .landing .lp-section-light {
+  background-color: #141210 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] .landing .ace-home-how-section,
+html[data-theme="dark"] .landing .lp-footer {
+  background-color: #191614 !important;
+  background-image: none !important;
+  border-color: #2e2924 !important;
 }

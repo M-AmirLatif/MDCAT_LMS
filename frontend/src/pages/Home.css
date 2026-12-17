@@ -1153,31 +1153,34 @@ html:not([data-theme="dark"]) .lp-hero {
    Landing Dark Mode
    =============================================== */
 
+[data-theme="dark"] .lp-footer {
+  background: #141210;
+  border-top: 1px solid #2e2924;
+}
+
 [data-theme="dark"] .lp-section-light {
-  background:
-    radial-gradient(circle at 88% 10%, rgba(139, 111, 255, 0.10), transparent 28%),
-    var(--bg-page, #0A0A1A);
+  background: #141210;
 }
 
 [data-theme="dark"] .lp-value-grid h2,
 [data-theme="dark"] .lp-section-title,
 [data-theme="dark"] .lp-final-cta h2 {
-  color: #F0EEFF;
+  color: #ede8de;
 }
 
 [data-theme="dark"] .lp-copy,
 [data-theme="dark"] .lp-center-copy {
-  color: #9B8FCC;
+  color: #b5ada0;
 }
 
 [data-theme="dark"] .lp-label {
-  color: #A590FF;
+  color: #10b981;
 }
 
 [data-theme="dark"] .lp-subject {
-  background: var(--bg-surface, #12102A);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #F0EEFF;
+  background: #1c1917;
+  border-color: #2e2924;
+  color: #ede8de;
 }
 
 [data-theme="dark"] .lp-subject:hover {
