@@ -201,13 +201,15 @@ export default function Register() {
 
             <div className="ace-auth-visual ace-auth-visual--register" aria-hidden="true">
               <img
-                src="/ace-auth-register-dark.jpg"
+                src="/ace-auth-register-dark.webp"
                 alt=""
+                decoding="async"
                 className="ace-auth-visual-img ace-auth-visual-img--dark"
               />
               <img
-                src="/ace-auth-register-light.jpg"
+                src="/ace-auth-register-light.webp"
                 alt=""
+                decoding="async"
                 className="ace-auth-visual-img ace-auth-visual-img--light"
               />
             </div>

@@ -414,7 +414,7 @@ export default function Home() {
 
           <aside className="ace-home-hero-visual reveal" aria-label="AceMDCAT preparation preview">
             <img
-              src="/ace-home-hero-dark.jpg"
+              src="/ace-home-hero-dark.webp"
               alt="Medical student preparing on AceMDCAT"
               width="840"
               height="627"
@@ -423,7 +423,7 @@ export default function Home() {
               className="ace-home-hero-img ace-home-hero-img--dark"
             />
             <img
-              src="/ace-home-hero-light.jpg"
+              src="/ace-home-hero-light.webp"
               alt="Medical student preparing on AceMDCAT"
               width="840"
               height="627"
@@ -496,7 +496,7 @@ export default function Home() {
                 </div>
                 <div className="ace-home-omr-media" aria-hidden="true">
                   <img
-                    src="/ace-home-omr-light.jpg"
+                    src="/ace-home-omr-light.webp"
                     alt=""
                     width="760"
                     height="546"

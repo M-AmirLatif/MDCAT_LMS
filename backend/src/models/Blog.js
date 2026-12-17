@@ -50,5 +50,7 @@ const blogSchema = new mongoose.Schema(
   }
 )
 
+blogSchema.index({ isPublished: 1, publishedAt: -1, createdAt: -1 })
+
 module.exports = mongoose.model('Blog', blogSchema)
 
