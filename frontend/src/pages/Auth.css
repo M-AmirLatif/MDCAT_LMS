@@ -1866,10 +1866,13 @@ html[data-theme="dark"] .auth-form .floating-field {
   margin: 2px 0 0;
 }
 
-.auth-google-rendered-button,
+.auth-google-rendered-button {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 .auth-google-rendered-button > div,
 .auth-google-rendered-button iframe {
-  width: 100% !important;
   max-width: 100% !important;
 }
 

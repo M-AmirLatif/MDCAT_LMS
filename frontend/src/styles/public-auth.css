@@ -2111,7 +2111,7 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 .ace-auth-card .auth-google-rendered-button {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 44px;
+  min-height: 48px;
   overflow: visible !important;
   display: flex !important;
   justify-content: center !important;
@@ -2123,8 +2123,10 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 
 .ace-auth-card .auth-google-rendered-button > div {
   display: block !important;
-  width: fit-content !important;
+  width: auto !important;
   max-width: 100% !important;
+  min-height: 44px;
+  overflow: visible !important;
   margin: 0 auto !important;
   position: relative !important;
   left: 0 !important;
@@ -2140,6 +2142,8 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 
 .ace-auth-card .auth-google-rendered-button iframe {
   max-width: 100% !important;
+  min-height: 44px !important;
+  display: block !important;
   margin: 0 auto !important;
   color-scheme: light;
   border-radius: 10px !important;
