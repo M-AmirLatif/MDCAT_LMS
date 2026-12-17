@@ -1588,16 +1588,12 @@ html:not([data-theme="dark"]) .ace-auth-check-list li {
   max-width: 340px;
   height: auto;
   object-fit: contain;
-  border-radius: 20px;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 86%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 86%);
   pointer-events: none;
   user-select: none;
 }
 
 .ace-auth-visual-img--dark {
   display: block;
-  mix-blend-mode: lighten;
 }
 
 .ace-auth-visual-img--light {
@@ -4231,7 +4227,6 @@ html:not([data-theme="dark"]) .ace-auth-visual-img--light {
 
 html:not([data-theme="dark"]) .ace-auth-visual-img--dark {
   display: block !important;
-  mix-blend-mode: lighten !important;
 }
 
 html:not([data-theme="dark"]) .ace-auth-bottom-cta {
