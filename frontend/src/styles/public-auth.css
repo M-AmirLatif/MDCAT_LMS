@@ -68,9 +68,14 @@ html:not([data-theme="dark"]) .theme-toggle--auth {
 }
 
 html:not([data-theme="dark"]) .landing .lp-btn-teal {
-  background: #2563eb !important;
-  border-color: #1d4ed8 !important;
+  background: #0b6e58 !important;
+  border-color: #0b6e58 !important;
   color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-btn-teal:hover {
+  background: #095947 !important;
+  border-color: #095947 !important;
 }
 
 html[data-theme="dark"] .landing .lp-btn-ghost {
@@ -81,8 +86,8 @@ html[data-theme="dark"] .landing .lp-btn-ghost {
 
 html:not([data-theme="dark"]) .landing .lp-btn-ghost {
   background: #ffffff !important;
-  border: 1px solid rgba(15, 23, 42, 0.16) !important;
-  color: #0f172a !important;
+  border: 1px solid #d9d2c3 !important;
+  color: #11161f !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-btn-outline {
@@ -806,24 +811,56 @@ html:not([data-theme="dark"]) .ace-lp-preview-badge {
 }
 
 html:not([data-theme="dark"]) .landing .lp-final-cta {
-  background: linear-gradient(135deg, #0b8766 0%, #1d4ed8 100%) !important;
-  color: #ffffff !important;
+  background: #f2ede2 !important;
+  border-top: 1px solid #d9d2c3 !important;
+  border-bottom: 1px solid #d9d2c3 !important;
+  color: #11161f !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-final-cta h2,
+html:not([data-theme="dark"]) .landing .lp-final-cta h2 {
+  font-family: var(--font-display, 'Newsreader', Georgia, serif) !important;
+  font-weight: 600 !important;
+  color: #11161f !important;
+}
+
 html:not([data-theme="dark"]) .landing .lp-final-cta p {
-  color: #ffffff !important;
+  color: #3d4554 !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border: 1px solid rgba(255, 255, 255, 0.55) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  border: 1px solid #d9d2c3 !important;
+  color: #11161f !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-final-cta .lp-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.26) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  border-color: #0b6e58 !important;
+  color: #0b6e58 !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-section-title,
+html:not([data-theme="dark"]) .landing .lp-value-grid h2 {
+  font-family: var(--font-display, 'Newsreader', Georgia, serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: #11161f !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-flp-card,
+html:not([data-theme="dark"]) .landing .lp-pastpaper-card,
+html:not([data-theme="dark"]) .landing .lp-tool-card,
+html:not([data-theme="dark"]) .landing .lp-faq-card,
+html:not([data-theme="dark"]) .landing .lp-stat-card {
+  background: #ffffff !important;
+  border: 1px solid #d9d2c3 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(17, 22, 31, 0.04) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-footer {
+  background: #f8f5ee !important;
+  border-top: 1px solid #d9d2c3 !important;
 }
 
 html[data-theme="dark"] .landing .lp-section-title,
