@@ -291,11 +291,33 @@ app.get('/api/health/db', (req, res) => {
 // the browser gets a response it can read and the client can retry cleanly.
 const DB_WAIT_EXEMPT = new Set(['/api/health', '/api/health/db', '/api/health/email'])
 
-app.use('/api', (req, res, next) => {
+const waitForDbReady = (timeoutMs = 8000) => {
+  if (isDbReady()) return Promise.resolve(true)
+  return new Promise((resolve) => {
+    let settled = false
+    const done = (ready) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      mongoose.connection.off('connected', onConnected)
+      resolve(ready)
+    }
+    const onConnected = () => done(true)
+    const timer = setTimeout(() => done(isDbReady()), timeoutMs)
+    timer.unref?.()
+    mongoose.connection.once('connected', onConnected)
+    if (isDbReady()) done(true)
+  })
+}
+
+app.use('/api', async (req, res, next) => {
   if (DB_WAIT_EXEMPT.has(req.originalUrl.split('?')[0])) return next()
   if (isDbReady()) return next()
 
-  res.set('Retry-After', '3')
+  const ready = await waitForDbReady(8000)
+  if (ready) return next()
+
+  res.set('Retry-After', '1')
   return res.status(503).json({
     error: 'The service is starting up. Please retry in a moment.',
     code: 'DB_UNAVAILABLE',
