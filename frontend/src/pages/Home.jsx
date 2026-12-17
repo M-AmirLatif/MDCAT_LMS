@@ -346,11 +346,24 @@ export default function Home() {
             <p className="ace-lp-hero-desc">{seo.p}</p>
             <div className="lp-hero-ctas ace-lp-hero-ctas">
               <Link className="lp-btn lp-btn-primary ace-home-cta-primary" to="/mcqs">
-                🚀 Start Practicing →
+                Start Practicing →
               </Link>
-              <a className="lp-btn lp-btn-ghost ace-home-cta-secondary" href="#subjects">
-                Explore Features ▶
-              </a>
+              <Link className="lp-btn lp-btn-ghost ace-home-cta-secondary" to="/aggregate-calculator">
+                Calculate 2026 Aggregate
+              </Link>
+            </div>
+            <div className="ace-gazette-boards" aria-label="Provincial MDCAT Boards">
+              {[
+                { to: '/uhs-mdcat-punjab', region: 'Punjab', code: 'UHS' },
+                { to: '/kmu-mdcat-kpk', region: 'KPK', code: 'KMU' },
+                { to: '/duhs-sindh-mdcat', region: 'Sindh', code: 'DUHS' },
+                { to: '/szabmu-mdcat-islamabad', region: 'Federal', code: 'SZABMU' },
+                { to: '/bumhs-mdcat-balochistan', region: 'Balochistan', code: 'BUMHS' },
+              ].map((b) => (
+                <Link key={b.to} to={b.to} className="ace-gazette-board-tag">
+                  <strong>{b.region}</strong> {b.code}
+                </Link>
+              ))}
             </div>
             <div className="ace-home-inline-stats">
               {[
@@ -360,30 +373,30 @@ export default function Home() {
                   color: 'teal',
                   svg: (
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" stroke="#18d6a3" strokeWidth="2" strokeLinejoin="round" />
-                      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="#18d6a3" strokeWidth="2" />
+                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" stroke="#0b6e58" strokeWidth="2" strokeLinejoin="round" />
+                      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="#0b6e58" strokeWidth="2" />
                     </svg>
                   ),
                 },
                 {
                   val: statItems[1]?.[0],
                   lbl: 'Chapters',
-                  color: 'blue',
+                  color: 'teal',
                   svg: (
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                      <rect x="4" y="3" width="16" height="18" rx="3" stroke="#38bdf8" strokeWidth="2" />
-                      <path d="M8 8h8M8 12h8M8 16h5" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+                      <rect x="4" y="3" width="16" height="18" rx="3" stroke="#0f766e" strokeWidth="2" />
+                      <path d="M8 8h8M8 12h8M8 16h5" stroke="#0f766e" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   ),
                 },
                 {
                   val: statItems[2]?.[0],
                   lbl: 'MCQs',
-                  color: 'cyan',
+                  color: 'teal',
                   svg: (
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                      <circle cx="12" cy="12" r="9" stroke="#60a5fa" strokeWidth="2" />
-                      <path d="M9 12.5 11 14.5 15.5 9.5" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      <circle cx="12" cy="12" r="9" stroke="#0b6e58" strokeWidth="2" />
+                      <path d="M9 12.5 11 14.5 15.5 9.5" stroke="#0b6e58" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   ),
                 },
@@ -393,8 +406,8 @@ export default function Home() {
                   color: 'gold',
                   svg: (
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                      <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="#fbbf24" strokeWidth="2" />
-                      <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+                      <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="#c2410c" strokeWidth="2" />
+                      <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   ),
                 },
@@ -412,25 +425,33 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="ace-home-hero-visual reveal" aria-label="AceMDCAT preparation preview">
-            <img
-              src="/ace-home-hero-dark.webp"
-              alt="Medical student preparing on AceMDCAT"
-              width="840"
-              height="627"
-              fetchPriority="high"
-              decoding="async"
-              className="ace-home-hero-img ace-home-hero-img--dark"
-            />
-            <img
-              src="/ace-home-hero-light.webp"
-              alt="Medical student preparing on AceMDCAT"
-              width="840"
-              height="627"
-              fetchPriority="high"
-              decoding="async"
-              className="ace-home-hero-img ace-home-hero-img--light"
-            />
+          <aside className="ace-home-hero-visual ace-gazette-ledger reveal" aria-label="2026 PMDC Syllabus Ledger">
+            <div className="ace-gazette-ledger-head">2026 PMDC Syllabus Ledger — 200 MCQs</div>
+            <div className="ace-gazette-ledger-rows">
+              {[
+                { num: '01', name: 'Biology', meta: '68 MCQs · 34%', to: '/mcqs/biology' },
+                { num: '02', name: 'Chemistry', meta: '54 MCQs · 27%', to: '/mcqs/chemistry' },
+                { num: '03', name: 'Physics', meta: '54 MCQs · 27%', to: '/mcqs/physics' },
+                { num: '04', name: 'English & Logic', meta: '24 MCQs · 12%', to: '/mcqs/english' },
+              ].map((item) => (
+                <Link key={item.num} to={item.to} className="ace-gazette-ledger-row">
+                  <span className="ace-gazette-ledger-title">{item.num} · {item.name}</span>
+                  <span className="ace-gazette-ledger-meta">{item.meta}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="ace-gazette-sample">
+              <div className="ace-gazette-sample-label">Sample Physics MCQ · Electromagnetism</div>
+              <div className="ace-gazette-sample-q">
+                A square coil 10<sup>−2</sup> m<sup>2</sup> is placed in a 10<sup>3</sup> Wb/m<sup>2</sup> field. The magnetic flux is:
+              </div>
+              <div className="ace-gazette-sample-opts">
+                <div className="ace-gazette-sample-opt is-correct">A. 10 Wb</div>
+                <div className="ace-gazette-sample-opt">B. 10<sup>3</sup> Wb</div>
+                <div className="ace-gazette-sample-opt">C. 10<sup>−5</sup> Wb</div>
+                <div className="ace-gazette-sample-opt">D. 10<sup>0</sup> Wb</div>
+              </div>
+            </div>
           </aside>
         </div>
       </section>
