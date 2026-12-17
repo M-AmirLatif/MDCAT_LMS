@@ -240,7 +240,7 @@ export default function Login() {
 
             <div className="ace-auth-visual" aria-hidden="true">
               <img
-                src="/ace-auth-login-dark.webp"
+                src="/ace-auth-login-v2.png"
                 alt=""
                 decoding="async"
                 className="ace-auth-visual-img ace-auth-visual-img--dark"
