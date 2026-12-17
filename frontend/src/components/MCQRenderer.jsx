@@ -101,6 +101,8 @@ export function normalizeBiologicalTerms(text) {
 export function cleanAiCitations(text) {
   return normalizeBiologicalTerms(
     String(text || '')
+      .replace(/^\s*\*{1,3}\s+(?=[^*]*$)/, '')
+      .replace(/^\s*\*{2,3}\s*/, '')
       .replace(/\[cite:\s*\d+(?:\s*,\s*[\w\d]+)*\]/gi, '')
       .replace(/(?<=[a-zA-Z0-9\.\;\,])\s*\[\d+\](?=[\s\.\,\;\:\?\!]|$)/g, '')
       .replace(/【[^】]*?】/g, '')
@@ -179,6 +181,9 @@ export function sanitizeLatexForKaTeX(expr) {
   let res = String(expr || '').trim()
   res = unicodeToLatex(res)
   res = res.replace(/°/g, '^\\circ ')
+  res = res.replace(/\\longrightarrow|-->|->/g, ' \\rightarrow ')
+  res = res.replace(/\\rightleftharpoons|<=>|⇌/g, ' \\rightleftharpoons ')
+  res = res.replace(/\\leftrightarrow|<->/g, ' \\leftrightarrow ')
   res = res.replace(/!=|<>/g, ' \\neq ')
   res = res.replace(/<=/g, ' \\leq ')
   res = res.replace(/>=/g, ' \\geq ')
@@ -374,6 +379,16 @@ export function formatFormulasInText(text) {
     s
       .replace(/(?:\\epsilon|\\varepsilon|[εϵ])\s*_?\s*(0|r)\b/g, (m, sub) => `$\\epsilon_{${sub}}$`)
       .replace(/(?:\\mu|μ)\s*_?\s*(0|r)\b/g, (m, sub) => `$\\mu_{${sub}}$`)
+  )
+
+  // 0g. Normalize reaction arrows and \Delta H° / \Delta H°f consistently
+  str = mapNonMath(str, (s) =>
+    s
+      .replace(/\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([A-Za-z])°([A-Za-z0-9]+)/g, (_, g, sym, sub) => `$\\${g} ${sym}^\\circ_{${sub}}$`)
+      .replace(/\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([A-Za-z])°/g, (_, g, sym) => `$\\${g} ${sym}^\\circ$`)
+      .replace(/\\rightleftharpoons|<=>|⇌/g, ' $\\rightleftharpoons$ ')
+      .replace(/\\leftrightarrow|<->/g, ' $\\leftrightarrow$ ')
+      .replace(/\\longrightarrow|\\rightarrow|-->|->|→/g, ' $\\rightarrow$ ')
   )
 
   // 1. Convert temperature: e.g. "+273.16°C", "-273.16°C", "2°C", "0°C", "2^\circ C"
@@ -690,7 +705,7 @@ export function formatFormulasInText(text) {
   }
 
   // Pass 1: match full equations with =, !=, <>, <=, >=, etc.
-  const eqPattern = /(?:^|(?<=[;:(,\s]))((?:\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*)*[A-Za-z0-9_\\^(){}\[\]+\-*/]+(?:\([A-Za-z0-9_+\- ]+\))?)\s*(=|!=|<>|\/=|<=|>=|<|>|≈|\\approx|\\neq|\\propto)\s*([+-]?[A-Za-z0-9_\\^(){}\[\]+\-*/]+(?:\s+[A-Za-z0-9_\\^(){}\[\]+\-*/]+)*)(?=[;:,.)\s]|$)/g
+  const eqPattern = /(?:^|(?<=[;:(,\s]))((?:\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*)*[A-Za-z0-9_\\^(){}\[\]+\-*/°]+(?:\([A-Za-z0-9_+\- ]+\))?)\s*(=|!=|<>|\/=|<=|>=|<|>|≈|\\approx|\\neq|\\propto)\s*([+-]?[A-Za-z0-9_\\^(){}\[\]+\-*/°]+(?:\s+[A-Za-z0-9_\\^(){}\[\]+\-*/°]+)*)(?=[;:,.)\s]|$)/g
 
   let pass1 = splitByMathDelimiters(cleaned).map((seg) => {
     if (seg.type === 'math') return seg.content
@@ -1234,6 +1249,9 @@ function KatexMath({ math, displayMode = false }) {
   const html = useMemo(() => {
     try {
       const normalizedMath = String(math || '')
+        .replace(/\\longrightarrow|-->|->/g, ' \\rightarrow ')
+        .replace(/\\rightleftharpoons|<=>|⇌/g, ' \\rightleftharpoons ')
+        .replace(/\\leftrightarrow|<->/g, ' \\leftrightarrow ')
         .replace(/\^\(([^)]+)\)/g, '^{$1}')
         .replace(/\^([+-]?\d+|[+-])(?![\d{])/g, '^{$1}')
       return katex.renderToString(normalizedMath, {
