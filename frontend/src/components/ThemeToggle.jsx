@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 
+const DARK_MODE_ENABLED = false
+
 const getInitialTheme = () => {
-  if (typeof document === 'undefined') return 'dark'
+  if (!DARK_MODE_ENABLED) return 'light'
+  if (typeof document === 'undefined') return 'light'
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
 }
 
@@ -26,6 +29,10 @@ export default function ThemeToggle({ className = '', variant = 'legacy' }) {
   const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
+    if (!DARK_MODE_ENABLED) {
+      document.documentElement.setAttribute('data-theme', 'light')
+      return undefined
+    }
     const syncTheme = () => setTheme(getInitialTheme())
     window.addEventListener('mdcat-theme-change', syncTheme)
     return () => window.removeEventListener('mdcat-theme-change', syncTheme)
@@ -46,6 +53,10 @@ export default function ThemeToggle({ className = '', variant = 'legacy' }) {
     setTimeout(() => {
       html.classList.remove('theme-switching')
     }, 50)
+  }
+
+  if (!DARK_MODE_ENABLED) {
+    return null
   }
 
   const isDark = theme === 'dark'
