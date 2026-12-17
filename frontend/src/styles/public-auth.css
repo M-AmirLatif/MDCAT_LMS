@@ -811,9 +811,9 @@ html:not([data-theme="dark"]) .ace-lp-preview-badge {
 }
 
 html:not([data-theme="dark"]) .landing .lp-final-cta {
-  background: #f2ede2 !important;
-  border-top: 1px solid #d9d2c3 !important;
-  border-bottom: 1px solid #d9d2c3 !important;
+  background: #f8f5ee !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
   color: #11161f !important;
 }
 
@@ -3241,7 +3241,7 @@ html:not([data-theme="dark"]) .ace-merit-table td {
 
 html:not([data-theme="dark"]) .ace-merit-board-tag {
   background: rgba(11, 110, 88, 0.1);
-  color: #1d4ed8;
+  color: #0b6e58;
 }
 
 .ace-merit-range {
@@ -3268,8 +3268,17 @@ html[data-theme="dark"] .ace-merit-range {
    and terracotta merit accents (#c2410c / #f59e0b).
    ═══════════════════════════════════════════════════════════════ */
 html:not([data-theme="dark"]) .landing,
+html:not([data-theme="dark"]) .landing .lp-hero,
+html:not([data-theme="dark"]) .landing .ace-home-hero,
+html:not([data-theme="dark"]) .landing .ace-home-how-section,
+html:not([data-theme="dark"]) .landing .lp-section,
+html:not([data-theme="dark"]) .landing .lp-section-light,
+html:not([data-theme="dark"]) .landing .lp-section-dark,
+html:not([data-theme="dark"]) .landing .lp-final-cta,
+html:not([data-theme="dark"]) .landing .lp-footer,
 html:not([data-theme="dark"]) .ace-auth-page {
   background: #f8f5ee !important;
+  background-image: none !important;
   color: #11161f !important;
 }
 
