@@ -1358,7 +1358,7 @@ html:not([data-theme="dark"]) .ace-auth-topbar {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 10px 24px 0;
+  padding: 6px 24px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1424,8 +1424,8 @@ html:not([data-theme="dark"]) .ace-auth-main {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 12px 24px 24px;
-  min-height: calc(100vh - 50px);
+  padding: 8px 24px 24px;
+  min-height: calc(100vh - 46px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 410px);
   gap: 32px;
@@ -1441,8 +1441,8 @@ html:not([data-theme="dark"]) .ace-auth-hero {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-  padding-top: 18px;
+  gap: 12px;
+  padding-top: 8px;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -1590,12 +1590,12 @@ html:not([data-theme="dark"]) .ace-auth-check-list li {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 150px;
+  min-height: 190px;
 }
 
 .ace-auth-visual-img {
   width: 100%;
-  max-width: 220px;
+  max-width: 280px;
   height: auto;
   object-fit: contain;
   border-radius: 20px;
@@ -1830,8 +1830,8 @@ html:not([data-theme="dark"]) .ace-auth-seg-tab.is-active {
 }
 
 html:not([data-theme="dark"]) .ace-auth-input-box {
-  background: #f8fafd;
-  border-color: rgba(15, 23, 42, 0.13);
+  background: #ffffff;
+  border-color: #d9d2c3;
 }
 
 html:not([data-theme="dark"]) .ace-auth-input-box:focus-within {
@@ -2117,7 +2117,7 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 .ace-auth-card .auth-google-rendered-button {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 48px;
+  min-height: 52px;
   overflow: visible !important;
   display: flex !important;
   justify-content: center !important;
@@ -2128,10 +2128,12 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 }
 
 .ace-auth-card .auth-google-rendered-button > div {
-  display: block !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
   width: auto !important;
   max-width: 100% !important;
-  min-height: 44px;
+  min-height: 48px !important;
   overflow: visible !important;
   margin: 0 auto !important;
   position: relative !important;
@@ -2150,7 +2152,6 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
   max-width: 100% !important;
   min-height: 44px !important;
   display: block !important;
-  margin: 0 auto !important;
   color-scheme: light;
   border-radius: 10px !important;
 }
@@ -2192,8 +2193,8 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   html[data-theme="dark"] .ace-auth-main,
   html:not([data-theme="dark"]) .ace-auth-main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding-top: 20px;
+    gap: 18px;
+    padding-top: 8px;
   }
 
   .ace-auth-hero-stage {
@@ -2204,11 +2205,11 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
 
   .ace-auth-visual {
     display: flex;
-    min-height: 110px;
+    min-height: 140px;
   }
 
   .ace-auth-visual-img {
-    max-width: 135px;
+    max-width: 170px;
   }
 
   .ace-auth-card-col {
@@ -2218,17 +2219,27 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
 }
 
 @media (max-width: 480px) {
-  .ace-auth-topbar {
-    padding: 16px 16px 0;
+  .ace-auth-topbar,
+  html[data-theme="dark"] .ace-auth-topbar,
+  html:not([data-theme="dark"]) .ace-auth-topbar {
+    padding: 8px 16px 0;
   }
 
-  .ace-auth-main {
-    padding: 18px 16px 32px;
+  .ace-auth-main,
+  html[data-theme="dark"] .ace-auth-main,
+  html:not([data-theme="dark"]) .ace-auth-main {
+    padding: 8px 16px 24px;
   }
 
   .ace-auth-card {
-    padding: 24px 18px;
-    border-radius: 18px;
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .ace-auth-check,
+  .ace-auth-forgot,
+  html:not([data-theme="dark"]) .ace-auth-forgot {
+    font-size: 12px;
   }
 
   .ace-auth-name-row {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import API, { AUTH_REQUEST_TIMEOUT_MS, getUserFriendlyErrorMessage } from '../services/api'
+import API, { AUTH_REQUEST_TIMEOUT_MS, getUserFriendlyErrorMessage, warmBackend } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { getDefaultRouteForRole, getRoleLabel } from '../lib/platform'
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn'
@@ -111,6 +111,10 @@ export default function Login() {
   const navigate = useNavigate()
   const { login } = useAuth()
   const googleSignIn = useGoogleSignIn({ remember, nextPath, mode: 'signin', expectedRole: requestedRole })
+
+  useEffect(() => {
+    warmBackend()
+  }, [])
 
   // Progressive feedback: if login takes > 4s, show a status message so students
   // know the app isn't frozen (common on Hostinger cold-starts).
