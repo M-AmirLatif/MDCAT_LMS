@@ -1261,24 +1261,7 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 52px;
-  overflow: visible;
-  background: transparent !important;
-}
-
-.auth-google-rendered-button > div {
-  margin: 0 auto !important;
-  max-width: none !important;
-  overflow: visible !important;
-  display: flex;
-  justify-content: center;
-  background: transparent !important;
-}
-
-.auth-google-rendered-button iframe {
-  max-width: none !important;
-  color-scheme: light;
-  border-radius: 0 !important;
+  min-height: 48px;
   background: transparent !important;
 }
 
@@ -2125,45 +2108,13 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 }
 
 .ace-auth-card .auth-google-rendered-button {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 56px;
-  overflow: visible !important;
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  background: transparent !important;
-  color: #1f2937 !important;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
   color-scheme: light;
-}
-
-.ace-auth-card .auth-google-rendered-button > div {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: auto !important;
-  max-width: none !important;
-  min-height: 52px !important;
-  overflow: visible !important;
-  margin: 0 auto !important;
-  position: relative !important;
-  left: 0 !important;
-  transform: none !important;
-}
-
-.ace-auth-card .auth-google-rendered-button [role="button"] {
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  color: #1f2937 !important;
-  -webkit-text-fill-color: #1f2937 !important;
-}
-
-.ace-auth-card .auth-google-rendered-button iframe {
-  max-width: none !important;
-  min-height: 44px !important;
-  display: block !important;
-  color-scheme: light;
-  border-radius: 0 !important;
 }
 
 .landing .theme-toggle--public,

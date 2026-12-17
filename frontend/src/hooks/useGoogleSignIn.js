@@ -79,7 +79,6 @@ export function useGoogleSignIn({
       text: mode === 'signup' ? 'signup_with' : 'continue_with',
       shape: 'rectangular',
       width,
-      logo_alignment: 'center',
     })
   }, [mode])
 
@@ -240,7 +239,7 @@ export function useGoogleSignIn({
     const observer = new ResizeObserver((entries) => {
       const nextWidth = Math.floor(entries[0]?.contentRect?.width || 0)
       if (!nextWidth) return
-      const clamped = Math.min(Math.max(nextWidth, 210), 342)
+      const clamped = Math.min(Math.max(nextWidth - 16, 210), 320)
       if (Math.abs(clamped - lastWidthRef.current) > 4) {
         renderGoogleButton()
       }
