@@ -816,6 +816,37 @@ html:not([data-theme="dark"]) .ace-sd-badge-pill {
     gap: 10px;
   }
 
+  .ace-sd-mini-card {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .ace-sd-mini-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .ace-sd-mini-copy strong {
+    font-size: 16px;
+  }
+
+  .ace-sd-mini-copy span {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ace-sd-mini-arrow {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 15px;
+  }
+
   .ace-sd-shortcuts {
     grid-template-columns: 1fr;
   }
