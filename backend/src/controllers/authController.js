@@ -9,6 +9,7 @@ const {
   normalizeSubjects,
   getTeacherSubjects,
 } = require('../utils/teacherSubjects')
+const { invalidateAuthUserCache } = require('../middlewares/auth')
 
 const OTP_EXPIRY_MINUTES = 10
 const isDev = process.env.NODE_ENV !== 'production'
@@ -194,6 +195,7 @@ exports.register = async (req, res) => {
 
     const sessionId = crypto.randomUUID()
     await User.findByIdAndUpdate(user._id, { activeSessionId: sessionId })
+    invalidateAuthUserCache(user._id)
     const token = signAuthToken(user._id, sessionId)
 
     res.status(201).json({
@@ -271,6 +273,7 @@ exports.login = async (req, res) => {
     if (roleName === 'student') {
       sessionId = crypto.randomUUID()
       await User.findByIdAndUpdate(user._id, { activeSessionId: sessionId })
+      invalidateAuthUserCache(user._id)
     }
 
     const token = signAuthToken(user._id, sessionId)
@@ -545,6 +548,7 @@ exports.setPassword = async (req, res) => {
     if (roleName === 'student') {
       sessionId = crypto.randomUUID()
       await User.findByIdAndUpdate(user._id, { activeSessionId: sessionId })
+      invalidateAuthUserCache(user._id)
     }
 
     const token = signAuthToken(user._id, sessionId)

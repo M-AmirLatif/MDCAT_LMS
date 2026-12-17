@@ -11,7 +11,6 @@ import './styles/foundations.css'
 import './styles/platform-pages.css'
 import './styles/charts.css'
 import './styles/public-auth.css'
-import 'katex/dist/katex.min.css'
 import App from './App.jsx'
 import { queryClient } from './services/queryClient'
 

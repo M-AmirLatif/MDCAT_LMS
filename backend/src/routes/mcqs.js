@@ -26,12 +26,22 @@ const {
   submitChapterAttempt,
   getTeacherAnalytics,
   getPublicPaperKey,
+  invalidateMcqReadCache,
 } = require('../controllers/mcqController')
 const { protect, optionalProtect, authorize } = require('../middlewares/auth')
 const { cacheAnonymousEdge } = require('../utils/cacheHeaders')
 
 const router = express.Router()
 const upload = multer({ storage: multer.memoryStorage() })
+
+router.use((req, res, next) => {
+  if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(req.method) && !req.path.endsWith('/submit')) {
+    res.on('finish', () => {
+      if (res.statusCode < 400) invalidateMcqReadCache()
+    })
+  }
+  next()
+})
 
 // Public routes
 router.get('/course/:courseId', getMcqsByCourse)

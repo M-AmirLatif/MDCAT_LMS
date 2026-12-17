@@ -1,5 +1,28 @@
 const jwt = require('jsonwebtoken')
 const User = require('../models/User')
+const { createTtlCache } = require('../utils/memoryCache')
+
+const authUserCache = createTtlCache({ ttlMs: 20_000, maxEntries: 1000 })
+
+exports.invalidateAuthUserCache = (userId) => {
+  if (!userId) return
+  authUserCache.delete(String(userId))
+}
+
+const findAuthUserById = async (userId) => {
+  const key = String(userId)
+  const cached = authUserCache.get(key)
+  if (cached !== undefined) return cached
+
+  const user = await User.findById(userId)
+    .select('+activeSessionId')
+    .populate('role', 'name')
+
+  if (user) {
+    authUserCache.set(key, user)
+  }
+  return user
+}
 
 // ==================== PROTECT ROUTE (Verify JWT) ====================
 // Lightweight version: populates role name only (single populate, no nested permissions).
@@ -17,9 +40,7 @@ exports.protect = async (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
 
     // Lightweight: populate role name only (covers role-based authorize checks)
-    const user = await User.findById(decoded.id)
-      .select('+activeSessionId')
-      .populate('role', 'name')
+    const user = await findAuthUserById(decoded.id)
 
     if (!user) {
       return res.status(401).json({ error: 'User no longer exists' })
@@ -74,9 +95,7 @@ exports.optionalProtect = async (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    const user = await User.findById(decoded.id)
-      .select('+activeSessionId')
-      .populate('role', 'name')
+    const user = await findAuthUserById(decoded.id)
 
     if (!user || user.isActive === false) {
       req.user = null

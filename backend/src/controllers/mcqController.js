@@ -10,6 +10,13 @@ const {
   canTeacherAccessSubject,
 } = require('../utils/teacherSubjects')
 const { pingIndexNow } = require('../utils/indexNow')
+const { createTtlCache } = require('../utils/memoryCache')
+
+const mcqReadCache = createTtlCache({ ttlMs: 60_000, maxEntries: 300 })
+
+exports.invalidateMcqReadCache = () => {
+  mcqReadCache.clear()
+}
 
 const SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning', 'FLPs', 'Past Papers']
 const SUBJECT_SLUGS = {
@@ -1387,10 +1394,16 @@ exports.deleteMcq = async (req, res) => {
 // ==================== MDCAT SUBJECT SUMMARY ====================
 exports.getSubjectSummary = async (req, res) => {
   try {
+    const role = userRoleName(req.user)
     const allowedSubjects =
-      userRoleName(req.user) === 'teacher'
+      role === 'teacher'
         ? SUBJECTS.filter((subject) => canTeacherAccessSubject(req.user, subject))
         : SUBJECTS
+    const cacheKey = `summary:${role === 'teacher' ? `teacher:${req.user?._id || req.user?.id}` : 'all'}`
+    const cachedSubjects = mcqReadCache.get(cacheKey)
+    if (cachedSubjects) {
+      return res.status(200).json({ success: true, subjects: cachedSubjects })
+    }
     const courses = await Course.find({
       $or: [
         { category: { $in: allowedSubjects } },
@@ -1440,6 +1453,7 @@ exports.getSubjectSummary = async (req, res) => {
       }
     })
 
+    mcqReadCache.set(cacheKey, subjects)
     res.status(200).json({ success: true, subjects })
   } catch (error) {
     res.status(500).json({ error: error.message })
@@ -1455,69 +1469,79 @@ exports.getChaptersBySubject = async (req, res) => {
       return res.status(403).json({ error: 'Not authorized to access this subject' })
     }
 
-    const course = await getSubjectCourse(subject)
-    if (!course) {
-      return res
-        .status(200)
-        .json({ success: true, subject, courseId: null, chapters: [] })
-    }
-
     const isFlp = isFlpCategory(subject)
-    const matchFilter = isFlp ? { courseId: course._id } : { courseId: course._id, subject }
-    const topicMatchFilter = isFlp
-      ? { courseId: course._id, topicId: { $ne: null } }
-      : { courseId: course._id, subject, topicId: { $ne: null } }
+    const chaptersCacheKey = `chapters:${subject}`
+    let cachedChapterData = mcqReadCache.get(chaptersCacheKey)
 
-    const [counts, topicCounts, flpSubjectGroupCounts] = await Promise.all([
-      MCQ.aggregate([
-        { $match: matchFilter },
-        { $group: { _id: '$chapterId', totalMcqs: { $sum: 1 } } },
-      ]),
-      MCQ.aggregate([
-        { $match: topicMatchFilter },
-        {
-          $group: {
-            _id: { chapterId: '$chapterId', topicId: '$topicId' },
-            totalMcqs: { $sum: 1 },
-          },
-        },
-      ]),
-      isFlp
-        ? MCQ.aggregate([
-            { $match: { courseId: course._id } },
-            {
-              $group: {
-                _id: { chapterId: '$chapterId', subject: '$subject' },
-                count: { $sum: 1 },
-              },
+    if (!cachedChapterData) {
+      const course = await getSubjectCourse(subject)
+      if (!course) {
+        return res
+          .status(200)
+          .json({ success: true, subject, courseId: null, chapters: [] })
+      }
+
+      const matchFilter = isFlp ? { courseId: course._id } : { courseId: course._id, subject }
+      const topicMatchFilter = isFlp
+        ? { courseId: course._id, topicId: { $ne: null } }
+        : { courseId: course._id, subject, topicId: { $ne: null } }
+
+      const [counts, topicCounts, flpSubjectGroupCounts] = await Promise.all([
+        MCQ.aggregate([
+          { $match: matchFilter },
+          { $group: { _id: '$chapterId', totalMcqs: { $sum: 1 } } },
+        ]),
+        MCQ.aggregate([
+          { $match: topicMatchFilter },
+          {
+            $group: {
+              _id: { chapterId: '$chapterId', topicId: '$topicId' },
+              totalMcqs: { $sum: 1 },
             },
-          ])
-        : Promise.resolve([]),
-    ])
-    const countByChapter = new Map(
-      counts.map((item) => [item._id, item.totalMcqs]),
-    )
+          },
+        ]),
+        isFlp
+          ? MCQ.aggregate([
+              { $match: { courseId: course._id } },
+              {
+                $group: {
+                  _id: { chapterId: '$chapterId', subject: '$subject' },
+                  count: { $sum: 1 },
+                },
+              },
+            ])
+          : Promise.resolve([]),
+      ])
+      const countByChapter = new Map(
+        counts.map((item) => [item._id, item.totalMcqs]),
+      )
 
-    const topicCountByKey = new Map(
-      topicCounts.map((item) => [
-        `${item._id.chapterId}:${item._id.topicId}`,
-        item.totalMcqs,
-      ]),
-    )
+      const topicCountByKey = new Map(
+        topicCounts.map((item) => [
+          `${item._id.chapterId}:${item._id.topicId}`,
+          item.totalMcqs,
+        ]),
+      )
 
-    const subjectCountsByChapter = new Map()
-    if (isFlp && Array.isArray(flpSubjectGroupCounts)) {
-      flpSubjectGroupCounts.forEach((item) => {
-        const chapId = item._id?.chapterId
-        const subj = item._id?.subject || 'Biology'
-        if (chapId) {
-          if (!subjectCountsByChapter.has(chapId)) {
-            subjectCountsByChapter.set(chapId, {})
+      const subjectCountsByChapter = new Map()
+      if (isFlp && Array.isArray(flpSubjectGroupCounts)) {
+        flpSubjectGroupCounts.forEach((item) => {
+          const chapId = item._id?.chapterId
+          const subj = item._id?.subject || 'Biology'
+          if (chapId) {
+            if (!subjectCountsByChapter.has(chapId)) {
+              subjectCountsByChapter.set(chapId, {})
+            }
+            subjectCountsByChapter.get(chapId)[subj] = item.count
           }
-          subjectCountsByChapter.get(chapId)[subj] = item.count
-        }
-      })
+        })
+      }
+
+      cachedChapterData = { course, countByChapter, topicCountByKey, subjectCountsByChapter }
+      mcqReadCache.set(chaptersCacheKey, cachedChapterData)
     }
+
+    const { course, countByChapter, topicCountByKey, subjectCountsByChapter } = cachedChapterData
 
     const chapters = (course.chapters || []).flatMap((chapter, index) => {
       const baseLocked = !canAccessChapterTest(req.user, subject, index)
@@ -1925,20 +1949,28 @@ exports.getMcqsByChapter = async (req, res) => {
   try {
     const role = userRoleName(req.user)
     const isTeacher = teacherRoleNames.has(role)
-    const context = await buildChapterMcqFilter(
-      req.params.subject,
-      req.params.chapterId,
-      isTeacher,
-      req.query.topicId || null,
-    )
-    if (context.error) return res.status(400).json({ error: context.error })
-    if (!context.course || !context.chapter) {
-      return res.status(200).json({
-        success: true,
-        subject: context.subject,
-        chapter: null,
-        mcqs: [],
-      })
+    const includeFull = isTeacher
+    const topicIdParam = req.query.topicId || null
+    const chapterMcqCacheKey = `chapter-mcqs:${req.params.subject}:${req.params.chapterId}:${topicIdParam || 'all'}:${includeFull ? 'full' : 'safe'}`
+
+    let cachedChapterPayload = mcqReadCache.get(chapterMcqCacheKey)
+    let context = cachedChapterPayload?.context
+    if (!context) {
+      context = await buildChapterMcqFilter(
+        req.params.subject,
+        req.params.chapterId,
+        isTeacher,
+        topicIdParam,
+      )
+      if (context.error) return res.status(400).json({ error: context.error })
+      if (!context.course || !context.chapter) {
+        return res.status(200).json({
+          success: true,
+          subject: context.subject,
+          chapter: null,
+          mcqs: [],
+        })
+      }
     }
 
     const isFlp = Boolean(context.isFlp || isFlpCategory(context.subject) || context.course?.isFlp)
@@ -1958,7 +1990,6 @@ exports.getMcqsByChapter = async (req, res) => {
         : isTeacher
           ? null
           : normalizeTestPart(req.query.testPart)
-    const includeFull = isTeacher
 
     const chapterIndex = getChapterIndex(context.course, context.chapter.id)
     if (!canAccessChapterTest(req.user, context.subject, chapterIndex, req.query.testPart)) {
@@ -1969,24 +2000,31 @@ exports.getMcqsByChapter = async (req, res) => {
       })
     }
 
-    const mcqQuery = MCQ.find(context.filter).sort({ createdAt: 1, _id: 1 })
-    if (!includeFull) {
-      mcqQuery.select(
-        '-correctAnswer -explanation -explanationText -explanationImages -options.isCorrect -createdBy -reviewReason -validationErrors -importBatchId',
-      )
+    if (!cachedChapterPayload) {
+      const mcqQuery = MCQ.find(context.filter).sort({ createdAt: 1, _id: 1 })
+      if (!includeFull) {
+        mcqQuery.select(
+          '-correctAnswer -explanation -explanationText -explanationImages -options.isCorrect -createdBy -reviewReason -validationErrors -importBatchId',
+        )
+      }
+      const allMcqs = sortMcqsByOriginalOrder(await mcqQuery.lean())
+
+      // Compute available subjects and counts inside this chapter
+      const subjectCounts = {}
+      allMcqs.forEach((m) => {
+        const s = m.subject || 'Biology'
+        subjectCounts[s] = (subjectCounts[s] || 0) + 1
+      })
+      const availableSubjects = Object.keys(subjectCounts).map((s) => ({
+        subject: s,
+        count: subjectCounts[s],
+      }))
+
+      cachedChapterPayload = { context, allMcqs, availableSubjects }
+      mcqReadCache.set(chapterMcqCacheKey, cachedChapterPayload)
     }
-    const allMcqs = sortMcqsByOriginalOrder(await mcqQuery.lean())
-    
-    // Compute available subjects and counts inside this chapter
-    const subjectCounts = {}
-    allMcqs.forEach((m) => {
-      const s = m.subject || 'Biology'
-      subjectCounts[s] = (subjectCounts[s] || 0) + 1
-    })
-    const availableSubjects = Object.keys(subjectCounts).map((s) => ({
-      subject: s,
-      count: subjectCounts[s],
-    }))
+
+    const { allMcqs, availableSubjects } = cachedChapterPayload
 
     let mcqs = allMcqs
     const subjectsQuery = req.query.subjects || req.query.subject
