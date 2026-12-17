@@ -27,9 +27,9 @@
 }
 
 html:not([data-theme="dark"]) .ace-sd-hero {
-  background: #004B3A;
-  border: 2px solid rgba(212, 243, 74, 0.48);
-  box-shadow: 0 16px 38px rgba(0, 75, 58, 0.18);
+  background: #003a2d;
+  border: 2px solid #D4F34A;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 
 html:not([data-theme="dark"]) .ace-sd-hero-title {
@@ -289,6 +289,20 @@ html:not([data-theme="dark"]) .ace-sd-mini-icon--gold {
   background: var(--ace-coral-soft);
 }
 
+html:not([data-theme="dark"]) .ace-sd-alert {
+  background: #ffffff;
+  border: 1.5px solid #FF5A36;
+  border-left: 5px solid #FF5A36;
+}
+
+html:not([data-theme="dark"]) .ace-sd-alert strong {
+  color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-sd-alert span {
+  color: #475569;
+}
+
 .ace-sd-alert div {
   display: grid;
   gap: 2px;
@@ -306,8 +320,8 @@ html:not([data-theme="dark"]) .ace-sd-mini-icon--gold {
 
 html:not([data-theme="dark"]) .ace-sd-resume {
   background: #ffffff;
-  border: 1px solid #d9d2c3;
-  box-shadow: 0 2px 10px rgba(17, 22, 31, 0.04);
+  border: 2px solid #D4F34A;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
 .ace-sd-resume-copy {

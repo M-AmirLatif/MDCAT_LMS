@@ -14,6 +14,10 @@
   overflow: hidden;
 }
 
+html:not([data-theme="dark"]) .ace-shell {
+  background: #004B3A;
+}
+
 [data-theme="dark"] .ace-shell {
   background:
     radial-gradient(circle at 88% 4%, rgba(24, 214, 163, 0.08), transparent 30%),

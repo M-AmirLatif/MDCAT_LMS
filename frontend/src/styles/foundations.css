@@ -23,6 +23,12 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ace-text-primary);
 }
 
+html:not([data-theme="dark"]) .ace-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(212, 243, 74, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
 .ace-card--elevated {
   background: var(--ace-bg-elevated);
   border-color: var(--ace-border-strong);
@@ -121,6 +127,17 @@ html:not([data-theme="dark"]) .ace-btn--emerald:hover:not(:disabled) {
 .ace-btn--glass:hover:not(:disabled) {
   border-color: var(--ace-emerald-border);
   background: var(--ace-bg-elevated);
+}
+
+html:not([data-theme="dark"]) .ace-btn--glass {
+  background: #f4f6f4;
+  color: #004B3A;
+  border-color: #c5d0ca;
+}
+
+html:not([data-theme="dark"]) .ace-btn--glass:hover:not(:disabled) {
+  background: #ebf0ed;
+  border-color: #004B3A;
 }
 
 .ace-btn--pill {
