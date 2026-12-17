@@ -2188,8 +2188,12 @@ html:not([data-theme="dark"]) .landing .ace-home-nav {
 .ace-home-hero {
   position: relative;
   padding: 108px 0 42px !important;
-  background: transparent !important;
+  background: #101317 !important;
   overflow: hidden;
+}
+
+html:not([data-theme="dark"]) .ace-home-hero {
+  background: #f8f5ee !important;
 }
 
 .ace-home-hero-grid {
