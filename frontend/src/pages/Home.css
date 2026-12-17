@@ -236,10 +236,11 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: 
-    radial-gradient(circle at 90% 10%, rgba(108, 71, 255, 0.28) 0%, transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(29, 184, 132, 0.15) 0%, transparent 45%),
-    linear-gradient(135deg, #0a0a1a 0%, #12102a 60%, #1a1040 100%);
+  background: #101317;
+}
+
+html:not([data-theme="dark"]) .lp-hero {
+  background: #f8f5ee;
 }
 
 .lp-grid-bg {
@@ -1343,36 +1344,25 @@
 .lp-subject-card {
   position: relative;
   background: var(--bg-card, #ffffff);
-  border: 1px solid var(--border-card, #e2e8f0);
-  border-radius: 20px;
+  border: 1px solid var(--border-card, #d9d2c3);
+  border-radius: 12px;
   padding: 22px 18px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(17, 22, 31, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
 
 .lp-subject-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(108, 71, 255, 0.12);
-  border-color: rgba(108, 71, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(17, 22, 31, 0.08);
+  border-color: #0b6e58;
 }
 
 .lp-subject-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
+  display: none;
 }
-
-.lp-subject-card--bio::before { background: linear-gradient(90deg, #1db884, #34d49a); }
-.lp-subject-card--chem::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.lp-subject-card--phy::before { background: linear-gradient(90deg, #4a90e2, #60a5fa); }
-.lp-subject-card--eng::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-.lp-subject-card--logic::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
 
 .lp-subject-card-top {
   display: flex;
@@ -1454,13 +1444,13 @@
 }
 
 [data-theme="dark"] .lp-subject-card {
-  background: #15132d;
-  border-color: rgba(255, 255, 255, 0.08);
+  background: #161b22;
+  border-color: #2a323d;
 }
 
 [data-theme="dark"] .lp-subject-card:hover {
-  background: #1a1738;
-  border-color: rgba(139, 92, 246, 0.4);
+  background: #1b212a;
+  border-color: #10b981;
 }
 
 /* -- 2. FLPs Grid -- */
