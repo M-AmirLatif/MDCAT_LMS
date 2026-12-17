@@ -830,22 +830,27 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text *
   align-items: center;
   justify-content: center;
   background: var(--ace-bg-input);
-  border: 1px solid var(--ace-border);
+  border: none;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 800;
   color: var(--ace-text-secondary);
 }
 
+html:not([data-theme="dark"]) .ace-exam-option-letter {
+  background: #ebf0ed;
+  color: #004B3A;
+}
+
 .ace-exam-option--selected .ace-exam-option-letter {
   background: var(--ace-emerald);
-  border-color: var(--ace-emerald);
+  border: none;
   color: #03221a;
 }
 
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter {
   background: #D4F34A;
-  border-color: #D4F34A;
+  border: none;
   color: #003a2d;
 }
 
