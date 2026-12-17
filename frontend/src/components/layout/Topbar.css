@@ -472,3 +472,83 @@ html:not([data-theme="dark"]) .ace-topbar-community-btn {
     font-size: 11.5px;
   }
 }
+
+/* ── Global Quick-Search Dropdown ── */
+.ace-topbar-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: var(--ace-bg-card);
+  border: 1.5px solid var(--ace-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--ace-shadow-elevated);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+html:not([data-theme="dark"]) .ace-topbar-search-dropdown {
+  background: #ffffff;
+  border-color: #004B3A;
+  box-shadow: 0 18px 38px rgba(0, 75, 58, 0.18);
+}
+
+.ace-topbar-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ace-text-primary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ace-ease-fast), color var(--ace-ease-fast);
+}
+
+.ace-topbar-search-item:hover,
+.ace-topbar-search-item.is-active {
+  background: var(--ace-emerald-soft);
+  color: var(--ace-emerald);
+}
+
+html:not([data-theme="dark"]) .ace-topbar-search-item:hover,
+html:not([data-theme="dark"]) .ace-topbar-search-item.is-active {
+  background: #004B3A;
+  color: #ffffff;
+}
+
+.ace-topbar-search-item-cat {
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ace-bg-elevated);
+  color: var(--ace-text-muted);
+}
+
+html:not([data-theme="dark"]) .ace-topbar-search-item.is-active .ace-topbar-search-item-cat,
+html:not([data-theme="dark"]) .ace-topbar-search-item:hover .ace-topbar-search-item-cat {
+  background: #D4F34A;
+  color: #003a2d;
+}
+
+.ace-topbar-search-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--ace-text-muted);
+  text-align: center;
+}

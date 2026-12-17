@@ -511,8 +511,13 @@ function Modal({ title, children, onClose }) {
 
 function CourseSelection() {
   const { user, updateUser } = useAuth()
+  const { searchQuery, setSearchPlaceholder } = useSearch()
   const [subjects, setSubjects] = useState([])
   const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    setSearchPlaceholder('Search subjects, FLPs, past papers...')
+  }, [setSearchPlaceholder])
 
   useEffect(() => {
     let alive = true
@@ -545,6 +550,16 @@ function CourseSelection() {
     }
   })
 
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+  const filteredSubjects = normalizedQuery
+    ? merged.filter(
+        (subject) =>
+          subject.name.toLowerCase().includes(normalizedQuery) ||
+          String(subject.shortName || '').toLowerCase().includes(normalizedQuery) ||
+          String(subject.description || '').toLowerCase().includes(normalizedQuery),
+      )
+    : merged
+
   return (
     <div className="ace-study-page animate-fade-up">
       <Helmet>
@@ -573,7 +588,7 @@ function CourseSelection() {
 
       {loading ? <LoadingCard label="Loading subject bank..." /> : null}
       <div className="ace-subject-grid">
-        {merged.map((subject) => (
+        {filteredSubjects.map((subject) => (
           <Link
             key={subject.id}
             className="ace-card ace-card--interactive ace-subject-card"

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useSearch } from '../../context/SearchContext'
@@ -48,12 +48,37 @@ const ROLE_PILL_CLASSES = {
   admin: 'ace-topbar-role-badge--admin',
 }
 
+const GLOBAL_SEARCH_ITEMS = [
+  { label: 'Biology MCQs', category: 'Subject', path: '/mcqs/biology', keywords: 'biology bio cell genetics ecology' },
+  { label: 'Chemistry MCQs', category: 'Subject', path: '/mcqs/chemistry', keywords: 'chemistry chem organic inorganic' },
+  { label: 'Physics MCQs', category: 'Subject', path: '/mcqs/physics', keywords: 'physics phy mechanics waves optics' },
+  { label: 'English MCQs', category: 'Subject', path: '/mcqs/english', keywords: 'english grammar vocabulary' },
+  { label: 'Logical Reasoning', category: 'Subject', path: '/mcqs/logical-reasoning', keywords: 'logical reasoning logic iq' },
+  { label: 'Full Length Papers (FLPs)', category: 'Exam', path: '/mcqs/flps', keywords: 'flp full length papers mock test 200' },
+  { label: 'Past Papers (UHS / KMU / NUMS)', category: 'Exam', path: '/mcqs/past-papers', keywords: 'past papers uhs kmu szabmu nums sindh' },
+  { label: 'Student Dashboard', category: 'Page', path: '/dashboard', keywords: 'dashboard home overview' },
+  { label: 'All Subjects & Courses', category: 'Page', path: '/courses', keywords: 'courses subjects mcqs' },
+  { label: 'Performance & Analytics', category: 'Page', path: '/performance', keywords: 'performance analytics accuracy score' },
+  { label: 'Flashcards', category: 'Study', path: '/flashcards', keywords: 'flashcards spaced repetition recall' },
+  { label: 'Leaderboard', category: 'Page', path: '/leaderboard', keywords: 'leaderboard rank top students' },
+  { label: 'Live Classes', category: 'Classes', path: '/live-sessions', keywords: 'live classes sessions zoom' },
+  { label: 'Subscriptions & Payments', category: 'Account', path: '/payments', keywords: 'payments subscription upgrade pro' },
+  { label: 'Notifications', category: 'Account', path: '/notifications', keywords: 'notifications alerts updates' },
+  { label: 'Profile Settings', category: 'Account', path: '/profile/edit', keywords: 'profile settings password account' },
+  { label: 'MDCAT Aggregate Calculator', category: 'Tool', path: '/aggregate-calculator', keywords: 'aggregate calculator merit fsc matric' },
+  { label: 'MDCAT 2026 Syllabus', category: 'Tool', path: '/mdcat-2026-syllabus', keywords: 'syllabus 2026 pmdc' },
+  { label: 'Merit Lists', category: 'Tool', path: '/mdcat-merit-lists', keywords: 'merit list closing' },
+]
+
 export default function Topbar({ onMenuClick }) {
   const location = useLocation()
   const navigate = useNavigate()
   const { user } = useAuth()
   const { searchQuery, setSearchQuery, searchPlaceholder } = useSearch()
   const searchInputRef = useRef(null)
+  const searchBoxRef = useRef(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
 
   const role = typeof user?.role === 'string' ? user.role : user?.role?.name || 'student'
   const title = useMemo(
@@ -61,16 +86,69 @@ export default function Topbar({ onMenuClick }) {
     [location.pathname, role],
   )
 
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return []
+    return GLOBAL_SEARCH_ITEMS.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q),
+    ).slice(0, 7)
+  }, [searchQuery])
+
+  useEffect(() => {
+    setActiveIndex(0)
+  }, [searchQuery])
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         searchInputRef.current?.focus()
+        setSearchOpen(true)
+      }
+    }
+    const onClickOutside = (event) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(event.target)) {
+        setSearchOpen(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('mousedown', onClickOutside)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('mousedown', onClickOutside)
+    }
   }, [])
+
+  const handleSelectResult = (item) => {
+    if (!item) return
+    setSearchOpen(false)
+    setSearchQuery('')
+    navigate(item.path)
+  }
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      setSearchOpen(false)
+      searchInputRef.current?.blur()
+      return
+    }
+    if (!searchResults.length) return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      setSearchOpen(true)
+      setActiveIndex((prev) => (prev + 1) % searchResults.length)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      setSearchOpen(true)
+      setActiveIndex((prev) => (prev - 1 + searchResults.length) % searchResults.length)
+    } else if (event.key === 'Enter' && searchOpen) {
+      event.preventDefault()
+      handleSelectResult(searchResults[activeIndex] || searchResults[0])
+    }
+  }
 
   const initials = `${user?.firstName?.[0] || 'A'}${user?.lastName?.[0] || ''}`.toUpperCase()
   const profilePicture = getUserProfilePicture(user)
@@ -93,7 +171,7 @@ export default function Topbar({ onMenuClick }) {
         </div>
       </div>
 
-      <div className="ace-topbar-center">
+      <div className="ace-topbar-center" ref={searchBoxRef}>
         <div className="ace-topbar-search">
           <span className="ace-topbar-search-icon">
             <SearchIcon />
@@ -101,16 +179,24 @@ export default function Topbar({ onMenuClick }) {
           <input
             ref={searchInputRef}
             type="text"
-            placeholder={searchPlaceholder || 'Search anything... (e.g. Biology, MCQs)'}
+            placeholder={searchPlaceholder || 'Search subjects, FLPs, classes...'}
             aria-label="Search"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => setSearchOpen(true)}
+            onKeyDown={handleSearchKeyDown}
+            onChange={(e) => {
+              setSearchQuery(e.target.value)
+              setSearchOpen(true)
+            }}
           />
           {searchQuery ? (
             <button
               type="button"
               className="ace-topbar-search-clear"
-              onClick={() => setSearchQuery('')}
+              onClick={() => {
+                setSearchQuery('')
+                searchInputRef.current?.focus()
+              }}
               aria-label="Clear search"
               title="Clear search"
             >
@@ -119,6 +205,31 @@ export default function Topbar({ onMenuClick }) {
           ) : (
             <kbd className="ace-topbar-kbd" aria-hidden="true">Ctrl + K</kbd>
           )}
+
+          {searchOpen && searchQuery.trim() ? (
+            <div className="ace-topbar-search-dropdown" role="listbox" aria-label="Quick search results">
+              {searchResults.length ? (
+                searchResults.map((item, idx) => (
+                  <button
+                    key={item.path}
+                    type="button"
+                    role="option"
+                    aria-selected={idx === activeIndex}
+                    className={`ace-topbar-search-item ${idx === activeIndex ? 'is-active' : ''}`}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onClick={() => handleSelectResult(item)}
+                  >
+                    <span className="ace-topbar-search-item-label">{item.label}</span>
+                    <span className="ace-topbar-search-item-cat">{item.category}</span>
+                  </button>
+                ))
+              ) : (
+                <div className="ace-topbar-search-empty">
+                  No quick jump matches &ldquo;{searchQuery.trim()}&rdquo;
+                </div>
+              )}
+            </div>
+          ) : null}
         </div>
       </div>
 
