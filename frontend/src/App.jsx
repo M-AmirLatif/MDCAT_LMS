@@ -8,6 +8,12 @@ import './App.css'
 
 import './theme.css'
 
+function hardReloadWithCacheBust() {
+  const url = new URL(window.location.href)
+  url.searchParams.set('_cb', String(Date.now()))
+  window.location.replace(url.toString())
+}
+
 function lazyWithRetry(importer, key) {
   return lazy(async () => {
     try {
@@ -19,7 +25,7 @@ function lazyWithRetry(importer, key) {
     } catch (error) {
       const message = String(error?.message || '')
       const isChunkLoadError =
-        /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk/i.test(message)
+        /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically imported module/i.test(message)
 
       if (typeof window !== 'undefined' && isChunkLoadError) {
         const retryKey = `lazy-retry:${key}`
@@ -27,7 +33,7 @@ function lazyWithRetry(importer, key) {
 
         if (!alreadyRetried) {
           sessionStorage.setItem(retryKey, '1')
-          window.location.reload()
+          hardReloadWithCacheBust()
           return new Promise(() => {})
         }
 
@@ -35,6 +41,17 @@ function lazyWithRetry(importer, key) {
       }
 
       throw error
+    }
+  })
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    event.preventDefault()
+    const key = 'lazy-retry:preload'
+    if (sessionStorage.getItem(key) !== '1') {
+      sessionStorage.setItem(key, '1')
+      hardReloadWithCacheBust()
     }
   })
 }
