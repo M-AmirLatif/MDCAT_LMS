@@ -59,6 +59,7 @@ export function useGoogleSignIn({
   const [error, setError] = useState('')
   const containerRef = useRef(null)
   const initializedRef = useRef(false)
+  const lastWidthRef = useRef(0)
 
   const configured = !!GOOGLE_CLIENT_ID
 
@@ -67,7 +68,8 @@ export function useGoogleSignIn({
     if (!containerRef.current) return
 
     const measuredWidth = Math.floor(containerRef.current.getBoundingClientRect().width || 0)
-    const width = Math.min(Math.max(measuredWidth || 340, 240), 342)
+    const width = Math.min(Math.max(measuredWidth || 300, 210), 342)
+    lastWidthRef.current = width
 
     containerRef.current.replaceChildren()
     window.google.accounts.id.renderButton(containerRef.current, {
@@ -232,6 +234,19 @@ export function useGoogleSignIn({
   useEffect(() => {
     if (!configured || !ready) return
     renderGoogleButton()
+
+    const el = containerRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver((entries) => {
+      const nextWidth = Math.floor(entries[0]?.contentRect?.width || 0)
+      if (!nextWidth) return
+      const clamped = Math.min(Math.max(nextWidth, 210), 342)
+      if (Math.abs(clamped - lastWidthRef.current) > 4) {
+        renderGoogleButton()
+      }
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [configured, ready, renderGoogleButton])
 
   useEffect(() => {

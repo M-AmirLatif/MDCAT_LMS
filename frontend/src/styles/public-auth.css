@@ -1943,15 +1943,17 @@ html:not([data-theme="dark"]) .ace-auth-eye-btn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
   margin-top: 2px;
 }
 
 .ace-auth-check {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
   color: #a8bddc;
   cursor: pointer;
 }
@@ -1969,8 +1971,10 @@ html:not([data-theme="dark"]) .ace-auth-check {
 
 .ace-auth-forgot,
 html[data-theme="dark"] .ace-auth-forgot {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: #18d6a3 !important;
   text-decoration: none;
 }
@@ -2107,7 +2111,8 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
 .ace-auth-card .auth-google-rendered-button {
   width: 100% !important;
   max-width: 100% !important;
-  overflow: hidden !important;
+  min-height: 44px;
+  overflow: visible !important;
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
@@ -2182,11 +2187,18 @@ html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
   }
 
   .ace-auth-hero-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
   }
 
   .ace-auth-visual {
-    display: none;
+    display: flex;
+    min-height: 110px;
+  }
+
+  .ace-auth-visual-img {
+    max-width: 135px;
   }
 
   .ace-auth-card-col {
