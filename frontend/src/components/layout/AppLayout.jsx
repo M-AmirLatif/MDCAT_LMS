@@ -38,6 +38,18 @@ export default function AppLayout() {
     contentRef.current?.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!sidebarOpen) return undefined
+    const prevOverflow = document.body.style.overflow
+    const prevTouchAction = document.body.style.touchAction
+    document.body.style.overflow = 'hidden'
+    document.body.style.touchAction = 'none'
+    return () => {
+      document.body.style.overflow = prevOverflow
+      document.body.style.touchAction = prevTouchAction
+    }
+  }, [sidebarOpen])
+
   const layoutClass = useMemo(() => {
     const classes = ['ace-shell']
     if (sidebarCollapsed) classes.push('ace-shell--collapsed')

@@ -471,16 +471,22 @@ html:not([data-theme="dark"]) .ace-sidebar-brand-subtitle {
   color: #0b6e58;
 }
 
-html:not([data-theme="dark"]) .ace-sidebar-collapse {
+html:not([data-theme="dark"]) .ace-sidebar-collapse,
+html:not([data-theme="dark"]) .ace-sidebar-mobile-close {
   background: #ffffff;
   border-color: #d9d2c3;
-  color: #3d4554;
+  color: #11161f;
 }
 
-html:not([data-theme="dark"]) .ace-sidebar-collapse:hover {
+html:not([data-theme="dark"]) .ace-sidebar-collapse:hover,
+html:not([data-theme="dark"]) .ace-sidebar-mobile-close:hover {
   background: #f8f5ee;
   border-color: #0b6e58;
   color: #0b6e58;
+}
+
+html:not([data-theme="dark"]) .ace-sidebar-nav {
+  overscroll-behavior: contain;
 }
 
 html:not([data-theme="dark"]) .ace-sidebar-role-strip,

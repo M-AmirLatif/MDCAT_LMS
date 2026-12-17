@@ -147,6 +147,7 @@ html:not([data-theme="dark"]) .ace-stat-card--blue { border-top: 3px solid #3d45
 }
 
 .ace-panel {
+  min-width: 0;
   padding: 22px;
   display: grid;
   gap: 16px;
@@ -200,6 +201,23 @@ html:not([data-theme="dark"]) .ace-stat-card--blue { border-top: 3px solid #3d45
   color: #03221a;
 }
 
+html:not([data-theme="dark"]) .ace-tab {
+  background: #ffffff;
+  border-color: #d9d2c3;
+  color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-tab:hover {
+  border-color: #0b6e58;
+  color: #0b6e58;
+}
+
+html:not([data-theme="dark"]) .ace-tab.is-active {
+  background: #0b6e58;
+  border-color: #0b6e58;
+  color: #ffffff;
+}
+
 /* ── Progress Bars ── */
 .ace-progress-list {
   display: grid;
@@ -236,10 +254,27 @@ html:not([data-theme="dark"]) .ace-stat-card--blue { border-top: 3px solid #3d45
 /* ── Tables ── */
 .ace-table-wrap {
   width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border-radius: var(--ace-radius-md);
   border: 1px solid var(--ace-border);
   background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
+}
+
+html:not([data-theme="dark"]) .ace-table-wrap {
+  background: #ffffff;
+  border-color: #d9d2c3;
+}
+
+html:not([data-theme="dark"]) .ace-table th {
+  background: #f2ede2;
+  color: #3d4554;
+  padding: 10px 10px;
+}
+
+html:not([data-theme="dark"]) .ace-table td {
+  padding: 10px 10px;
+  font-size: 13px;
 }
 
 .ace-table {
@@ -482,6 +517,15 @@ html:not([data-theme="dark"]) .ace-podium-card--3 {
   color: var(--ace-text-muted);
 }
 
+html:not([data-theme="dark"]) .ace-method-card {
+  background: #f8f5ee;
+  border-color: #d9d2c3;
+}
+
+html:not([data-theme="dark"]) .ace-method-card strong {
+  color: #0b6e58;
+}
+
 .ace-amount-box {
   padding: 14px 18px;
   border-radius: var(--ace-radius-md);
@@ -492,6 +536,43 @@ html:not([data-theme="dark"]) .ace-podium-card--3 {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+html:not([data-theme="dark"]) .ace-amount-box {
+  background: #f8f5ee;
+  border-color: #d9d2c3;
+}
+
+html:not([data-theme="dark"]) .ace-amount-box strong {
+  color: #0b6e58;
+}
+
+html:not([data-theme="dark"]) .ace-input[type="file"] {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #3d4554;
+}
+
+html:not([data-theme="dark"]) .ace-input[type="file"]::file-selector-button {
+  background: #f2ede2;
+  border: 1px solid #d9d2c3;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-right: 12px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #11161f;
+  cursor: pointer;
+}
+
+html:not([data-theme="dark"]) .ace-input[type="file"]::file-selector-button:hover {
+  border-color: #0b6e58;
+  color: #0b6e58;
 }
 
 .ace-amount-box strong {
