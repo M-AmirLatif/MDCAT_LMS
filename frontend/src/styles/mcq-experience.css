@@ -688,9 +688,9 @@ html:not([data-theme="dark"]) .ace-exam-timer {
 }
 
 .ace-exam-card {
-  padding: 24px;
+  padding: 18px 20px;
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 
 .ace-exam-card-head {
@@ -698,8 +698,8 @@ html:not([data-theme="dark"]) .ace-exam-timer {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 14px;
+  gap: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--ace-border-subtle);
 }
 
@@ -739,16 +739,16 @@ html:not([data-theme="dark"]) .ace-exam-report-btn {
 
 .ace-exam-options {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .ace-exam-option {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  min-height: 58px;
-  padding: 12px 16px;
+  min-height: 46px;
+  padding: 9px 13px;
   border-radius: var(--ace-radius-md);
   border: 2px solid var(--ace-border);
   background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
@@ -812,8 +812,8 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text *
 }
 
 .ace-exam-option-letter {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   border-radius: 10px;
   display: inline-flex;
@@ -852,24 +852,32 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 16px;
+  gap: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--ace-border-subtle);
+}
+
+.ace-exam-nav--top {
+  padding-top: 0;
+  padding-bottom: 10px;
+  border-top: none;
+  border-bottom: 1px solid var(--ace-border-subtle);
 }
 
 .ace-exam-nav-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* ── Question Palette Sidebar ── */
 .ace-exam-palette {
-  padding: 18px;
+  padding: 16px;
   display: grid;
-  gap: 14px;
+  gap: 12px;
   position: sticky;
   top: calc(var(--ace-topbar-height) + 16px);
+  overscroll-behavior: contain;
 }
 
 .ace-exam-palette-head {
@@ -897,6 +905,8 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
   padding-right: 6px;
   max-height: 380px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ace-exam-dot {
@@ -1116,6 +1126,8 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
     border-radius: 0;
     transform: translateX(100%);
     transition: transform var(--ace-ease);
+    overscroll-behavior: contain;
+    overflow-y: auto;
   }
 
   .ace-exam-palette--open {
