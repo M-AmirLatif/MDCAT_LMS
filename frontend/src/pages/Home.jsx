@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -42,6 +42,18 @@ export default function Home() {
   const user = getAuthUser()
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const prevOverflow = document.body.style.overflow
+    const prevTouchAction = document.body.style.touchAction
+    document.body.style.overflow = 'hidden'
+    document.body.style.touchAction = 'none'
+    return () => {
+      document.body.style.overflow = prevOverflow
+      document.body.style.touchAction = prevTouchAction
+    }
+  }, [menuOpen])
   
   const getSeoContent = () => {
     switch (location.pathname) {
@@ -265,6 +277,13 @@ export default function Home() {
           </svg>
           <span>AceMDCAT</span>
         </Link>
+        {menuOpen ? (
+          <div
+            className="lp-menu-backdrop"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+        ) : null}
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#subjects" onClick={() => setMenuOpen(false)}>Subjects</a>

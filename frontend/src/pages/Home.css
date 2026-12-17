@@ -1015,37 +1015,52 @@ html:not([data-theme="dark"]) .lp-hero {
     border-radius: 10px;
   }
 
+  .lp-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    background: rgba(17, 22, 31, 0.35);
+    backdrop-filter: blur(2px);
+    touch-action: none;
+  }
+
   .lp-links {
     display: none;
     position: fixed;
-    top: 78px;
+    top: 66px;
     left: 12px;
     right: 12px;
     bottom: auto;
-    max-height: calc(100vh - 96px);
-    background: #1c1917;
-    border: 1px solid #2e2924 !important;
-    border-radius: 14px;
-    padding: 16px;
+    max-height: calc(100dvh - 78px);
+    background: #f8f5ee;
+    border: 1px solid #d9d2c3 !important;
+    border-radius: 12px;
+    padding: 10px;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 6px;
     z-index: 999;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 18px 44px rgba(17, 22, 31, 0.16);
+  }
+
+  [data-theme="dark"] .lp-links {
+    background: #1c1917;
+    border-color: #2e2924 !important;
     box-shadow: 0 26px 70px rgba(0, 0, 0, 0.46);
-    backdrop-filter: blur(18px);
   }
 
   .lp-links--open {
     display: flex;
-    animation: slideDown 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideDown 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @keyframes slideDown {
     from {
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
     to {
       opacity: 1;
@@ -1054,40 +1069,77 @@ html:not([data-theme="dark"]) .lp-hero {
   }
 
   .lp-links a {
-    background: rgba(255, 255, 255, 0.055) !important;
-    background-color: rgba(255, 255, 255, 0.055) !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
     box-shadow: none !important;
-    font-size: 16px;
-    font-weight: 800;
-    padding: 14px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    color: #f8f7ff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 12px;
+    border: 1px solid #e5dfd1;
+    border-radius: 8px;
+    color: #11161f;
   }
 
   .lp-links a:hover,
   .lp-links a:focus-visible {
-    background: rgba(108, 71, 255, 0.24) !important;
-    border-color: rgba(165, 144, 255, 0.42);
-    color: #ffffff;
+    background: #f2ede2 !important;
+    border-color: #0b6e58;
+    color: #0b6e58;
     outline: none;
+  }
+
+  .lp-links .lp-community-pill {
+    padding: 9px 12px;
+    font-size: 13.5px;
+    border-radius: 8px;
+    justify-content: center;
+  }
+
+  [data-theme="dark"] .lp-links a {
+    background: rgba(255, 255, 255, 0.055) !important;
+    background-color: rgba(255, 255, 255, 0.055) !important;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #f8f7ff;
+  }
+
+  [data-theme="dark"] .lp-links a:hover,
+  [data-theme="dark"] .lp-links a:focus-visible {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: #10b981;
+    color: #ffffff;
   }
 
   .lp-mobile-actions {
     display: flex;
-    margin-top: 8px;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 4px;
   }
 
   .lp-mobile-actions .lp-btn {
-    width: 100%;
-    min-height: 48px;
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 24px;
+    border-radius: 8px;
   }
 
   .lp-mobile-actions .lp-btn-ghost {
+    color: #11161f;
+    background: #ffffff !important;
+    border-color: #d9d2c3;
+  }
+
+  .lp-mobile-actions .lp-btn-primary {
+    background: #0b6e58 !important;
+    border-color: #0b6e58 !important;
+    color: #ffffff !important;
+  }
+
+  [data-theme="dark"] .lp-mobile-actions .lp-btn-ghost {
     color: #ffffff;
     background: rgba(255, 255, 255, 0.07) !important;
     border-color: rgba(255, 255, 255, 0.28);
@@ -1331,7 +1383,13 @@ html:not([data-theme="dark"]) .lp-hero {
 }
 
 .lp-btn-wide-cta {
-  min-width: 260px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: clamp(13px, 3.5vw, 15px);
+  padding: 12px 18px;
 }
 
 /* -- 1. Subjects Grid: 5 columns on desktop, clean wrapping -- */
