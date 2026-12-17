@@ -174,6 +174,21 @@ html:not([data-theme="dark"]),
   --ace-border-subtle: rgba(17, 22, 31, 0.08);
   --ace-shadow-card-glow: 0 2px 10px rgba(17, 22, 31, 0.05);
 
+  --ace-emerald: #0b6e58;
+  --ace-emerald-hover: #095947;
+  --ace-emerald-dark: #084b3c;
+  --ace-emerald-soft: rgba(11, 110, 88, 0.1);
+  --ace-emerald-border: #d9d2c3;
+  --ace-gold: #c2410c;
+  --ace-gold-dark: #9a3412;
+  --ace-gold-soft: rgba(194, 65, 12, 0.08);
+  --ace-gold-border: #d9d2c3;
+  --ace-blue: #3d4554;
+  --ace-blue-hover: #11161f;
+  --ace-blue-dark: #11161f;
+  --ace-blue-soft: #f2ede2;
+  --ace-blue-border: #d9d2c3;
+
   --ace-shadow-sm: 0 1px 3px rgba(17, 22, 31, 0.05);
   --ace-shadow-card: 0 2px 10px rgba(17, 22, 31, 0.05);
   --ace-shadow-elevated: 0 10px 26px rgba(17, 22, 31, 0.09);
