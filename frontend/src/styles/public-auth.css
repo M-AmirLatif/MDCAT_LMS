@@ -2102,6 +2102,32 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
   border-radius: 8px !important;
 }
 
+.landing .theme-toggle--public,
+.ace-auth-page .theme-toggle--auth,
+.landing .lp-menu-toggle {
+  background: #1c1917 !important;
+  border: 1px solid #2e2924 !important;
+  color: #ede8de !important;
+  box-shadow: none !important;
+}
+
+.landing .lp-menu-toggle .lp-menu-bar {
+  background: #ede8de !important;
+}
+
+html:not([data-theme="dark"]) .landing .theme-toggle--public,
+html:not([data-theme="dark"]) .ace-auth-page .theme-toggle--auth,
+html:not([data-theme="dark"]) .landing .lp-menu-toggle {
+  background: #ffffff !important;
+  border: 1px solid #d9d2c3 !important;
+  color: #0b6e58 !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
+  background: #11161f !important;
+}
+
 @media (max-width: 960px) {
   .ace-auth-main,
   html[data-theme="dark"] .ace-auth-main,
@@ -3506,6 +3532,32 @@ html:not([data-theme="dark"]) .ace-home-omr-banner {
   background: #1c1917 !important;
   border: 1px solid #2e2924 !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+.landing .theme-toggle--public,
+.ace-auth-page .theme-toggle--auth,
+.landing .lp-menu-toggle {
+  background: #1c1917 !important;
+  border: 1px solid #2e2924 !important;
+  color: #ede8de !important;
+  box-shadow: none !important;
+}
+
+.landing .lp-menu-toggle .lp-menu-bar {
+  background: #ede8de !important;
+}
+
+html:not([data-theme="dark"]) .landing .theme-toggle--public,
+html:not([data-theme="dark"]) .ace-auth-page .theme-toggle--auth,
+html:not([data-theme="dark"]) .landing .lp-menu-toggle {
+  background: #ffffff !important;
+  border: 1px solid #d9d2c3 !important;
+  color: #0b6e58 !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-menu-toggle .lp-menu-bar {
+  background: #11161f !important;
 }
 
 @media (max-width: 960px) {
