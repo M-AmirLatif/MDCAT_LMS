@@ -1,14 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════
    AceMDCAT Public Homepage, Login & Registration Design System
-   Midnight Navy (#041024 / #06152F) + Emerald (#18D6A3) +
+   Midnight Navy (#101317 / #14181f) + Emerald (#18D6A3) +
    Electric Blue (#3285FF) + Gold (#FFC857)
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Global Theme Toggle Override (Remove Legacy Purple Circle) ── */
 .theme-toggle--public,
 .theme-toggle--auth {
-  background: rgba(12, 35, 71, 0.85) !important;
-  border: 1px solid rgba(138, 174, 224, 0.28) !important;
+  background: rgba(22, 27, 34, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
   color: #18d6a3 !important;
   box-shadow: 0 8px 20px rgba(2, 8, 22, 0.35) !important;
 }
@@ -22,16 +22,13 @@ html:not([data-theme="dark"]) .theme-toggle--auth {
 
 /* ── Homepage (.landing) ── */
 [data-theme="dark"] .landing {
-  background:
-    radial-gradient(960px 540px at 12% 2%, rgba(24, 214, 163, 0.12), transparent 62%),
-    radial-gradient(780px 480px at 88% 8%, rgba(50, 133, 255, 0.14), transparent 64%),
-    #041024;
-  color: #f0f6ff;
+  background: #101317 !important;
+  color: #f2efe8 !important;
 }
 
 [data-theme="dark"] .landing .lp-nav {
   background: rgba(4, 16, 36, 0.88);
-  border-bottom: 1px solid rgba(138, 174, 224, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   backdrop-filter: blur(18px);
 }
 
@@ -64,8 +61,8 @@ html:not([data-theme="dark"]) .theme-toggle--auth {
 }
 
 .landing .lp-btn-teal {
-  background: rgba(50, 133, 255, 0.16) !important;
-  border: 1px solid rgba(50, 133, 255, 0.42) !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(16, 185, 129, 0.42) !important;
   color: #8cc2ff !important;
   font-weight: 700 !important;
 }
@@ -77,8 +74,8 @@ html:not([data-theme="dark"]) .landing .lp-btn-teal {
 }
 
 html[data-theme="dark"] .landing .lp-btn-ghost {
-  background: rgba(12, 35, 71, 0.65) !important;
-  border: 1px solid rgba(138, 174, 224, 0.22) !important;
+  background: rgba(22, 27, 34, 0.65) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
   color: #e6f0ff !important;
 }
 
@@ -95,7 +92,7 @@ html:not([data-theme="dark"]) .landing .lp-btn-outline {
 }
 
 html[data-theme="dark"] .landing .lp-btn-outline {
-  background: rgba(11, 31, 65, 0.72) !important;
+  background: rgba(22, 27, 34, 0.72) !important;
   border: 1px solid rgba(24, 214, 163, 0.4) !important;
   color: #18d6a3 !important;
 }
@@ -106,10 +103,11 @@ html[data-theme="dark"] .landing .lp-btn-outline {
   padding: 108px 0 54px !important;
   display: block !important;
   text-align: left !important;
-  background:
-    radial-gradient(640px 380px at 20% 24%, rgba(24, 214, 163, 0.13), transparent 68%),
-    radial-gradient(560px 360px at 84% 38%, rgba(50, 133, 255, 0.16), transparent 70%),
-    #041024 !important;
+  background: #101317 !important;
+}
+
+html:not([data-theme="dark"]) .ace-lp-hero {
+  background: #f8f5ee !important;
 }
 
 .ace-lp-hero-grid {
@@ -236,8 +234,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(11, 31, 65, 0.8);
-  border: 1px solid rgba(138, 174, 224, 0.22);
+  background: rgba(22, 27, 34, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   color: #d6e4fa;
   font-size: 12.5px;
   font-weight: 700;
@@ -245,7 +243,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 
 .ace-lp-feature-strip {
   padding: 10px 0 32px;
-  background: #041024;
+  background: #101317;
 }
 
 .ace-lp-feature-grid {
@@ -257,8 +255,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-feature-tile {
   padding: 20px 16px;
   border-radius: 18px;
-  background: rgba(11, 31, 65, 0.72);
-  border: 1px solid rgba(138, 174, 224, 0.18);
+  background: rgba(22, 27, 34, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
   text-decoration: none;
   display: grid;
   justify-items: center;
@@ -284,7 +282,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 
 .ace-lp-feature-icon--em { background: rgba(24, 214, 163, 0.14); border: 1px solid rgba(24, 214, 163, 0.34); }
 .ace-lp-feature-icon--gold { background: rgba(255, 200, 87, 0.14); border: 1px solid rgba(255, 200, 87, 0.34); }
-.ace-lp-feature-icon--blue { background: rgba(50, 133, 255, 0.14); border: 1px solid rgba(50, 133, 255, 0.34); }
+.ace-lp-feature-icon--blue { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.34); }
 
 .ace-lp-feature-tile strong {
   font-family: var(--font-heading);
@@ -358,7 +356,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-hero-preview {
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(12, 35, 71, 0.88) 0%, rgba(6, 21, 47, 0.94) 100%);
+  background: linear-gradient(160deg, rgba(22, 27, 34, 0.88) 0%, rgba(6, 21, 47, 0.94) 100%);
   border: 1px solid rgba(24, 214, 163, 0.28);
   box-shadow: 0 26px 60px rgba(2, 8, 22, 0.58), 0 0 36px rgba(24, 214, 163, 0.08);
   backdrop-filter: blur(18px);
@@ -407,7 +405,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
   padding: 11px 13px;
   border-radius: 13px;
   background: rgba(4, 16, 36, 0.65);
-  border: 1px solid rgba(138, 174, 224, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .ace-lp-preview-stat strong {
@@ -428,7 +426,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
   padding: 13px;
   border-radius: 14px;
   background: rgba(4, 16, 36, 0.55);
-  border: 1px solid rgba(138, 174, 224, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .ace-lp-preview-subhead {
@@ -476,7 +474,7 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-preview-bar {
   height: 6px;
   border-radius: 999px;
-  background: rgba(138, 174, 224, 0.12);
+  background: rgba(148, 163, 184, 0.12);
   overflow: hidden;
 }
 
@@ -495,8 +493,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-preview-chip {
   padding: 6px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(138, 174, 224, 0.22);
-  background: rgba(12, 35, 71, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(22, 27, 34, 0.7);
   color: #d6e4fa;
   font-size: 11.5px;
   font-weight: 700;
@@ -512,8 +510,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 /* Live Stats Strip */
 .ace-lp-stats-strip {
   padding: 22px 0 38px;
-  background: #041024;
-  border-bottom: 1px solid rgba(138, 174, 224, 0.1);
+  background: #101317;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
 .ace-lp-stats-grid {
@@ -525,8 +523,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-stat-card {
   padding: 16px 18px;
   border-radius: 16px;
-  background: rgba(11, 31, 65, 0.65);
-  border: 1px solid rgba(138, 174, 224, 0.16);
+  background: rgba(22, 27, 34, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
   display: grid;
   gap: 3px;
 }
@@ -556,8 +554,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 }
 
 .landing .lp-badge-pill--blue {
-  background: rgba(50, 133, 255, 0.14) !important;
-  border: 1px solid rgba(50, 133, 255, 0.34) !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.34) !important;
   color: #70b3ff !important;
 }
 
@@ -569,18 +567,18 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 
 [data-theme="dark"] .landing .lp-subject-tags span,
 [data-theme="dark"] .landing .lp-flp-badge {
-  background: rgba(50, 133, 255, 0.14) !important;
-  border: 1px solid rgba(50, 133, 255, 0.28) !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
   color: #9ec8ff !important;
 }
 
 [data-theme="dark"] .landing .lp-section-light {
-  background: #06152f !important;
+  background: #14181f !important;
   color: #eef5ff;
 }
 
 [data-theme="dark"] .landing .lp-section-dark {
-  background: #041024 !important;
+  background: #101317 !important;
   color: #eef5ff;
 }
 
@@ -600,8 +598,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 [data-theme="dark"] .landing .lp-paper-card,
 [data-theme="dark"] .landing .lp-tool-card,
 [data-theme="dark"] .landing .lp-faq-item {
-  background: rgba(11, 31, 65, 0.72) !important;
-  border: 1px solid rgba(138, 174, 224, 0.18) !important;
+  background: rgba(22, 27, 34, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
   box-shadow: 0 16px 36px rgba(2, 8, 22, 0.38) !important;
   backdrop-filter: blur(12px);
 }
@@ -616,8 +614,8 @@ html[data-theme="dark"] .landing .lp-btn-outline {
 .ace-lp-how-card {
   padding: 24px;
   border-radius: 18px;
-  background: rgba(11, 31, 65, 0.72);
-  border: 1px solid rgba(138, 174, 224, 0.18);
+  background: rgba(22, 27, 34, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
   display: grid;
   gap: 10px;
 }
@@ -660,12 +658,12 @@ html:not([data-theme="dark"]) .ace-lp-how-card {
   background:
     radial-gradient(560px 280px at 50% 50%, rgba(24, 214, 163, 0.16), transparent 70%),
     linear-gradient(135deg, #071936 0%, #0b244c 100%) !important;
-  border-top: 1px solid rgba(138, 174, 224, 0.14);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 [data-theme="dark"] .landing .lp-footer {
   background: #030b1a !important;
-  border-top: 1px solid rgba(138, 174, 224, 0.12);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 /* ── Light Mode Overrides for New AceMDCAT Homepage Sections ── */
@@ -677,7 +675,7 @@ html:not([data-theme="dark"]) .landing {
 html:not([data-theme="dark"]) .ace-lp-hero {
   background:
     radial-gradient(640px 380px at 20% 24%, rgba(24, 214, 163, 0.14), transparent 68%),
-    radial-gradient(560px 360px at 84% 38%, rgba(50, 133, 255, 0.12), transparent 70%),
+    radial-gradient(560px 360px at 84% 38%, rgba(16, 185, 129, 0.12), transparent 70%),
     #f4f7fb !important;
 }
 
@@ -868,10 +866,10 @@ html:not([data-theme="dark"]) .landing .lp-links a:hover {
 html[data-theme="dark"] .auth-page,
 html[data-theme="dark"] .auth-page .auth-shell,
 html[data-theme="dark"] .auth-page .auth-form-panel {
-  background-color: #041024 !important;
+  background-color: #101317 !important;
   background-image:
     radial-gradient(420px circle at 85% 15%, rgba(24, 214, 163, 0.09), transparent 70%),
-    linear-gradient(180deg, #06152f 0%, #041024 100%) !important;
+    linear-gradient(180deg, #14181f 0%, #101317 100%) !important;
   color: #f0f6ff !important;
 }
 
@@ -885,7 +883,7 @@ html:not([data-theme="dark"]) .auth-page .auth-form-panel {
 
 html[data-theme="dark"] .auth-page .auth-card--platform {
   background-color: rgba(10, 29, 61, 0.84) !important;
-  border: 1px solid rgba(138, 174, 224, 0.22) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
   border-radius: 22px !important;
   padding: 28px !important;
   box-shadow: 0 24px 56px rgba(2, 8, 22, 0.55) !important;
@@ -963,7 +961,7 @@ html[data-theme="dark"] .auth-input-shell,
 html[data-theme="dark"] .auth-field input,
 html[data-theme="dark"] .auth-field select {
   background: rgba(4, 16, 36, 0.92) !important;
-  border-color: rgba(138, 174, 224, 0.24) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
   color: #f4f8ff !important;
 }
 
@@ -1087,7 +1085,7 @@ html[data-theme="dark"] .auth-page .auth-inline-toggle:hover {
   padding: 10px 12px;
   border-radius: 12px;
   background: rgba(4, 16, 36, 0.6);
-  border: 1px solid rgba(138, 174, 224, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .ace-auth-prep-grid strong {
@@ -1161,7 +1159,7 @@ html:not([data-theme="dark"]) .ace-auth-prep-grid span {
 .ace-auth-role-pill {
   padding: 12px 14px !important;
   border-radius: 14px !important;
-  border: 1.5px solid rgba(138, 174, 224, 0.28) !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.28) !important;
   background: rgba(4, 16, 36, 0.78) !important;
   color: #d6e4fa !important;
   text-align: left;
@@ -1245,8 +1243,8 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
 }
 
 html[data-theme="dark"] .auth-google-custom-btn {
-  background: rgba(12, 35, 71, 0.9) !important;
-  border-color: rgba(138, 174, 224, 0.28) !important;
+  background: rgba(22, 27, 34, 0.9) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
   color: #f4f8ff !important;
 }
 
@@ -2270,7 +2268,7 @@ html:not([data-theme="dark"]) .ace-home-h1-accent {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(10, 27, 54, 0.72);
+  background: rgba(22, 27, 34, 0.72);
   border: 1px solid rgba(56, 189, 248, 0.2);
   backdrop-filter: blur(12px);
 }
