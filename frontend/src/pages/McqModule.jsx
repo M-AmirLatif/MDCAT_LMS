@@ -3104,9 +3104,10 @@ function McqList() {
                       key={item.id || idx}
                       style={{
                         padding: '14px 16px',
-                        borderRadius: '14px',
-                        border: '1px solid rgba(148, 163, 184, 0.18)',
-                        background: 'rgba(15, 23, 42, 0.18)',
+                        borderRadius: '10px',
+                        border: '1px solid var(--ace-border, #d9d2c3)',
+                        background: 'var(--ace-bg-elevated, #f8f5ee)',
+                        color: 'var(--ace-text-primary, #11161f)',
                       }}
                     >
                       <p style={{ margin: '0 0 8px', fontWeight: 700, lineHeight: 1.5 }}>
@@ -3119,7 +3120,7 @@ function McqList() {
                         })}
                       </ul>
                       <details style={{ fontSize: '0.9rem' }}>
-                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#18d6a3' }}>
+                        <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--ace-emerald, #0b6e58)' }}>
                           Show Answer &amp; Explanation
                         </summary>
                         <div style={{ marginTop: '8px', lineHeight: 1.5 }}>
@@ -3532,14 +3533,15 @@ function QuizAttempt() {
           ),
         )
 
-        // If savedDraft has mcqIds, preserve the EXACT order of questions from the draft!
+        // If savedDraft has mcqIds, preserve the EXACT order (and subset for random practice) from the draft!
         if (savedDraft && savedIds.length > 0) {
           const mcqMap = new Map(loadedMcqs.map((m) => [String(m._id), m]))
           const reordered = savedIds.map((id) => mcqMap.get(String(id))).filter(Boolean)
-          if (reordered.length === loadedMcqs.length) {
+          if (reordered.length > 0) {
             loadedMcqs = reordered
           }
         }
+        const effectiveDefaultRemaining = loadedMcqs.length * 50
 
         const canRestore = Boolean(
           savedDraft &&
@@ -3553,12 +3555,12 @@ function QuizAttempt() {
           )
         )
         const now = Date.now()
-        let remainingTime = defaultRemaining
+        let remainingTime = effectiveDefaultRemaining
         if (canRestore && Number.isFinite(Number(savedDraft?.remaining))) {
           if (savedDraft?.expiresAt && Number(savedDraft.expiresAt) > now) {
             remainingTime = Math.max(0, Math.ceil((Number(savedDraft.expiresAt) - now) / 1000))
           } else {
-            remainingTime = Math.max(0, Math.min(defaultRemaining, Math.ceil(Number(savedDraft.remaining))))
+            remainingTime = Math.max(0, Math.min(effectiveDefaultRemaining, Math.ceil(Number(savedDraft.remaining))))
           }
         }
         const startedAt = canRestore && savedDraft?.startedAt ? Number(savedDraft.startedAt) : now
@@ -3653,13 +3655,13 @@ function QuizAttempt() {
   useEffect(() => {
     if (loading || !mcqs.length) return undefined
 
-    // Push dummy state so back button steps back through solved MCQs instead of leaving the tab
-    window.history.pushState({ mcqQuizActive: true }, '')
+    // Ensure at least one guard entry exists; user-gesture clicks push per-MCQ entries in navigateToQuestion
+    if (!window.history.state?.mcqQuizActive) {
+      window.history.pushState({ mcqQuizActive: true, mcqIndex: currentIndexRef.current }, '')
+    }
 
     const handlePopState = () => {
       setShowQuestionPanel(false)
-      // Always re-push guard entry so multiple back clicks never exit the quiz accidentally
-      window.history.pushState({ mcqQuizActive: true }, '')
       if (visitedHistoryRef.current.length > 0) {
         const prevIndex = visitedHistoryRef.current.pop()
         currentIndexRef.current = prevIndex
@@ -3672,6 +3674,8 @@ function QuizAttempt() {
         setCurrentIndex(prevIndex)
         return
       }
+      // At Q1 with no earlier MCQ: keep guard alive and ask before exiting
+      window.history.pushState({ mcqQuizActive: true, mcqIndex: 0 }, '')
       setShowExitConfirm(true)
     }
 
@@ -3825,6 +3829,10 @@ function QuizAttempt() {
     const clamped = Math.max(0, Math.min(mcqs.length - 1, nextIndex))
     if (recordHistory && clamped !== currentIndexRef.current) {
       visitedHistoryRef.current = [...visitedHistoryRef.current.slice(-199), currentIndexRef.current]
+      // Push a real user-activated history entry so browser/mobile Back steps back 1 MCQ cleanly
+      try {
+        window.history.pushState({ mcqQuizActive: true, mcqIndex: clamped }, '')
+      } catch {}
     }
     currentIndexRef.current = clamped
     setCurrentIndex(clamped)

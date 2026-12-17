@@ -288,6 +288,17 @@ html:not([data-theme="dark"]) .ace-table td {
   font-size: 13px;
 }
 
+.ace-grid-2 .ace-table th,
+.ace-grid-2 .ace-table td {
+  padding: 9px 7px;
+  font-size: 12.5px;
+}
+
+.ace-grid-2 .ace-badge {
+  padding: 2px 7px;
+  font-size: 10.5px;
+}
+
 select.ace-input {
   appearance: none;
   -webkit-appearance: none;
