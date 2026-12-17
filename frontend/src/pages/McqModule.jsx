@@ -3882,6 +3882,15 @@ function QuizAttempt() {
       : remaining <= 300
         ? 'ace-exam-timer--warn'
         : ''
+  useEffect(() => {
+    if (!showQuestionPanel || typeof document === 'undefined') return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [showQuestionPanel])
+
   const examProgressPct = Math.round(((currentIndex + 1) / Math.max(1, mcqs.length)) * 100)
 
   return (
@@ -3939,6 +3948,44 @@ function QuizAttempt() {
             </button>
           </div>
 
+          <div className="ace-exam-nav ace-exam-nav--top">
+            <div className="ace-exam-nav-group">
+              <button
+                className="ace-btn ace-btn--ghost ace-btn--sm"
+                type="button"
+                disabled={currentIndex === 0}
+                onClick={() => navigateToQuestion(currentIndex - 1)}
+              >
+                ← Previous
+              </button>
+              <button
+                className="ace-btn ace-btn--ghost ace-btn--sm"
+                type="button"
+                onClick={skipQuestion}
+              >
+                Skip
+              </button>
+            </div>
+            <div className="ace-exam-nav-group">
+              <button
+                className="ace-btn ace-btn--primary ace-btn--sm"
+                type="button"
+                disabled={currentIndex === mcqs.length - 1}
+                onClick={nextQuestion}
+              >
+                Next →
+              </button>
+              <button
+                className="ace-btn ace-btn--emerald ace-btn--sm"
+                type="button"
+                onClick={() => submit()}
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting…' : 'Submit Test'}
+              </button>
+            </div>
+          </div>
+
           <div className="ace-exam-stem">
             <MCQRenderer text={current.questionText || current.question} images={mcqQuestionImages(current)} />
           </div>
@@ -3962,43 +4009,6 @@ function QuizAttempt() {
                 </div>
               </button>
             ))}
-          </div>
-          <div className="ace-exam-nav">
-            <div className="ace-exam-nav-group">
-              <button
-                className="ace-btn ace-btn--ghost"
-                type="button"
-                disabled={currentIndex === 0}
-                onClick={() => navigateToQuestion(currentIndex - 1)}
-              >
-                ← Previous
-              </button>
-              <button
-                className="ace-btn ace-btn--ghost"
-                type="button"
-                onClick={skipQuestion}
-              >
-                Skip
-              </button>
-            </div>
-            <div className="ace-exam-nav-group">
-              <button
-                className="ace-btn ace-btn--primary"
-                type="button"
-                disabled={currentIndex === mcqs.length - 1}
-                onClick={nextQuestion}
-              >
-                Next →
-              </button>
-              <button
-                className="ace-btn ace-btn--emerald"
-                type="button"
-                onClick={() => submit()}
-                disabled={submitting}
-              >
-                {submitting ? 'Submitting…' : 'Submit Test'}
-              </button>
-            </div>
           </div>
         </div>
 
