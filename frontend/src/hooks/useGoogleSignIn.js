@@ -68,7 +68,7 @@ export function useGoogleSignIn({
     if (!containerRef.current) return
 
     const measuredWidth = Math.floor(containerRef.current.getBoundingClientRect().width || 0)
-    const width = Math.min(Math.max(measuredWidth ? measuredWidth - 16 : 280, 210), 320)
+    const width = Math.min(Math.max(measuredWidth ? measuredWidth - 24 : 260, 200), 300)
     lastWidthRef.current = width
 
     containerRef.current.replaceChildren()
@@ -239,8 +239,8 @@ export function useGoogleSignIn({
     const observer = new ResizeObserver((entries) => {
       const nextWidth = Math.floor(entries[0]?.contentRect?.width || 0)
       if (!nextWidth) return
-      const clamped = Math.min(Math.max(nextWidth - 16, 210), 320)
-      if (Math.abs(clamped - lastWidthRef.current) > 4) {
+      const clamped = Math.min(Math.max(nextWidth - 24, 200), 300)
+      if (Math.abs(clamped - lastWidthRef.current) > 40) {
         renderGoogleButton()
       }
     })

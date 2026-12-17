@@ -1265,6 +1265,10 @@ html:not([data-theme="dark"]) .ace-auth-role-pill.is-active {
   background: transparent !important;
 }
 
+.auth-google-rendered-button > div {
+  flex-shrink: 0;
+}
+
 html[data-theme="dark"] .auth-google-custom-btn {
   background: rgba(28, 25, 23, 0.9) !important;
   border-color: rgba(148, 163, 184, 0.28) !important;
@@ -2115,6 +2119,10 @@ html:not([data-theme="dark"]) .ace-auth-card-footer a {
   align-items: center;
   background: transparent;
   color-scheme: light;
+}
+
+.ace-auth-card .auth-google-rendered-button > div {
+  flex-shrink: 0;
 }
 
 .landing .theme-toggle--public,
