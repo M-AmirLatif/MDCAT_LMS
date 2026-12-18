@@ -45,9 +45,9 @@ export default function BlogList() {
 
       <div className="blog-container" style={{ paddingTop: '110px' }}>
       
-      <header className="blog-header">
-        <h1>MDCAT Tips & Resources</h1>
-        <p>Master your prep with guides written by top scorers.</p>
+      <header className="blog-header" style={{ color: '#ffffff' }}>
+        <h1 style={{ color: '#ffffff' }}>MDCAT Tips &amp; Resources</h1>
+        <p style={{ color: 'rgba(255, 255, 255, 0.86)' }}>Master your prep with guides written by top scorers.</p>
       </header>
 
       {isLoading ? (

@@ -173,11 +173,11 @@ export default function MdcatSyllabus2026() {
                   <strong className="lp-subject-title" style={{ margin: 0 }}>{subj.name}</strong>
                   <span className="lp-subject-weight">{subj.mcqs} MCQs · {subj.weight}</span>
                 </div>
-                <ul className="ace-auth-check-list" style={{ margin: '12px 0 18px', gap: '8px', color: '#1e293b' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 18px', display: 'grid', gap: '8px' }}>
                   {subj.topics.map((topic) => (
-                    <li key={topic} style={{ fontSize: '13.5px', fontWeight: 500, color: '#1e293b' }}>
-                      <span className="ace-auth-check-badge" style={{ width: '18px', height: '18px', fontSize: '10px' }} aria-hidden="true">✓</span>
-                      <span>{topic}</span>
+                    <li key={topic} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13.5px', fontWeight: 500, color: '#1e293b', lineHeight: 1.45 }}>
+                      <span className="ace-auth-check-badge" style={{ width: '18px', height: '18px', fontSize: '10px', flexShrink: 0, marginTop: '2px' }} aria-hidden="true">✓</span>
+                      <span style={{ color: '#1e293b' }}>{topic}</span>
                     </li>
                   ))}
                 </ul>

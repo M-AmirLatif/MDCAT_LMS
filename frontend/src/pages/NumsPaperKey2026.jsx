@@ -16,9 +16,10 @@ export default function NumsPaperKey2026() {
   const [mcqs, setMcqs] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [rangeFilter, setRangeFilter] = useState('all') // 'all', '1-50', '51-100', '101-150'
+  const PAGE_SIZE = 25
   const [expandedExplanations, setExpandedExplanations] = useState({})
   const [copiedKeys, setCopiedKeys] = useState(false)
-  const [visibleCount, setVisibleCount] = useState(25)
+  const [currentPage, setCurrentPage] = useState(1)
 
   useEffect(() => {
     let alive = true
@@ -71,8 +72,11 @@ export default function NumsPaperKey2026() {
     const idx = filteredMcqs.findIndex(
       (m, i) => Number(m.originalQuestionNumber || i + 1) === Number(qNum)
     )
-    if (idx >= 0 && idx + 1 > visibleCount) {
-      setVisibleCount(idx + 5)
+    if (idx >= 0) {
+      const targetPage = Math.floor(idx / PAGE_SIZE) + 1
+      if (targetPage !== currentPage) {
+        setCurrentPage(targetPage)
+      }
     }
     requestAnimationFrame(() => {
       setTimeout(() => {
@@ -84,7 +88,7 @@ export default function NumsPaperKey2026() {
             el.style.boxShadow = ''
           }, 1500)
         }
-      }, 60)
+      }, 80)
     })
   }
 
@@ -136,12 +140,15 @@ export default function NumsPaperKey2026() {
   }, [mcqs, rangeFilter, searchQuery])
 
   useEffect(() => {
-    setVisibleCount(25)
+    setCurrentPage(1)
   }, [rangeFilter, searchQuery])
 
+  const totalPages = Math.max(1, Math.ceil(filteredMcqs.length / PAGE_SIZE))
+  const safePage = Math.min(currentPage, totalPages)
+  const startIdx = (safePage - 1) * PAGE_SIZE
   const visibleMcqs = useMemo(
-    () => filteredMcqs.slice(0, visibleCount),
-    [filteredMcqs, visibleCount]
+    () => filteredMcqs.slice(startIdx, startIdx + PAGE_SIZE),
+    [filteredMcqs, startIdx]
   )
 
   // Build Quiz JSON-LD Schema for rich snippet ranking
@@ -423,8 +430,10 @@ export default function NumsPaperKey2026() {
 
           {/* Detailed Question List */}
           <section className="nums-mcq-list">
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.9rem' }}>
-              <span>Showing {visibleMcqs.length} of {filteredMcqs.length} questions</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>
+              <span>
+                Showing {filteredMcqs.length === 0 ? 0 : startIdx + 1}–{Math.min(startIdx + PAGE_SIZE, filteredMcqs.length)} of {filteredMcqs.length} questions (Page {safePage} of {totalPages})
+              </span>
               {searchQuery && (
                 <button
                   type="button"
@@ -514,21 +523,33 @@ export default function NumsPaperKey2026() {
               )
             })}
 
-            {visibleCount < filteredMcqs.length && (
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', padding: '16px 0', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="btn nums-cta-primary"
-                  onClick={() => setVisibleCount((prev) => Math.min(prev + 25, filteredMcqs.length))}
-                >
-                  Load Next {Math.min(25, filteredMcqs.length - visibleCount)} Questions ({visibleMcqs.length}/{filteredMcqs.length})
-                </button>
+            {totalPages > 1 && (
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', padding: '16px 0', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   className="btn nums-cta-secondary"
-                  onClick={() => setVisibleCount(filteredMcqs.length)}
+                  disabled={safePage <= 1}
+                  onClick={() => { setCurrentPage((p) => Math.max(1, p - 1)); window.scrollTo({ top: 320, behavior: 'smooth' }) }}
                 >
-                  Show All ({filteredMcqs.length})
+                  ← Prev 25
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    className={`nums-range-btn ${safePage === pageNum ? 'nums-range-btn--active' : ''}`}
+                    onClick={() => { setCurrentPage(pageNum); window.scrollTo({ top: 320, behavior: 'smooth' }) }}
+                  >
+                    {(pageNum - 1) * PAGE_SIZE + 1}–{Math.min(pageNum * PAGE_SIZE, filteredMcqs.length)}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="btn nums-cta-primary"
+                  disabled={safePage >= totalPages}
+                  onClick={() => { setCurrentPage((p) => Math.min(totalPages, p + 1)); window.scrollTo({ top: 320, behavior: 'smooth' }) }}
+                >
+                  Next 25 →
                 </button>
               </div>
             )}
