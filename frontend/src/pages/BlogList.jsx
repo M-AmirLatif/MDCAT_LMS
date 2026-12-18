@@ -2,20 +2,48 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import API from '../services/api'
+import AceBrandLogo from '../components/AceBrandLogo'
+import ThemeToggle from '../components/ThemeToggle'
+import { useAuth } from '../context/AuthContext'
+import './Home.css'
 import './Blog.css'
 
 export default function BlogList() {
+  const { user } = useAuth()
   const { data, isLoading, error } = useQuery({
     queryKey: ['blogs'],
     queryFn: () => API.get('/blog').then(res => res.data)
   })
 
   return (
-    <main className="blog-container">
+    <main className="landing">
       <Helmet>
         <title>MDCAT Tips & Resources - MDCAT LMS</title>
         <meta name="description" content="Read the latest tips, tricks, and resources for MDCAT 2026 preparation." />
       </Helmet>
+
+      <header className="lp-nav ace-home-nav">
+        <Link className="lp-brand" to="/">
+          <AceBrandLogo variant="nav" height={40} />
+        </Link>
+        <nav className="lp-links" aria-label="Blog navigation">
+          <Link to="/">Home</Link>
+          <Link to="/mcqs/biology">Subjects</Link>
+          <Link to="/mcqs/flps">FLPs</Link>
+          <Link to="/mdcat-2026-syllabus">Syllabus</Link>
+          <Link to="/aggregate-calculator">Aggregate Calculator</Link>
+        </nav>
+        <div className="lp-actions">
+          <ThemeToggle className="theme-toggle--public" />
+          {user ? (
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/dashboard">Dashboard</Link>
+          ) : (
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/register">Sign Up Free</Link>
+          )}
+        </div>
+      </header>
+
+      <div className="blog-container" style={{ paddingTop: '110px' }}>
       
       <header className="blog-header">
         <h1>MDCAT Tips & Resources</h1>
@@ -48,6 +76,7 @@ export default function BlogList() {
           )}
         </div>
       )}
+      </div>
     </main>
   )
 }

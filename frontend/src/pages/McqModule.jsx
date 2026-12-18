@@ -1036,8 +1036,12 @@ function ChapterList() {
           </h2>
           <p className="ace-study-sub">
             {isPastPapers
-              ? 'Open a past paper to practice or manage MCQs. Teachers can upload past paper tests via CSV or add questions manually.'
-              : 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'}
+              ? (isTeacher
+                  ? 'Open a past paper to practice or manage MCQs. Teachers can upload past paper tests via CSV or add questions manually.'
+                  : 'Open a past paper below to practice MCQs and test yourself under exam conditions.')
+              : (isTeacher
+                  ? 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'
+                  : 'Select a chapter below to practice MCQs or take a timed chapter test.')}
           </p>
         </div>
         <div className="ace-study-actions">

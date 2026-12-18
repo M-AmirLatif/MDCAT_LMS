@@ -18,6 +18,7 @@ export default function NumsPaperKey2026() {
   const [rangeFilter, setRangeFilter] = useState('all') // 'all', '1-50', '51-100', '101-150'
   const [expandedExplanations, setExpandedExplanations] = useState({})
   const [copiedKeys, setCopiedKeys] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(25)
 
   useEffect(() => {
     let alive = true
@@ -67,14 +68,24 @@ export default function NumsPaperKey2026() {
   }
 
   const scrollToQuestion = (qNum) => {
-    const el = document.getElementById(`mcq-card-${qNum}`)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      el.style.boxShadow = '0 0 0 2px #0284c7'
-      setTimeout(() => {
-        el.style.boxShadow = ''
-      }, 1500)
+    const idx = filteredMcqs.findIndex(
+      (m, i) => Number(m.originalQuestionNumber || i + 1) === Number(qNum)
+    )
+    if (idx >= 0 && idx + 1 > visibleCount) {
+      setVisibleCount(idx + 5)
     }
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const el = document.getElementById(`mcq-card-${qNum}`)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          el.style.boxShadow = '0 0 0 2px #0284c7'
+          setTimeout(() => {
+            el.style.boxShadow = ''
+          }, 1500)
+        }
+      }, 60)
+    })
   }
 
   const filteredMcqs = useMemo(() => {
@@ -123,6 +134,15 @@ export default function NumsPaperKey2026() {
 
     return list
   }, [mcqs, rangeFilter, searchQuery])
+
+  useEffect(() => {
+    setVisibleCount(25)
+  }, [rangeFilter, searchQuery])
+
+  const visibleMcqs = useMemo(
+    () => filteredMcqs.slice(0, visibleCount),
+    [filteredMcqs, visibleCount]
+  )
 
   // Build Quiz JSON-LD Schema for rich snippet ranking
   const jsonLdSchema = useMemo(() => {
@@ -404,7 +424,7 @@ export default function NumsPaperKey2026() {
           {/* Detailed Question List */}
           <section className="nums-mcq-list">
             <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.9rem' }}>
-              <span>Showing {filteredMcqs.length} of 150 questions</span>
+              <span>Showing {visibleMcqs.length} of {filteredMcqs.length} questions</span>
               {searchQuery && (
                 <button
                   type="button"
@@ -416,7 +436,7 @@ export default function NumsPaperKey2026() {
               )}
             </div>
 
-            {filteredMcqs.map((mcq, idx) => {
+            {visibleMcqs.map((mcq, idx) => {
               const qNum = mcq.originalQuestionNumber || idx + 1
               const isExpanded = Boolean(expandedExplanations[mcq._id])
               const options = mcq.options || []
@@ -493,6 +513,25 @@ export default function NumsPaperKey2026() {
                 </article>
               )
             })}
+
+            {visibleCount < filteredMcqs.length && (
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', padding: '16px 0', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn nums-cta-primary"
+                  onClick={() => setVisibleCount((prev) => Math.min(prev + 25, filteredMcqs.length))}
+                >
+                  Load Next {Math.min(25, filteredMcqs.length - visibleCount)} Questions ({visibleMcqs.length}/{filteredMcqs.length})
+                </button>
+                <button
+                  type="button"
+                  className="btn nums-cta-secondary"
+                  onClick={() => setVisibleCount(filteredMcqs.length)}
+                >
+                  Show All ({filteredMcqs.length})
+                </button>
+              </div>
+            )}
           </section>
 
           {/* Bottom Conversion Section */}

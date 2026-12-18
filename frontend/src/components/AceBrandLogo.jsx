@@ -14,8 +14,9 @@ export default function AceBrandLogo({
 
   const resolvedHeight = height ?? defaultHeights[variant] ?? 42;
   const onDark = variant === 'footer' || variant === 'auth' || variant === 'sidebar';
+  const useLightPill = variant === 'auth';
 
-  return (
+  const imgEl = (
     <img
       src="/mdcatFinalLogo.png"
       alt="AceMDCAT"
@@ -26,10 +27,29 @@ export default function AceBrandLogo({
         display: 'block',
         objectFit: 'contain',
         backgroundColor: 'transparent',
-        filter: onDark ? 'drop-shadow(0 2px 10px rgba(255, 255, 255, 0.24))' : 'none',
+        filter: onDark && !useLightPill ? 'drop-shadow(0 2px 10px rgba(255, 255, 255, 0.24))' : 'none',
         flexShrink: 0,
         ...style,
       }}
     />
   );
+
+  if (useLightPill) {
+    return (
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          padding: '5px 12px',
+          borderRadius: '12px',
+          background: '#ffffff',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.16)',
+        }}
+      >
+        {imgEl}
+      </span>
+    );
+  }
+
+  return imgEl;
 }

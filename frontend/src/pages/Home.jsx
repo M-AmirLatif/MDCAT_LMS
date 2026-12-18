@@ -34,7 +34,7 @@ function Icon({ name }) {
 }
 
 function formatStat(value) {
-  if (value === null || value === undefined) return '0'
+  if (value === null || value === undefined) return '—'
   if (value >= 1000) return `${(value / 1000).toFixed(1)}K`
   return String(value)
 }
@@ -210,7 +210,7 @@ export default function Home() {
   const stats = statsQuery.data
 
   const statItems = [
-    [String(stats?.subjects ?? 4), 'MDCAT Subjects', 'people'],
+    [String(stats?.subjects ?? 5), 'MDCAT Subjects', 'people'],
     [formatStat(stats?.totalChapters ?? null), 'Published Chapters', 'chart'],
     [formatStat(stats?.totalMcqs ?? null), 'Published MCQs', 'medical'],
     [formatStat(stats?.totalAttempts ?? null), 'Student Attempts', 'trophy'],
