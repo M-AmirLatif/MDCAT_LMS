@@ -430,7 +430,7 @@ export default function NumsPaperKey2026() {
 
           {/* Detailed Question List */}
           <section className="nums-mcq-list">
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--ace-text-secondary, #334155)', fontSize: '0.9rem', fontWeight: 600 }}>
               <span>
                 Showing {filteredMcqs.length === 0 ? 0 : startIdx + 1}–{Math.min(startIdx + PAGE_SIZE, filteredMcqs.length)} of {filteredMcqs.length} questions (Page {safePage} of {totalPages})
               </span>
