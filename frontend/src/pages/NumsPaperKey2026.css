@@ -601,7 +601,8 @@ html[data-theme="dark"] .nums-mcq-statement {
   color: #0f172a;
 }
 
-.nums-explanation-title {
+html:not([data-theme="dark"]) .nums-explanation-box .nums-explanation-title,
+.nums-explanation-box .nums-explanation-title {
   font-weight: 700;
   color: #0369a1;
   margin-bottom: 0.35rem;
