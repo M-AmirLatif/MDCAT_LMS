@@ -283,9 +283,20 @@ export default function RegionalMdcatPage({ board }) {
             <p className="lp-section-desc">{data.intro}</p>
           </div>
 
-          <div className="ace-calc-presets" style={{ justifyContent: 'center', marginTop: '16px' }}>
+          <div className="ace-calc-presets" style={{ justifyContent: 'center', marginTop: '16px', gap: '8px' }}>
             {data.cities.map((city) => (
-              <span key={city} className="ace-merit-board-tag">
+              <span
+                key={city}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.14)',
+                  color: '#ffffff',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                }}
+              >
                 {city}
               </span>
             ))}
@@ -311,14 +322,14 @@ export default function RegionalMdcatPage({ board }) {
           </div>
 
           <div className="ace-calc-shell" style={{ marginTop: '24px' }}>
-            <h2 className="lp-section-title" style={{ fontSize: '1.35rem', textAlign: 'left', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.35rem', textAlign: 'left', margin: '0 0 14px', color: '#004B3A', fontWeight: 800 }}>
               High-Yield Prep Strategy
             </h2>
-            <ul className="ace-auth-check-list">
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
               {data.tips.map((tip) => (
-                <li key={tip}>
-                  <span className="ace-auth-check-badge" aria-hidden="true">✓</span>
-                  <span>{tip}</span>
+                <li key={tip} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: '#1e293b', fontSize: '14.5px', fontWeight: 500, lineHeight: 1.5 }}>
+                  <span className="ace-auth-check-badge" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true">✓</span>
+                  <span style={{ color: '#1e293b' }}>{tip}</span>
                 </li>
               ))}
             </ul>
