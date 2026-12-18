@@ -341,11 +341,11 @@ html[data-theme="dark"] .nums-quick-key-card {
 }
 
 .nums-key-ans {
-  font-weight: 700;
-  color: #15803d;
-  background: #dcfce7;
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #16a34a;
+  padding: 0.12rem 0.45rem;
+  border-radius: 5px;
 }
 
 html[data-theme="dark"] .nums-quick-key-item {
