@@ -3930,14 +3930,9 @@ function QuizAttempt() {
       <div className="ace-exam-layout">
         <div className="ace-card ace-exam-card">
           <div className="ace-exam-card-head">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              {current.subject ? (
-                <span className="ace-badge ace-badge--emerald">{current.subject}</span>
-              ) : null}
-              <span className="ace-exam-qcounter">
-                Question <strong>{currentIndex + 1}</strong> of {mcqs.length}
-              </span>
-            </div>
+            <span className="ace-exam-qcounter">
+              Question <strong>{currentIndex + 1}</strong> of {mcqs.length}
+            </span>
             <button
               type="button"
               className="ace-exam-report-btn"

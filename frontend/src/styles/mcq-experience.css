@@ -697,8 +697,8 @@ html:not([data-theme="dark"]) .ace-exam-timer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--ace-border-subtle);
 }
@@ -708,6 +708,7 @@ html:not([data-theme="dark"]) .ace-exam-timer {
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ace-text-secondary);
+  white-space: nowrap;
 }
 
 .ace-exam-report-btn {
@@ -724,6 +725,8 @@ html:not([data-theme="dark"]) .ace-exam-timer {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 html:not([data-theme="dark"]) .ace-exam-report-btn {
@@ -809,8 +812,9 @@ html:not([data-theme="dark"]) .ace-exam-option--selected:hover,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
   border: 2px solid #004B3A;
-  background: #004B3A;
-  color: #ffffff;
+  background: rgba(0, 75, 58, 0.12);
+  backdrop-filter: blur(4px);
+  color: #003a2d;
   box-shadow: none;
   outline: none;
   transition: none;
@@ -818,7 +822,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
 
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text,
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-text * {
-  color: #ffffff;
+  color: #003a2d;
 }
 
 .ace-exam-option-letter {
@@ -850,9 +854,9 @@ html:not([data-theme="dark"]) .ace-exam-option-letter {
 }
 
 html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter {
-  background: #D4F34A;
-  border: 1.5px solid #D4F34A;
-  color: #003a2d;
+  background: #004B3A;
+  border: 1.5px solid #004B3A;
+  color: #ffffff;
 }
 
 .ace-exam-option-text {
@@ -878,6 +882,13 @@ html:not([data-theme="dark"]) .ace-exam-option--selected .ace-exam-option-letter
 
 .ace-exam-btn-next {
   margin-left: auto;
+}
+
+html:not([data-theme="dark"]) .ace-exam-btn-prev,
+html:not([data-theme="dark"]) .ace-exam-btn-skip {
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
 }
 
 @media (max-width: 640px) {
