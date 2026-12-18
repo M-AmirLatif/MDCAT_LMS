@@ -607,6 +607,11 @@ html[data-theme="dark"] .nums-mcq-statement {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 
 html[data-theme="dark"] .nums-option-pill {
