@@ -286,11 +286,12 @@ html[data-theme="dark"] .nums-quick-key-card {
 }
 
 .nums-quick-key-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
 }
 
 .nums-quick-key-grid {
@@ -726,15 +727,18 @@ html[data-theme="dark"] .nums-explanation-title {
     padding-bottom: 84px;
   }
   .nums-nav {
-    padding: 0.65rem 0.9rem;
+    padding: 0.65rem 1rem;
   }
   .nums-nav-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.5rem;
+  }
+  .nums-nav-brand-tag {
+    display: none;
   }
   .nums-nav-actions {
     gap: 0.4rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
   }
   .nums-nav-actions a,
@@ -744,14 +748,42 @@ html[data-theme="dark"] .nums-explanation-title {
     white-space: nowrap;
   }
   .nums-hero {
-    padding: 1.75rem 1rem 1.5rem;
+    padding: 1.5rem 1rem 1.25rem;
   }
-  .nums-hero-ctas a {
+  .nums-cta-cluster {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .nums-cta-cluster > a,
+  .nums-cta-cluster > button {
+    width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     white-space: normal;
     text-align: center;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem !important;
     line-height: 1.35;
+  }
+  .nums-controls-bar {
+    padding: 0 1rem;
+    gap: 0.75rem;
+  }
+  .nums-search-box {
+    min-width: 0;
+    width: 100%;
+  }
+  .nums-range-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.5rem;
+  }
+  .nums-range-btn {
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
   }
   .nums-floating-action {
     bottom: 0.75rem;
