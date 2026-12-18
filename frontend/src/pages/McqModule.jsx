@@ -4432,7 +4432,7 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
     <div style={{ display: 'grid', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <h2 className="ace-study-title" style={{ fontSize: '1.2rem' }}>{title}</h2>
-        <span style={{ color: 'var(--ace-text-muted)', fontSize: '13px' }}>
+        <span style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '13px', fontWeight: 600 }}>
           Showing {filteredItems.length} of {items.length} questions
         </span>
       </div>
@@ -4474,7 +4474,8 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
 
         <button
           type="button"
-          className="ace-btn ace-btn--ghost ace-btn--sm"
+          className="ace-btn ace-btn--sm"
+          style={{ background: '#ffffff', color: '#004B3A', border: '1px solid rgba(255,255,255,0.9)', fontWeight: 700 }}
           onClick={toggleExpandAll}
         >
           {allExpanded ? 'Collapse All Explanations' : 'Expand All Explanations'}
@@ -4565,12 +4566,12 @@ function ReviewSection({ title, items, savedStatus, toggleFlashcard, subjectName
                       <MCQRenderer text={option.text || option} images={mcqOptionImages(item, option, letter)} />
                     </div>
                     {isCorrectOption && (
-                      <span className="ace-badge ace-badge--emerald">
+                      <span className="ace-badge" style={{ background: '#16a34a', color: '#ffffff', borderColor: '#15803d', fontWeight: 700 }}>
                         {isSelectedOption ? '✓ Yours' : '✓ Key'}
                       </span>
                     )}
                     {isWrongSelected && (
-                      <span className="ace-badge" style={{ background: 'var(--ace-coral-soft)', color: 'var(--ace-coral)', borderColor: 'var(--ace-coral-border)' }}>
+                      <span className="ace-badge" style={{ background: '#dc2626', color: '#ffffff', borderColor: '#b91c1c', fontWeight: 700 }}>
                         ✗ Yours
                       </span>
                     )}

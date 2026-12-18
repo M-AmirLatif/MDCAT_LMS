@@ -283,7 +283,8 @@ export default function TestReview() {
 
         <button
           type="button"
-          className="ace-btn ace-btn--ghost ace-btn--sm"
+          className="ace-btn ace-btn--sm"
+          style={{ background: '#ffffff', color: '#004B3A', border: '1px solid rgba(255,255,255,0.9)', fontWeight: 700 }}
           onClick={toggleExpandAll}
         >
           {allExpanded ? 'Collapse All Explanations' : 'Expand All Explanations'}
@@ -367,12 +368,12 @@ export default function TestReview() {
                         <MCQRenderer text={option?.text || option} images={mcqOptionImages(item, option, letter)} />
                       </div>
                       {isCorrectOption && (
-                        <span className="ace-badge ace-badge--emerald">
+                        <span className="ace-badge" style={{ background: '#16a34a', color: '#ffffff', borderColor: '#15803d', fontWeight: 700 }}>
                           {isSelectedOption ? '✓ Yours' : '✓ Key'}
                         </span>
                       )}
                       {isWrongSelected && (
-                        <span className="ace-badge" style={{ background: 'var(--ace-coral-soft)', color: 'var(--ace-coral)', borderColor: 'var(--ace-coral-border)' }}>
+                        <span className="ace-badge" style={{ background: '#dc2626', color: '#ffffff', borderColor: '#b91c1c', fontWeight: 700 }}>
                           ✗ Yours
                         </span>
                       )}

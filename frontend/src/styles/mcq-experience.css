@@ -1125,19 +1125,32 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--ace-radius-sm);
-  border: 1px solid var(--ace-border);
-  background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
   font-size: 13.5px;
+  color: #0f172a;
 }
 
 .ace-review-option--correct {
-  border-color: var(--ace-emerald-border);
-  background: var(--ace-emerald-soft);
+  border: 2px solid #16a34a;
+  background: #dcfce7;
+}
+
+.ace-review-option--correct .ace-exam-option-letter {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
 }
 
 .ace-review-option--wrong {
-  border-color: var(--ace-coral-border);
-  background: var(--ace-coral-soft);
+  border: 2px solid #dc2626;
+  background: #fee2e2;
+}
+
+.ace-review-option--wrong .ace-exam-option-letter {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 .ace-review-expl {
