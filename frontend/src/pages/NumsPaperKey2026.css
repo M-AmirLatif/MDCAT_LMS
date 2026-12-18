@@ -101,21 +101,33 @@ html[data-theme="dark"] .nums-nav-brand-tag {
 }
 
 .nums-badge--urgent {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.35);
 }
 
 .nums-badge--verified {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.35);
 }
 
 .nums-badge--free {
-  background: rgba(14, 165, 233, 0.15);
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+  border: 1px solid rgba(2, 132, 199, 0.35);
+}
+
+html[data-theme="dark"] .nums-badge--urgent {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .nums-badge--verified {
+  color: #34d399;
+}
+
+html[data-theme="dark"] .nums-badge--free {
   color: #38bdf8;
-  border: 1px solid rgba(14, 165, 233, 0.3);
 }
 
 .nums-hero-title {
@@ -763,8 +775,9 @@ html[data-theme="dark"] .nums-explanation-title {
     box-sizing: border-box;
     white-space: normal;
     text-align: center;
-    padding: 0.8rem 1rem;
-    font-size: 0.92rem !important;
+    padding: 0.75rem 0.75rem;
+    font-size: 0.84rem !important;
+    gap: 0.4rem;
     line-height: 1.35;
   }
   .nums-controls-bar {
