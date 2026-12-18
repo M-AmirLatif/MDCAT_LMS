@@ -11,6 +11,12 @@ export default class ErrorBoundary extends Component {
     return { hasError: true, error }
   }
 
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null })
+    }
+  }
+
   componentDidCatch(error, errorInfo) {
     // Structured log so a single screenshot or console export can diagnose the crash.
     console.error('ErrorBoundary caught:', {

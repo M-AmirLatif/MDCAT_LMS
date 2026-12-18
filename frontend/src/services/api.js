@@ -268,7 +268,7 @@ API.interceptors.response.use(
           originalRequest.baseURL !== FALLBACK_API_BASE_URL
         ) {
           originalRequest.baseURL = FALLBACK_API_BASE_URL
-          originalRequest.timeout = 10000
+          originalRequest.timeout = isAuthRequest ? AUTH_REQUEST_TIMEOUT_MS : (originalRequest.timeout || 20000)
         }
 
         return API.request(originalRequest)

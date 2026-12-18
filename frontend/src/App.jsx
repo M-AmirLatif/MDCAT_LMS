@@ -3,6 +3,8 @@ import GoogleAnalytics from './components/GoogleAnalytics'
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
+import ErrorBoundary from './components/ErrorBoundary'
+import { warmBackend } from './services/api'
 const NumsPaperKey2026 = lazyWithRetry(() => import('./pages/NumsPaperKey2026'), 'nums-key-2026')
 import './App.css'
 
@@ -16,32 +18,47 @@ function hardReloadWithCacheBust() {
 
 function lazyWithRetry(importer, key) {
   return lazy(async () => {
-    try {
-      const module = await importer()
-      if (typeof window !== 'undefined') {
-        sessionStorage.removeItem(`lazy-retry:${key}`)
-      }
-      return module
-    } catch (error) {
-      const message = String(error?.message || '')
-      const isChunkLoadError =
-        /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically imported module/i.test(message)
+    const retryDelays = [400, 1000]
+    let lastError
 
-      if (typeof window !== 'undefined' && isChunkLoadError) {
-        const retryKey = `lazy-retry:${key}`
-        const alreadyRetried = sessionStorage.getItem(retryKey) === '1'
+    for (let attempt = 0; attempt <= retryDelays.length; attempt += 1) {
+      try {
+        const module = await importer()
+        if (typeof window !== 'undefined') {
+          sessionStorage.removeItem(`lazy-retry:${key}`)
+        }
+        return module
+      } catch (error) {
+        lastError = error
+        const message = String(error?.message || '')
+        const isChunkLoadError =
+          /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically imported module/i.test(message)
 
-        if (!alreadyRetried) {
-          sessionStorage.setItem(retryKey, '1')
-          hardReloadWithCacheBust()
-          return new Promise(() => {})
+        if (!isChunkLoadError) {
+          throw error
         }
 
-        sessionStorage.removeItem(retryKey)
-      }
+        if (attempt < retryDelays.length) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]))
+          continue
+        }
 
-      throw error
+        if (typeof window !== 'undefined') {
+          const retryKey = `lazy-retry:${key}`
+          const alreadyRetried = sessionStorage.getItem(retryKey) === '1'
+
+          if (!alreadyRetried) {
+            sessionStorage.setItem(retryKey, '1')
+            hardReloadWithCacheBust()
+            return new Promise(() => {})
+          }
+
+          sessionStorage.removeItem(retryKey)
+        }
+      }
     }
+
+    throw lastError
   })
 }
 
@@ -167,13 +184,15 @@ function FlpResultRedirect() {
   return <Navigate to={`/mcqs/flps/${chapterId}/result${location.search}`} replace />
 }
 
-function App() {
+function AppRoutes() {
+  const location = useLocation()
+
+  useEffect(() => {
+    warmBackend()
+  }, [])
+
   return (
-    <HelmetProvider>
-    <Router>
-      <ScrollToTop />
-      <SocialCommunityModal />
-      <GoogleAnalytics />
+    <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -408,6 +427,18 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+    </ErrorBoundary>
+  )
+}
+
+function App() {
+  return (
+    <HelmetProvider>
+    <Router>
+      <ScrollToTop />
+      <SocialCommunityModal />
+      <GoogleAnalytics />
+      <AppRoutes />
     </Router>
     </HelmetProvider>
   )

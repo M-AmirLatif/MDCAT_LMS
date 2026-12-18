@@ -4,6 +4,19 @@ const { createTtlCache } = require('../utils/memoryCache')
 
 const authUserCache = createTtlCache({ ttlMs: 20_000, maxEntries: 1000 })
 
+const JWT_ERROR_NAMES = new Set(['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'])
+const handleAuthCatch = (res, error) => {
+  if (JWT_ERROR_NAMES.has(error?.name)) {
+    return res.status(401).json({ error: 'Not authorized to access this route' })
+  }
+  console.error('Auth middleware transient/DB error:', error?.message)
+  res.set('Retry-After', '1')
+  return res.status(503).json({
+    error: 'The service is temporarily unavailable. Please retry in a moment.',
+    code: 'DB_UNAVAILABLE',
+  })
+}
+
 exports.invalidateAuthUserCache = (userId) => {
   if (!userId) return
   authUserCache.delete(String(userId))
@@ -79,7 +92,7 @@ exports.protect = async (req, res, next) => {
     req.user = user
     next()
   } catch (error) {
-    res.status(401).json({ error: 'Not authorized to access this route' })
+    handleAuthCatch(res, error)
   }
 }
 
@@ -171,7 +184,7 @@ exports.protectWithPermissions = async (req, res, next) => {
     req.user = user
     next()
   } catch (error) {
-    res.status(401).json({ error: 'Not authorized to access this route' })
+    handleAuthCatch(res, error)
   }
 }
 

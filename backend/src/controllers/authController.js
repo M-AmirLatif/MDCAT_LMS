@@ -10,6 +10,45 @@ const {
   getTeacherSubjects,
 } = require('../utils/teacherSubjects')
 const { invalidateAuthUserCache } = require('../middlewares/auth')
+const { createTtlCache } = require('../utils/memoryCache')
+
+const roleCache = createTtlCache({ ttlMs: 5 * 60 * 1000, maxEntries: 20 })
+
+const getCachedRoleByName = async (name) => {
+  const key = `name:${name}`
+  const cached = roleCache.get(key)
+  if (cached !== undefined) return cached
+  const roleDoc = await Role.findOne({ name }).lean()
+  if (roleDoc) {
+    roleCache.set(key, roleDoc)
+    roleCache.set(`id:${roleDoc._id}`, roleDoc)
+  }
+  return roleDoc
+}
+
+const getCachedRoleById = async (id) => {
+  if (!id) return null
+  const key = `id:${id}`
+  const cached = roleCache.get(key)
+  if (cached !== undefined) return cached
+  const roleDoc = await Role.findById(id).lean()
+  if (roleDoc) {
+    roleCache.set(key, roleDoc)
+    roleCache.set(`name:${roleDoc.name}`, roleDoc)
+  }
+  return roleDoc
+}
+
+const fetchWithTimeout = async (url, options = {}, timeoutMs = 8000) => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  timer.unref?.()
+  try {
+    return await fetch(url, { ...options, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 const OTP_EXPIRY_MINUTES = 10
 const isDev = process.env.NODE_ENV !== 'production'
@@ -166,7 +205,7 @@ exports.register = async (req, res) => {
       return res.status(409).json({ error: 'An account with this email already exists' })
     }
 
-    const roleDoc = await Role.findOne({ name: roleName })
+    const roleDoc = await getCachedRoleByName(roleName)
     if (!roleDoc) {
       return res.status(500).json({ error: `${roleName} role is not configured` })
     }
@@ -248,7 +287,7 @@ exports.login = async (req, res) => {
       return res.status(403).json({ error: 'Account is deactivated' })
     }
 
-    const roleDoc = await Role.findById(user.role)
+    const roleDoc = await getCachedRoleById(user.role)
     if (!roleDoc) {
       return res.status(500).json({
         error:
@@ -334,6 +373,7 @@ exports.updateProfile = async (req, res) => {
       { firstName, lastName, phone, profilePicture },
       { new: true, runValidators: true },
     ).populate('role')
+    invalidateAuthUserCache(req.user.id)
 
     res.status(200).json({
       success: true,
@@ -415,7 +455,7 @@ exports.googleLogin = async (req, res) => {
         })
         payload = ticket.getPayload()
       } else {
-        const tokenInfoRes = await fetch(
+        const tokenInfoRes = await fetchWithTimeout(
           `https://www.googleapis.com/oauth2/v3/tokeninfo?access_token=${encodeURIComponent(accessToken)}`,
         )
         if (!tokenInfoRes.ok) {
@@ -426,7 +466,7 @@ exports.googleLogin = async (req, res) => {
         if (!tokenAudience || !googleClientIds.includes(tokenAudience)) {
           throw new Error('Google access token audience mismatch')
         }
-        const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        const userInfoRes = await fetchWithTimeout('https://www.googleapis.com/oauth2/v3/userinfo', {
           headers: { Authorization: `Bearer ${accessToken}` },
         })
         if (!userInfoRes.ok) {
@@ -463,7 +503,7 @@ exports.googleLogin = async (req, res) => {
     const isNewUser = !existingUser
 
     if (isNewUser) {
-      const studentRole = await Role.findOne({ name: 'student' })
+      const studentRole = await getCachedRoleByName('student')
       if (!studentRole) {
         return res
           .status(500)
@@ -496,7 +536,7 @@ exports.googleLogin = async (req, res) => {
       })
     }
 
-    const roleDoc = await Role.findById(existingUser.role)
+    const roleDoc = await getCachedRoleById(existingUser.role)
     if (!roleDoc) {
       return res.status(500).json({
         error:
@@ -512,6 +552,7 @@ exports.googleLogin = async (req, res) => {
       await User.findByIdAndUpdate(existingUser._id, {
         activeSessionId: sessionId,
       })
+      invalidateAuthUserCache(existingUser._id)
     }
 
     const token = signAuthToken(existingUser._id, sessionId)
@@ -556,7 +597,7 @@ exports.setPassword = async (req, res) => {
     user.isEmailVerified = true
     await user.save()
 
-    const roleDoc = await Role.findById(user.role)
+    const roleDoc = await getCachedRoleById(user.role)
     if (!roleDoc) {
       return res.status(500).json({
         error:

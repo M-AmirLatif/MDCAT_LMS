@@ -9,6 +9,12 @@ const compression = require('compression')
 const connectDB = require('./config/db')
 const { isDbReady, getDbState } = require('./config/db')
 
+// Start MongoDB connection immediately so DNS/TLS handshake runs in parallel
+// with loading routes, controllers, and heavy dependencies.
+connectDB().catch((err) => {
+  console.error('connectDB unexpected failure:', err.message)
+})
+
 // ==================== CRASH GUARDS ====================
 // Node exits the process on an unhandled rejection, and an uncaught exception
 // kills it outright. On Hostinger shared hosting that means every in-flight
@@ -241,11 +247,7 @@ app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads'), {
 app.get('/uploads/:filename', serveUpload)
 
 // ==================== DATABASE CONNECTION ====================
-// Fire-and-forget: connectDB retries internally with backoff and never throws,
-// so a slow or briefly unreachable Atlas cluster no longer prevents boot.
-connectDB().catch((err) => {
-  console.error('connectDB unexpected failure:', err.message)
-})
+// connectDB() is already initiated at boot above.
 
 // ==================== BASIC ROUTES ====================
 app.get('/', (req, res) => {
@@ -291,7 +293,7 @@ app.get('/api/health/db', (req, res) => {
 // the browser gets a response it can read and the client can retry cleanly.
 const DB_WAIT_EXEMPT = new Set(['/api/health', '/api/health/db', '/api/health/email'])
 
-const waitForDbReady = (timeoutMs = 8000) => {
+const waitForDbReady = (timeoutMs = 12000) => {
   if (isDbReady()) return Promise.resolve(true)
   return new Promise((resolve) => {
     let settled = false
@@ -314,7 +316,7 @@ app.use('/api', async (req, res, next) => {
   if (DB_WAIT_EXEMPT.has(req.originalUrl.split('?')[0])) return next()
   if (isDbReady()) return next()
 
-  const ready = await waitForDbReady(8000)
+  const ready = await waitForDbReady(12000)
   if (ready) return next()
 
   res.set('Retry-After', '1')
@@ -442,6 +444,17 @@ app.use((err, req, res, next) => {
   }
 
   if (res.headersSent) return next(err)
+
+  if (err?.name === 'CastError') {
+    return res.status(400).json({ error: 'Invalid resource identifier', code: 'INVALID_ID' })
+  }
+  if (err?.name === 'ValidationError') {
+    const firstMsg = Object.values(err.errors || {})[0]?.message
+    return res.status(400).json({ error: firstMsg || err.message || 'Validation failed' })
+  }
+  if (err?.code === 11000) {
+    return res.status(409).json({ error: 'A duplicate record already exists' })
+  }
 
   const statusCode = err.statusCode || 500
   res.status(statusCode).json({
