@@ -3909,7 +3909,7 @@ function QuizAttempt() {
             {isFlp ? 'FLP' : meta?.name}: {chapter?.name}
           </div>
           <div className="ace-exam-qcounter">
-            Question <strong>{currentIndex + 1}</strong> of {mcqs.length} · {Object.keys(answers).length} answered
+            <strong>{Object.keys(answers).length}</strong> of {mcqs.length} answered
           </div>
         </div>
         <div className="ace-exam-tools">
