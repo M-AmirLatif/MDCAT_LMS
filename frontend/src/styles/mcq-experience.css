@@ -812,8 +812,7 @@ html:not([data-theme="dark"]) .ace-exam-option--selected:hover,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus,
 html:not([data-theme="dark"]) .ace-exam-option--selected:focus-visible {
   border: 2px solid #004B3A;
-  background: rgba(0, 75, 58, 0.12);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 75, 58, 0.24);
   color: #003a2d;
   box-shadow: none;
   outline: none;
