@@ -313,6 +313,30 @@ for (const item of allRoutes) {
     `<link rel="canonical" href="${canonical}" />`,
   )
 
+  const h1Text = escapeHtml(String(item.title || '').replace(/\s*\|\s*AceMDCAT.*$/i, '').trim())
+  const seoBodyFallback = [
+    `<main data-seo-prerender="true" style="max-width:960px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#0f172a">`,
+    `<h1>${h1Text}</h1>`,
+    `<p>${safeDesc}</p>`,
+    `<nav aria-label="AceMDCAT Quick Links" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">`,
+    `<a href="/mcqs/biology">Biology MCQs</a>`,
+    `<a href="/mcqs/chemistry">Chemistry MCQs</a>`,
+    `<a href="/mcqs/physics">Physics MCQs</a>`,
+    `<a href="/mcqs/english">English MCQs</a>`,
+    `<a href="/mcqs/flps">200-MCQ FLPs</a>`,
+    `<a href="/aggregate-calculator">Aggregate Calculator</a>`,
+    `<a href="/mdcat-2026-syllabus">PMDC 2026 Syllabus</a>`,
+    `<a href="/mdcat-merit-lists">Closing Merit Lists</a>`,
+    `<a href="/mdcat-tips">MDCAT Tips</a>`,
+    `</nav>`,
+    `</main>`,
+  ].join('')
+
+  html = html.replace(
+    /<div id="root"><\/div>/,
+    `<div id="root">${seoBodyFallback}</div>`,
+  )
+
   const targetDir = path.join(distDir, item.route.replace(/^\/+/, ''))
   fs.mkdirSync(targetDir, { recursive: true })
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8')

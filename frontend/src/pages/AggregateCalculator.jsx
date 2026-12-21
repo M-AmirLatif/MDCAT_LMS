@@ -29,6 +29,17 @@ const PRESETS = [
   },
 ]
 
+const COLLEGE_PREDICTOR_LIST = [
+  { name: 'King Edward Medical University (KEMU), Lahore', board: 'UHS Punjab', min: 93.2 },
+  { name: 'Allama Iqbal Medical College (AIMC), Lahore', board: 'UHS Punjab', min: 92.4 },
+  { name: 'Rawalpindi Medical University (RMU)', board: 'UHS Punjab', min: 91.2 },
+  { name: 'Khyber Medical College (KMC), Peshawar', board: 'KMU KPK', min: 90.8 },
+  { name: 'Dow Medical College (DMC), Karachi', board: 'DUHS Sindh', min: 87.5 },
+  { name: 'Federal Medical College (FMC), Islamabad', board: 'SZABMU Federal', min: 91.5 },
+  { name: 'Army Medical College (AMC), Rawalpindi', board: 'NUMS', min: 92.5 },
+  { name: 'CMH / Private Medical Colleges (Average)', board: 'PMDC / NUMS', min: 80.0 },
+]
+
 const FAQS = [
   {
     q: 'What is the PMDC MDCAT 2026 aggregate formula?',
@@ -251,6 +262,72 @@ export default function AggregateCalculator() {
                   </Link>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div className="ace-calc-shell" style={{ marginTop: '20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#004B3A', fontWeight: 800 }}>
+                  2026 College Merit Predictor
+                </h2>
+                <p style={{ margin: '4px 0 0', fontSize: '0.9rem', color: '#475569' }}>
+                  Live eligibility estimate based on your <strong>{calc.total}%</strong> aggregate vs reference closing merits.
+                </p>
+              </div>
+              <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/mdcat-merit-lists">
+                Full Merit Lists →
+              </Link>
+            </div>
+            <div style={{ display: 'grid', gap: '8px' }}>
+              {COLLEGE_PREDICTOR_LIST.map((college) => {
+                const scoreNum = Number(calc.total) || 0
+                const diff = scoreNum - college.min
+                const status =
+                  diff >= 0
+                    ? { label: 'Likely Safe', bg: '#dcfce7', color: '#15803d', border: '#16a34a' }
+                    : diff >= -1.5
+                      ? { label: 'Borderline', bg: '#fef3c7', color: '#b45309', border: '#d97706' }
+                      : { label: `Need +${Math.abs(diff).toFixed(1)}%`, bg: '#f1f5f9', color: '#475569', border: '#cbd5e1' }
+
+                return (
+                  <div
+                    key={college.name}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '10px 14px',
+                      borderRadius: '10px',
+                      border: '1px solid #e2e8f0',
+                      background: '#ffffff',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.95rem' }}>{college.name}</div>
+                      <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                        {college.board} · Est. Closing: {college.min.toFixed(1)}%
+                      </div>
+                    </div>
+                    <span
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        background: status.bg,
+                        color: status.color,
+                        border: `1px solid ${status.border}`,
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {status.label}
+                    </span>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>

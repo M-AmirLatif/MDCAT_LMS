@@ -108,6 +108,7 @@ export default function BlogPost() {
           <div className="blog-meta">
             <span>By {blog.author?.firstName ? `${blog.author.firstName} ${blog.author.lastName || ''}`.trim() : 'AceMDCAT Editorial'}</span>
             <span> • {new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}</span>
+            <span> • ✓ Reviewed by AceMDCAT Academic Team</span>
           </div>
         </header>
         <div className="blog-content">

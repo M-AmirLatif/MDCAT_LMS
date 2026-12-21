@@ -2515,7 +2515,24 @@ function McqList() {
   const chapterTitle = chapter?.name ? `${chapter.name} — ${meta.name} MCQs | AceMDCAT` : `${meta.name} MCQs | AceMDCAT`
   const chapterDesc = `Practice ${totalBankCount || ''} ${chapter?.name || meta.name} MCQs for MDCAT 2026 with instant feedback, timer, and step-by-step explanations on AceMDCAT.`.trim()
   const chapterCanonical = `https://www.acemdcat.com/mcqs/${subject}/${chapterId}`
-  const previewMcqs = Array.isArray(mcqs) ? mcqs.slice(0, 3) : []
+  const previewMcqs = Array.isArray(mcqs) ? mcqs.slice(0, 8) : []
+  const previewQaItems = previewMcqs
+    .filter((item) => item?.question && item?.correctAnswer)
+    .map((item) => {
+      const answerKey = String(item.correctAnswer || '').trim().toUpperCase()
+      const answerText = item[`option${answerKey}`] || answerKey
+      const fullAnswer = item.explanation
+        ? `Option ${answerKey}: ${answerText}. ${item.explanation}`
+        : `Option ${answerKey}: ${answerText}`
+      return {
+        '@type': 'Question',
+        name: String(item.question).slice(0, 240),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: fullAnswer.slice(0, 800),
+        },
+      }
+    })
 
   return (
     <div className="ace-study-page ace-page">
@@ -2551,6 +2568,15 @@ function McqList() {
             },
           })}
         </script>
+        {previewQaItems.length > 0 && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: previewQaItems,
+            })}
+          </script>
+        )}
       </Helmet>
       <section className="ace-card ace-page-hero">
         <div className="ace-page-hero-copy">
@@ -3101,9 +3127,16 @@ function McqList() {
                       {chapter?.name || meta.name} — Sample Solved MCQs
                     </h2>
                   </div>
-                  <Link className="ace-btn ace-btn--emerald" to={`/mcqs/${subject}/${chapterId}/attempt`}>
-                    Practice All {totalBankCount} MCQs →
-                  </Link>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    {subject === 'past-papers' && (
+                      <Link className="ace-btn ace-btn--glass" to={`/past-papers/${chapterId}/answer-key`}>
+                        View Full Answer Key →
+                      </Link>
+                    )}
+                    <Link className="ace-btn ace-btn--emerald" to={`/mcqs/${subject}/${chapterId}/attempt`}>
+                      Practice All {totalBankCount} MCQs →
+                    </Link>
+                  </div>
                 </div>
                 <div style={{ display: 'grid', gap: '14px' }}>
                   {previewMcqs.map((item, idx) => (

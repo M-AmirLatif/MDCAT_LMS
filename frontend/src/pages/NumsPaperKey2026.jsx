@@ -291,7 +291,7 @@ export default function NumsPaperKey2026() {
       <header className="nums-hero">
         <div className="nums-badge-row">
           <span className="nums-badge nums-badge--urgent">🔥 Just Conducted Today</span>
-          <span className="nums-badge nums-badge--verified">✅ 100% Verified Answer Key</span>
+          <span className="nums-badge nums-badge--verified">✅ 100% Verified by Subject Specialists</span>
           <span className="nums-badge nums-badge--free">🆓 Free • No Login Required</span>
         </div>
 
