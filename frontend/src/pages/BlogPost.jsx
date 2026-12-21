@@ -138,8 +138,20 @@ export default function BlogPost() {
             <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/chemistry">Chemistry MCQs</Link>
             <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/physics">Physics MCQs</Link>
             <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/flps">200-MCQ FLPs</Link>
-            <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/aggregate-calculator">Aggregate Calculator</Link>
-            <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/mdcat-2026-syllabus">PMDC 2026 Syllabus</Link>
+            <Link
+              className="lp-btn lp-btn-sm"
+              to="/aggregate-calculator"
+              style={{ background: '#ffffff', color: '#004B3A', border: '1.5px solid #004B3A' }}
+            >
+              Aggregate Calculator
+            </Link>
+            <Link
+              className="lp-btn lp-btn-sm"
+              to="/mdcat-2026-syllabus"
+              style={{ background: '#ffffff', color: '#004B3A', border: '1.5px solid #004B3A' }}
+            >
+              PMDC 2026 Syllabus
+            </Link>
           </div>
         </section>
 

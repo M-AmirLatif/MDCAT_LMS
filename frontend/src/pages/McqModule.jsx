@@ -2568,15 +2568,6 @@ function McqList() {
             },
           })}
         </script>
-        {previewQaItems.length > 0 && (
-          <script type="application/ld+json">
-            {JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: previewQaItems,
-            })}
-          </script>
-        )}
       </Helmet>
       <section className="ace-card ace-page-hero">
         <div className="ace-page-hero-copy">
@@ -3120,6 +3111,15 @@ function McqList() {
 
             {previewMcqs.length > 0 && (
               <section className="ace-card" aria-label="Sample practice MCQs preview" style={{ padding: '20px 22px' }}>
+                {previewQaItems.length > 0 && (
+                  <script type="application/ld+json">
+                    {JSON.stringify({
+                      '@context': 'https://schema.org',
+                      '@type': 'FAQPage',
+                      mainEntity: previewQaItems,
+                    })}
+                  </script>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
                   <div>
                     <span className="ace-study-kicker" style={{ color: meta?.accent }}>SAMPLE QUESTIONS (AEO / QUICK PREVIEW)</span>
