@@ -174,8 +174,8 @@ export default function Home() {
         };
       default:
         return {
-          title: "Ace MDCAT - Free MDCAT 2026 Preparation & MCQs | MDCAT LMS",
-          desc: "Ace MDCAT — Prepare for MDCAT 2026 with free chapter-wise Biology, Chemistry, Physics, and English MCQs, timed tests, explanations, and performance tracking.",
+          title: "Ace MDCAT - Free Online MDCAT 2026 Preparation, NMDCAT & MCQs Test",
+          desc: "Ace MDCAT — Free online MDCAT & NMDCAT 2026 preparation with chapter-wise Biology, Chemistry, Physics, and English MCQs, online MDCAT tests, past papers, and step-by-step explanations.",
           heading: "Ace Your",
           subheading: "MDCAT",
           headingLine3: "with Confidence",
