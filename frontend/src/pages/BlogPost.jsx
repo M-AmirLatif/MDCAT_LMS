@@ -15,6 +15,12 @@ export default function BlogPost() {
     retry: false
   })
 
+  const { data: allBlogsData } = useQuery({
+    queryKey: ['blogs'],
+    queryFn: () => API.get('/blog').then(res => res.data),
+    staleTime: 5 * 60 * 1000,
+  })
+
   if (isLoading) return <div className="route-loading">Loading article...</div>
   
   if (error || !data?.data) {
@@ -72,7 +78,7 @@ export default function BlogPost() {
               name: 'AceMDCAT',
               logo: {
                 '@type': 'ImageObject',
-                url: 'https://www.acemdcat.com/favicon.svg',
+                url: 'https://www.acemdcat.com/mdcatFinalLogo.png',
               },
             },
             mainEntityOfPage: {
@@ -135,6 +141,38 @@ export default function BlogPost() {
             <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/mdcat-2026-syllabus">PMDC 2026 Syllabus</Link>
           </div>
         </section>
+
+        {Array.isArray(allBlogsData?.data) && allBlogsData.data.filter((b) => b.slug !== blog.slug).length > 0 && (
+          <section
+            aria-label="Related MDCAT Guides"
+            style={{
+              marginTop: '24px',
+              padding: '22px',
+              borderRadius: '14px',
+              background: '#ffffff',
+              border: '1.5px solid #cbd5e1',
+            }}
+          >
+            <h2 style={{ margin: '0 0 12px', fontSize: '1.1rem', color: '#004B3A' }}>
+              Related MDCAT 2026 Guides
+            </h2>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+              {allBlogsData.data
+                .filter((b) => b.slug !== blog.slug)
+                .slice(0, 3)
+                .map((rel) => (
+                  <li key={rel.slug}>
+                    <Link
+                      to={`/mdcat-tips/${rel.slug}`}
+                      style={{ color: '#004B3A', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      {rel.title} →
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        )}
       </article>
     </main>
   )

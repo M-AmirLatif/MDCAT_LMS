@@ -28,4 +28,5 @@ Disallow: /forgot-password
 Disallow: /verify-email
 Disallow: /set-password
 
+Sitemap: https://www.acemdcat.com/sitemap.xml
 Sitemap: https://api.acemdcat.com/api/public/sitemap

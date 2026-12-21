@@ -220,7 +220,7 @@ async function collectDynamicRoutes() {
 
   const [blogsRes, ...chapterResponses] = await Promise.all([
     fetchJsonWithTimeout(`${API_BASE}/blog`),
-    ...SUBJECT_LIST.map((s) => fetchJsonWithTimeout(`${API_BASE}/mcqs/${s.slug}`)),
+    ...SUBJECT_LIST.map((s) => fetchJsonWithTimeout(`${API_BASE}/mcqs/${s.slug}/chapters`)),
   ])
 
   const blogs = Array.isArray(blogsRes?.data) ? blogsRes.data : []

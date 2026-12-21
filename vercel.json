@@ -34,6 +34,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://api.acemdcat.com/api/public/sitemap"
+    },
+    {
       "source": "/api/public/stats",
       "destination": "https://api.acemdcat.com/api/public/stats"
     },

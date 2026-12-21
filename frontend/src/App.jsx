@@ -232,6 +232,7 @@ function AppRoutes() {
           {/* Dedicated SEO Answer Key & Solved Paper Landing Pages */}
           <Route path="/past-papers/nums-2026-answer-key" element={<NumsPaperKey2026 />} />
           <Route path="/past-papers/nums-mdcat-2026-paper" element={<NumsPaperKey2026 />} />
+          <Route path="/past-papers/:chapterId/answer-key" element={<NumsPaperKey2026 />} />
           <Route path="/past-papers" element={<Navigate to="/mcqs/past-papers" replace />} />
           <Route path="/past-papers/:chapterId" element={<PastPaperRedirect />} />
           <Route path="/past-papers/:chapterId/attempt" element={<PastPaperAttemptRedirect />} />
