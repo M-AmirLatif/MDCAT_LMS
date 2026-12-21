@@ -211,41 +211,47 @@ export default function NumsPaperKey2026() {
     }
   }, [mcqs])
 
+  const isNumsPaper = chapterId === 'nums-2026-answer-key' || chapterId === 'nums-mdcat-2026-paper'
+  const paperTitle = paper?.name || (isNumsPaper ? 'NUMS MDCAT 2026' : 'MDCAT Past Paper')
+  const totalCount = mcqs.length || 150
+  const canonicalPath = isNumsPaper ? '/past-papers/nums-2026-answer-key' : `/past-papers/${chapterId}/answer-key`
+  const canonicalUrl = `https://www.acemdcat.com${canonicalPath}`
+
   const shareText = encodeURIComponent(
-    `*NUMS MDCAT 2026 Answer Key & Solved Paper is OUT!* ⚡\n\nCheck all 150 MCQs with official keys & step-by-step explanations, or solve online free in exam mode:\nhttps://www.acemdcat.com/past-papers/nums-2026-answer-key`
+    `*${paperTitle} Answer Key & Solved Paper is OUT!* ⚡\n\nCheck all ${totalCount} MCQs with official keys & step-by-step explanations, or solve online free in exam mode:\n${canonicalUrl}`
   )
   const whatsappShareUrl = `https://api.whatsapp.com/send?text=${shareText}`
 
   return (
     <div className="nums-key-page">
       <Helmet>
-        <title>NUMS MDCAT 2026 Answer Key & Solved Paper (150 MCQs) | AceMDCAT</title>
+        <title>{`${paperTitle} Answer Key & Solved Paper (${totalCount} MCQs) | AceMDCAT`}</title>
         <meta
           name="description"
-          content="Official NUMS MDCAT 2026 Answer Key & 150 Solved MCQs with step-by-step explanations. Solve online free without login on AceMDCAT."
+          content={`Official ${paperTitle} Answer Key & ${totalCount} Solved MCQs with step-by-step explanations. Solve online free without login on AceMDCAT.`}
         />
         <meta
           name="keywords"
-          content="NUMS MDCAT 2026 answer key, NUMS 2026 solved paper, NUMS 2026 test key, NUMS MDCAT paper 2026, NUMS answer key pdf, MDCAT past papers, NUMS online test free"
+          content={`${paperTitle} answer key, ${paperTitle} solved paper, MDCAT past papers, ${paperTitle} online test free, AceMDCAT`}
         />
-        <link rel="canonical" href="https://www.acemdcat.com/past-papers/nums-2026-answer-key" />
+        <link rel="canonical" href={canonicalUrl} />
 
         {/* OpenGraph & Social Cards */}
-        <meta property="og:title" content="NUMS MDCAT 2026 Answer Key & Complete Solved Paper (150 MCQs)" />
+        <meta property="og:title" content={`${paperTitle} Answer Key & Complete Solved Paper (${totalCount} MCQs)`} />
         <meta
           property="og:description"
-          content="Check your score! Official answer key and step-by-step solutions for NUMS MDCAT 2026 paper. Solve online free on AceMDCAT."
+          content={`Check your score! Official answer key and step-by-step solutions for ${paperTitle}. Solve online free on AceMDCAT.`}
         />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://www.acemdcat.com/past-papers/nums-2026-answer-key" />
-        <meta property="og:image" content="https://www.acemdcat.com/logo512.png" />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content="https://www.acemdcat.com/og-acemdcat-2026.jpg" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="NUMS MDCAT 2026 Answer Key & Solved Paper (150 MCQs)" />
+        <meta name="twitter:title" content={`${paperTitle} Answer Key & Solved Paper (${totalCount} MCQs)`} />
         <meta
           name="twitter:description"
-          content="Official NUMS MDCAT 2026 Answer Key & 150 Solved MCQs. Solve online free on AceMDCAT."
+          content={`Official ${paperTitle} Answer Key & ${totalCount} Solved MCQs. Solve online free on AceMDCAT.`}
         />
 
         {/* Structured Data */}
@@ -289,9 +295,9 @@ export default function NumsPaperKey2026() {
           <span className="nums-badge nums-badge--free">🆓 Free • No Login Required</span>
         </div>
 
-        <h1 className="nums-hero-title">NUMS MDCAT 2026 Answer Key & Solved Paper</h1>
+        <h1 className="nums-hero-title">{paperTitle} Answer Key &amp; Solved Paper</h1>
         <p className="nums-hero-subtitle">
-          Complete official 150 MCQs with verified correct keys and step-by-step explanations. Match
+          Complete official {totalCount} MCQs with verified correct keys and step-by-step explanations. Match
           your carbon copy sheet or solve the full test online in real timed exam mode.
         </p>
 
@@ -300,7 +306,7 @@ export default function NumsPaperKey2026() {
             to={`/mcqs/past-papers/${chapterId}/attempt`}
             className="btn nums-cta-primary"
           >
-            ⚡ Solve 150 MCQs Online (Timed Exam Mode)
+            ⚡ Solve {totalCount} MCQs Online (Timed Exam Mode)
           </Link>
           <a
             href={whatsappShareUrl}
@@ -349,7 +355,7 @@ export default function NumsPaperKey2026() {
           <section className="nums-quick-key-card" id="answer-key-section">
             <div className="nums-quick-key-head">
               <div className="nums-quick-key-title">
-                <span>📋 Official Answer Key Matrix (150 MCQs)</span>
+                <span>📋 Official Answer Key Matrix ({totalCount} MCQs)</span>
                 <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 500 }}>
                   Click any question # to inspect solution
                 </span>
@@ -402,7 +408,7 @@ export default function NumsPaperKey2026() {
                 className={`nums-range-btn ${rangeFilter === 'all' ? 'nums-range-btn--active' : ''}`}
                 onClick={() => setRangeFilter('all')}
               >
-                All (150)
+                All ({totalCount})
               </button>
               <button
                 type="button"
