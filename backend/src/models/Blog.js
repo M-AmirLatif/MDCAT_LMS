@@ -37,10 +37,14 @@ const blogSchema = new mongoose.Schema(
     publishedAt: {
       type: Date,
     },
+    scheduledAt: {
+      type: Date,
+      default: null,
+    },
     author: {
       type: mongoose.Schema.ObjectId,
       ref: 'User',
-      required: true,
+      required: false,
     }
   },
   {
@@ -51,6 +55,7 @@ const blogSchema = new mongoose.Schema(
 )
 
 blogSchema.index({ isPublished: 1, publishedAt: -1, createdAt: -1 })
+blogSchema.index({ isPublished: 1, scheduledAt: 1 })
 
 module.exports = mongoose.model('Blog', blogSchema)
 

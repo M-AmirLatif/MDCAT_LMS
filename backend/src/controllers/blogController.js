@@ -32,7 +32,10 @@ exports.getBlog = async (req, res, next) => {
 exports.createBlog = async (req, res, next) => {
   try {
     req.body.author = req.user.id
-    if (req.body.isPublished) req.body.publishedAt = Date.now()
+    if (req.body.isPublished) {
+      req.body.publishedAt = Date.now()
+      req.body.scheduledAt = null
+    }
     const blog = await Blog.create(req.body)
     if (blog.isPublished && blog.slug) {
       void pingIndexNow([`/mdcat-tips/${blog.slug}`, '/mdcat-tips'])

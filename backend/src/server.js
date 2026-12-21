@@ -79,6 +79,7 @@ const { serveUpload } = require('./controllers/uploadController')
 const NotificationJob = require('./models/NotificationJob')
 const Notification = require('./models/Notification')
 const { getEmailStatus } = require('./utils/email')
+const { seedSeoBlogQueue, publishDueScheduledBlogs } = require('./utils/seoBlogScheduler')
 
 const app = express()
 
@@ -355,13 +356,31 @@ app.use('/api/reports', mcqReportRoutes)
 // no longer logs an error every 30 seconds.
 let schedulerRunning = false
 let schedulerTimer = null
+let lastSeoBlogCheckAt = 0
+const SEO_BLOG_CHECK_INTERVAL_MS = 15 * 60 * 1000
+
+const runSeoBlogTick = async () => {
+  const now = Date.now()
+  if (now - lastSeoBlogCheckAt < SEO_BLOG_CHECK_INTERVAL_MS) return
+  lastSeoBlogCheckAt = now
+  await seedSeoBlogQueue()
+  await publishDueScheduledBlogs()
+}
 
 if (SCHEDULER_ENABLED) {
+  // Run initial SEO blog seed & publish check shortly after DB connects
+  waitForDbReady(15000)
+    .then((ready) => {
+      if (ready) return runSeoBlogTick()
+    })
+    .catch(() => {})
+
   schedulerTimer = setInterval(async () => {
     if (schedulerRunning) return // prevent overlap
     if (!isDbReady()) return // nothing to do until Mongo is back
     schedulerRunning = true
     try {
+      await runSeoBlogTick()
       const now = new Date()
       // Process up to 10 due jobs per tick
       for (let i = 0; i < 10; i++) {

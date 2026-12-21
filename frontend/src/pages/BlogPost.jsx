@@ -57,7 +57,7 @@ export default function BlogPost() {
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
             headline: blog.seoTitle || blog.title,
             description: blog.seoDescription || blog.excerpt || '',
             image: 'https://www.acemdcat.com/og-acemdcat-2026.jpg',
@@ -100,7 +100,7 @@ export default function BlogPost() {
         <header className="blog-post-header">
           <h1>{blog.title}</h1>
           <div className="blog-meta">
-            <span>By {blog.author?.firstName} {blog.author?.lastName}</span>
+            <span>By {blog.author?.firstName ? `${blog.author.firstName} ${blog.author.lastName || ''}`.trim() : 'AceMDCAT Editorial'}</span>
             <span> • {new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}</span>
           </div>
         </header>
@@ -109,6 +109,32 @@ export default function BlogPost() {
             {blog.content}
           </ReactMarkdown>
         </div>
+
+        <section
+          aria-label="Free MDCAT Practice Resources"
+          style={{
+            marginTop: '36px',
+            padding: '22px',
+            borderRadius: '14px',
+            background: '#f8fafc',
+            border: '1.5px solid #cbd5e1',
+          }}
+        >
+          <h2 style={{ margin: '0 0 8px', fontSize: '1.15rem', color: '#004B3A' }}>
+            Practice Free on AceMDCAT
+          </h2>
+          <p style={{ margin: '0 0 14px', fontSize: '0.95rem', color: '#334155' }}>
+            Turn this guide into marks with free PMDC 2026 chapter MCQs, timed FLPs, and merit tools:
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/biology">Biology MCQs</Link>
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/chemistry">Chemistry MCQs</Link>
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/physics">Physics MCQs</Link>
+            <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/flps">200-MCQ FLPs</Link>
+            <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/aggregate-calculator">Aggregate Calculator</Link>
+            <Link className="lp-btn lp-btn-ghost lp-btn-sm" to="/mdcat-2026-syllabus">PMDC 2026 Syllabus</Link>
+          </div>
+        </section>
       </article>
     </main>
   )

@@ -67,7 +67,7 @@ export default function BlogList() {
                 <h2><Link to={`/mdcat-tips/${blog.slug}`}>{blog.title}</Link></h2>
                 <div className="blog-meta">
                   <span>{new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}</span>
-                  <span> • {blog.author?.firstName} {blog.author?.lastName}</span>
+                  <span> • {blog.author?.firstName ? `${blog.author.firstName} ${blog.author.lastName || ''}`.trim() : 'AceMDCAT Editorial'}</span>
                 </div>
                 <p>{blog.excerpt}</p>
                 <Link to={`/mdcat-tips/${blog.slug}`} className="blog-read-more">Read More →</Link>
