@@ -101,7 +101,7 @@ export default function Login() {
     warmBackend()
   }, [])
 
-  // Progressive feedback: if login takes > 4s, show a status message so students
+  // Progressive feedback: if login takes > 6s, show a status message so students
   // know the app isn't frozen (common on Hostinger cold-starts).
   useEffect(() => {
     if (!loading) {
@@ -110,7 +110,7 @@ export default function Login() {
     }
     const timer = window.setTimeout(() => {
       setLoginStatus('Still connecting, servers may be waking up…')
-    }, 4000)
+    }, 6000)
     return () => window.clearTimeout(timer)
   }, [loading])
 

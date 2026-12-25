@@ -2,6 +2,7 @@ const User = require('../models/User')
 const Role = require('../models/Role')
 const jwt = require('jsonwebtoken')
 const crypto = require('crypto')
+const bcrypt = require('bcryptjs')
 const { sendOtpEmail, sendEmail } = require('../utils/email')
 const { OAuth2Client } = require('google-auth-library')
 const {
@@ -264,9 +265,11 @@ exports.login = async (req, res) => {
       return res.status(400).json({ error: 'Please provide a valid email' })
     }
 
-    const user = await User.findOne({ email }).select(
-      '+password role isActive isEmailVerified firstName lastName email phone profilePicture hasLocalPassword status assignedSubject assignedSubjects currentStreak badges lastPracticeDate',
-    )
+    const user = await User.findOne({ email })
+      .select(
+        '+password role isActive isEmailVerified firstName lastName email phone profilePicture hasLocalPassword status assignedSubject assignedSubjects currentStreak badges lastPracticeDate',
+      )
+      .lean()
     if (!user) {
       return res.status(400).json({ error: 'Invalid credentials' })
     }
@@ -278,7 +281,10 @@ exports.login = async (req, res) => {
       })
     }
 
-    const isPasswordValid = await user.matchPassword(password)
+    const [isPasswordValid, roleDoc] = await Promise.all([
+      bcrypt.compare(password, user.password || ''),
+      getCachedRoleById(user.role),
+    ])
     if (!isPasswordValid) {
       return res.status(400).json({ error: 'Invalid credentials' })
     }
@@ -287,7 +293,6 @@ exports.login = async (req, res) => {
       return res.status(403).json({ error: 'Account is deactivated' })
     }
 
-    const roleDoc = await getCachedRoleById(user.role)
     if (!roleDoc) {
       return res.status(500).json({
         error:
@@ -311,7 +316,7 @@ exports.login = async (req, res) => {
     }
     if (roleName === 'student') {
       sessionId = crypto.randomUUID()
-      await User.findByIdAndUpdate(user._id, { activeSessionId: sessionId })
+      await User.updateOne({ _id: user._id }, { $set: { activeSessionId: sessionId } })
       invalidateAuthUserCache(user._id)
     }
 
