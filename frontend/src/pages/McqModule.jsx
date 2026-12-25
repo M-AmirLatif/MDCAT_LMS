@@ -934,7 +934,7 @@ const CHAPTER_CACHE = new Map()
 function ChapterList() {
   const { subject } = useParams()
   const navigate = useNavigate()
-  const { isTeacher } = useAuth()
+  const { user, isTeacher } = useAuth()
   const meta = subjectById(subject)
   const isPastPapers = subject === 'past-papers'
   const isFlp = subject === 'flps' || subject === 'flp'
@@ -2096,7 +2096,7 @@ function ReviewQueueReadonlyCard({ item, index, onEdit, onApprove, onDelete }) {
 function McqList() {
   const { subject, chapterId } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
-  const { isTeacher } = useAuth()
+  const { user, isTeacher } = useAuth()
   const meta = subjectById(subject)
   const isPastPapers = subject === 'past-papers' || meta?.name === 'Past Papers'
   const isFlp = subject === 'flps' || subject === 'flp' || meta?.id === 'flps'
@@ -2179,7 +2179,7 @@ function McqList() {
   useEffect(() => {
     if (isTeacher || !subject) return
     let cancelled = false
-    API.get(`/mcqs/${subject}`)
+    API.get(`/mcqs/${subject}/chapters`)
       .then((res) => {
         if (cancelled) return
         const list = (res.data?.chapters || [])
