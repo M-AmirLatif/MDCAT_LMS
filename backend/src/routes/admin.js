@@ -11,6 +11,7 @@ const {
   approveTeacher,
   rejectTeacher,
   restrictTeacher,
+  deleteTeacher,
   updateTeacherSubjects,
   getStudentActivity,
   getStudentDetailActivity,
@@ -44,6 +45,7 @@ router.get('/teachers/all', getAllTeachersForApproval)
 router.patch('/teachers/:id/approve', approveTeacher)
 router.patch('/teachers/:id/reject', rejectTeacher)
 router.patch('/teachers/:id/restrict', restrictTeacher)
+router.delete('/teachers/:id', deleteTeacher)
 router.patch('/teachers/:id/subjects', updateTeacherSubjects)
 
 // Users

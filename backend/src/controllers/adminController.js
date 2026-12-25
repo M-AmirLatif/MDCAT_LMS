@@ -793,6 +793,32 @@ exports.restrictTeacher = async (req, res) => {
   }
 }
 
+exports.deleteTeacher = async (req, res) => {
+  try {
+    const teacherRole = await Role.findOne({ name: 'teacher' }).select('_id').lean()
+    const teacher = teacherRole
+      ? await User.findOne({ _id: req.params.id, role: teacherRole._id })
+      : null
+
+    if (!teacher) return res.status(404).json({ error: 'Teacher not found' })
+
+    if (!['restricted', 'rejected'].includes(teacher.status)) {
+      return res.status(400).json({ error: 'Restrict the teacher before removing them.' })
+    }
+
+    await User.deleteOne({ _id: teacher._id })
+    invalidateAuthUserCache(teacher._id)
+    invalidateMcqReadCache()
+
+    res.status(200).json({
+      success: true,
+      message: 'Teacher removed. If they register again with the same email, they will require admin approval.',
+    })
+  } catch (error) {
+    res.status(500).json({ error: error.stack || error.message })
+  }
+}
+
 exports.updateTeacherSubjects = async (req, res) => {
   try {
     const teacherRole = await Role.findOne({ name: 'teacher' }).select('_id').lean()
