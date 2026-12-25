@@ -644,9 +644,13 @@ export function AdminStudentsPage() {
   )
 }
 
+const ALL_TEACHER_SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning']
+
 export function AdminTeachersPage() {
   const [teachers, setTeachers] = useState([])
   const [statusFilter, setStatusFilter] = useState('pending')
+  const [selectedTeacherId, setSelectedTeacherId] = useState('')
+  const [draftSubjects, setDraftSubjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [savingId, setSavingId] = useState('')
 
@@ -658,7 +662,9 @@ export function AdminTeachersPage() {
         params: statusFilter !== 'all' && statusFilter !== 'pending' ? { status: statusFilter } : {},
         skipQueryCache: true,
       })
-      setTeachers(res.data.teachers || [])
+      const list = res.data.teachers || []
+      setTeachers(list)
+      setSelectedTeacherId((prev) => (list.some((t) => t._id === prev) ? prev : (list[0]?._id || '')))
     } catch (error) {
       toast.error(getUserFriendlyErrorMessage(error, 'We could not load teacher requests.'))
     } finally {
@@ -670,10 +676,58 @@ export function AdminTeachersPage() {
     load()
   }, [statusFilter])
 
+  const selectedTeacher = teachers.find((t) => t._id === selectedTeacherId) || teachers[0] || null
+
+  useEffect(() => {
+    if (!selectedTeacher) {
+      setDraftSubjects([])
+      return
+    }
+    const current = Array.isArray(selectedTeacher.assignedSubjects) && selectedTeacher.assignedSubjects.length
+      ? selectedTeacher.assignedSubjects
+      : selectedTeacher.assignedSubject
+        ? [selectedTeacher.assignedSubject]
+        : []
+    setDraftSubjects(current)
+  }, [selectedTeacher?._id, selectedTeacher?.assignedSubject, selectedTeacher?.assignedSubjects])
+
+  const toggleDraftSubject = (subjectName) => {
+    setDraftSubjects((prev) =>
+      prev.includes(subjectName)
+        ? prev.filter((item) => item !== subjectName)
+        : [...prev, subjectName]
+    )
+  }
+
+  const saveTeacherSubjects = async (teacher) => {
+    if (!draftSubjects.length) {
+      toast.error('Please select at least one subject for this teacher.')
+      return
+    }
+    setSavingId(teacher._id)
+    try {
+      const res = await API.patch(`/admin/teachers/${teacher._id}/subjects`, {
+        assignedSubjects: draftSubjects,
+      })
+      const updated = res.data?.teacher
+      if (updated) {
+        setTeachers((prev) => prev.map((t) => (t._id === updated._id ? updated : t)))
+      }
+      toast.success('Teacher subject access updated.')
+    } catch (error) {
+      toast.error(getUserFriendlyErrorMessage(error, 'Could not update teacher subjects.'))
+    } finally {
+      setSavingId('')
+    }
+  }
+
   const approve = async (teacher) => {
     setSavingId(teacher._id)
     try {
-      await API.patch(`/admin/teachers/${teacher._id}/approve`)
+      const payload = teacher._id === selectedTeacher?._id && draftSubjects.length
+        ? { assignedSubjects: draftSubjects }
+        : undefined
+      await API.patch(`/admin/teachers/${teacher._id}/approve`, payload)
       toast.success('Teacher approved.')
       load()
     } catch (error) {
@@ -713,14 +767,14 @@ export function AdminTeachersPage() {
     }
   }
 
-  const selectedTeacher = teachers[0] || null
+  const remainingSubjects = ALL_TEACHER_SUBJECTS.filter((s) => !draftSubjects.includes(s))
 
   return (
     <div className="ace-page">
       <div className="ace-grid-split">
         <div className="ace-card ace-panel">
           <div className="ace-panel-head">
-            <div><div className="ace-kicker">Teacher Queue</div><h1 className="ace-panel-title">Teacher approvals</h1></div>
+            <div><div className="ace-kicker">Teacher Queue</div><h1 className="ace-panel-title">Teacher approvals &amp; subject access</h1></div>
             <div className="ace-tabs">
               {['pending', 'all', 'active', 'restricted', 'rejected'].map((status) => (
                 <button key={status} className={`ace-tab ${statusFilter === status ? 'is-active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>{formatTitle(status)}</button>
@@ -729,27 +783,44 @@ export function AdminTeachersPage() {
           </div>
           <div className="ace-list">
             {loading ? <div className="ace-empty"><div className="ace-spinner" /><p>Loading teachers...</p></div> : null}
-            {!loading && teachers.map((teacher) => (
-              <div key={teacher._id} className="ace-list-item" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-                  <strong>{teacher.firstName} {teacher.lastName}</strong>
-                  <span className={`ace-badge ${teacher.status === 'active' ? 'ace-badge--emerald' : teacher.status === 'rejected' || teacher.status === 'restricted' ? 'ace-badge--coral' : 'ace-badge--gold'}`}>{formatTitle(teacher.status)}</span>
+            {!loading && teachers.map((teacher) => {
+              const isSelected = selectedTeacher?._id === teacher._id
+              return (
+                <div
+                  key={teacher._id}
+                  className="ace-list-item"
+                  onClick={() => setSelectedTeacherId(teacher._id)}
+                  style={{
+                    flexDirection: 'column',
+                    alignItems: 'stretch',
+                    cursor: 'pointer',
+                    borderColor: isSelected ? '#004B3A' : undefined,
+                    background: isSelected ? 'rgba(0, 75, 58, 0.06)' : undefined,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                    <strong>{teacher.firstName} {teacher.lastName}</strong>
+                    <span className={`ace-badge ${teacher.status === 'active' ? 'ace-badge--emerald' : teacher.status === 'rejected' || teacher.status === 'restricted' ? 'ace-badge--coral' : 'ace-badge--gold'}`}>{formatTitle(teacher.status)}</span>
+                  </div>
+                  <p>{teacher.email} - {formatTeacherSubjects(teacher)} - Registered {formatDate(teacher.createdAt)}</p>
+                  <div className="ace-actions" onClick={(e) => e.stopPropagation()}>
+                    {teacher.status === 'pending' ? (
+                      <>
+                        <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve</button>
+                        <button className="ace-btn ace-btn--ghost ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => reject(teacher)}>Reject</button>
+                      </>
+                    ) : teacher.status === 'active' ? (
+                      <>
+                        <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={() => setSelectedTeacherId(teacher._id)}>Manage Subjects</button>
+                        <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
+                      </>
+                    ) : teacher.status === 'restricted' || teacher.status === 'rejected' ? (
+                      <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve Again</button>
+                    ) : null}
+                  </div>
                 </div>
-                <p>{teacher.email} - {formatTeacherSubjects(teacher)} - Registered {formatDate(teacher.createdAt)}</p>
-                <div className="ace-actions">
-                  {teacher.status === 'pending' ? (
-                    <>
-                      <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve</button>
-                      <button className="ace-btn ace-btn--ghost ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => reject(teacher)}>Reject</button>
-                    </>
-                  ) : teacher.status === 'active' ? (
-                    <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
-                  ) : teacher.status === 'restricted' || teacher.status === 'rejected' ? (
-                    <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve Again</button>
-                  ) : null}
-                </div>
-              </div>
-            ))}
+              )
+            })}
             {!loading && teachers.length === 0 ? (
               <div className="ace-empty"><h3>No teachers yet</h3><p>Teacher accounts and approvals will appear here.</p></div>
             ) : null}
@@ -764,6 +835,52 @@ export function AdminTeachersPage() {
             <div className="ace-list-item"><span>Assigned subjects</span><strong>{formatTeacherSubjects(selectedTeacher)}</strong></div>
             <div className="ace-list-item"><span>Registered</span><strong>{formatDate(selectedTeacher?.createdAt)}</strong></div>
           </div>
+
+          {selectedTeacher ? (
+            <div style={{ display: 'grid', gap: '12px', marginTop: '8px', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', background: '#f8fafc' }}>
+              <div>
+                <div className="ace-kicker" style={{ color: '#004B3A' }}>Subject Access Manager</div>
+                <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#475569' }}>
+                  Granted ({draftSubjects.length}): <strong>{draftSubjects.length ? draftSubjects.join(', ') : 'None'}</strong>
+                  {' · '}
+                  Left ({remainingSubjects.length}): <strong>{remainingSubjects.length ? remainingSubjects.join(', ') : 'All assigned'}</strong>
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {ALL_TEACHER_SUBJECTS.map((subj) => {
+                  const active = draftSubjects.includes(subj)
+                  return (
+                    <button
+                      key={subj}
+                      type="button"
+                      onClick={() => toggleDraftSubject(subj)}
+                      style={{
+                        padding: '6px 12px',
+                        borderRadius: '999px',
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        border: active ? '1.5px solid #004B3A' : '1.5px solid #cbd5e1',
+                        background: active ? '#004B3A' : '#ffffff',
+                        color: active ? '#ffffff' : '#334155',
+                      }}
+                    >
+                      {active ? `✓ ${subj}` : `+ ${subj}`}
+                    </button>
+                  )
+                })}
+              </div>
+              <button
+                className="ace-btn ace-btn--emerald ace-btn--sm"
+                type="button"
+                disabled={savingId === selectedTeacher._id}
+                onClick={() => saveTeacherSubjects(selectedTeacher)}
+              >
+                {savingId === selectedTeacher._id ? 'Saving...' : 'Save Subject Access'}
+              </button>
+            </div>
+          ) : null}
+
           {selectedTeacher?.status === 'pending' ? (
             <button className="ace-btn ace-btn--emerald" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Teacher</button>
           ) : null}

@@ -63,8 +63,26 @@ export function AuthProvider({ children }) {
       }
     }
     verifyAuth()
+
+    let lastSyncAt = Date.now()
+    const syncOnFocus = async () => {
+      if (!alive || !token) return
+      if (Date.now() - lastSyncAt < 30000) return
+      lastSyncAt = Date.now()
+      try {
+        const res = await API.get('/auth/profile', { skipQueryCache: true })
+        if (!alive || !res.data?.user) return
+        setUser(res.data.user)
+        setStoredUser(res.data.user)
+      } catch {
+        // Ignore transient focus sync errors
+      }
+    }
+
+    window.addEventListener('focus', syncOnFocus)
     return () => {
       alive = false
+      window.removeEventListener('focus', syncOnFocus)
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 

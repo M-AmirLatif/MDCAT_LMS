@@ -9,6 +9,8 @@ const {
   normalizeSubjects,
   getTeacherSubjects,
 } = require('../utils/teacherSubjects')
+const { invalidateAuthUserCache } = require('../middlewares/auth')
+const { invalidateMcqReadCache } = require('./mcqController')
 
 const normalizeString = (value) =>
   typeof value === 'string' ? value.trim() : ''
@@ -721,6 +723,8 @@ exports.approveTeacher = async (req, res) => {
       teacher.rejectedAt = null
       teacher.rejectionReason = ''
       await teacher.save()
+      invalidateAuthUserCache(teacher._id)
+      invalidateMcqReadCache()
 
       res.status(200).json({
         success: true,
@@ -749,6 +753,8 @@ exports.rejectTeacher = async (req, res) => {
     teacher.rejectedAt = new Date()
     teacher.rejectionReason = normalizeString((req.body || {}).rejectionReason || (req.body || {}).reason)
     await teacher.save()
+    invalidateAuthUserCache(teacher._id)
+    invalidateMcqReadCache()
 
     res.status(200).json({
       success: true,
@@ -774,10 +780,47 @@ exports.restrictTeacher = async (req, res) => {
     teacher.rejectedAt = new Date()
     teacher.rejectionReason = normalizeString((req.body || {}).restrictionReason || (req.body || {}).reason)
     await teacher.save()
+    invalidateAuthUserCache(teacher._id)
+    invalidateMcqReadCache()
 
     res.status(200).json({
       success: true,
       message: 'Teacher restricted',
+      teacher: serializeTeacherRequest(teacher.toObject()),
+    })
+  } catch (error) {
+    res.status(500).json({ error: error.stack || error.message })
+  }
+}
+
+exports.updateTeacherSubjects = async (req, res) => {
+  try {
+    const teacherRole = await Role.findOne({ name: 'teacher' }).select('_id').lean()
+    const teacher = teacherRole
+      ? await User.findOne({ _id: req.params.id, role: teacherRole._id })
+      : null
+
+    if (!teacher) return res.status(404).json({ error: 'Teacher not found' })
+
+    const assignedSubjects = normalizeSubjects(
+      (req.body || {}).assignedSubjects,
+      (req.body || {}).subjectIds,
+      (req.body || {}).assignedSubject,
+    )
+    if (!assignedSubjects.length) {
+      return res.status(400).json({ error: 'Please select at least one subject for this teacher' })
+    }
+
+    teacher.assignedSubjects = assignedSubjects
+    teacher.assignedSubject = assignedSubjects[0]
+    await teacher.save()
+
+    invalidateAuthUserCache(teacher._id)
+    invalidateMcqReadCache()
+
+    res.status(200).json({
+      success: true,
+      message: 'Teacher subject access updated',
       teacher: serializeTeacherRequest(teacher.toObject()),
     })
   } catch (error) {

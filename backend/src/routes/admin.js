@@ -11,6 +11,7 @@ const {
   approveTeacher,
   rejectTeacher,
   restrictTeacher,
+  updateTeacherSubjects,
   getStudentActivity,
   getStudentDetailActivity,
 } = require('../controllers/adminController')
@@ -43,6 +44,7 @@ router.get('/teachers/all', getAllTeachersForApproval)
 router.patch('/teachers/:id/approve', approveTeacher)
 router.patch('/teachers/:id/reject', rejectTeacher)
 router.patch('/teachers/:id/restrict', restrictTeacher)
+router.patch('/teachers/:id/subjects', updateTeacherSubjects)
 
 // Users
 router.get('/users', getAllUsers)
