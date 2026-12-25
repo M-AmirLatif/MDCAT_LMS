@@ -92,7 +92,10 @@ const isPublicRequest = (config = {}) => {
 
 const isPublicPage = () => {
   if (typeof window === 'undefined') return false
-  return PUBLIC_ROUTE_PATHS.has(window.location.pathname)
+  const pathname = window.location.pathname
+  if (PUBLIC_ROUTE_PATHS.has(pathname)) return true
+  if (pathname.startsWith('/mcqs') && !pathname.endsWith('/result')) return true
+  return /^\/(mdcat-|past-papers|flps?|aggregate-calculator|uhs-|kmu-|duhs-|szabmu-|bumhs-|about|contact|privacy-policy|terms|start-free-mdcat-2026|free-mdcat-preparation)/i.test(pathname)
 }
 
 export const getUserFriendlyErrorMessage = (error, fallback = 'Something went wrong. Please try again.') => {

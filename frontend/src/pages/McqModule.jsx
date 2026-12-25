@@ -959,7 +959,7 @@ function ChapterList() {
     // Teachers/admins warm the complete management payload. Students warm the
     // safe question payload plus their own returning-attempt lookup.
     API.get(path).catch(() => null)
-    if (!isTeacher) {
+    if (user && !isTeacher) {
       API.get(`${basePath}/latest-attempt${suffix}`).catch(() => null)
     }
   }
@@ -2290,7 +2290,7 @@ function McqList() {
       const query = params.toString() ? `?${params.toString()}` : ''
       // Warm the returning-student check while the workspace itself loads. The
       // attempt page reuses this user-scoped cache instead of waiting 2-3 seconds.
-      if (!isTeacher) {
+      if (user && !isTeacher) {
         API.get(`/mcqs/${subject}/${chapterId}/latest-attempt${query}`).catch(() => null)
       }
       const res = await API.get(`/mcqs/${subject}/${chapterId}${query}`, {
