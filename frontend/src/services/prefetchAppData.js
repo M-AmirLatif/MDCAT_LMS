@@ -1,3 +1,4 @@
+import API from './api'
 import { queryClient } from './queryClient'
 import {
   studentPerformanceQuery,
@@ -22,9 +23,16 @@ export const prefetchAppData = (user, { force = false } = {}) => {
   prefetchedScopes.add(String(scope))
 
   const role = user.role?.name || user.role || 'student'
-  const critical = [queryClient.prefetchQuery(subjectSummaryQuery(user))]
-  if (role === 'student') critical.push(queryClient.prefetchQuery(studentPerformanceQuery(user)))
-  if (role === 'teacher' || role === 'admin') critical.push(queryClient.prefetchQuery(teacherPerformanceQuery(user)))
+  const critical = []
+  if (role === 'student') {
+    critical.push(queryClient.prefetchQuery(subjectSummaryQuery(user)))
+    critical.push(queryClient.prefetchQuery(studentPerformanceQuery(user)))
+  } else if (role === 'teacher') {
+    critical.push(queryClient.prefetchQuery(subjectSummaryQuery(user)))
+    critical.push(queryClient.prefetchQuery(teacherPerformanceQuery(user)))
+  } else if (role === 'admin') {
+    critical.push(API.get('/admin/overview').catch(() => null))
+  }
 
   return Promise.allSettled(critical)
 }
