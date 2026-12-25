@@ -11,6 +11,11 @@ const normalizeEmail = (value) =>
   typeof value === 'string' ? value.trim().toLowerCase() : ''
 
 const getClientIp = (req) => {
+  const cfIp = req.headers['cf-connecting-ip']
+  if (typeof cfIp === 'string' && cfIp.trim()) {
+    return cfIp.trim()
+  }
+
   const forwardedFor = req.headers['x-forwarded-for']
   if (typeof forwardedFor === 'string' && forwardedFor.trim()) {
     return forwardedFor.split(',')[0].trim()
@@ -116,6 +121,7 @@ const createRateLimiter = ({
   // much higher ceiling there so legitimate traffic is never collectively
   // throttled; per-identity limits do the real work.
   sharedIpMaxRequests = null,
+  skipSuccessfulRequests = false,
 } = {}) => {
   return (req, res, next) => {
     const now = Date.now()
@@ -141,7 +147,15 @@ const createRateLimiter = ({
           if (oldestKey !== undefined) rateLimitStore.delete(oldestKey)
         }
       }
-      rateLimitStore.set(key, { start: now, count: 1, windowMs })
+      const nextEntry = { start: now, count: 1, windowMs }
+      rateLimitStore.set(key, nextEntry)
+      if (skipSuccessfulRequests) {
+        res.on('finish', () => {
+          if (res.statusCode < 400 && nextEntry.count > 0) {
+            nextEntry.count -= 1
+          }
+        })
+      }
       return next()
     }
 
@@ -156,6 +170,14 @@ const createRateLimiter = ({
         error: 'Too many requests. Please try again later.',
         code: 'RATE_LIMITED',
         retryAfterSeconds: retryAfterSec,
+      })
+    }
+
+    if (skipSuccessfulRequests) {
+      res.on('finish', () => {
+        if (res.statusCode < 400 && entry.count > 0) {
+          entry.count -= 1
+        }
       })
     }
 
