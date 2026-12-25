@@ -3,6 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
+import '../../styles/platform-pages.css'
+import '../../styles/charts.css'
 import './AppLayout.css'
 
 export default function AppLayout() {
