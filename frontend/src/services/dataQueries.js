@@ -16,11 +16,13 @@ export const studentPerformanceQuery = (user) => ({
 export const teacherPerformanceQuery = (user) => ({
   queryKey: ['teacher-performance-overview', userCacheScope(user)],
   queryFn: async () => {
-    const response = await API.get('/tests/performance-overview')
+    const response = await API.get('/tests/performance-overview', { skipQueryCache: true })
     return response.data?.data || null
   },
-  staleTime: 2 * 60 * 1000,
-  gcTime: 30 * 60 * 1000,
+  staleTime: 15 * 1000,
+  gcTime: 10 * 60 * 1000,
+  refetchInterval: 30 * 1000,
+  refetchOnWindowFocus: true,
 })
 
 export const subjectSummaryQuery = (user) => ({

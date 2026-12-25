@@ -7,19 +7,30 @@ const { SUBJECTS, getTeacherSubjects, normalizeSubject } = require('../utils/tea
 const buildTestFilter = async (req) => {
   const role = req.user.role?.name || ''
   if (role === 'teacher') {
-    const subjects = getTeacherSubjects(req.user)
-    if (!subjects.length) return { _id: null }
+    const assigned = getTeacherSubjects(req.user)
+    // If teacher has no specific subject assigned, show all subjects; otherwise include their subjects + FLPs & Past Papers
+    const effectiveSubjects = assigned.length
+      ? [...new Set([...assigned, 'FLPs', 'Past Papers'])]
+      : SUBJECTS
+
+    const subjectVariants = effectiveSubjects.flatMap((s) => {
+      const lower = s.toLowerCase()
+      const slug = lower.replace(/\s+/g, '-')
+      return [s, lower, slug]
+    })
 
     const courses = await Course.find({
       $or: [
-        { category: { $in: subjects } },
-        { subject: { $in: subjects } },
+        { category: { $in: effectiveSubjects } },
+        { subject: { $in: effectiveSubjects } },
+        ...(effectiveSubjects.includes('Past Papers') ? [{ isPastPaper: true }, { name: /past\s*paper/i }] : []),
+        ...(effectiveSubjects.includes('FLPs') ? [{ name: /full\s*length|\bflp/i }] : []),
       ],
     }).select('_id').lean()
 
     return {
       $or: [
-        { subject: { $in: subjects } },
+        { subject: { $in: subjectVariants } },
         { courseId: { $in: courses.map((course) => course._id) } },
       ],
     }
@@ -842,7 +853,11 @@ exports.getPerformanceOverview = async (req, res) => {
   try {
     const role = req.user.role?.name || req.user.role || 'student'
     const filter = await buildTestFilter(req)
-    const allowedSubjects = role === 'teacher' ? getTeacherSubjects(req.user) : SUBJECTS
+    const assignedTeacherSubjects = role === 'teacher' ? getTeacherSubjects(req.user) : []
+    const allowedSubjects =
+      role === 'teacher'
+        ? (assignedTeacherSubjects.length ? [...new Set([...assignedTeacherSubjects, 'FLPs', 'Past Papers'])] : SUBJECTS)
+        : SUBJECTS
     const sessionsQuery = TestSession.find(filter)
       .populate('courseId', 'category subject')
       .select('studentId courseId subject chapterId chapterName topic totalQuestions score finalScore percentage submittedAt')
@@ -862,7 +877,7 @@ exports.getPerformanceOverview = async (req, res) => {
     const data = role === 'student'
       ? buildStudentOverview(bank, sessions)
       : buildTeacherOverview(bank, sessions)
-    res.set('Cache-Control', 'private, max-age=30')
+    res.set('Cache-Control', 'no-store')
     res.status(200).json({ success: true, data })
   } catch (error) {
     res.status(500).json({ error: error.message })
