@@ -297,7 +297,7 @@ export default function Login() {
             <form
               className="ace-auth-form"
               onSubmit={handleSubmit}
-              autoComplete="on"
+              autoComplete="off"
             >
               <div className={`ace-auth-input-box ${emailValid ? 'is-valid' : ''}`}>
                 <span className="ace-auth-input-icon" aria-hidden="true">
@@ -314,7 +314,7 @@ export default function Login() {
                     setFormData((current) => ({ ...current, email: event.target.value }))
                   }
                   placeholder="Email Address"
-                  autoComplete="username"
+                  autoComplete="off"
                   required
                 />
               </div>
@@ -334,7 +334,7 @@ export default function Login() {
                     setFormData((current) => ({ ...current, password: event.target.value }))
                   }
                   placeholder="Password"
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                   required
                 />
                 <button
