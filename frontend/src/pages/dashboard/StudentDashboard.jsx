@@ -598,7 +598,7 @@ export default function StudentDashboard({ firstName, user }) {
             </div>
             <div className="ace-sd-shortcuts">
               <Link className="ace-sd-shortcut" to="/mcqs">
-                <strong>Subject MCQs</strong>
+                <strong>All MCQs</strong>
                 <span>{summary.totalMcqs || 0} total MCQs</span>
               </Link>
               <Link className="ace-sd-shortcut" to="/mcqs/flps">

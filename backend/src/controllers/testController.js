@@ -593,46 +593,75 @@ const normalizeAnalyticsSubject = (session) => {
   return SUBJECTS.find((subject) => subject.toLowerCase() === raw) || ''
 }
 
+const resolveCourseSubjectKey = (course) => {
+  if (!course) return ''
+  if (
+    course.isPastPaper ||
+    course.category === 'Past Papers' ||
+    course.subject === 'Past Papers' ||
+    /past\s*paper/i.test(course.name || '')
+  ) {
+    return 'Past Papers'
+  }
+  if (
+    isFlpCategory(course.category) ||
+    isFlpCategory(course.subject) ||
+    isFlpCategory(course.name) ||
+    /full\s*length/i.test(course.name || '')
+  ) {
+    return 'FLPs'
+  }
+  return normalizeSubject(course.subject || course.category || course.name) || ''
+}
+
 const getCompactSubjectBank = async (allowedSubjects = SUBJECTS) => {
   const courses = await Course.find({
     $or: [
       { category: { $in: allowedSubjects } },
       { subject: { $in: allowedSubjects } },
+      { isPastPaper: true },
       { name: { $in: ['Full Length Papers', 'FLPs', 'Past Papers'] } },
+      { name: /past\s*paper|full\s*length|\bflp/i },
     ],
   })
-    .select('_id category subject name chapters')
+    .select('_id category subject name isPastPaper chapters')
     .lean()
 
-  const courseBySubject = new Map()
+  const coursesBySubject = new Map()
   courses.forEach((course) => {
-    if (course.category) courseBySubject.set(course.category, course)
-    if (course.subject) courseBySubject.set(course.subject, course)
-    if (isFlpCategory(course.category) || isFlpCategory(course.subject) || isFlpCategory(course.name)) {
-      courseBySubject.set('FLPs', course)
-      courseBySubject.set('Full Length Papers', course)
-    }
-    if (course.category === 'Past Papers' || course.subject === 'Past Papers' || /past paper/i.test(course.name)) {
-      courseBySubject.set('Past Papers', course)
-    }
+    const key = resolveCourseSubjectKey(course)
+    if (!key || !allowedSubjects.includes(key)) return
+    if (!coursesBySubject.has(key)) coursesBySubject.set(key, [])
+    coursesBySubject.get(key).push(course)
   })
-  const courseIds = courses.map((course) => course._id)
 
-  const counts = await MCQ.aggregate([
-    { $match: { courseId: { $in: courseIds } } },
-    { $group: { _id: '$courseId', totalMcqs: { $sum: 1 } } },
+  const matchedCourseIds = [...coursesBySubject.values()].flat().map((c) => c._id)
+  const isFullBank = allowedSubjects.length === SUBJECTS.length
+
+  const [counts, totalPublishedMcqs] = await Promise.all([
+    MCQ.aggregate([
+      { $match: { courseId: { $in: matchedCourseIds } } },
+      { $group: { _id: '$courseId', totalMcqs: { $sum: 1 } } },
+    ]),
+    isFullBank ? MCQ.countDocuments({ isPublished: true }) : Promise.resolve(0),
   ])
   const countByCourseId = new Map(counts.map((row) => [String(row._id), row.totalMcqs]))
 
-  return allowedSubjects.map((subject) => {
-    const course = courseBySubject.get(subject)
+  const bank = allowedSubjects.map((subject) => {
+    const matchedCourses = coursesBySubject.get(subject) || []
+    const totalChapters = matchedCourses.reduce((sum, c) => sum + (c.chapters?.length || 0), 0)
+    const totalMcqs = matchedCourses.reduce((sum, c) => sum + (countByCourseId.get(String(c._id)) || 0), 0)
     return {
       id: subject.toLowerCase().replace(/\s+/g, '-'),
       name: subject,
-      totalChapters: course?.chapters?.length || 0,
-      totalMcqs: course ? (countByCourseId.get(String(course._id)) || 0) : 0,
+      totalChapters,
+      totalMcqs,
     }
   })
+
+  // Attach full published bank total so StudentDashboard always matches Home page total
+  bank.totalPublishedMcqs = totalPublishedMcqs
+  return bank
 }
 
 const compactSession = (session) => ({
@@ -717,11 +746,13 @@ const buildStudentOverview = (bank, rawSessions) => {
     }
   })
 
+  const bankTotalMcqs = subjects.reduce((sum, subject) => sum + subject.totalMcqs, 0)
+
   return {
     subjects,
     summary: {
       totalAttempted,
-      totalMcqs: subjects.reduce((sum, subject) => sum + subject.totalMcqs, 0),
+      totalMcqs: Math.max(bankTotalMcqs, Number(bank.totalPublishedMcqs) || 0),
       overallAccuracy: totalAttempted ? Math.round((totalCorrect / totalAttempted) * 100) : 0,
       bestSubject: attemptedSubjects[0]?.name || 'No attempts yet',
       weakestSubject: attemptedSubjects.at(-1)?.name || 'No attempts yet',

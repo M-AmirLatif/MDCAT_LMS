@@ -1408,25 +1408,40 @@ exports.getSubjectSummary = async (req, res) => {
       $or: [
         { category: { $in: allowedSubjects } },
         { subject: { $in: allowedSubjects } },
+        { isPastPaper: true },
         { name: { $in: ['Full Length Papers', 'FLPs', 'Past Papers'] } },
+        { name: /past\s*paper|full\s*length|\bflp/i },
       ],
     })
-      .select('_id category subject name chapters')
+      .select('_id category subject name isPastPaper chapters')
       .lean()
 
-    const courseBySubject = new Map()
+    const coursesBySubject = new Map()
     courses.forEach((course) => {
-      if (course.category) courseBySubject.set(course.category, course)
-      if (course.subject) courseBySubject.set(course.subject, course)
-      if (isFlpCategory(course.category) || isFlpCategory(course.subject) || isFlpCategory(course.name)) {
-        courseBySubject.set('FLPs', course)
-        courseBySubject.set('Full Length Papers', course)
+      let key = ''
+      if (
+        course.isPastPaper ||
+        course.category === 'Past Papers' ||
+        course.subject === 'Past Papers' ||
+        /past\s*paper/i.test(course.name || '')
+      ) {
+        key = 'Past Papers'
+      } else if (
+        isFlpCategory(course.category) ||
+        isFlpCategory(course.subject) ||
+        isFlpCategory(course.name) ||
+        /full\s*length/i.test(course.name || '')
+      ) {
+        key = 'FLPs'
+      } else {
+        key = normalizeSubject(course.subject || course.category || course.name) || ''
       }
-      if (course.category === 'Past Papers' || course.subject === 'Past Papers' || /past paper/i.test(course.name)) {
-        courseBySubject.set('Past Papers', course)
-      }
+      if (!key || !allowedSubjects.includes(key)) return
+      if (!coursesBySubject.has(key)) coursesBySubject.set(key, [])
+      coursesBySubject.get(key).push(course)
     })
-    const courseIds = courses.map((course) => course._id)
+
+    const courseIds = [...coursesBySubject.values()].flat().map((course) => course._id)
 
     const mcqCounts = await MCQ.aggregate([
       { $match: { courseId: { $in: courseIds } } },
@@ -1442,14 +1457,14 @@ exports.getSubjectSummary = async (req, res) => {
     )
 
     const subjects = allowedSubjects.map((subject) => {
-      const course = courseBySubject.get(subject)
+      const matchedCourses = coursesBySubject.get(subject) || []
       return {
         id: subject.toLowerCase().replace(/\s+/g, '-'),
         subject,
         name: subject,
-        courseId: course?._id || null,
-        totalChapters: course?.chapters?.length || 0,
-        totalMcqs: course ? (mcqCountByCourseId.get(String(course._id)) || 0) : 0,
+        courseId: matchedCourses[0]?._id || null,
+        totalChapters: matchedCourses.reduce((sum, c) => sum + (c.chapters?.length || 0), 0),
+        totalMcqs: matchedCourses.reduce((sum, c) => sum + (mcqCountByCourseId.get(String(c._id)) || 0), 0),
       }
     })
 

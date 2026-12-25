@@ -85,10 +85,20 @@ function TeacherDashboard() {
   const { summary, studentRows, loading: loadingAnalytics } = useTeacherAnalyticsData()
   const teacherSubjects = getAssignedSubjectNames(user)
   const visibleSubjects = teacherSubjects.length
-    ? subjects.filter((subject) => teacherSubjects.includes(subject.name || subject.subject))
+    ? subjects.filter(
+        (subject) =>
+          teacherSubjects.includes(subject.name || subject.subject) ||
+          subject.id === 'flps' ||
+          subject.id === 'past-papers'
+      )
     : subjects
   const visibleTeacherSummary = teacherSubjects.length
-    ? teacherSummary.filter((item) => teacherSubjects.includes(item.subject))
+    ? teacherSummary.filter(
+        (item) =>
+          teacherSubjects.includes(item.subject) ||
+          item.subject === 'FLPs' ||
+          item.subject === 'Past Papers'
+      )
     : teacherSummary
   const visibleTotalMcqs = visibleSubjects.reduce((sum, subject) => sum + (Number(subject.totalMcqs) || 0), 0)
   const visibleTotalChapters = visibleSubjects.reduce((sum, subject) => sum + (Number(subject.totalChapters) || 0), 0)
@@ -125,7 +135,7 @@ function TeacherDashboard() {
       </section>
 
       <div className="ace-stat-grid">
-        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Total MCQs</span><strong>{isLoading ? '...' : totalMcqs}</strong><small>Live count from uploaded subject banks</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Total MCQs</span><strong>{isLoading ? '...' : totalMcqs}</strong><small>Live count across subjects, FLPs &amp; past papers</small></div>
         <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Chapters</span><strong>{isLoading ? '...' : totalChapters}</strong><small>Chapter count across MDCAT subjects</small></div>
         <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Student Attempts</span><strong>{isLoading ? '...' : summary.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
         <div className="ace-card ace-stat-card"><span>Average Score</span><strong>{isLoading ? '...' : `${summary.classAverage}%`}</strong><small>Average across recorded submissions</small></div>
@@ -210,10 +220,11 @@ function TeacherDashboard() {
 }
 
 function AdminDashboard() {
-  const { subjects = [], loading: loadingSubjects } = useMcqSubjectSummary()
+  const { subjects = [], totals = { totalMcqs: 0 }, loading: loadingSubjects } = useMcqSubjectSummary()
   const { overview = {}, recentStudents = [], loadingOverview } = useAdminPanelData()
   const safeSubjects = Array.isArray(subjects) ? subjects : []
   const safeRecentStudents = Array.isArray(recentStudents) ? recentStudents : []
+  const adminTotalMcqs = Math.max(Number(overview.totalMcqs) || 0, Number(totals.totalMcqs) || 0)
   const subjectMix = safeSubjects.map((subject) => ({
     name: subject.name,
     value: Number(subject.totalMcqs) || 0,
@@ -226,7 +237,11 @@ function AdminDashboard() {
             ? '#3285FF'
             : subject.name === 'English'
               ? '#FFC857'
-              : '#FF5C7A',
+              : subject.name === 'Logical Reasoning'
+                ? '#06B6D4'
+                : subject.name === 'FLPs'
+                  ? '#8B5CF6'
+                  : '#FF5C7A',
   }))
 
   return (
@@ -253,6 +268,7 @@ function AdminDashboard() {
 
       <div className="ace-stat-grid">
         <div className="ace-card ace-stat-card ace-stat-card--blue"><span>Total Students</span><strong>{loadingOverview ? '...' : overview.totalStudents}</strong><small>{loadingOverview ? '...' : overview.activeStudents} active accounts</small></div>
+        <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Total MCQs</span><strong>{loadingOverview && loadingSubjects ? '...' : adminTotalMcqs}</strong><small>Subjects, FLPs &amp; Past Papers</small></div>
         <div className="ace-card ace-stat-card ace-stat-card--emerald"><span>Active Subscriptions</span><strong>{loadingOverview ? '...' : overview.activeSubscriptions}</strong><small>{loadingOverview ? '...' : overview.expiringSoon} expiring within 7 days</small></div>
         <div className="ace-card ace-stat-card ace-stat-card--gold"><span>Total Attempts</span><strong>{loadingOverview ? '...' : overview.totalAttempts}</strong><small>Real chapter submissions from students</small></div>
         <div className="ace-card ace-stat-card"><span>Monthly Revenue</span><strong>{loadingOverview ? '...' : `Rs ${overview.monthlyRevenue || 0}`}</strong><small>{loadingOverview ? '...' : overview.pendingPayments} payments still pending review</small></div>

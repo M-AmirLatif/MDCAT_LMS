@@ -4,6 +4,13 @@ import { mdcatSubjects } from '../pages/platformContent'
 import { useAuth } from '../context/AuthContext'
 import { subjectSummaryQuery } from '../services/dataQueries'
 
+const EXTRA_CATEGORIES = [
+  { id: 'flps', name: 'FLPs', theme: 'purple', icon: 'layers', description: 'Full Length Papers (200 MCQs)' },
+  { id: 'past-papers', name: 'Past Papers', theme: 'rose', icon: 'file', description: 'MDCAT & NUMS Past Papers' },
+]
+
+const ALL_BANK_CATEGORIES = [...mdcatSubjects, ...EXTRA_CATEGORIES]
+
 export default function useMcqSubjectSummary() {
   const { user } = useAuth()
   const query = useQuery({
@@ -12,8 +19,13 @@ export default function useMcqSubjectSummary() {
   })
   const subjects = useMemo(() => {
     const summary = query.data || []
-    return mdcatSubjects.map((subject) => {
-      const match = summary.find((item) => item.id === subject.id)
+    return ALL_BANK_CATEGORIES.map((subject) => {
+      const match = summary.find(
+        (item) =>
+          item.id === subject.id ||
+          String(item.name || item.subject || '').toLowerCase() === subject.name.toLowerCase() ||
+          (subject.id === 'flps' && (item.id === 'full-length-papers' || /full\s*length|flp/i.test(String(item.name || item.subject || ''))))
+      )
       return {
         ...subject,
         totalChapters: Number(match?.totalChapters) || 0,
