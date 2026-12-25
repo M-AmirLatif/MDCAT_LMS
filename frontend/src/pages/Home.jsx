@@ -203,9 +203,13 @@ export default function Home() {
       }
       return data?.success ? data : null
     },
-    initialData: readCachedPublicStats,
-    staleTime: 5 * 60 * 1000,
+    initialData: () => {
+      const cached = readCachedPublicStats()
+      return cached?.subjectCounts ? cached : undefined
+    },
+    staleTime: 30 * 1000,
     gcTime: 24 * 60 * 60 * 1000,
+    refetchOnWindowFocus: true,
   })
   const stats = statsQuery.data
 
@@ -442,7 +446,8 @@ export default function Home() {
                 { num: '01', name: 'Biology', meta: '68 MCQs · 34%', to: '/mcqs/biology' },
                 { num: '02', name: 'Chemistry', meta: '54 MCQs · 27%', to: '/mcqs/chemistry' },
                 { num: '03', name: 'Physics', meta: '54 MCQs · 27%', to: '/mcqs/physics' },
-                { num: '04', name: 'English & Logic', meta: '24 MCQs · 12%', to: '/mcqs/english' },
+                { num: '04', name: 'English', meta: '18 MCQs · 9%', to: '/mcqs/english' },
+                { num: '05', name: 'Logical Reasoning', meta: '6 MCQs · 3%', to: '/mcqs/logical-reasoning' },
               ].map((item) => (
                 <Link key={item.num} to={item.to} className="ace-gazette-ledger-row">
                   <span className="ace-gazette-ledger-title">{item.num} · {item.name}</span>
@@ -754,15 +759,32 @@ export default function Home() {
                   },
                 ].map((subj) => {
                   const liveCount = Number(stats?.subjectCounts?.[subj.title]) || 0
-                  const badgeText = liveCount > 0 ? `${liveCount.toLocaleString()} MCQs · ${subj.pct}` : subj.weight
                   return (
                   <article key={subj.num} className={`lp-subject-card ${subj.mod}`}>
                     <div className="lp-subject-card-top">
                       <span className="lp-subject-num">UNIT {subj.num}</span>
-                      <span className="lp-subject-weight">{badgeText}</span>
+                      <span className="lp-subject-weight">{subj.weight}</span>
                     </div>
                     <h3 className="lp-subject-title">{subj.title}</h3>
                     <p className="lp-subject-unit-note">{subj.unitNote}</p>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '5px 10px',
+                        marginBottom: '12px',
+                        borderRadius: '999px',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        background: 'rgba(0, 75, 58, 0.08)',
+                        color: '#004B3A',
+                        border: '1px solid rgba(0, 75, 58, 0.18)',
+                        width: 'fit-content',
+                      }}
+                    >
+                      <span>{stats ? `${liveCount.toLocaleString()} MCQs uploaded on LMS` : 'Loading live MCQs...'}</span>
+                    </div>
                     <div className="lp-subject-chapters-label">Included Chapters</div>
                     <ul className="lp-subject-chapters">
                       {subj.chapters.map((ch) => (
