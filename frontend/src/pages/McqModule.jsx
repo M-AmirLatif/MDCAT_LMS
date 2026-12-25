@@ -1087,7 +1087,25 @@ function ChapterList() {
       <section className="ace-card ace-study-banner">
         <div className="ace-study-banner-copy">
           <div className="ace-study-kicker" style={{ color: meta.accent }}>
-            {isPastPapers ? 'MDCAT > Past Papers' : isFlp ? 'MDCAT > Full Length Papers' : 'Subject > Chapters'}
+            {isPastPapers ? (
+              <>
+                <Link to="/mcqs" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>MDCAT</Link>
+                {' > '}
+                <Link to="/mcqs/past-papers" style={{ color: 'inherit', textDecoration: 'none' }}>Past Papers</Link>
+              </>
+            ) : isFlp ? (
+              <>
+                <Link to="/mcqs" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>MDCAT</Link>
+                {' > '}
+                <Link to="/mcqs/flps" style={{ color: 'inherit', textDecoration: 'none' }}>Full Length Papers</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/mcqs" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Subject</Link>
+                {' > '}
+                <Link to={`/mcqs/${subject}`} style={{ color: 'inherit', textDecoration: 'none' }}>Chapters</Link>
+              </>
+            )}
           </div>
           <h2 className="ace-study-title">
             {isPastPapers ? 'MDCAT Past Papers' : isFlp ? 'Full Length Papers (FLPs)' : `${meta.name} Chapters`}
@@ -4488,7 +4506,14 @@ function QuizResult() {
         </div>
         <div className="ace-study-banner-copy">
           <div className="ace-study-kicker">
-            <span className="ace-result-trophy" aria-hidden="true">🏆</span> {result.subject} &gt; {result.chapter?.name}
+            <span className="ace-result-trophy" aria-hidden="true">🏆</span>{' '}
+            <Link to={`/mcqs/${subject}`} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              {result.subject}
+            </Link>
+            {' > '}
+            <Link to={`/mcqs/${subject}/${chapterId}${testPartQuery}`} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              {result.chapter?.name}
+            </Link>
           </div>
           <h1 className="ace-study-title">Test Completed!</h1>
           <p className="ace-study-sub">{motivation}</p>

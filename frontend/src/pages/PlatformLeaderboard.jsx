@@ -129,11 +129,13 @@ export default function PlatformLeaderboard() {
           <strong className="ace-stat-value">{loading ? '…' : `${averageAccuracy}%`}</strong>
           <span className="ace-stat-hint">Visible top leaderboard average</span>
         </div>
-        <div className="ace-card ace-stat-card ace-stat-card--gold">
-          <div className="ace-stat-top"><span>Your Rank</span></div>
-          <strong className="ace-stat-value">{currentStudent ? `#${currentStudent.rank}` : '—'}</strong>
-          <span className="ace-stat-hint">{user?.role === 'student' ? 'Based on your submitted attempts' : 'Student-only metric'}</span>
-        </div>
+        {user?.role === 'student' ? (
+          <div className="ace-card ace-stat-card ace-stat-card--gold">
+            <div className="ace-stat-top"><span>Your Rank</span></div>
+            <strong className="ace-stat-value">{currentStudent ? `#${currentStudent.rank}` : '—'}</strong>
+            <span className="ace-stat-hint">Based on your submitted attempts</span>
+          </div>
+        ) : null}
         <div className="ace-card ace-stat-card">
           <div className="ace-stat-top"><span>Subjects</span></div>
           <strong className="ace-stat-value">{loading ? '…' : data?.summary?.visibleSubjects?.length || 0}</strong>
