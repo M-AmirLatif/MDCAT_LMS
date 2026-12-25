@@ -64,8 +64,8 @@ router.post('/:subject/chapters/:chapterId/review-queue/:itemId/approve', protec
 router.get('/:subject/:chapterId', optionalProtect, cacheAnonymousEdge({ maxAge: 60, sMaxAge: 300 }), getMcqsByChapter)
 router.post('/:subject/:chapterId', protect, authorize('teacher', 'admin'), createChapterMcq)
 router.post('/:subject/:chapterId/upload-csv', protect, authorize('teacher', 'admin'), upload.single('file'), uploadChapterMcqsCsv)
-router.get('/:subject/:chapterId/latest-attempt', optionalProtect, getLatestChapterAttempt)
-router.post('/:subject/:chapterId/submit', optionalProtect, submitChapterAttempt)
+router.get('/:subject/:chapterId/latest-attempt', protect, getLatestChapterAttempt)
+router.post('/:subject/:chapterId/submit', protect, submitChapterAttempt)
 
 // Teacher/Admin routes (full answers)
 router.get(

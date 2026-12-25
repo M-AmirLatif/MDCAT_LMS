@@ -245,12 +245,12 @@ function AppRoutes() {
           <Route path="/flps/:chapterId/attempt" element={<FlpAttemptRedirect />} />
           <Route path="/flps/:chapterId/result" element={<FlpResultRedirect />} />
 
-          {/* Public & Student MCQ routes (Guests can browse chapters, practice & attempt tests without login) */}
+          {/* Public MCQ routes (Guests can browse subjects, chapters, practice & attempt tests without login; results require login) */}
           <Route element={<AppLayout />}>
+            <Route path="/mcqs" element={<LazyMcqCourseSelection />} />
             <Route path="/mcqs/:subject" element={<LazyMcqChapterList />} />
             <Route path="/mcqs/:subject/:chapterId" element={<LazyMcqMcqList />} />
             <Route path="/mcqs/:subject/:chapterId/attempt" element={<LazyMcqQuizAttempt />} />
-            <Route path="/mcqs/:subject/:chapterId/result" element={<LazyMcqQuizResult />} />
           </Route>
 
           <Route
@@ -262,7 +262,7 @@ function AppRoutes() {
           >
             <Route path="/dashboard" element={<PlatformDashboard />} />
             <Route path="/courses" element={<LazyMcqCourseSelection />} />
-            <Route path="/mcqs" element={<LazyMcqCourseSelection />} />
+            <Route path="/mcqs/:subject/:chapterId/result" element={<LazyMcqQuizResult />} />
             <Route path="/student/mcqs" element={<LazyMcqCourseSelection />} />
             <Route path="/teacher/mcqs" element={<LazyMcqCourseSelection />} />
             <Route path="/performance" element={<PlatformPerformance />} />

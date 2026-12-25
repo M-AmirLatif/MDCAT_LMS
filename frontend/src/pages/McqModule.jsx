@@ -175,6 +175,44 @@ const clearStoredQuizResult = (userKey, subject, chapterId) => {
   })
 }
 
+const getPendingQuizSubmitKey = (subject, chapterId) =>
+  `pending-mcq-submit-${subject}-${chapterId}`
+
+const savePendingQuizSubmit = (subject, chapterId, data) => {
+  const key = getPendingQuizSubmitKey(subject, chapterId)
+  const serialized = JSON.stringify({ ...data, savedAt: Date.now() })
+  try {
+    localStorage.setItem(key, serialized)
+    sessionStorage.setItem(key, serialized)
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+const readPendingQuizSubmit = (subject, chapterId) => {
+  const key = getPendingQuizSubmitKey(subject, chapterId)
+  try {
+    const raw = localStorage.getItem(key) || sessionStorage.getItem(key)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed?.payload) return null
+    if (parsed.savedAt && Date.now() - Number(parsed.savedAt) > 24 * 60 * 60 * 1000) {
+      localStorage.removeItem(key)
+      sessionStorage.removeItem(key)
+      return null
+    }
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+const clearPendingQuizSubmit = (subject, chapterId) => {
+  const key = getPendingQuizSubmitKey(subject, chapterId)
+  localStorage.removeItem(key)
+  sessionStorage.removeItem(key)
+}
+
 const getNumericMcqNumber = (mcq) => {
   const value = mcq?.originalQuestionNumber || mcq?.questionNumber || mcq?.csvRowIndex
   const raw = String(value ?? '').trim()
@@ -3507,8 +3545,8 @@ function QuizAttempt() {
           } catch {}
         }
 
-        // If there is NO active draft, check if previous result exists to redirect to result
-        if (!activeDraft) {
+        // If there is NO active draft, check if previous result exists to redirect to result (logged-in users only)
+        if (user && !activeDraft) {
           const storedResult = readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
           if (storedResult && !effectiveRetake) {
             navigate(`/mcqs/${subject}/${chapterId}/result${testPartQuery}`, {
@@ -3542,7 +3580,7 @@ function QuizAttempt() {
         // returning-student lookup instead of creating a two-request waterfall.
         const questionsRequest = API.get(`/mcqs/${subject}/${chapterId}${testPartQuery}`, { skipQueryCache: isRandom || isFlp })
           .catch((error) => ({ loadError: error }))
-        if (!effectiveRetake && !isRandom && !activeDraft) {
+        if (user && !effectiveRetake && !isRandom && !activeDraft) {
           const previousAttempt = await API.get(`/mcqs/${subject}/${chapterId}/latest-attempt${testPartQuery}`)
           if (!alive) return
           if (previousAttempt.data?.result) {
@@ -3759,26 +3797,45 @@ function QuizAttempt() {
         if (!confirmed) return
       }
     }
+    const timeLimitSeconds = mcqs.length * 50
+    const startedAt = Number(quizTiming.startedAt)
+    const timeSpentSeconds = Math.min(
+      timeLimitSeconds,
+      Math.max(0, timeLimitSeconds - remaining),
+    )
+    const submitPayload = {
+      answers,
+      mcqIds: mcqs.map((m) => String(m._id)),
+      isRandom,
+      timeLimitSeconds,
+      timeSpentSeconds,
+      startedAt:
+        Number.isFinite(startedAt) && startedAt > 0
+          ? new Date(startedAt).toISOString()
+          : undefined,
+      subjects: flpSelectedSubjects || undefined,
+    }
+
+    if (!user) {
+      savePendingQuizSubmit(subject, chapterAttemptId, {
+        subject,
+        chapterId,
+        chapterAttemptId,
+        testPartQuery,
+        quizStorageKey,
+        payload: submitPayload,
+      })
+      toast('Please log in or sign up to submit your test and view your results.', {
+        icon: '🔒',
+      })
+      const resultUrl = `/mcqs/${subject}/${chapterId}/result${testPartQuery}`
+      navigate(`/login?next=${encodeURIComponent(resultUrl)}`)
+      return
+    }
+
     setSubmitting(true)
     try {
-      const timeLimitSeconds = mcqs.length * 50
-      const startedAt = Number(quizTiming.startedAt)
-      const timeSpentSeconds = Math.min(
-        timeLimitSeconds,
-        Math.max(0, timeLimitSeconds - remaining),
-      )
-      const res = await API.post(`/mcqs/${subject}/${chapterId}/submit${testPartQuery}`, {
-        answers,
-        mcqIds: mcqs.map((m) => String(m._id)),
-        isRandom,
-        timeLimitSeconds,
-        timeSpentSeconds,
-        startedAt:
-          Number.isFinite(startedAt) && startedAt > 0
-            ? new Date(startedAt).toISOString()
-            : undefined,
-        subjects: flpSelectedSubjects || undefined,
-      })
+      const res = await API.post(`/mcqs/${subject}/${chapterId}/submit${testPartQuery}`, submitPayload)
       
       if (user) {
         try {
@@ -4222,8 +4279,95 @@ function QuizResult() {
     () => user?.email || user?._id || user?.id || 'guest',
     [user?.email, user?._id, user?.id],
   )
-  const result =
-    location.state?.result || readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
+  const [result, setResult] = useState(() => {
+    if (location.state?.result) return location.state.result
+    if (readPendingQuizSubmit(subject, chapterAttemptId)) return null
+    return readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
+  })
+  const [loadingResult, setLoadingResult] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const pendingSubmitStartedRef = useRef(false)
+
+  useEffect(() => {
+    if (location.state?.result) {
+      setResult(location.state.result)
+      return
+    }
+    if (readPendingQuizSubmit(subject, chapterAttemptId)) {
+      return
+    }
+    const stored = readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
+    if (stored) {
+      setResult(stored)
+    }
+  }, [location.state?.result, quizUserKey, subject, chapterAttemptId])
+
+  useEffect(() => {
+    if (!user || result || pendingSubmitStartedRef.current) return
+    let alive = true
+    const pending = readPendingQuizSubmit(subject, chapterAttemptId)
+
+    if (pending?.payload) {
+      pendingSubmitStartedRef.current = true
+      setLoadingResult(true)
+      setSubmitError('')
+      API.post(`/mcqs/${subject}/${chapterId}/submit${testPartQuery}`, pending.payload)
+        .then(async (res) => {
+          clearPendingQuizSubmit(subject, chapterAttemptId)
+          if (pending.quizStorageKey) {
+            localStorage.removeItem(pending.quizStorageKey)
+          }
+          try {
+            const profileRes = await API.get('/auth/profile')
+            if (profileRes.data?.user) {
+              updateUser(profileRes.data.user)
+            }
+          } catch {
+            // Non-blocking profile refresh
+          }
+          sessionStorage.setItem('pending_social_popup_after_test_submit', '1')
+          const resultPayload = JSON.stringify(res.data)
+          const resultKey = getQuizResultStorageKey(quizUserKey, subject, chapterAttemptId)
+          const legacyResultKey = getLegacyQuizResultStorageKey(subject, chapterAttemptId)
+          localStorage.setItem(resultKey, resultPayload)
+          sessionStorage.setItem(resultKey, resultPayload)
+          sessionStorage.setItem(legacyResultKey, resultPayload)
+          if (alive) setResult(res.data)
+        })
+        .catch((error) => {
+          if (alive) {
+            setSubmitError(getUserFriendlyErrorMessage(error, 'We could not submit your test right now.'))
+          }
+        })
+        .finally(() => {
+          if (alive) setLoadingResult(false)
+        })
+      return () => {
+        alive = false
+      }
+    }
+
+    if (!isRandom) {
+      setLoadingResult(true)
+      API.get(`/mcqs/${subject}/${chapterId}/latest-attempt${testPartQuery}`)
+        .then((res) => {
+          if (!alive || !res.data?.result) return
+          const resultPayload = JSON.stringify(res.data.result)
+          const resultKey = getQuizResultStorageKey(quizUserKey, subject, chapterAttemptId)
+          localStorage.setItem(resultKey, resultPayload)
+          sessionStorage.setItem(resultKey, resultPayload)
+          setResult(res.data.result)
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (alive) setLoadingResult(false)
+        })
+    }
+
+    return () => {
+      alive = false
+    }
+  }, [user, result, subject, chapterId, chapterAttemptId, testPartQuery, quizUserKey, isRandom, updateUser])
 
   const solveAgain = () => {
     clearStoredQuizResult(quizUserKey, subject, chapterAttemptId)
@@ -4266,12 +4410,20 @@ function QuizResult() {
       .catch(() => toast.error('Could not save flashcard'))
   }
 
+  if (loadingResult) {
+    return (
+      <div className="workspace-page animate-fade-up">
+        <LoadingCard label="Finalizing your test and loading your results..." />
+      </div>
+    )
+  }
+
   if (!result) {
     return (
       <div className="workspace-page">
         <EmptyState
-          title="Result unavailable"
-          text="Submit a quiz attempt first to view the result page."
+          title={submitError ? 'Could not load result' : 'Result unavailable'}
+          text={submitError || 'Submit a quiz attempt first to view the result page.'}
           action={
             <Link
               className="btn btn-primary"
