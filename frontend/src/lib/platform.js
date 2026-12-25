@@ -67,15 +67,16 @@ export const PLATFORM_NAV = {
       items: [
         { key: 'dashboard', label: 'Admin Overview', path: '/dashboard', icon: 'dashboard' },
         { key: 'activity', label: 'Activity Tracker', path: '/admin/activity', icon: 'analytics' },
-        { key: 'reported-mcqs', label: '🚩 Reported MCQs', path: '/admin/reported-mcqs', icon: 'assignments' },
-        { key: 'flps', label: 'Full Length Papers (FLPs)', path: '/mcqs/flps', icon: 'assignments' },
-        { key: 'past-papers', label: 'Past Papers', path: '/mcqs/past-papers', icon: 'courses' },
         { key: 'students', label: 'Students & Access', path: '/admin/students', icon: 'students' },
         { key: 'payments', label: 'Subscriptions & Payments', path: '/admin/payments', icon: 'payments' },
         { key: 'teachers', label: 'Teachers', path: '/admin/teachers', icon: 'teachers' },
-        { key: 'leaderboard', label: 'Leaderboards', path: '/leaderboard', icon: 'analytics' },
         { key: 'blog', label: 'Blog Manager', path: '/admin/blog', icon: 'courses' },
-        { key: 'flashcards', label: 'Flashcards', path: '/flashcards', icon: 'flashcards' },
+      ],
+    },
+    {
+      label: 'ACCOUNT',
+      items: [
+        { key: 'profile', label: 'Profile Settings', path: '/profile/edit', icon: 'profile' },
       ],
     },
   ],
