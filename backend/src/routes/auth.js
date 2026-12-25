@@ -19,8 +19,9 @@ const router = express.Router()
 // Credential-guessing protection: keyed per email address, so one student's
 // retries never lock out anyone else.
 const authLimiter = createRateLimiter({
-  windowMs: 15 * 60 * 1000,
-  maxRequests: 20,
+  windowMs: 10 * 60 * 1000,
+  maxRequests: 40,
+  skipSuccessfulRequests: true,
 })
 
 // Google sign-in is not a guessable-secret endpoint — the ID token is verified
