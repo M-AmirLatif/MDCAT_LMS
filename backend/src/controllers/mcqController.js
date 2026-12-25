@@ -1400,9 +1400,10 @@ exports.getSubjectSummary = async (req, res) => {
         ? SUBJECTS.filter((subject) => canTeacherAccessSubject(req.user, subject))
         : SUBJECTS
     const cacheKey = `summary:${role === 'teacher' ? `teacher:${req.user?._id || req.user?.id}` : 'all'}`
-    const cachedSubjects = mcqReadCache.get(cacheKey)
-    if (cachedSubjects) {
-      return res.status(200).json({ success: true, subjects: cachedSubjects })
+    const cachedPayload = mcqReadCache.get(cacheKey)
+    if (cachedPayload) {
+      res.set('Cache-Control', 'no-store')
+      return res.status(200).json({ success: true, ...cachedPayload })
     }
     const courses = await Course.find({
       $or: [
@@ -1443,14 +1444,17 @@ exports.getSubjectSummary = async (req, res) => {
 
     const courseIds = [...coursesBySubject.values()].flat().map((course) => course._id)
 
-    const mcqCounts = await MCQ.aggregate([
-      { $match: { courseId: { $in: courseIds } } },
-      {
-        $group: {
-          _id: '$courseId',
-          totalMcqs: { $sum: 1 },
+    const [mcqCounts, totalPublishedMcqs] = await Promise.all([
+      MCQ.aggregate([
+        { $match: { courseId: { $in: courseIds } } },
+        {
+          $group: {
+            _id: '$courseId',
+            totalMcqs: { $sum: 1 },
+          },
         },
-      },
+      ]),
+      role === 'teacher' ? Promise.resolve(0) : MCQ.countDocuments({ isPublished: true }),
     ])
     const mcqCountByCourseId = new Map(
       mcqCounts.map((item) => [String(item._id), item.totalMcqs]),
@@ -1468,8 +1472,15 @@ exports.getSubjectSummary = async (req, res) => {
       }
     })
 
-    mcqReadCache.set(cacheKey, subjects)
-    res.status(200).json({ success: true, subjects })
+    const sumSubjectMcqs = subjects.reduce((sum, s) => sum + (s.totalMcqs || 0), 0)
+    const payload = {
+      subjects,
+      totalMcqs: Math.max(sumSubjectMcqs, Number(totalPublishedMcqs) || 0),
+    }
+
+    mcqReadCache.set(cacheKey, payload)
+    res.set('Cache-Control', 'no-store')
+    res.status(200).json({ success: true, ...payload })
   } catch (error) {
     res.status(500).json({ error: error.message })
   }

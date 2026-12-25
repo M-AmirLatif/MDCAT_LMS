@@ -283,7 +283,11 @@ export default function StudentDashboard({ firstName, user }) {
           </h1>
           <p className="ace-sd-hero-sub">
             Your <span>MDCAT</span> preparation is in motion
-            {hasAttempts ? ` · ${summary.totalAttempted} of ${summary.totalMcqs} MCQs attempted` : ''}.
+            {hasAttempts
+              ? ` · ${summary.totalAttempted} of ${summary.totalMcqs || 0} MCQs attempted`
+              : summary.totalMcqs > 0
+                ? ` · ${summary.totalMcqs.toLocaleString()} total MCQs available`
+                : ''}.
           </p>
 
           <div className="ace-sd-hero-actions">

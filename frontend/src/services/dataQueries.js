@@ -6,11 +6,12 @@ export const userCacheScope = (user) =>
 export const studentPerformanceQuery = (user) => ({
   queryKey: ['student-performance-overview', userCacheScope(user)],
   queryFn: async () => {
-    const response = await API.get('/tests/performance-overview')
+    const response = await API.get('/tests/performance-overview', { skipQueryCache: true })
     return response.data?.data || null
   },
-  staleTime: 2 * 60 * 1000,
-  gcTime: 30 * 60 * 1000,
+  staleTime: 30 * 1000,
+  gcTime: 15 * 60 * 1000,
+  refetchOnWindowFocus: true,
 })
 
 export const teacherPerformanceQuery = (user) => ({
@@ -28,9 +29,10 @@ export const teacherPerformanceQuery = (user) => ({
 export const subjectSummaryQuery = (user) => ({
   queryKey: ['mcq-subject-summary-response', userCacheScope(user)],
   queryFn: async () => {
-    const response = await API.get('/mcqs/subjects/summary')
+    const response = await API.get('/mcqs/subjects/summary', { skipQueryCache: true })
     return response.data?.subjects || []
   },
-  staleTime: 5 * 60 * 1000,
-  gcTime: 30 * 60 * 1000,
+  staleTime: 30 * 1000,
+  gcTime: 15 * 60 * 1000,
+  refetchOnWindowFocus: true,
 })

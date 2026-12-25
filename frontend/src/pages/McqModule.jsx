@@ -513,6 +513,7 @@ function CourseSelection() {
   const { user, updateUser } = useAuth()
   const { searchQuery, setSearchPlaceholder } = useSearch()
   const [subjects, setSubjects] = useState([])
+  const [overallBankMcqs, setOverallBankMcqs] = useState(0)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -521,16 +522,25 @@ function CourseSelection() {
 
   useEffect(() => {
     let alive = true
-    API.get('/mcqs/subjects/summary')
-      .then((res) => {
-        if (alive) setSubjects(res.data.subjects || [])
-      })
-      .catch((error) =>
-        toast.error(getUserFriendlyErrorMessage(error, 'We could not load the subjects right now.')),
-      )
-      .finally(() => alive && setLoading(false))
+    const loadSummary = () => {
+      API.get('/mcqs/subjects/summary', { skipQueryCache: true })
+        .then((res) => {
+          if (!alive) return
+          const list = res.data?.subjects || []
+          setSubjects(list)
+          const sumList = list.reduce((sum, s) => sum + (Number(s.totalMcqs) || 0), 0)
+          setOverallBankMcqs(Math.max(sumList, Number(res.data?.totalMcqs) || 0))
+        })
+        .catch((error) => {
+          if (alive) toast.error(getUserFriendlyErrorMessage(error, 'We could not load the subjects right now.'))
+        })
+        .finally(() => alive && setLoading(false))
+    }
+    loadSummary()
+    window.addEventListener('focus', loadSummary)
     return () => {
       alive = false
+      window.removeEventListener('focus', loadSummary)
     }
   }, [])
 
@@ -575,6 +585,7 @@ function CourseSelection() {
           <h2 className="ace-study-title">MCQ Practice Path</h2>
           <p className="ace-study-sub">
             Choose a subject, open its chapters, solve MCQs, and review your result.
+            {overallBankMcqs > 0 ? ` · ${overallBankMcqs.toLocaleString()} total MCQs available across subjects, FLPs & past papers.` : ''}
           </p>
           <div className="ace-study-flow" aria-label="MCQ practice path">
             <span>1. Subjects</span>
@@ -584,6 +595,15 @@ function CourseSelection() {
             <span>5. Review</span>
           </div>
         </div>
+        {overallBankMcqs > 0 ? (
+          <div className="ace-study-actions">
+            <div className="ace-card ace-stat-card ace-stat-card--emerald" style={{ minWidth: '170px', padding: '14px 18px' }}>
+              <span>Total Overall MCQs</span>
+              <strong>{overallBankMcqs.toLocaleString()}</strong>
+              <small>Live bank across all modules</small>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {loading ? <LoadingCard label="Loading subject bank..." /> : null}
