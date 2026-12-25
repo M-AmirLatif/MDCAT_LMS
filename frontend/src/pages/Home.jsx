@@ -667,6 +667,7 @@ export default function Home() {
                     num: '01',
                     title: 'Biology',
                     weight: '68 MCQs · 34%',
+                    pct: '34%',
                     unitNote: 'PMDC 2026 Core Units',
                     chapters: [
                       'Cell Structure & Function',
@@ -684,6 +685,7 @@ export default function Home() {
                     num: '02',
                     title: 'Chemistry',
                     weight: '54 MCQs · 27%',
+                    pct: '27%',
                     unitNote: 'Physical, Organic & Inorganic',
                     chapters: [
                       'Atomic Structure & Gases',
@@ -701,6 +703,7 @@ export default function Home() {
                     num: '03',
                     title: 'Physics',
                     weight: '54 MCQs · 27%',
+                    pct: '27%',
                     unitNote: 'Numerical & Conceptual Bank',
                     chapters: [
                       'Force, Motion & Work/Energy',
@@ -718,6 +721,7 @@ export default function Home() {
                     num: '04',
                     title: 'English',
                     weight: '18 MCQs · 9%',
+                    pct: '9%',
                     unitNote: 'Grammar & Comprehension',
                     chapters: [
                       'Contextual Vocabulary',
@@ -735,6 +739,7 @@ export default function Home() {
                     num: '05',
                     title: 'Logical Reasoning',
                     weight: '6 MCQs · 3%',
+                    pct: '3%',
                     unitNote: 'Analytical & Critical Skills',
                     chapters: [
                       'Critical Thinking & Assumptions',
@@ -747,11 +752,14 @@ export default function Home() {
                     to: '/mcqs/logical-reasoning',
                     cta: 'Practice Logic →',
                   },
-                ].map((subj) => (
+                ].map((subj) => {
+                  const liveCount = Number(stats?.subjectCounts?.[subj.title]) || 0
+                  const badgeText = liveCount > 0 ? `${liveCount.toLocaleString()} MCQs · ${subj.pct}` : subj.weight
+                  return (
                   <article key={subj.num} className={`lp-subject-card ${subj.mod}`}>
                     <div className="lp-subject-card-top">
                       <span className="lp-subject-num">UNIT {subj.num}</span>
-                      <span className="lp-subject-weight">{subj.weight}</span>
+                      <span className="lp-subject-weight">{badgeText}</span>
                     </div>
                     <h3 className="lp-subject-title">{subj.title}</h3>
                     <p className="lp-subject-unit-note">{subj.unitNote}</p>
@@ -768,7 +776,8 @@ export default function Home() {
                       </Link>
                     </div>
                   </article>
-                ))}
+                  )
+                })}
               </div>
 
               <div className="lp-section-cta">

@@ -8,6 +8,7 @@ const Role = require('../models/Role')
 const router = express.Router()
 
 const SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Past Papers']
+const ALL_BANK_SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning', 'FLPs', 'Past Papers']
 
 // Keep a fresh value for five minutes and retain the last good value for a day.
 // The Vercel edge cache uses the same policy, so cold/new visitors do not wait
@@ -26,7 +27,7 @@ const setPublicCacheHeaders = (res) => {
 }
 
 const calculateStats = async () => {
-  const [chapterTotals, totalMcqs, totalAttempts, studentRole] = await Promise.all([
+  const [chapterTotals, totalMcqs, totalAttempts, studentRole, allCourses] = await Promise.all([
     Course.aggregate([
       { $match: { category: { $in: SUBJECTS } } },
       { $project: { chapterCount: { $size: { $ifNull: ['$chapters', []] } } } },
@@ -35,7 +36,40 @@ const calculateStats = async () => {
     MCQ.countDocuments({ isPublished: true }),
     TestSession.countDocuments({}),
     Role.findOne({ name: 'student' }).select('_id').lean(),
+    Course.find({}).select('_id category subject name isPastPaper').lean(),
   ])
+
+  const coursesBySubject = new Map(ALL_BANK_SUBJECTS.map((s) => [s, []]))
+  allCourses.forEach((course) => {
+    const rawCat = String(course.category || '').trim()
+    const rawSubj = String(course.subject || '').trim()
+    const rawName = String(course.name || '').trim()
+    let key = ''
+    if (course.isPastPaper || rawCat === 'Past Papers' || rawSubj === 'Past Papers' || /past\s*paper/i.test(rawName)) {
+      key = 'Past Papers'
+    } else if (/^flp|full\s*length/i.test(rawCat) || /^flp|full\s*length/i.test(rawSubj) || /^flp|full\s*length/i.test(rawName)) {
+      key = 'FLPs'
+    } else {
+      key = ALL_BANK_SUBJECTS.find(
+        (s) => s.toLowerCase() === rawSubj.toLowerCase() || s.toLowerCase() === rawCat.toLowerCase(),
+      ) || ''
+    }
+    if (key && coursesBySubject.has(key)) {
+      coursesBySubject.get(key).push(course._id)
+    }
+  })
+
+  const mcqCountsByCourse = await MCQ.aggregate([
+    { $match: { isPublished: true } },
+    { $group: { _id: '$courseId', total: { $sum: 1 } } },
+  ])
+  const countMap = new Map(mcqCountsByCourse.map((row) => [String(row._id), row.total]))
+
+  const subjectCounts = {}
+  ALL_BANK_SUBJECTS.forEach((subj) => {
+    const ids = coursesBySubject.get(subj) || []
+    subjectCounts[subj] = ids.reduce((sum, id) => sum + (countMap.get(String(id)) || 0), 0)
+  })
 
   const totalStudents = studentRole
     ? await User.countDocuments({ role: studentRole._id })
@@ -48,6 +82,7 @@ const calculateStats = async () => {
     totalMcqs,
     totalAttempts,
     totalStudents,
+    subjectCounts,
   }
 }
 
