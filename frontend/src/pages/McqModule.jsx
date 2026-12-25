@@ -561,7 +561,7 @@ function CourseSelection() {
   useEffect(() => {
     let alive = true
     const loadSummary = () => {
-      API.get('/mcqs/subjects/summary', { skipQueryCache: true })
+      API.get('/mcqs/subjects/summary')
         .then((res) => {
           if (!alive) return
           const list = res.data?.subjects || []

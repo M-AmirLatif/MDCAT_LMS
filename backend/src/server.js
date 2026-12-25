@@ -205,6 +205,7 @@ app.use(
       cb(new Error('Not allowed by CORS'))
     },
     credentials: true,
+    maxAge: 86400,
   }),
 )
 

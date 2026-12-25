@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken')
 const User = require('../models/User')
 const { createTtlCache } = require('../utils/memoryCache')
 
-const authUserCache = createTtlCache({ ttlMs: 20_000, maxEntries: 1000 })
+const authUserCache = createTtlCache({ ttlMs: 60_000, maxEntries: 1000 })
 
 const JWT_ERROR_NAMES = new Set(['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'])
 const handleAuthCatch = (res, error) => {
