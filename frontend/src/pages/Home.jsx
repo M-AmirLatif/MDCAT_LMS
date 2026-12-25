@@ -359,7 +359,12 @@ export default function Home() {
             </h1>
             <p className="ace-lp-hero-desc">{seo.p}</p>
             <div className="lp-hero-ctas ace-lp-hero-ctas">
-              <Link className="lp-btn lp-btn-primary ace-home-cta-primary" to="/mcqs">
+              <Link
+                className="lp-btn lp-btn-primary ace-home-cta-primary"
+                to="/mcqs"
+                onPointerEnter={() => import('./McqModule').catch(() => null)}
+                onTouchStart={() => import('./McqModule').catch(() => null)}
+              >
                 Start Practicing →
               </Link>
               <Link className="lp-btn lp-btn-ghost ace-home-cta-secondary" to="/aggregate-calculator">
@@ -803,7 +808,12 @@ export default function Home() {
               </div>
 
               <div className="lp-section-cta">
-                <Link className="lp-btn lp-btn-ghost lp-btn-wide-cta" to="/mcqs">
+                <Link
+                  className="lp-btn lp-btn-ghost lp-btn-wide-cta"
+                  to="/mcqs"
+                  onPointerEnter={() => import('./McqModule').catch(() => null)}
+                  onTouchStart={() => import('./McqModule').catch(() => null)}
+                >
                   Browse All Chapters & Subjects Bank →
                 </Link>
               </div>
