@@ -648,7 +648,7 @@ const ALL_TEACHER_SUBJECTS = ['Biology', 'Chemistry', 'Physics', 'English', 'Log
 
 export function AdminTeachersPage() {
   const [teachers, setTeachers] = useState([])
-  const [statusFilter, setStatusFilter] = useState('pending')
+  const [statusFilter, setStatusFilter] = useState('all')
   const [selectedTeacherId, setSelectedTeacherId] = useState('')
   const [draftSubjects, setDraftSubjects] = useState([])
   const [loading, setLoading] = useState(true)
@@ -796,7 +796,7 @@ export function AdminTeachersPage() {
           <div className="ace-panel-head">
             <div><div className="ace-kicker">Teacher Queue</div><h1 className="ace-panel-title">Teacher approvals &amp; subject access</h1></div>
             <div className="ace-tabs">
-              {['pending', 'all', 'active', 'restricted', 'rejected'].map((status) => (
+              {['all', 'pending', 'active', 'restricted', 'rejected'].map((status) => (
                 <button key={status} className={`ace-tab ${statusFilter === status ? 'is-active' : ''}`} type="button" onClick={() => setStatusFilter(status)}>{formatTitle(status)}</button>
               ))}
             </div>
