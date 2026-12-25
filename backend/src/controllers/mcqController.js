@@ -1402,7 +1402,9 @@ exports.getSubjectSummary = async (req, res) => {
     const cacheKey = `summary:${role === 'teacher' ? `teacher:${req.user?._id || req.user?.id}` : 'all'}`
     const cachedPayload = mcqReadCache.get(cacheKey)
     if (cachedPayload) {
-      res.set('Cache-Control', 'no-store')
+      if (req.user || req.headers.authorization) {
+        res.set('Cache-Control', 'private, no-store')
+      }
       return res.status(200).json({ success: true, ...cachedPayload })
     }
     const courses = await Course.find({
@@ -1479,7 +1481,9 @@ exports.getSubjectSummary = async (req, res) => {
     }
 
     mcqReadCache.set(cacheKey, payload)
-    res.set('Cache-Control', 'no-store')
+    if (req.user || req.headers.authorization) {
+      res.set('Cache-Control', 'private, no-store')
+    }
     res.status(200).json({ success: true, ...payload })
   } catch (error) {
     res.status(500).json({ error: error.message })
