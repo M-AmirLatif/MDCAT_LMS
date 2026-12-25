@@ -42,6 +42,10 @@
       "destination": "https://api.acemdcat.com/api/public/stats"
     },
     {
+      "source": "/api/(.*)",
+      "destination": "https://api.acemdcat.com/api/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

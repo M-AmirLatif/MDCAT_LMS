@@ -157,12 +157,12 @@ API.interceptors.request.use((config) => {
 // the API's own "still starting up" 503). Only safe methods plus the two
 // session-minting auth POSTs are replayed, so no domain mutation can double-fire.
 const RETRYABLE_STATUS = new Set([502, 503, 504])
-const MAX_RETRIES = 2
+const MAX_RETRIES = 3
 const AUTH_MAX_RETRIES = 3
-const RETRY_BASE_DELAY_MS = 600
-const AUTH_RETRY_BASE_DELAY_MS = 1200
+const RETRY_BASE_DELAY_MS = 350
+const AUTH_RETRY_BASE_DELAY_MS = 1000
 
-const REPLAYABLE_POST_PATHS = [/\/auth\/login\/?$/, /\/auth\/google\/?$/]
+const REPLAYABLE_POST_PATHS = [/\/auth\/login\/?$/, /\/auth\/google\/?$/, /\/submit(?:\?.*)?$/]
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -171,13 +171,25 @@ const isTransientFailure = (error) =>
   error?.code === 'ERR_NETWORK' ||
   error?.code === 'ECONNABORTED' ||
   error?.code === 'ETIMEDOUT' ||
+  !error?.response ||
   RETRYABLE_STATUS.has(error?.response?.status)
 
-const isReplayable = (config) => {
+const isReplayable = (config, error) => {
   const method = String(config?.method || 'get').toUpperCase()
-  if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return true
+  if (['GET', 'HEAD', 'OPTIONS', 'PUT', 'PATCH', 'DELETE'].includes(method)) return true
   if (method === 'POST') {
-    return REPLAYABLE_POST_PATHS.some((pattern) => pattern.test(String(config?.url || '')))
+    if (REPLAYABLE_POST_PATHS.some((pattern) => pattern.test(String(config?.url || '')))) {
+      return true
+    }
+    // Retry non-replayable POSTs only when the connection dropped before a response
+    // (e.g. Cloudflare QUIC idle timeout) or the gateway/DB returned 502/503/504.
+    const isTimeout = error?.code === 'ECONNABORTED' || error?.code === 'ETIMEDOUT'
+    return !isTimeout && (
+      error?.message === 'Network Error' ||
+      error?.code === 'ERR_NETWORK' ||
+      !error?.response ||
+      RETRYABLE_STATUS.has(error?.response?.status)
+    )
   }
   return false
 }
@@ -251,7 +263,7 @@ API.interceptors.response.use(
       originalRequest &&
       !isOffline &&
       isTransientFailure(error) &&
-      isReplayable(originalRequest)
+      isReplayable(originalRequest, error)
     ) {
       const attempt = (originalRequest.__retryCount || 0) + 1
       const isAuthRequest = REPLAYABLE_POST_PATHS.some((p) => p.test(String(originalRequest?.url || '')))
@@ -260,10 +272,19 @@ API.interceptors.response.use(
         originalRequest.__retryCount = attempt
         await sleep(getRetryDelay(error, attempt, isAuthRequest))
 
-        // On the final attempt, try the known-good fallback host if we are not
-        // already pointed at it.
+        // On network/gateway failures from a cross-origin browser request, fall back
+        // to the same-origin Vercel /api proxy on the next attempt (avoids QUIC drops
+        // to api.acemdcat.com), or back to FALLBACK_API_BASE_URL if needed.
         if (
-          attempt === MAX_RETRIES &&
+          typeof window !== 'undefined' &&
+          /^https:\/\/(www\.)?acemdcat\.com$/i.test(window.location.origin) &&
+          originalRequest.baseURL !== '/api' &&
+          attempt === 2
+        ) {
+          originalRequest.baseURL = '/api'
+          originalRequest.timeout = isAuthRequest ? AUTH_REQUEST_TIMEOUT_MS : (originalRequest.timeout || 25000)
+        } else if (
+          attempt === maxRetries &&
           FALLBACK_API_BASE_URL &&
           originalRequest.baseURL !== FALLBACK_API_BASE_URL
         ) {
