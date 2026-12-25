@@ -24,6 +24,9 @@ function lazyWithRetry(importer, key) {
     for (let attempt = 0; attempt <= retryDelays.length; attempt += 1) {
       try {
         const module = await importer()
+        if (!module || !module.default) {
+          throw new Error('Chunk module missing default export')
+        }
         if (typeof window !== 'undefined') {
           sessionStorage.removeItem(`lazy-retry:${key}`)
         }
@@ -32,7 +35,7 @@ function lazyWithRetry(importer, key) {
         lastError = error
         const message = String(error?.message || '')
         const isChunkLoadError =
-          /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically imported module/i.test(message)
+          /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically imported module|missing default export|reading 'default'/i.test(message)
 
         if (!isChunkLoadError) {
           throw error
