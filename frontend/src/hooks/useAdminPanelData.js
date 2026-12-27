@@ -65,7 +65,11 @@ export default function useAdminPanelData({ includeStudents = false, search = ''
   }, [])
 
   useEffect(() => {
-    fetchStudents()
+    if (!includeStudents) return undefined
+    const timer = setTimeout(() => {
+      fetchStudents()
+    }, search ? 300 : 0)
+    return () => clearTimeout(timer)
   }, [includeStudents, search])
 
   const updateUser = async (userId, payload) => {

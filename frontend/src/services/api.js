@@ -169,13 +169,19 @@ const REPLAYABLE_POST_PATHS = [/\/auth\/login\/?$/, /\/auth\/google\/?$/, /\/sub
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-const isTransientFailure = (error) =>
-  error?.message === 'Network Error' ||
-  error?.code === 'ERR_NETWORK' ||
-  error?.code === 'ECONNABORTED' ||
-  error?.code === 'ETIMEDOUT' ||
-  !error?.response ||
-  RETRYABLE_STATUS.has(error?.response?.status)
+const isTransientFailure = (error) => {
+  const status = error?.response?.status
+  const method = String(error?.config?.method || 'get').toUpperCase()
+  return (
+    error?.message === 'Network Error' ||
+    error?.code === 'ERR_NETWORK' ||
+    error?.code === 'ECONNABORTED' ||
+    error?.code === 'ETIMEDOUT' ||
+    !error?.response ||
+    RETRYABLE_STATUS.has(status) ||
+    (status === 429 && method === 'GET')
+  )
+}
 
 const isReplayable = (config, error) => {
   const method = String(config?.method || 'get').toUpperCase()

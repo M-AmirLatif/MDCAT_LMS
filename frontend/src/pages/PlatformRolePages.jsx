@@ -832,12 +832,12 @@ export function AdminTeachersPage() {
                     ) : teacher.status === 'active' ? (
                       <>
                         <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={() => setSelectedTeacherId(teacher._id)}>Manage Subjects</button>
-                        <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
+                        <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)', border: '1.5px solid rgba(255, 90, 54, 0.55)' }} type="button" disabled={savingId === teacher._id} onClick={() => restrict(teacher)}>Restrict</button>
                       </>
                     ) : teacher.status === 'restricted' || teacher.status === 'rejected' ? (
                       <>
                         <button className="ace-btn ace-btn--emerald ace-btn--sm" type="button" disabled={savingId === teacher._id} onClick={() => approve(teacher)}>Approve Again</button>
-                        <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === teacher._id} onClick={() => removeTeacher(teacher)}>Remove</button>
+                        <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)', border: '1.5px solid rgba(255, 90, 54, 0.55)' }} type="button" disabled={savingId === teacher._id} onClick={() => removeTeacher(teacher)}>Remove</button>
                       </>
                     ) : null}
                   </div>
@@ -908,12 +908,12 @@ export function AdminTeachersPage() {
             <button className="ace-btn ace-btn--emerald" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Teacher</button>
           ) : null}
           {selectedTeacher?.status === 'active' ? (
-            <button className="ace-btn ace-btn--glass" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === selectedTeacher._id} onClick={() => restrict(selectedTeacher)}>Restrict Teacher</button>
+            <button className="ace-btn ace-btn--glass" style={{ color: 'var(--ace-coral)', border: '1.5px solid rgba(255, 90, 54, 0.55)' }} type="button" disabled={savingId === selectedTeacher._id} onClick={() => restrict(selectedTeacher)}>Restrict Teacher</button>
           ) : null}
           {selectedTeacher?.status === 'restricted' || selectedTeacher?.status === 'rejected' ? (
             <>
               <button className="ace-btn ace-btn--emerald" type="button" disabled={savingId === selectedTeacher._id} onClick={() => approve(selectedTeacher)}>Approve Again</button>
-              <button className="ace-btn ace-btn--glass" style={{ color: 'var(--ace-coral)' }} type="button" disabled={savingId === selectedTeacher._id} onClick={() => removeTeacher(selectedTeacher)}>Remove Teacher</button>
+              <button className="ace-btn ace-btn--glass" style={{ color: 'var(--ace-coral)', border: '1.5px solid rgba(255, 90, 54, 0.55)' }} type="button" disabled={savingId === selectedTeacher._id} onClick={() => removeTeacher(selectedTeacher)}>Remove Teacher</button>
             </>
           ) : null}
         </aside>
