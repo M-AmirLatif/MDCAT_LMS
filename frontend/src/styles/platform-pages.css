@@ -164,6 +164,15 @@ html:not([data-theme="dark"]) .ace-page-hero .ace-kicker {
   gap: 6px;
 }
 
+.ace-stat-grid--centered .ace-stat-card {
+  justify-items: center;
+  text-align: center;
+}
+
+.ace-stat-grid--centered .ace-stat-top {
+  justify-content: center;
+}
+
 .ace-stat-top {
   display: flex;
   align-items: center;

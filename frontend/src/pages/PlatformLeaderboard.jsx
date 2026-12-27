@@ -118,7 +118,7 @@ export default function PlatformLeaderboard() {
         </div>
       </section>
 
-      <div className="ace-stat-grid">
+      <div className="ace-stat-grid ace-stat-grid--centered">
         <div className="ace-card ace-stat-card ace-stat-card--blue">
           <div className="ace-stat-top"><span>Total Ranked</span></div>
           <strong className="ace-stat-value">{loading ? '…' : totalRanked || 0}</strong>
