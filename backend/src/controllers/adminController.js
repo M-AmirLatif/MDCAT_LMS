@@ -595,13 +595,20 @@ exports.getAdminOverview = async (req, res) => {
       studentRoleId
         ? User.countDocuments({
             role: studentRoleId,
-            'subscriptions.endDate': { $gte: now },
+            $or: [
+              { 'subscriptions.endDate': { $gte: now } },
+              { subscriptionStatus: 'active' },
+              { subscriptionEndDate: { $gte: now } },
+            ],
           })
         : 0,
       studentRoleId
         ? User.countDocuments({
             role: studentRoleId,
-            'subscriptions.endDate': { $gte: now, $lte: weekAhead },
+            $or: [
+              { 'subscriptions.endDate': { $gte: now, $lte: weekAhead } },
+              { subscriptionEndDate: { $gte: now, $lte: weekAhead } },
+            ],
           })
         : 0,
       studentRoleId
@@ -954,7 +961,9 @@ exports.getStudentActivity = async (req, res) => {
       const studentEmail = student?.email || 'N/A'
       const studentCreatedAt = student?.createdAt || null
       const studentIdStr = student ? String(student._id) : String(session.studentId || '')
-      const finalScore = session.finalScore ?? session.score ?? 0
+      const finalScore = (session.finalScore && session.finalScore > 0)
+        ? session.finalScore
+        : (session.score ?? 0)
 
       return {
         _id: String(session._id),

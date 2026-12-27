@@ -161,7 +161,7 @@ export default function AdminBlog() {
                   <td>
                     <div className="ace-actions">
                       <button className="ace-btn ace-btn--glass ace-btn--sm" type="button" onClick={() => handleEdit(blog)}>Edit</button>
-                      <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)' }} type="button" onClick={() => { if (window.confirm('Delete this post forever?')) deleteMutation.mutate(blog.id) }}>Delete</button>
+                      <button className="ace-btn ace-btn--ghost ace-btn--sm" style={{ color: 'var(--ace-coral)', border: '1.5px solid rgba(255, 90, 54, 0.55)' }} type="button" onClick={() => { if (window.confirm('Delete this post forever?')) deleteMutation.mutate(blog.id) }}>Delete</button>
                     </div>
                   </td>
                 </tr>

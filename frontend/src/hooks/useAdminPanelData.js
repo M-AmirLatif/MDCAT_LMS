@@ -26,9 +26,9 @@ export default function useAdminPanelData({ includeStudents = false, search = ''
   const [loadingStudents, setLoadingStudents] = useState(includeStudents)
   const [error, setError] = useState('')
 
-  const fetchOverview = async () => {
+  const fetchOverview = async (forceRefresh = false) => {
     try {
-      const res = await API.get('/admin/overview')
+      const res = await API.get('/admin/overview', { skipQueryCache: Boolean(forceRefresh) })
       setOverview(res.data?.metrics || DEFAULT_OVERVIEW)
       setRecentStudents(res.data?.recentStudents || [])
       setError('')
@@ -39,7 +39,7 @@ export default function useAdminPanelData({ includeStudents = false, search = ''
     }
   }
 
-  const fetchStudents = async () => {
+  const fetchStudents = async (forceRefresh = false) => {
     if (!includeStudents) return
 
     setLoadingStudents(true)
@@ -50,6 +50,7 @@ export default function useAdminPanelData({ includeStudents = false, search = ''
           limit: 200,
           search: search || undefined,
         },
+        skipQueryCache: Boolean(forceRefresh),
       })
       setStudents(res.data?.users || [])
       setError('')
@@ -70,6 +71,15 @@ export default function useAdminPanelData({ includeStudents = false, search = ''
       fetchStudents()
     }, search ? 300 : 0)
     return () => clearTimeout(timer)
+  }, [includeStudents, search])
+
+  useEffect(() => {
+    const onFocus = () => {
+      fetchOverview(true)
+      if (includeStudents) fetchStudents(true)
+    }
+    window.addEventListener('focus', onFocus)
+    return () => window.removeEventListener('focus', onFocus)
   }, [includeStudents, search])
 
   const updateUser = async (userId, payload) => {
