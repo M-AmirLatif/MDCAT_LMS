@@ -16,7 +16,7 @@ const flashcardSchema = new mongoose.Schema(
     subject: {
       type: String,
       required: true,
-      enum: ['Biology', 'Chemistry', 'Physics', 'English'],
+      enum: ['Biology', 'Chemistry', 'Physics', 'English', 'Logical Reasoning', 'Past Papers', 'FLPs'],
     },
     chapterId: {
       type: String,
