@@ -206,6 +206,11 @@ html:not([data-theme="dark"]) .ace-study-flow span:last-child {
   border-color: var(--ace-border-strong, var(--ace-border));
 }
 
+html:not([data-theme="dark"]) .ace-subject-card,
+html:not([data-theme="dark"]) .ace-chapter-card {
+  border: 1.5px solid rgba(212, 243, 74, 0.55);
+}
+
 html:not([data-theme="dark"]) .ace-subject-card:nth-child(odd),
 html:not([data-theme="dark"]) .ace-chapter-card:nth-child(odd) {
   border-top: 4px solid #D4F34A;
@@ -213,6 +218,7 @@ html:not([data-theme="dark"]) .ace-chapter-card:nth-child(odd) {
 
 html:not([data-theme="dark"]) .ace-subject-card:nth-child(even),
 html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) {
+  border-color: rgba(255, 90, 54, 0.45);
   border-top: 4px solid #FF5A36;
 }
 
@@ -268,7 +274,7 @@ html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) .ace-btn--primar
   padding: 12px 14px;
   border-radius: var(--ace-radius-sm);
   background: var(--ace-bg-elevated-glass, var(--ace-bg-elevated));
-  border: 1px solid var(--ace-border-subtle);
+  border: 1.5px solid rgba(0, 75, 58, 0.22);
 }
 
 .ace-subject-stats span {
@@ -360,13 +366,14 @@ html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) .ace-btn--primar
 
 html:not([data-theme="dark"]) .ace-flp-chip {
   background: #f8f5ee;
-  border-color: #d9d2c3;
+  border: 1.5px solid #cbd5e1;
   color: #11161f;
 }
 
 html:not([data-theme="dark"]) .ace-flp-chip strong {
-  background: #0b6e58;
-  color: #ffffff;
+  background: #e3f5ec;
+  color: #0b5d44;
+  border: 1px solid #9bd8bc;
   font-variant-numeric: tabular-nums;
 }
 
