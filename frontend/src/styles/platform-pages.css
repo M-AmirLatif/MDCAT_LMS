@@ -72,6 +72,13 @@ html:not([data-theme="dark"]) .ace-page-hero .ace-btn--emerald {
   color: #003a2d;
 }
 
+html:not([data-theme="dark"]) .ace-page-hero .ace-btn--emerald:hover:not(:disabled) {
+  background: #e1fc68;
+  border-color: #e1fc68;
+  color: #003a2d;
+  box-shadow: 0 8px 20px rgba(212, 243, 74, 0.36);
+}
+
 html:not([data-theme="dark"]) .ace-page-hero .ace-btn--primary:disabled,
 html:not([data-theme="dark"]) .ace-page-hero .ace-btn--emerald:disabled {
   opacity: 1;
