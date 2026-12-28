@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import API, { getUserFriendlyErrorMessage } from '../services/api'
@@ -4059,14 +4059,15 @@ function QuizAttempt() {
         if (res.data?.newStreak !== undefined) {
           updateUser({ currentStreak: res.data.newStreak });
         }
-        try {
-          const profileRes = await API.get('/auth/profile', { skipQueryCache: true });
-          if (profileRes.data && profileRes.data.user) {
-            updateUser(profileRes.data.user);
-          }
-        } catch (err) {
-          console.error('Could not refresh user profile for streak:', err);
-        }
+        API.get('/auth/profile', { skipQueryCache: true })
+          .then((profileRes) => {
+            if (profileRes.data && profileRes.data.user) {
+              updateUser(profileRes.data.user);
+            }
+          })
+          .catch((err) => {
+            console.error('Could not refresh user profile for streak:', err);
+          });
       }
       localStorage.removeItem(quizStorageKey)
       sessionStorage.setItem('pending_social_popup_after_test_submit', '1')
@@ -4076,9 +4077,11 @@ function QuizAttempt() {
       localStorage.setItem(resultKey, resultPayload)
       sessionStorage.setItem(resultKey, resultPayload)
       sessionStorage.setItem(legacyResultKey, resultPayload)
-      navigate(`/mcqs/${subject}/${chapterId}/result${testPartQuery}`, {
-        replace: true,
-        state: { result: res.data },
+      startTransition(() => {
+        navigate(`/mcqs/${subject}/${chapterId}/result${testPartQuery}`, {
+          replace: true,
+          state: { result: res.data },
+        })
       })
     } catch (error) {
       toast.error(getUserFriendlyErrorMessage(error, 'We could not submit the quiz right now.'))
