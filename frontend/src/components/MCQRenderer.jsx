@@ -222,11 +222,23 @@ export function sanitizeLatexForKaTeX(expr) {
     if (letters.length === 1) return `${letters}_{${digits}}`
     return `${letters.slice(0, -1)}${letters.slice(-1)}_{${digits}}`
   })
-  res = res.replace(/\b([vup])([fi])\b/g, '$1_{$2}').replace(/\b(KE|PE)([fi])\b/g, '$1_{$2}').replace(/\b([av])(av)\b/g, '$1_{$2}')
+  res = res.replace(/(?<!\\)\b([vup])([fi])\b/g, '$1_{$2}').replace(/(?<!\\)\b(KE|PE)([fi])\b/g, '$1_{$2}').replace(/(?<!\\)\b([av])(av)\b/g, '$1_{$2}')
   res = res.replace(/([A-Za-z0-9\)])_([A-Za-z0-9]+)(?![_{])/g, '$1_{$2}')
   res = res.replace(/\^\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([a-zA-Z0-9])/g, '^{\\$1 $2}')
   res = res.replace(/\^\(([^)]+)\)/g, '^{$1}')
-  res = res.replace(/\^([+-]?[A-Za-z0-9]+|[+-])(?![A-Za-z0-9{])/g, '^{$1}')
+  res = res.replace(/\^([+-]?\d+)(?![\d{])/g, '^{$1}')
+  res = res.replace(/\^([A-Za-z]|[+-])(?![A-Za-z0-9{])/g, '^{$1}')
+  res = res.replace(/\^\{-\}\^\{(\d+)\}/g, '^{-$1}')
+  res = res.replace(/\^\{\+\}\^\{(\d+)\}/g, '^{+$1}')
+  res = res.replace(/\\text\{([^{}]+?)(\^\{[^}]+\})\}/g, '\\text{$1}$2')
+  res = res.replace(/(?<!\\)%/g, '\\%')
+  res = res.replace(/\\text\{([^{}]*)\\(sin|cos|tan|csc|sec|cot|log|ln)\s*([^{}]*)\}/gi, '\\text{$1$2$3}')
+  res = res.replace(/\\text\{([^{}]*?)(?:\\Omega\s*|Ω)([^{}]*?)\}/g, (_, pre, post) => {
+    const p = pre.trim() ? `\\text{${pre.trim()}}` : ''
+    const q = post.trim() ? `\\text{${post.trim()}}` : ''
+    return `${p}\\Omega${q}`
+  })
+  res = res.replace(/\\text\{\s*\}/g, '')
   res = res.replace(/\(([A-Za-z]{2,})\)/g, '(\\text{$1})')
   res = res.replace(/\\sqrt\s*\(([^)]+)\)/g, (m, inner) => {
     if (inner.includes('/')) {
@@ -284,9 +296,9 @@ function normalizeUnit(rawUnit) {
       for (const ch of expPart) {
         cleanExp += SUPERSCRIPT_MAP[ch] !== undefined ? SUPERSCRIPT_MAP[ch] : ch
       }
-      return `\\,\\text{${base}}^{${cleanExp}}`
     }
-    return `\\,\\text{${base}}`
+    const baseLatex = base === 'Ω' ? '\\Omega' : base === 'μ' ? '\\mu' : `\\text{${base}}`
+    return expPart ? `\\,${baseLatex}^{${cleanExp}}` : `\\,${baseLatex}`
   }
 
   return `\\,\\text{${u.replace(/[⁻−–]/g, '-').replace(/²/g, '^2').replace(/³/g, '^3')}}`
@@ -380,7 +392,7 @@ function cleanAlgebraicTerm(term) {
   let res = cleanGreekAndConstants(String(term || '').trim())
   res = res.replace(/√\s*([A-Za-z0-9]+)/g, (m, tok) => `\\sqrt{${tok}}`)
   res = res.replace(/[²]/g, '^2').replace(/[³]/g, '^3').replace(/[¹]/g, '^1')
-  res = res.replace(/\^([A-Za-z0-9+\-]+)/g, '^{$1}')
+  res = res.replace(/\^([+-]?\d+|[A-Za-z]|[+-])(?![\d{])/g, '^{$1}')
   return res.trim()
 }
 
@@ -726,21 +738,23 @@ export function formatFormulasInText(text) {
     return out
   })
 
-  // 16. Standalone single-token square roots: e.g. "\sqrt 2", "\sqrt 3", "\sqrt x", "\sqrt g"
+  // 16. Standalone single-token square roots & \sqrt followed by $...$ / $$...$$:
+  str = str.replace(/\\sqrt\s*\$\$([\s\S]+?)\$\$/g, (m, inner) => `$\\sqrt{${inner.trim()}}$`)
+  str = str.replace(/\\sqrt\s*\$\s*\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}\s*\$/g, (m, n, d) => `$\\frac{\\sqrt{${n}}}{${d}}$`)
+  str = str.replace(/\\sqrt\s*\$([^$]+)\$/g, (m, inner) => `$\\sqrt{${inner}}$`)
   str = mapNonMath(str, (s) => {
-    let res = s
-    res = res.replace(/\\sqrt\s*\$\s*\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}\s*\$/g, (m, n, d) => `$\\frac{\\sqrt{${n}}}{${d}}$`)
-    res = res.replace(/\\sqrt\s*\$([^$]+)\$/g, (m, inner) => `$\\sqrt{${inner}}$`)
-    res = res.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, (m, token) => `$\\sqrt{${token}}$`)
-    return res
+    return s.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, (m, token) => `$\\sqrt{${token}}$`)
   })
 
-  // 17. Fractions where numerator or denominator is already math (e.g. 1/$\sqrt{2}$):
-  str = str.replace(/(?<![A-Za-z0-9$])([0-9A-Za-z]+)\s*\/\s*\$([^$]+)\$/g, (m, num, mathDen) => {
+  // 17. Fractions & equations where one side is already math (e.g. 1/$\sqrt{2}$, v_{rms}=$\sqrt{...}$):
+  str = str.replace(/(?<![A-Za-z0-9$_])([0-9A-Za-z_]+)\s*\/\s*\$([^$]+)\$/g, (m, num, mathDen) => {
     return `$\\frac{${num}}{${mathDen}}$`
   })
-  str = str.replace(/\$([^$]+)\$\s*\/\s*([0-9A-Za-z]+)(?![A-Za-z0-9$])/g, (m, mathNum, den) => {
+  str = str.replace(/\$([^$]+)\$\s*\/\s*([0-9A-Za-z_]+)(?![A-Za-z0-9$_])/g, (m, mathNum, den) => {
     return `$\\frac{${mathNum}}{${den}}$`
+  })
+  str = str.replace(/(?<![A-Za-z0-9$])([A-Za-z0-9_\\^{}]+)\s*=\s*\$([^$]+)\$/g, (m, lhs, mathRhs) => {
+    return `$${lhs} = ${mathRhs}$`
   })
 
   let cleaned = str
@@ -757,9 +771,14 @@ export function formatFormulasInText(text) {
   // Clean any accidental English prose inside $ ... $
   cleaned = cleaned.replace(/(?<!\$)\$([^$\n]+?)\$(?!\$)/g, (m, inner) => {
     const trimmed = inner.trim()
-    const textCleaned = trimmed.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\[\s,;:]/g, ' ').replace(/\s+/g, ' ').trim()
+    const textCleaned = trimmed
+      .replace(/\\text\{([^}]+)\}/g, '$1')
+      .replace(/\\[A-Za-z]+/g, ' ')
+      .replace(/\\[\s,;:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
     const words = textCleaned.split(/\s+/).filter(Boolean)
-    if (words.length >= 2 && (words.filter(isEnglishWord).length >= 1 || COMPARISON_PROSE_REGEX.test(textCleaned))) {
+    if (!/[=^_{}\\]/.test(trimmed) && words.length >= 2 && (words.filter(isEnglishWord).length >= 1 || COMPARISON_PROSE_REGEX.test(textCleaned))) {
       return textCleaned
     }
     if (!/[\\^_{}=<>+*\/±×÷≈≠≤≥~]/.test(trimmed)) {
@@ -786,14 +805,16 @@ export function formatFormulasInText(text) {
     return cleaned
   }
 
-  // Pass 0.4: Unicode vulgar/slash fractions like ²⁴⁄₅ -> \frac{24}{5}
+  // Pass 0.4: Unicode vulgar/slash fractions like ²⁴⁄₅ -> \frac{24}{5}, and √[...] / √\[...\] -> \sqrt{...}
   cleaned = mapNonMath(cleaned, (s) =>
-    s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*⁄\s*([₀-₉]+)/g, (_, num, den) => {
-      const mapSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' }
-      const n = normalizeSuperscriptString(num)
-      const d = [...den].map((c) => mapSub[c] || c).join('')
-      return `$\\frac{${n}}{${d}}$`
-    })
+    s
+      .replace(/√\s*\\?\[([^\]]+?)\\?\]/g, (_, inner) => `$\\sqrt{${sanitizeLatexForKaTeX(inner)}}$`)
+      .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*⁄\s*([₀-₉]+)/g, (_, num, den) => {
+        const mapSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' }
+        const n = normalizeSuperscriptString(num)
+        const d = [...den].map((c) => mapSub[c] || c).join('')
+        return `$\\frac{${n}}{${d}}$`
+      })
   )
 
   // Pass 0.5: wrap trig/log functions containing LaTeX or degree args: e.g. "sin(2\theta )", "sin(60°)"
@@ -824,7 +845,7 @@ export function formatFormulasInText(text) {
       const rhsTokens = rhs.trim().split(/\s+/)
       let validRhsTokens = []
       for (const tok of rhsTokens) {
-        if (isEnglishWord(tok)) break
+        if (isEnglishWord(tok) && !tok.includes('_')) break
         validRhsTokens.push(tok)
       }
       if (!validRhsTokens.length) return fullMatch
@@ -840,7 +861,8 @@ export function formatFormulasInText(text) {
       const cleanRhs = validRhsTokens.join(' ').trim()
       if (!cleanRhs) return fullMatch
       const formula = `${lhs.trim()} ${op} ${cleanRhs}`
-      const trailingExtra = trailingDot + rhs.slice(rhs.trim().indexOf(cleanRhs) + cleanRhs.length + trailingDot.length)
+      const cleanStart = rhs.indexOf(cleanRhs)
+      const trailingExtra = trailingDot + (cleanStart >= 0 ? rhs.slice(cleanStart + cleanRhs.length + trailingDot.length) : '')
 
       return `$${sanitizeLatexForKaTeX(formula)}$${trailingExtra}`
     })
@@ -887,6 +909,10 @@ export function formatFormulasInText(text) {
     res = res.replace(/(?<![A-Za-z0-9$])(\d+(?:\.\d+)?\s*)?\\text\{([^}]+)\}(?!\$)/g, (m) => `$${m}$`)
     return res
   })
+
+  // Pass 5: Merge any \sqrt followed by $...$ (e.g. 1/\sqrt $\rho$ -> \frac{1}{\sqrt{\rho}})
+  pass4 = pass4.replace(/\\sqrt\s*\$([^$]+)\$/g, (_, inner) => `$\\sqrt{${inner.trim()}}$`)
+  pass4 = pass4.replace(/(?<![A-Za-z0-9$_])([0-9A-Za-z_]+)\s*\/\s*\$(\\sqrt[^$]+)\$/g, (_, num, mathDen) => `$\\frac{${num}}{${mathDen}}$`)
 
   return pass4
 }
@@ -1375,9 +1401,14 @@ export function parseLatexText(text) {
     const inner = raw.slice(isDisplay ? 2 : 1, isDisplay ? -2 : -1).trim()
 
     // Safety check: If inner is prose or comparison sentence, render as plain text!
-    const textCleaned = inner.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\[\s,;:]/g, ' ').replace(/\s+/g, ' ').trim()
+    const textCleaned = inner
+      .replace(/\\text\{([^}]+)\}/g, '$1')
+      .replace(/\\[A-Za-z]+/g, ' ')
+      .replace(/\\[\s,;:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
     const words = textCleaned.split(/\s+/).filter(Boolean)
-    if (words.length >= 2 && (words.filter(isEnglishWord).length >= 1 || COMPARISON_PROSE_REGEX.test(textCleaned))) {
+    if (!/[=^_{}\\]/.test(inner) && words.length >= 2 && (words.filter(isEnglishWord).length >= 1 || COMPARISON_PROSE_REGEX.test(textCleaned))) {
       parts.push({ type: 'text', content: textCleaned })
       last = match.index + raw.length
       continue
