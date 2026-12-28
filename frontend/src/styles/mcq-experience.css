@@ -318,10 +318,15 @@ html:not([data-theme="dark"]) .ace-chapter-card:nth-child(even) .ace-btn--primar
 .ace-chapter-title {
   margin: 4px 0 6px;
   font-family: var(--font-heading);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 800;
   line-height: 1.3;
   color: var(--ace-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .ace-chapter-desc {
