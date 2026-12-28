@@ -868,11 +868,28 @@ export function formatFormulasInText(text) {
 
       const cleanRhs = validRhsTokens.join(' ').trim()
       if (!cleanRhs) return fullMatch
-      const formula = `${lhs.trim()} ${op} ${cleanRhs}`
+      let finalLhs = lhs.trim()
+      let finalRhs = cleanRhs
+      let leadingParen = ''
+      let trailingParen = ''
+      const countParens = (s) => ({
+        open: (s.match(/\(/g) || []).length,
+        close: (s.match(/\)/g) || []).length,
+      })
+      while (finalLhs.startsWith('(') && countParens(finalLhs + finalRhs).open > countParens(finalLhs + finalRhs).close) {
+        leadingParen += '('
+        finalLhs = finalLhs.slice(1).trim()
+      }
+      while (finalRhs.endsWith(')') && countParens(finalLhs + finalRhs).close > countParens(finalLhs + finalRhs).open) {
+        trailingParen = ')' + trailingParen
+        finalRhs = finalRhs.slice(0, -1).trim()
+      }
+      if (!finalLhs || !finalRhs) return fullMatch
+      const formula = `${finalLhs} ${op} ${finalRhs}`
       const cleanStart = rhs.indexOf(cleanRhs)
-      const trailingExtra = trailingDot + (cleanStart >= 0 ? rhs.slice(cleanStart + cleanRhs.length + trailingDot.length) : '')
+      const trailingExtra = trailingParen + trailingDot + (cleanStart >= 0 ? rhs.slice(cleanStart + cleanRhs.length + trailingDot.length) : '')
 
-      return `$${sanitizeLatexForKaTeX(formula)}$${trailingExtra}`
+      return `${leadingParen}$${sanitizeLatexForKaTeX(formula)}$${trailingExtra}`
     })
   }).join('')
 
@@ -918,9 +935,12 @@ export function formatFormulasInText(text) {
     return res
   })
 
-  // Pass 5: Merge any \sqrt followed by $...$ (e.g. 1/\sqrt $\rho$ -> \frac{1}{\sqrt{\rho}})
+  // Pass 5: Merge any \sqrt followed by $...$ and wrap remaining raw carets (e.g. C^2N^-1m^-2, 0.5^2, (nC)V^2)
   pass4 = pass4.replace(/\\sqrt\s*\$([^$]+)\$/g, (_, inner) => `$\\sqrt{${inner.trim()}}$`)
   pass4 = pass4.replace(/(?<![A-Za-z0-9$_])([0-9A-Za-z_]+)\s*\/\s*\$(\\sqrt[^$]+)\$/g, (_, num, mathDen) => `$\\frac{${num}}{${mathDen}}$`)
+  pass4 = mapNonMath(pass4, (s) =>
+    s.replace(/(?<![A-Za-z0-9])((?:[A-Za-z0-9().]+\^[+-]?\d+)+)/g, (tok) => `$${sanitizeLatexForKaTeX(tok)}$`)
+  )
 
   return pass4
 }
