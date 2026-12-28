@@ -3675,9 +3675,7 @@ function QuizAttempt() {
       draftHydratedRef.current = false
       setLoading(true)
       try {
-        const navEntry = typeof performance !== 'undefined' ? performance.getEntriesByType?.('navigation')?.[0] : null
-        const isPageReload = navEntry?.type === 'reload'
-        const effectiveRetake = Boolean(location.state?.retake && !isPageReload)
+        const effectiveRetake = Boolean(location.state?.retake)
 
         let activeDraft = null
         try {
@@ -3692,6 +3690,19 @@ function QuizAttempt() {
           }
         } catch {
           activeDraft = null
+        }
+
+        // Discard legacy/corrupt random drafts that don't have full locked mcqs or don't match countParam
+        if (isRandom && activeDraft && !effectiveRetake) {
+          const expectedCount = Number(countParam) > 0 ? Number(countParam) : 0
+          const hasValidLockedMcqs =
+            Array.isArray(activeDraft.mcqs) &&
+            activeDraft.mcqs.length > 0 &&
+            (expectedCount === 0 || activeDraft.mcqs.length === expectedCount)
+          if (!hasValidLockedMcqs) {
+            localStorage.removeItem(quizStorageKey)
+            activeDraft = null
+          }
         }
 
         if (effectiveRetake) {
