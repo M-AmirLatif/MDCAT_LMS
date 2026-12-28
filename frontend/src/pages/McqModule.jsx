@@ -931,6 +931,34 @@ function FlpSubjectSelectModal({ chapter, onClose, onStartTest }) {
 
 const CHAPTER_CACHE = new Map()
 
+const formatChapterTitleDisplay = (rawName) => {
+  let text = String(rawName || '').trim()
+  if (!text) return ''
+  // Strip stray enclosing double/single quotes
+  text = text.replace(/^["'“”]+|["'“”]+$/g, '').trim()
+  // Fix known display typos without altering URL slugs or DB IDs
+  text = text
+    .replace(/\bInheritence\b/gi, 'Inheritance')
+    .replace(/\bMorpholgy\b/gi, 'Morphology')
+    .replace(/\bRun\s+on\s+Sentenses\b/gi, 'Run-on Sentences')
+    .replace(/\bPreposistion(s)?\b/gi, 'Preposition$1')
+  // Convert pure ALL-CAPS chapter titles to clean Title Case
+  const letters = text.replace(/[^A-Za-z]/g, '')
+  if (letters.length > 4 && letters === letters.toUpperCase()) {
+    const smallWords = new Set(['and', 'or', 'of', 'the', 'in', 'on', 'to', 'for', 'with'])
+    text = text
+      .toLowerCase()
+      .split(/(\s+|\/)/)
+      .map((part, idx) => {
+        if (!part.trim() || part === '/') return part
+        if (idx > 0 && smallWords.has(part)) return part
+        return part.charAt(0).toUpperCase() + part.slice(1)
+      })
+      .join('')
+  }
+  return text
+}
+
 function ChapterList() {
   const { subject } = useParams()
   const navigate = useNavigate()
@@ -1176,7 +1204,7 @@ function ChapterList() {
                   <div className="ace-study-kicker" style={{ color: meta.accent }}>
                     {meta.name}
                   </div>
-                  <h3 className="ace-chapter-title" title={chapter.name}>{chapter.name}</h3>
+                  <h3 className="ace-chapter-title" title={formatChapterTitleDisplay(chapter.name)}>{formatChapterTitleDisplay(chapter.name)}</h3>
                 </div>
                 <span className="ace-badge ace-badge--emerald">
                   {chapter.mcqCount || 0} MCQs
