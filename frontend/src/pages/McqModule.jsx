@@ -943,6 +943,13 @@ function ChapterList() {
   const [loading, setLoading] = useState(!initialCache)
   const [modal, setModal] = useState(null)
   const [flpModalChapter, setFlpModalChapter] = useState(null)
+  const [expandedDescIds, setExpandedDescIds] = useState({})
+
+  useEffect(() => {
+    if (meta?.name) {
+      document.title = `${meta.name} MDCAT MCQs & Past Papers | AceMDCAT`
+    }
+  }, [meta?.name])
 
   const buildChapterMcqPath = (chapter) => {
     const params = new URLSearchParams()
@@ -1115,9 +1122,13 @@ function ChapterList() {
               ? (isTeacher
                   ? 'Open a past paper to practice or manage MCQs. Teachers can upload past paper tests via CSV or add questions manually.'
                   : 'Open a past paper below to practice MCQs and test yourself under exam conditions.')
-              : (isTeacher
-                  ? 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'
-                  : 'Select a chapter below to practice MCQs or take a timed chapter test.')}
+              : isFlp
+                ? (isTeacher
+                    ? 'Open a Full Length Paper to manage MCQs or review subject distributions.'
+                    : 'Open a Full Length Paper below to practice all 5 subjects or customize your subject selection.')
+                : (isTeacher
+                    ? 'Open a chapter to view MCQs. Teachers can add, rename, or delete chapters with confirmation before removal.'
+                    : 'Select a chapter below to practice MCQs or take a timed chapter test.')}
           </p>
         </div>
         <div className="ace-study-actions">
@@ -1148,9 +1159,14 @@ function ChapterList() {
         </div>
       ) : (
         <div key={subject} className="ace-chapter-grid">
-          {chapters.map((chapter) => (
+          {chapters.map((chapter) => {
+            const cardKey = `${chapter.id}-${chapter.topicId || 'chapter'}-${chapter.testPart || 'base'}`
+            const rawDesc = (chapter.description || (isPastPapers ? 'Official MDCAT past paper MCQ practice bank.' : 'Chapter based MCQ practice bank.')).replace(/\bFul\s+Length\b/gi, 'Full Length')
+            const hasLongDesc = rawDesc.length > 90
+            const isDescExpanded = Boolean(expandedDescIds[cardKey])
+            return (
             <article
-              key={`${chapter.id}-${chapter.topicId || 'chapter'}-${chapter.testPart || 'base'}`}
+              key={cardKey}
               className={`ace-card ace-card--interactive ace-chapter-card ${chapter.isLocked ? 'ace-chapter-card--locked' : ''}`}
               onPointerEnter={() => prefetchChapter(chapter)}
               onFocus={() => prefetchChapter(chapter)}
@@ -1161,15 +1177,48 @@ function ChapterList() {
                   <div className="ace-study-kicker" style={{ color: meta.accent }}>
                     {meta.name}
                   </div>
-                  <h3 className="ace-chapter-title">{chapter.name}</h3>
+                  <h3 className="ace-chapter-title" title={chapter.name}>{chapter.name}</h3>
                 </div>
                 <span className="ace-badge ace-badge--emerald">
                   {chapter.mcqCount || 0} MCQs
                 </span>
               </div>
-              <p className="ace-chapter-desc">
-                {(chapter.description || (isPastPapers ? 'Official MDCAT past paper MCQ practice bank.' : 'Chapter based MCQ practice bank.')).replace(/\bFul\s+Length\b/gi, 'Full Length')}
-              </p>
+              {hasLongDesc ? (
+                <div style={{ display: 'grid', gap: '8px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setExpandedDescIds((prev) => ({ ...prev, [cardKey]: !prev[cardKey] }))}
+                    aria-expanded={isDescExpanded}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      width: 'fit-content',
+                      padding: '6px 12px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(0, 75, 58, 0.2)',
+                      background: 'rgba(0, 75, 58, 0.06)',
+                      color: '#004B3A',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span>{isDescExpanded ? 'Hide Description' : 'See Description'}</span>
+                    <span aria-hidden="true">{isDescExpanded ? '▴' : '▾'}</span>
+                  </button>
+                  {isDescExpanded ? (
+                    <p className="ace-chapter-desc" style={{ margin: 0 }}>
+                      {rawDesc}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="ace-chapter-desc">
+                  {rawDesc}
+                </p>
+              )}
               {isFlp && chapter.subjectCounts && (
                 <div className="ace-flp-chips">
                   {FLP_SUBJECTS.map((subj) => {
@@ -1227,7 +1276,8 @@ function ChapterList() {
                 ) : null}
               </div>
             </article>
-          ))}
+            )
+          })}
         </div>
       )}
 
@@ -3240,9 +3290,15 @@ function McqList() {
                           Show Answer &amp; Explanation
                         </summary>
                         <div style={{ marginTop: '8px', lineHeight: 1.5 }}>
-                          <p style={{ margin: '0 0 4px' }}>
-                            <strong>Correct Answer:</strong> {item.correctAnswer}
-                          </p>
+                          {item.correctAnswer ? (
+                            <p style={{ margin: '0 0 4px' }}>
+                              <strong>Correct Answer:</strong> {item.correctAnswer}
+                            </p>
+                          ) : (
+                            <p style={{ margin: 0, color: 'var(--ace-text-secondary, #475569)' }}>
+                              Start the chapter quiz above to unlock the official answer key &amp; step-by-step explanations.
+                            </p>
+                          )}
                           {item.explanation ? <p style={{ margin: 0 }}>{item.explanation}</p> : null}
                         </div>
                       </details>
