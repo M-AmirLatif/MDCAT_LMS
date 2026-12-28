@@ -2230,7 +2230,7 @@ function McqList() {
   const [virtualTests, setVirtualTests] = useState([])
   const [totalChapterMcqs, setTotalChapterMcqs] = useState(0)
   const [siblingChapters, setSiblingChapters] = useState([])
-  const [customCount, setCustomCount] = useState(20)
+  const [customCount, setCustomCount] = useState(10)
   const [reviewQueue, setReviewQueue] = useState([])
   const [loading, setLoading] = useState(true)
   const [modal, setModal] = useState(null)
@@ -2422,7 +2422,7 @@ function McqList() {
       const totalCount = res.data.totalChapterMcqs || res.data.totalMcqs || (res.data.mcqs || []).length
       setTotalChapterMcqs(totalCount)
       if (totalCount > 0) {
-        setCustomCount((prev) => (prev > totalCount ? Math.min(20, totalCount) : prev))
+        setCustomCount((prev) => (prev > totalCount ? Math.min(10, totalCount) : prev))
       }
       setReviewQueue(res.data.reviewQueue || [])
     } catch (error) {
@@ -3694,11 +3694,58 @@ function QuizAttempt() {
           activeDraft = null
         }
 
+        if (effectiveRetake) {
+          localStorage.removeItem(quizStorageKey)
+          activeDraft = null
+        }
+
         // Consume retake flag from history so future refreshes (F5) don't reset the ongoing test
         if (location.state?.retake) {
           try {
             window.history.replaceState({ ...window.history.state, usr: { ...(location.state || {}), retake: false } }, '')
           } catch {}
+        }
+
+        // Fast path: Restore locked Random Practice MCQs directly from activeDraft on refresh (prevents count mismatch & changing MCQs!)
+        if (isRandom && activeDraft && Array.isArray(activeDraft.mcqs) && activeDraft.mcqs.length > 0) {
+          const lockedMcqs = activeDraft.mcqs
+          const lockedIds = new Set(lockedMcqs.map((m) => String(m._id)))
+          const savedAnswers = Object.fromEntries(
+            Object.entries(activeDraft.answers || {}).filter(([id]) => lockedIds.has(String(id))),
+          )
+          const savedSkipped = Object.fromEntries(
+            Object.entries(activeDraft.skipped || {}).filter(([id]) => lockedIds.has(String(id))),
+          )
+          const effectiveDefaultRemaining = lockedMcqs.length * 50
+          const now = Date.now()
+          let remainingTime = effectiveDefaultRemaining
+          if (Number.isFinite(Number(activeDraft.remaining))) {
+            if (activeDraft.expiresAt && Number(activeDraft.expiresAt) > now) {
+              remainingTime = Math.max(0, Math.ceil((Number(activeDraft.expiresAt) - now) / 1000))
+            } else {
+              remainingTime = Math.max(0, Math.min(effectiveDefaultRemaining, Math.ceil(Number(activeDraft.remaining))))
+            }
+          }
+          const startedAt = activeDraft.startedAt ? Number(activeDraft.startedAt) : now
+          const expiresAt = now + remainingTime * 1000
+          const restoredIndex = activeDraft.currentIndex !== undefined
+            ? Math.max(0, Math.min(Number(activeDraft.currentIndex) || 0, lockedMcqs.length - 1))
+            : 0
+
+          setChapter(activeDraft.chapter || { id: chapterId, name: 'Random Practice' })
+          setMcqs(lockedMcqs)
+          currentIndexRef.current = restoredIndex
+          visitedHistoryRef.current = Array.isArray(activeDraft.visitedHistory)
+            ? activeDraft.visitedHistory.filter((idx) => Number.isInteger(idx) && idx >= 0 && idx < lockedMcqs.length)
+            : []
+          setCurrentIndex(restoredIndex)
+          setAnswers(savedAnswers)
+          setSkipped(savedSkipped)
+          setQuizTiming({ startedAt, expiresAt })
+          setRemaining(remainingTime)
+          draftHydratedRef.current = true
+          setLoading(false)
+          return
         }
 
         // If there is NO active draft, check if previous result exists to redirect to result (logged-in users only)
@@ -3853,6 +3900,8 @@ function QuizAttempt() {
     if (!draftHydratedRef.current || loading || !mcqs.length) return
     const draft = {
       ownerKey: quizUserKey,
+      chapter: isRandom ? chapter : undefined,
+      mcqs: isRandom ? mcqs : undefined,
       mcqIds: mcqs.map((mcq) => mcq._id),
       currentIndex,
       visitedHistory: visitedHistoryRef.current,
@@ -3864,7 +3913,7 @@ function QuizAttempt() {
       updatedAt: new Date().toISOString(),
     }
     localStorage.setItem(quizStorageKey, JSON.stringify(draft))
-  }, [answers, currentIndex, loading, mcqs, quizStorageKey, quizTiming, quizUserKey, remaining, skipped])
+  }, [answers, chapter, currentIndex, isRandom, loading, mcqs, quizStorageKey, quizTiming, quizUserKey, remaining, skipped])
 
   useEffect(() => {
     if (!draftHydratedRef.current || loading || !mcqs.length) return undefined
@@ -3877,6 +3926,8 @@ function QuizAttempt() {
       if (!draftHydratedRef.current) return
       localStorage.setItem(quizStorageKey, JSON.stringify({
         ownerKey: quizUserKey,
+        chapter: isRandom ? chapter : undefined,
+        mcqs: isRandom ? mcqs : undefined,
         mcqIds: mcqs.map((mcq) => mcq._id),
         currentIndex: currentIndexRef.current,
         visitedHistory: visitedHistoryRef.current,
@@ -3994,8 +4045,11 @@ function QuizAttempt() {
       const res = await API.post(`/mcqs/${subject}/${chapterId}/submit${testPartQuery}`, submitPayload)
       
       if (user) {
+        if (res.data?.newStreak !== undefined) {
+          updateUser({ currentStreak: res.data.newStreak });
+        }
         try {
-          const profileRes = await API.get('/auth/profile');
+          const profileRes = await API.get('/auth/profile', { skipQueryCache: true });
           if (profileRes.data && profileRes.data.user) {
             updateUser(profileRes.data.user);
           }
@@ -4473,8 +4527,11 @@ function QuizResult() {
           if (pending.quizStorageKey) {
             localStorage.removeItem(pending.quizStorageKey)
           }
+          if (res.data?.newStreak !== undefined) {
+            updateUser({ currentStreak: res.data.newStreak })
+          }
           try {
-            const profileRes = await API.get('/auth/profile')
+            const profileRes = await API.get('/auth/profile', { skipQueryCache: true })
             if (profileRes.data?.user) {
               updateUser(profileRes.data.user)
             }

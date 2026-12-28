@@ -1146,6 +1146,15 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
   gap: 8px;
 }
 
+.ace-review-tabs .ace-pill-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+
+.ace-review-tabs .ace-pill-btn.is-active {
+  border: 1.5px solid #a3e635;
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35);
+}
+
 .ace-review-card {
   padding: 20px 22px;
   display: grid;
