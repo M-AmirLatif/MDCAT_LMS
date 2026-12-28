@@ -191,13 +191,37 @@ function normalizeEquationArrows(expr, wrapMath = false) {
 export function sanitizeLatexForKaTeX(expr) {
   let res = String(expr || '').trim()
   res = unicodeToLatex(res)
+  res = res
+    .replace(/½/g, '\\frac{1}{2} ')
+    .replace(/¼/g, '\\frac{1}{4} ')
+    .replace(/¾/g, '\\frac{3}{4} ')
+    .replace(/⅓/g, '\\frac{1}{3} ')
+    .replace(/⅔/g, '\\frac{2}{3} ')
+  res = res.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/g, (m) => `^{${normalizeSuperscriptString(m)}}`)
+  res = res.replace(/([₀-₉]+)/g, (m) => {
+    const mapSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' }
+    return `_{${[...m].map((c) => mapSub[c] || c).join('')}}`
+  })
+  res = res.replace(/(\d+)\s*°/g, '$1^{\\circ}')
   res = res.replace(/°/g, '^\\circ ')
   res = normalizeEquationArrows(res, false)
   res = res.replace(/!=|<>/g, ' \\neq ')
   res = res.replace(/<=/g, ' \\leq ')
   res = res.replace(/>=/g, ' \\geq ')
   res = res.replace(/\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)([a-zA-Z0-9])/g, '\\$1 $2')
-  res = res.replace(/([A-Za-z])(\d+)(?![_\d{])/g, '$1_{$2}')
+  // Protect trig/log functions from digit-subscripting (e.g. "sin 45" or "sin45" must NOT become "sin_{45}")
+  res = res.replace(/\b(sin|cos|tan|csc|sec|cot|log|ln)\s*(\d+)/gi, (_, fn, num) => `\\${fn.toLowerCase()} ${num}`)
+  res = res.replace(/\b(sin|cos|tan|csc|sec|cot|log|ln)\b/gi, (m, fn, offset, full) => {
+    const prev = offset > 0 ? full[offset - 1] : ''
+    return prev === '\\' ? m : `\\${fn.toLowerCase()} `
+  })
+  res = res.replace(/([A-Za-z]+)(\d+)(?![_\d{])/g, (m, letters, digits, offset, full) => {
+    const prev = offset > 0 ? full[offset - 1] : ''
+    if (prev === '\\' && /^(sin|cos|tan|csc|sec|cot|log|ln)$/i.test(letters)) return m
+    if (/^(sin|cos|tan|csc|sec|cot|log|ln)$/i.test(letters)) return `\\${letters.toLowerCase()} ${digits}`
+    if (letters.length === 1) return `${letters}_{${digits}}`
+    return `${letters.slice(0, -1)}${letters.slice(-1)}_{${digits}}`
+  })
   res = res.replace(/([A-Za-z0-9\)])_([A-Za-z0-9]+)(?![_{])/g, '$1_{$2}')
   res = res.replace(/\^\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([a-zA-Z0-9])/g, '^{\\$1 $2}')
   res = res.replace(/\^\(([^)]+)\)/g, '^{$1}')
@@ -761,6 +785,16 @@ export function formatFormulasInText(text) {
     return cleaned
   }
 
+  // Pass 0.4: Unicode vulgar/slash fractions like ²⁴⁄₅ -> \frac{24}{5}
+  cleaned = mapNonMath(cleaned, (s) =>
+    s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*⁄\s*([₀-₉]+)/g, (_, num, den) => {
+      const mapSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' }
+      const n = normalizeSuperscriptString(num)
+      const d = [...den].map((c) => mapSub[c] || c).join('')
+      return `$\\frac{${n}}{${d}}$`
+    })
+  )
+
   // Pass 0.5: wrap trig/log functions containing LaTeX or degree args: e.g. "sin(2\theta )", "sin(60°)"
   cleaned = mapNonMath(cleaned, (s) =>
     s.replace(/(?:\\)?\b(sin|cos|tan|csc|sec|cot|log|ln)\s*\(\s*([^()\n]*(?:\\[A-Za-z]+|°|\^|_)[^()\n]*)\s*\)/g, (m, fn, arg) => {
@@ -768,15 +802,23 @@ export function formatFormulasInText(text) {
     })
   )
 
-  // Pass 1: match full equations with =, !=, <>, <=, >=, etc.
-  const eqPattern = /(?:^|(?<=[;:(,\s]))((?:\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*)*[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+(?:\([A-Za-z0-9_+\- ]+\))?)\s*(=|!=|<>|\/=|<=|>=|<|>|≈|\\approx|\\neq|\\propto)\s*([+-]?[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+(?:\s+[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+)*)(?=[;:,.)\s]|$)/g
+  // Pass 1: match full equations with =, !=, <>, <=, >=, ≈, etc. (including decimals, Unicode ½/², and multi-term LHS)
+  const eqTerm = `[A-Za-z0-9_\\\\^(){}\\[\\]+\\-*/°.Δ½¼¾⅓⅔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]`
+  const eqPattern = new RegExp(
+    `(?:^|(?<=[;:(,\\s]))((?:\\\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\\s*)*${eqTerm}+(?:\\s*[+\\-*/]\\s*${eqTerm}+)*)\\s*(=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)\\s*([+-]?${eqTerm}+(?:\\s+${eqTerm}+)*)(?=[;:,)\\s]|\\.\\s|\\.$|$)`,
+    'g',
+  )
 
   let pass1 = splitByMathDelimiters(cleaned).map((seg) => {
     if (seg.type === 'math') return seg.content
     let current = seg.content
 
     return current.replace(eqPattern, (fullMatch, lhs, op, rhs) => {
-      if (isEnglishWord(lhs)) return fullMatch
+      const lhsTokens = lhs.trim().split(/\s+/)
+      if (lhsTokens.length === 1 && isEnglishWord(lhsTokens[0])) return fullMatch
+      if (lhsTokens.some((tok) => tok.length > 2 && isEnglishWord(tok) && !/^(sin|cos|tan|csc|sec|cot|log|ln)$/i.test(tok))) {
+        return fullMatch
+      }
 
       const rhsTokens = rhs.trim().split(/\s+/)
       let validRhsTokens = []
@@ -786,9 +828,18 @@ export function formatFormulasInText(text) {
       }
       if (!validRhsTokens.length) return fullMatch
 
-      const cleanRhs = validRhsTokens.join(' ')
-      const formula = `${lhs} ${op} ${cleanRhs}`
-      const trailingExtra = rhs.slice(cleanRhs.length)
+      // Strip trailing sentence period if the last token ends with '.' (not a decimal like 4.24)
+      let trailingDot = ''
+      const lastTok = validRhsTokens[validRhsTokens.length - 1]
+      if (lastTok.endsWith('.') && !/\.\d+$/.test(lastTok)) {
+        validRhsTokens[validRhsTokens.length - 1] = lastTok.slice(0, -1)
+        trailingDot = '.'
+      }
+
+      const cleanRhs = validRhsTokens.join(' ').trim()
+      if (!cleanRhs) return fullMatch
+      const formula = `${lhs.trim()} ${op} ${cleanRhs}`
+      const trailingExtra = trailingDot + rhs.slice(rhs.trim().indexOf(cleanRhs) + cleanRhs.length + trailingDot.length)
 
       return `$${sanitizeLatexForKaTeX(formula)}$${trailingExtra}`
     })

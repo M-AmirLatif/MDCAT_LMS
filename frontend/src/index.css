@@ -1841,6 +1841,9 @@ html[data-theme="dark"] body #root .mcq-attempt-layout .mcq-question-card .mcq-o
 .mcq-renderer .katex {
   line-height: 1.4;
 }
+.mcq-renderer .mcq-renderer-inline-math {
+  margin: 0 2px;
+}
 .mcq-renderer .katex * {
   box-sizing: content-box;
 }
