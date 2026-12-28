@@ -222,6 +222,7 @@ export function sanitizeLatexForKaTeX(expr) {
     if (letters.length === 1) return `${letters}_{${digits}}`
     return `${letters.slice(0, -1)}${letters.slice(-1)}_{${digits}}`
   })
+  res = res.replace(/\b([vup])([fi])\b/g, '$1_{$2}').replace(/\b(KE|PE)([fi])\b/g, '$1_{$2}').replace(/\b([av])(av)\b/g, '$1_{$2}')
   res = res.replace(/([A-Za-z0-9\)])_([A-Za-z0-9]+)(?![_{])/g, '$1_{$2}')
   res = res.replace(/\^\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*([a-zA-Z0-9])/g, '^{\\$1 $2}')
   res = res.replace(/\^\(([^)]+)\)/g, '^{$1}')
@@ -805,7 +806,7 @@ export function formatFormulasInText(text) {
   // Pass 1: match full equations with =, !=, <>, <=, >=, ≈, etc. (including decimals, Unicode ½/², and multi-term LHS)
   const eqTerm = `[A-Za-z0-9_\\\\^(){}\\[\\]+\\-*/°.Δ½¼¾⅓⅔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]`
   const eqPattern = new RegExp(
-    `(?:^|(?<=[;:(,\\s]))((?:\\\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\\s*)*${eqTerm}+(?:\\s*[+\\-*/]\\s*${eqTerm}+)*)\\s*(=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)\\s*([+-]?${eqTerm}+(?:\\s+${eqTerm}+)*)(?=[;:,)\\s]|\\.\\s|\\.$|$)`,
+    `(?:^|(?<=[;:(,\\s]))((?:\\\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\\s*)*${eqTerm}+(?:\\s*[+\\-*/]\\s*${eqTerm}+)*)\\s*(=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)\\s*([+-]?${eqTerm}+(?:\\s+${eqTerm}+)*)(?=[;:,\\s]|\\.\\s|\\.$|$)`,
     'g',
   )
 
