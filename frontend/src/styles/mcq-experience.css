@@ -994,11 +994,16 @@ html:not([data-theme="dark"]) .ace-exam-btn-skip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  padding-right: 6px;
+  padding: 4px 6px 4px 4px;
   max-height: 380px;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+.ace-exam-dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0f766e;
 }
 
 .ace-exam-dot {

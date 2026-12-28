@@ -8067,20 +8067,26 @@ select:focus,
 }
 
 /* Skip to main content link (accessibility) */
-.skip-to-main {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: var(--purple, #6C47FF);
-  color: white;
-  padding: 8px 12px;
-  text-decoration: none;
-  z-index: 100;
-  border-radius: 0 0 4px 0;
+.skip-to-main:not(:focus-visible) {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
-.skip-to-main:focus {
-  top: 0;
+.skip-to-main:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  background: #064e3b;
+  color: #ffffff;
+  padding: 10px 16px;
+  text-decoration: none;
+  z-index: 9999;
+  border-radius: 10px;
   outline: none;
 }
 
