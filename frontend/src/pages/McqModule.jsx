@@ -943,7 +943,7 @@ function ChapterList() {
   const [loading, setLoading] = useState(!initialCache)
   const [modal, setModal] = useState(null)
   const [flpModalChapter, setFlpModalChapter] = useState(null)
-  const [expandedDescIds, setExpandedDescIds] = useState({})
+  const [descModalChapter, setDescModalChapter] = useState(null)
 
   useEffect(() => {
     if (meta?.name) {
@@ -1163,7 +1163,6 @@ function ChapterList() {
             const cardKey = `${chapter.id}-${chapter.topicId || 'chapter'}-${chapter.testPart || 'base'}`
             const rawDesc = (chapter.description || (isPastPapers ? 'Official MDCAT past paper MCQ practice bank.' : 'Chapter based MCQ practice bank.')).replace(/\bFul\s+Length\b/gi, 'Full Length')
             const hasLongDesc = rawDesc.length > 90
-            const isDescExpanded = Boolean(expandedDescIds[cardKey])
             return (
             <article
               key={cardKey}
@@ -1184,15 +1183,13 @@ function ChapterList() {
                 </span>
               </div>
               {hasLongDesc ? (
-                <div style={{ display: 'grid', gap: '8px' }}>
+                <div>
                   <button
                     type="button"
-                    onClick={() => setExpandedDescIds((prev) => ({ ...prev, [cardKey]: !prev[cardKey] }))}
-                    aria-expanded={isDescExpanded}
+                    onClick={() => setDescModalChapter({ chapter, rawDesc })}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
                       gap: '8px',
                       width: 'fit-content',
                       padding: '6px 12px',
@@ -1205,14 +1202,8 @@ function ChapterList() {
                       cursor: 'pointer',
                     }}
                   >
-                    <span>{isDescExpanded ? 'Hide Description' : 'See Description'}</span>
-                    <span aria-hidden="true">{isDescExpanded ? '▴' : '▾'}</span>
+                    <span>See Description</span>
                   </button>
-                  {isDescExpanded ? (
-                    <p className="ace-chapter-desc" style={{ margin: 0 }}>
-                      {rawDesc}
-                    </p>
-                  ) : null}
                 </div>
               ) : (
                 <p className="ace-chapter-desc">
@@ -1308,6 +1299,52 @@ function ChapterList() {
           }
         />
       ) : null}
+      {descModalChapter ? (
+        <div className="ace-modal-overlay" onClick={() => setDescModalChapter(null)}>
+          <div className="ace-modal-card" role="dialog" aria-modal="true" aria-label={descModalChapter.chapter.name} onClick={(e) => e.stopPropagation()}>
+            <div className="ace-modal-head">
+              <div style={{ minWidth: 0 }}>
+                <div className="ace-study-kicker">{meta.name} · {descModalChapter.chapter.mcqCount || 0} MCQs</div>
+                <h2 className="ace-study-title" style={{ fontSize: '1.2rem', marginTop: '4px', lineHeight: 1.3 }}>
+                  {descModalChapter.chapter.name}
+                </h2>
+              </div>
+              <button className="ace-modal-close" type="button" onClick={() => setDescModalChapter(null)} aria-label="Close">
+                &times;
+              </button>
+            </div>
+            <div
+              style={{
+                padding: '14px 16px',
+                borderRadius: '12px',
+                background: 'var(--ace-bg-elevated, #f8fafc)',
+                border: '1px solid rgba(0, 75, 58, 0.14)',
+                color: 'var(--ace-text-secondary, #334155)',
+                fontSize: '0.94rem',
+                lineHeight: 1.65,
+                maxHeight: '50vh',
+                overflowY: 'auto',
+                whiteSpace: 'pre-line',
+              }}
+            >
+              {descModalChapter.rawDesc}
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+              <button className="ace-btn ace-btn--ghost" type="button" onClick={() => setDescModalChapter(null)}>
+                Close
+              </button>
+              <Link
+                className="ace-btn ace-btn--emerald"
+                to={buildChapterMcqPath(descModalChapter.chapter)}
+                onClick={() => setDescModalChapter(null)}
+              >
+                Open MCQs &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {modal ? (
         <Modal
           title={
@@ -3366,6 +3403,52 @@ function McqList() {
       ) : null}
       </>
       )}
+      {descModalChapter ? (
+        <div className="ace-modal-overlay" onClick={() => setDescModalChapter(null)}>
+          <div className="ace-modal-card" role="dialog" aria-modal="true" aria-label={descModalChapter.chapter.name} onClick={(e) => e.stopPropagation()}>
+            <div className="ace-modal-head">
+              <div style={{ minWidth: 0 }}>
+                <div className="ace-study-kicker">{meta.name} · {descModalChapter.chapter.mcqCount || 0} MCQs</div>
+                <h2 className="ace-study-title" style={{ fontSize: '1.2rem', marginTop: '4px', lineHeight: 1.3 }}>
+                  {descModalChapter.chapter.name}
+                </h2>
+              </div>
+              <button className="ace-modal-close" type="button" onClick={() => setDescModalChapter(null)} aria-label="Close">
+                &times;
+              </button>
+            </div>
+            <div
+              style={{
+                padding: '14px 16px',
+                borderRadius: '12px',
+                background: 'var(--ace-bg-elevated, #f8fafc)',
+                border: '1px solid rgba(0, 75, 58, 0.14)',
+                color: 'var(--ace-text-secondary, #334155)',
+                fontSize: '0.94rem',
+                lineHeight: 1.65,
+                maxHeight: '50vh',
+                overflowY: 'auto',
+                whiteSpace: 'pre-line',
+              }}
+            >
+              {descModalChapter.rawDesc}
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+              <button className="ace-btn ace-btn--ghost" type="button" onClick={() => setDescModalChapter(null)}>
+                Close
+              </button>
+              <Link
+                className="ace-btn ace-btn--emerald"
+                to={buildChapterMcqPath(descModalChapter.chapter)}
+                onClick={() => setDescModalChapter(null)}
+              >
+                Open MCQs &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {modal ? (
         <Modal
           title={
