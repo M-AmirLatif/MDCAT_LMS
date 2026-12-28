@@ -809,9 +809,11 @@ export function formatFormulasInText(text) {
     return cleaned
   }
 
-  // Pass 0.4: Unicode vulgar/slash fractions like ²⁴⁄₅ -> \frac{24}{5}, and √[...] / √\[...\] -> \sqrt{...}
+  // Pass 0.4: Unicode vulgar/slash fractions like ²⁴⁄₅ -> \frac{24}{5}, √[...] -> \sqrt{...}, chemical triple bond #, and attached units like 11207cm3
   cleaned = mapNonMath(cleaned, (s) =>
     s
+      .replace(/([A-Za-z0-9)])#([A-Za-z0-9(])/g, '$1≡$2')
+      .replace(/(\d+(?:\.\d+)?)\s*(cm|dm|m|mm|km|nm)([23])\b/g, (_, num, unit, exp) => `$${num}\\,\\text{${unit}}^{${exp}}$`)
       .replace(/√\s*\\?\[([^\]]+?)\\?\]/g, (_, inner) => `$\\sqrt{${sanitizeLatexForKaTeX(inner)}}$`)
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*⁄\s*([₀-₉]+)/g, (_, num, den) => {
         const mapSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' }
