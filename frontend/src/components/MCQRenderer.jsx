@@ -627,6 +627,13 @@ export function formatFormulasInText(text) {
     return res
   })
 
+  // 14b. Root-over-denominator before fracRegex: e.g. "\sqrt 3/2", "√3/2", "\sqrt 2 / 2"
+  str = mapNonMath(str, (s) =>
+    s.replace(/(?:\\sqrt\s+|√\s*)([A-Za-z0-9]+)\s*\/\s*([A-Za-z0-9]+)/g, (m, num, den) => {
+      return `$\\frac{\\sqrt{${num}}}{${den}}$`
+    })
+  )
+
   // 15. Algebraic & Numerical fractions: e.g. "0.693/T", "T/0.693", "1/T^2", "1/T²", "Q^2/(4πε0a^2)", "-Q^2/(4πε0a^2)", "1/(4πε0)", "mv^2/r", "1/√2"
   const fracRegex = /(?<![A-Za-z0-9$.])([+-]?)(?:\(([^)]+)\)|([A-Za-z0-9^_.πελθμΔσωραβγ²³]+))\s*\/\s*(?:\(([^)]+)\)|([A-Za-z0-9^_.πελθμΔσωραβγ²³]+))(?![A-Za-z0-9$.])/g
   str = mapNonMath(str, (s) =>
@@ -652,6 +659,8 @@ export function formatFormulasInText(text) {
   // 16. Standalone single-token square roots: e.g. "\sqrt 2", "\sqrt 3", "\sqrt x", "\sqrt g"
   str = mapNonMath(str, (s) => {
     let res = s
+    res = res.replace(/\\sqrt\s*\$\s*\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}\s*\$/g, (m, n, d) => `$\\frac{\\sqrt{${n}}}{${d}}$`)
+    res = res.replace(/\\sqrt\s*\$([^$]+)\$/g, (m, inner) => `$\\sqrt{${inner}}$`)
     res = res.replace(/\\sqrt\s+([A-Za-z0-9]+)/g, (m, token) => `$\\sqrt{${token}}$`)
     return res
   })
@@ -714,6 +723,13 @@ export function formatFormulasInText(text) {
     return cleaned
   }
 
+  // Pass 0.5: wrap trig/log functions containing LaTeX or degree args: e.g. "sin(2\theta )", "sin(60°)"
+  cleaned = mapNonMath(cleaned, (s) =>
+    s.replace(/(?:\\)?\b(sin|cos|tan|csc|sec|cot|log|ln)\s*\(\s*([^()\n]*(?:\\[A-Za-z]+|°|\^|_)[^()\n]*)\s*\)/g, (m, fn, arg) => {
+      return `$\\${fn}(${sanitizeLatexForKaTeX(arg.trim())})$`
+    })
+  )
+
   // Pass 1: match full equations with =, !=, <>, <=, >=, etc.
   const eqPattern = /(?:^|(?<=[;:(,\s]))((?:\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\s*)*[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+(?:\([A-Za-z0-9_+\- ]+\))?)\s*(=|!=|<>|\/=|<=|>=|<|>|≈|\\approx|\\neq|\\propto)\s*([+-]?[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+(?:\s+[A-Za-z0-9_\\^(){}\[\]+\-*/°Δ]+)*)(?=[;:,.)\s]|$)/g
 
@@ -759,7 +775,7 @@ export function formatFormulasInText(text) {
   }).join('')
 
   // Pass 3: standalone tokens (subscripts, superscripts, math operators)
-  const tokenPattern = /(?:^|(?<=[;:(,\s]))([A-Za-z0-9\)]+_[A-Za-z0-9\{]+(?:\^[A-Za-z0-9\{\-]+)?|(?:\\([A-Za-z0-9_+\- ]+\\)|[A-Za-z0-9_]+)\^(?:\{[^}]+\}|[A-Za-z0-9+\-]+)|\\(?:times|div|pm|approx|neq|leq|geq|infty)\b)(?=[;:,.)?!\s]|$)/g
+  const tokenPattern = /(?:^|(?<=[;:(,\s]))([A-Za-z0-9\)]+_(?:\{[^}]+\}|[A-Za-z0-9]+)(?:\^(?:\{[^}]+\}|[A-Za-z0-9+\-]+))?|(?:\\([A-Za-z0-9_+\- ]+\\)|[A-Za-z0-9_]+)\^(?:\{[^}]+\}|[A-Za-z0-9+\-]+)|\\(?:times|div|pm|approx|neq|leq|geq|infty)\b)(?=[;:,.)?!\s]|$)/g
 
   let pass3 = splitByMathDelimiters(pass2).map((seg) => {
     if (seg.type === 'math') return seg.content
