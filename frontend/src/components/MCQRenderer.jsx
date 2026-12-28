@@ -185,7 +185,7 @@ function normalizeEquationArrows(expr, wrapMath = false) {
     .replace(/\\rightleftharpoons|\\leftrightharpoons|<==>|⇌|<=>/g, w('\\rightleftharpoons'))
     .replace(/\\leftrightarrow|<-->|<->|↔/g, w('\\leftrightarrow'))
     .replace(/\\longleftarrow|\\leftarrow|<--|<-|←/g, w('\\leftarrow'))
-    .replace(/\\longrightarrow|\\Rightarrow|\\rightarrow|\\to|-->|==>|->|=>|→/g, w('\\rightarrow'))
+    .replace(/\\longrightarrow|\\Rightarrow|\\rightarrow|\\to|-{2,}>|={2,}>|-{1,2}\s*→|->|=>|→/g, w('\\rightarrow'))
 }
 
 export function sanitizeLatexForKaTeX(expr) {
