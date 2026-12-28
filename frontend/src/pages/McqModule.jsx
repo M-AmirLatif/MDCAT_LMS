@@ -3252,8 +3252,8 @@ function McqList() {
               </section>
             )}
             {siblingChapters.length > 0 && (
-              <section className="ace-card" aria-label={`More ${meta?.name || ''} chapters`}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+              <section className="ace-card ace-panel" style={{ padding: '22px' }} aria-label={`More ${meta?.name || ''} chapters`}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
                   <div>
                     <span className="ace-study-kicker" style={{ color: meta?.accent }}>EXPLORE MORE CHAPTERS</span>
                     <h2 className="ace-study-title" style={{ fontSize: '1.2rem', marginTop: '4px' }}>
@@ -3273,17 +3273,30 @@ function McqList() {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        gap: '8px',
-                        padding: '10px 12px',
+                        gap: '10px',
+                        padding: '12px 14px',
+                        minHeight: '58px',
                         borderRadius: '12px',
-                        border: '1px solid rgba(148, 163, 184, 0.18)',
+                        background: 'var(--ace-bg-elevated, #f8fafc)',
+                        border: '1.5px solid rgba(0, 75, 58, 0.16)',
                         textDecoration: 'none',
-                        color: 'inherit',
+                        color: 'var(--ace-text-primary, #11161f)',
                         fontSize: '0.9rem',
                         fontWeight: 600,
                       }}
                     >
-                      <span>{ch.name}</span>
+                      <span
+                        title={ch.name}
+                        style={{
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {ch.name}
+                      </span>
                       <span className="ace-badge ace-badge--emerald" style={{ flexShrink: 0 }}>
                         {ch.mcqCount || 0} MCQs
                       </span>
