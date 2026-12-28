@@ -656,6 +656,51 @@ export function formatFormulasInText(text) {
     })
   )
 
+  // 16a. Direct \frac{...}{...} in text lacking dollar delimiters (run BEFORE \sqrt so "\frac{R × \sqrt 3}{4}" stays intact)
+  str = mapNonMath(str, (s) => {
+    const readBraced = (src, startIdx) => {
+      if (src[startIdx] !== '{') return null
+      let depth = 0
+      for (let i = startIdx; i < src.length; i += 1) {
+        if (src[i] === '{') depth += 1
+        else if (src[i] === '}') {
+          depth -= 1
+          if (depth === 0) return { content: src.slice(startIdx + 1, i), next: i + 1 }
+        }
+      }
+      return null
+    }
+    let out = ''
+    let idx = 0
+    while (idx < s.length) {
+      const hit = s.indexOf('\\frac', idx)
+      if (hit === -1) {
+        out += s.slice(idx)
+        break
+      }
+      out += s.slice(idx, hit)
+      let pos = hit + 5
+      while (pos < s.length && /\s/.test(s[pos])) pos += 1
+      const numBlock = readBraced(s, pos)
+      if (!numBlock) {
+        out += s.slice(hit, hit + 5)
+        idx = hit + 5
+        continue
+      }
+      pos = numBlock.next
+      while (pos < s.length && /\s/.test(s[pos])) pos += 1
+      const denBlock = readBraced(s, pos)
+      if (!denBlock) {
+        out += s.slice(hit, numBlock.next)
+        idx = numBlock.next
+        continue
+      }
+      out += `$\\frac{${numBlock.content.trim()}}{${denBlock.content.trim()}}$`
+      idx = denBlock.next
+    }
+    return out
+  })
+
   // 16. Standalone single-token square roots: e.g. "\sqrt 2", "\sqrt 3", "\sqrt x", "\sqrt g"
   str = mapNonMath(str, (s) => {
     let res = s
@@ -671,13 +716,6 @@ export function formatFormulasInText(text) {
   })
   str = str.replace(/\$([^$]+)\$\s*\/\s*([0-9A-Za-z]+)(?![A-Za-z0-9$])/g, (m, mathNum, den) => {
     return `$\\frac{${mathNum}}{${den}}$`
-  })
-
-  // 18. Direct \frac in text that lacks dollar delimiters:
-  str = mapNonMath(str, (s) => {
-    let res = s
-    res = res.replace(/\\frac\s*\{([^}]+)\}\s*\{([^}]+)\}/g, (m, num, den) => `$\\frac{${num.trim()}}{${den.trim()}}$`)
-    return res
   })
 
   let cleaned = str
@@ -982,6 +1020,46 @@ function ChemicalFormula({ parsed }) {
   )
 }
 
+const UNICODE_SUBSCRIPT_CHARS = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+  '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+  '₊': '+', '₋': '-', '₌': '=', '₍': '(', '₎': ')',
+  'ₐ': 'a', 'ₑ': 'e', 'ₒ': 'o', 'ₓ': 'x', 'ₕ': 'h',
+  'ₖ': 'k', 'ₗ': 'l', 'ₘ': 'm', 'ₙ': 'n', 'ₚ': 'p',
+  'ₛ': 's', 'ₜ': 't', 'ᵢ': 'i', 'ᵣ': 'r', 'ᵤ': 'u', 'ᵥ': 'v',
+}
+
+const UNICODE_SUPERSCRIPT_CHARS = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+  '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  '⁺': '+', '⁻': '-', '⁼': '=', '⁽': '(', '⁾': ')',
+  'ⁿ': 'n', 'ⁱ': 'i',
+}
+
+function renderUnicodeScripts(segment, keyPrefix) {
+  const str = String(segment || '')
+  const regex = /([₀-₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢᵣᵤᵥ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ]+)/g
+  const out = []
+  let last = 0
+  let m
+  let idx = 0
+  while ((m = regex.exec(str)) !== null) {
+    if (m.index > last) out.push(str.slice(last, m.index))
+    const token = m[0]
+    if (UNICODE_SUBSCRIPT_CHARS[token[0]] !== undefined) {
+      const mapped = [...token].map((c) => UNICODE_SUBSCRIPT_CHARS[c] ?? c).join('')
+      out.push(<sub key={`${keyPrefix}-sub-${idx}`} className="mcq-sub">{mapped}</sub>)
+    } else {
+      const mapped = [...token].map((c) => UNICODE_SUPERSCRIPT_CHARS[c] ?? c).join('')
+      out.push(<sup key={`${keyPrefix}-sup-${idx}`} className="mcq-sup">{mapped}</sup>)
+    }
+    last = m.index + token.length
+    idx += 1
+  }
+  if (last < str.length) out.push(str.slice(last))
+  return out.length ? out : str
+}
+
 function renderPlainTextWithChemistry(text, keyPrefix) {
   const value = String(text || '')
   if (value.includes('\n')) {
@@ -1003,12 +1081,12 @@ function renderPlainTextWithChemistry(text, keyPrefix) {
   while ((match = regex.exec(value)) !== null) {
     const parsed = parseChemicalFormula(match[0])
     if (!parsed) continue
-    if (match.index > lastIndex) nodes.push(value.slice(lastIndex, match.index))
+    if (match.index > lastIndex) nodes.push(renderUnicodeScripts(value.slice(lastIndex, match.index), `${keyPrefix}-txt-${index}`))
     nodes.push(<ChemicalFormula key={`${keyPrefix}-chem-${index}`} parsed={parsed} />)
     lastIndex = match.index + match[0].length
     index += 1
   }
-  if (lastIndex < value.length) nodes.push(value.slice(lastIndex))
+  if (lastIndex < value.length) nodes.push(renderUnicodeScripts(value.slice(lastIndex), `${keyPrefix}-tail`))
   return nodes.length ? nodes : value
 }
 

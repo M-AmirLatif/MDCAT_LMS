@@ -1836,3 +1836,34 @@ html[data-theme="dark"] body #root .mcq-attempt-layout .mcq-question-card .mcq-o
   -webkit-text-fill-color: #c3b5ff !important;
   border: 3px solid rgba(165, 144, 255, 0.4) !important;
 }
+
+/* KaTeX fraction spacing & Unicode script positioning */
+.mcq-renderer .katex {
+  line-height: 1.4;
+}
+.mcq-renderer .katex * {
+  box-sizing: content-box;
+}
+.mcq-renderer .katex .mfrac .vlist-t2 > .vlist-r:first-child > .vlist > span:first-child {
+  transform: translateY(2px);
+}
+.mcq-renderer .katex .mfrac .vlist-t2 > .vlist-r:first-child > .vlist > span:last-child {
+  transform: translateY(-2px);
+}
+.mcq-renderer sub,
+.mcq-renderer .mcq-sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  bottom: -0.28em;
+}
+.mcq-renderer sup,
+.mcq-renderer .mcq-sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.45em;
+}
+
