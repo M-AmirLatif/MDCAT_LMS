@@ -422,7 +422,26 @@ html:not([data-theme="dark"]) .ace-flp-chip strong {
   border: 1px solid var(--ace-border-glow, var(--ace-border));
   box-shadow: var(--ace-shadow-elevated);
   display: grid;
-  gap: 16px;
+  gap: 12px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+html:not([data-theme="dark"]) .ace-modal-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+}
+
+html:not([data-theme="dark"]) .ace-modal-card .ace-study-kicker {
+  color: #004B3A;
+}
+
+html:not([data-theme="dark"]) .ace-modal-card .ace-study-title {
+  color: #11161f;
+}
+
+html:not([data-theme="dark"]) .ace-modal-card .ace-study-sub {
+  color: #475569;
 }
 
 .ace-modal-head {
@@ -502,6 +521,19 @@ html:not([data-theme="dark"]) .ace-flp-whole-btn.is-active {
   font-weight: 700;
   font-size: 14px;
   color: var(--ace-text-primary);
+  min-width: 0;
+}
+
+.ace-flp-modal-row-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #004B3A;
+  cursor: pointer;
 }
 
 .ace-flp-modal-summary {
