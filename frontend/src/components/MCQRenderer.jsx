@@ -209,6 +209,10 @@ export function sanitizeLatexForKaTeX(expr) {
   res = res.replace(/<=/g, ' \\leq ')
   res = res.replace(/>=/g, ' \\geq ')
   res = res.replace(/\\(Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)([a-zA-Z0-9])/g, '\\$1 $2')
+  // Hybrid orbitals in Chemistry must use superscripts (sp2 -> sp^{2}, sp3 -> sp^{3}, sp3d2 -> sp^{3}d^{2}, dsp2 -> dsp^{2})
+  res = res.replace(/(?<!\\)\b(d?sp)([23])(?:(d)([23]?))?\b/g, (_, base, exp1, dPart, exp2) => {
+    return `${base}^{${exp1}}${dPart ? (exp2 ? `d^{${exp2}}` : 'd') : ''}`
+  })
   // Protect trig/log functions from digit-subscripting (e.g. "sin 45" or "sin45" must NOT become "sin_{45}")
   res = res.replace(/\b(sin|cos|tan|csc|sec|cot|log|ln)\s*(\d+)/gi, (_, fn, num) => `\\${fn.toLowerCase()} ${num}`)
   res = res.replace(/\b(sin|cos|tan|csc|sec|cot|log|ln)\b/gi, (m, fn, offset, full) => {
@@ -824,10 +828,12 @@ export function formatFormulasInText(text) {
     })
   )
 
-  // Pass 1: match full equations with =, !=, <>, <=, >=, ≈, etc. (including decimals, Unicode ½/², and multi-term LHS)
+  // Pass 1: match full equations & chained comparisons (=, <, >, <=, >=, ≈, etc.)
   const eqTerm = `[A-Za-z0-9_\\\\^(){}\\[\\]+\\-*/°.Δ½¼¾⅓⅔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]`
+  const eqOp = `(=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)`
+  const eqOpNonCap = `(?:=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)`
   const eqPattern = new RegExp(
-    `(?:^|(?<=[;:(,\\s]))((?:\\\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\\s*)*${eqTerm}+(?:\\s*[+\\-*/]\\s*${eqTerm}+)*)\\s*(=|!=|<>|\\/=|<=|>=|<|>|≈|\\\\approx|\\\\neq|\\\\propto)\\s*([+-]?${eqTerm}+(?:\\s+${eqTerm}+)*)(?=[;:,\\s]|\\.\\s|\\.$|$)`,
+    `(?:^|(?<=[;:(,\\s]))((?:\\\\(?:Delta|Sigma|sum|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\\s*)*${eqTerm}+(?:\\s*[+\\-*/]\\s*${eqTerm}+)*)\\s*${eqOp}\\s*([+-]?${eqTerm}+(?:\\s+${eqTerm}+)*(?:\\s*${eqOpNonCap}\\s*[+-]?${eqTerm}+(?:\\s+${eqTerm}+)*)*)(?=[;:,\\s]|\\.\\s|\\.$|$)`,
     'g',
   )
 
