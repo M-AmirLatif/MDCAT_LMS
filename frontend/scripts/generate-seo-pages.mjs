@@ -648,6 +648,10 @@ function injectMetaAndBody(item, catalog) {
   )
 
   const seoBodyFallback = buildPrerenderBody(item, catalog)
+  html = html.replace(
+    /<\/head>/,
+    `<style>.js-boot [data-seo-prerender]{display:none}</style><script>document.documentElement.classList.add('js-boot')</script></head>`,
+  )
   html = html.replace(/<div id="root"><\/div>/, `<div id="root">${seoBodyFallback}</div>`)
   return html
 }
