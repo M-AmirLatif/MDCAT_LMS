@@ -536,15 +536,15 @@ export default function Home() {
                     Start Practice →
                   </Link>
                 </div>
-                <div className="ace-home-omr-media" aria-hidden="true">
+                <div className="ace-home-omr-media">
                   <img
-                    src="/ace-home-omr-light.webp"
-                    alt=""
+                    src="/ace-visual-stethoscope-exam.jpg"
+                    alt="Medical stethoscope on open anatomy textbook with microscope and OMR sheet"
                     width="760"
                     height="546"
                     loading="lazy"
                     decoding="async"
-                    className="ace-home-omr-img"
+                    className="ace-home-omr-img ace-home-photo-frame"
                   />
                 </div>
               </div>
@@ -818,6 +818,27 @@ export default function Home() {
                   Browse All Chapters & Subjects Bank →
                 </Link>
               </div>
+
+              <div className="ace-visual-spotlight">
+                <div className="ace-visual-spotlight-media">
+                  <img
+                    src="/ace-visual-student-study.jpg"
+                    alt="Pakistani MDCAT student studying biology textbook and laptop at desk with stethoscope"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="ace-visual-spotlight-copy">
+                  <span className="lp-badge-pill">DAILY STUDY WORKFLOW</span>
+                  <h3>Focused Chapter-by-Chapter Preparation</h3>
+                  <p>
+                    Build conceptual clarity one chapter at a time with instant explanations, bookmarked weak questions, and real-time accuracy tracking.
+                  </p>
+                  <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/mcqs/biology">
+                    Start Chapter Practice →
+                  </Link>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -903,6 +924,27 @@ export default function Home() {
                 <p className="lp-section-desc">
                   Practice authentic past entrance examination papers from NUMS, UHS, SZABMU, DUHS, KMU, and BUMHS with detailed answer keys.
                 </p>
+              </div>
+
+              <div className="ace-campus-banner">
+                <div className="ace-campus-banner-media">
+                  <img
+                    src="/ace-visual-medical-campus.jpg"
+                    alt="Pakistani medical college campus with students in white coats"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="ace-campus-banner-copy">
+                  <span className="lp-badge-pill">PUBLIC &amp; PRIVATE MEDICAL COLLEGES</span>
+                  <h3>Target Top Merit Seats Across Pakistan</h3>
+                  <p>
+                    Prepare with province-aligned past papers for KEMU, AIMC, KMU, DUHS, SZABMU, and BUMHS, and estimate your merit score anytime.
+                  </p>
+                  <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/aggregate-calculator">
+                    Calculate 2026 Aggregate →
+                  </Link>
+                </div>
               </div>
 
               <div className="lp-pastpapers-grid">
@@ -1095,11 +1137,23 @@ export default function Home() {
               ═══════════════════════════════════════════════════ */}
           <section className="lp-final-cta">
             <div className="lp-grid-bg" />
-            <h2>Ready to Start Your MDCAT Journey?</h2>
-            <p>Join thousands of medical aspirants preparing smarter with chapter-wise MCQs, FLPs, and solved past papers.</p>
-            <div className="lp-hero-ctas">
-              <Link className="lp-btn lp-btn-primary" to="/register">Create Free Account</Link>
-              <Link className="lp-btn lp-btn-ghost" to="/mcqs">Start Practicing Now</Link>
+            <div className="lp-container ace-final-cta-grid">
+              <div className="ace-final-cta-copy">
+                <h2>Ready for MDCAT 2026?</h2>
+                <p>Practice chapter-wise MCQs, full-length mock papers, and solved past papers in one structured portal.</p>
+                <div className="lp-hero-ctas" style={{ justifyContent: 'flex-start' }}>
+                  <Link className="lp-btn lp-btn-primary" to="/register">Create Free Account →</Link>
+                  <Link className="lp-btn lp-btn-ghost" to="/mcqs">Start Practicing Now</Link>
+                </div>
+              </div>
+              <div className="ace-final-cta-media">
+                <img
+                  src="/ace-visual-future-doctors.jpg"
+                  alt="Pakistani medical students in white lab coats with stethoscopes"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
           </section>
         </>
