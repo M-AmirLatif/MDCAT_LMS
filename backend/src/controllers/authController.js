@@ -11,6 +11,7 @@ const {
   getTeacherSubjects,
 } = require('../utils/teacherSubjects')
 const { invalidateAuthUserCache } = require('../middlewares/auth')
+const { logActivity } = require('../utils/activityLogger')
 const { createTtlCache } = require('../utils/memoryCache')
 
 const roleCache = createTtlCache({ ttlMs: 5 * 60 * 1000, maxEntries: 20 })
@@ -226,6 +227,14 @@ exports.register = async (req, res) => {
     })
 
     if (roleName === 'teacher') {
+      logActivity({
+        req,
+        user: { ...user.toObject(), role: roleDoc },
+        category: 'auth',
+        action: 'register',
+        path: '/register',
+        details: `Teacher registered (pending approval): ${email}`,
+      })
       return res.status(201).json({
         success: true,
         message: 'Your teacher account is pending admin approval.',
@@ -237,6 +246,15 @@ exports.register = async (req, res) => {
     await User.findByIdAndUpdate(user._id, { activeSessionId: sessionId })
     invalidateAuthUserCache(user._id)
     const token = signAuthToken(user._id, sessionId)
+
+    logActivity({
+      req,
+      user: { ...user.toObject(), role: roleDoc },
+      category: 'auth',
+      action: 'register',
+      path: '/register',
+      details: `${roleName} registered: ${email}`,
+    })
 
     res.status(201).json({
       success: true,
@@ -321,6 +339,15 @@ exports.login = async (req, res) => {
     }
 
     const token = signAuthToken(user._id, sessionId)
+
+    logActivity({
+      req,
+      user: { ...user, role: roleDoc },
+      category: 'auth',
+      action: 'login',
+      path: '/login',
+      details: `${roleName} signed in: ${user.email}`,
+    })
 
     res.status(200).json({
       success: true,
@@ -620,6 +647,15 @@ exports.setPassword = async (req, res) => {
     }
 
     const token = signAuthToken(user._id, sessionId)
+
+    logActivity({
+      req,
+      user: { ...user, role: roleDoc },
+      category: 'auth',
+      action: 'login',
+      path: '/login',
+      details: `${roleName} signed in: ${user.email}`,
+    })
 
     res.status(200).json({
       success: true,

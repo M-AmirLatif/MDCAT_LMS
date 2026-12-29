@@ -1171,6 +1171,27 @@ export function SuperAdminAnnouncementsPage() {
 }
 
 export function AdminActivityPage() {
+  const [activeView, setActiveView] = useState('overview') // overview | users | feed | submissions
+  const [range, setRange] = useState('today')
+  const [granularity, setGranularity] = useState('day') // day | week | month
+  const [roleFilter, setRoleFilter] = useState('all')
+  const [categoryFilter, setCategoryFilter] = useState('all')
+  const [subject, setSubject] = useState('all')
+  const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
+  const [feedPage, setFeedPage] = useState(1)
+
+  const [analyticsLoading, setAnalyticsLoading] = useState(true)
+  const [analytics, setAnalytics] = useState({
+    distinctSummary: { today: 0, yesterday: 0, week: 0, month: 0, total: 0 },
+    rangeStats: { distinctInRange: 0, pageViews: 0, timeSpentSeconds: 0, mcqsSolved: 0, teacherActions: 0 },
+    timeline: [],
+    topPages: [],
+    userSummaries: [],
+    events: [],
+    pagination: { page: 1, limit: 30, total: 0, pages: 1 },
+  })
+
   const [loading, setLoading] = useState(true)
   const [data, setData] = useState({
     stats: {
@@ -1183,15 +1204,41 @@ export function AdminActivityPage() {
     activities: [],
     pagination: { page: 1, limit: 25, total: 0, pages: 1 },
   })
-  const [range, setRange] = useState('today')
-  const [subject, setSubject] = useState('all')
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
 
   // Student drill-down state
   const [selectedStudentId, setSelectedStudentId] = useState(null)
   const [studentDetail, setStudentDetail] = useState(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
+
+  // Full user/teacher/visitor timeline modal state
+  const [selectedUserKey, setSelectedUserKey] = useState(null)
+  const [userTimeline, setUserTimeline] = useState(null)
+  const [loadingUserTimeline, setLoadingUserTimeline] = useState(false)
+
+  const fetchAnalytics = async () => {
+    try {
+      setAnalyticsLoading(true)
+      const res = await API.get('/admin/activity-analytics', {
+        params: {
+          range,
+          granularity,
+          role: roleFilter,
+          category: categoryFilter,
+          search: search.trim() || undefined,
+          page: feedPage,
+          limit: 30,
+        },
+        skipQueryCache: true,
+      })
+      if (res.data?.success) {
+        setAnalytics(res.data)
+      }
+    } catch (err) {
+      toast.error(getUserFriendlyErrorMessage(err, 'Could not fetch site activity analytics.'))
+    } finally {
+      setAnalyticsLoading(false)
+    }
+  }
 
   const fetchActivity = async () => {
     try {
@@ -1217,12 +1264,18 @@ export function AdminActivityPage() {
   }
 
   useEffect(() => {
+    fetchAnalytics()
+  }, [range, granularity, roleFilter, categoryFilter, feedPage])
+
+  useEffect(() => {
     fetchActivity()
   }, [page, range, subject])
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setPage(1)
+      setFeedPage(1)
+      fetchAnalytics()
       fetchActivity()
     }, 400)
     return () => clearTimeout(timer)
@@ -1249,9 +1302,33 @@ export function AdminActivityPage() {
     setStudentDetail(null)
   }
 
+  const openUserTimeline = async (key) => {
+    if (!key) return
+    setSelectedUserKey(key)
+    setLoadingUserTimeline(true)
+    try {
+      const res = await API.get(`/admin/activity-user/${encodeURIComponent(key)}`, { skipQueryCache: true })
+      if (res.data?.success) {
+        setUserTimeline(res.data)
+      }
+    } catch (err) {
+      toast.error(getUserFriendlyErrorMessage(err, 'Failed to load user timeline.'))
+    } finally {
+      setLoadingUserTimeline(false)
+    }
+  }
+
+  const closeUserTimeline = () => {
+    setSelectedUserKey(null)
+    setUserTimeline(null)
+  }
+
   const stats = data.stats || data.metrics || {}
   const activities = data.activities || []
   const pagination = data.pagination || {}
+  const distinctSummary = analytics.distinctSummary || {}
+  const rangeStats = analytics.rangeStats || {}
+  const feedPagination = analytics.pagination || {}
 
   const formatDateTime = (value) => {
     if (!value) return 'N/A'
@@ -1268,55 +1345,83 @@ export function AdminActivityPage() {
   }
 
   const formatDuration = (seconds) => {
-    if (!seconds || seconds <= 0) return '-'
-    const mins = Math.floor(seconds / 60)
-    const secs = seconds % 60
-    if (mins === 0) return `${secs}s`
-    return `${mins}m ${secs}s`
+    const total = Math.round(Number(seconds) || 0)
+    if (total <= 0) return '0s'
+    const hrs = Math.floor(total / 3600)
+    const mins = Math.floor((total % 3600) / 60)
+    const secs = total % 60
+    if (hrs > 0) return `${hrs}h ${mins}m`
+    if (mins > 0) return `${mins}m ${secs}s`
+    return `${secs}s`
+  }
+
+  const roleBadgeClass = (role) => {
+    if (role === 'teacher') return 'ace-badge--gold'
+    if (role === 'student') return 'ace-badge--emerald'
+    if (role === 'admin') return 'ace-badge--blue'
+    return 'ace-badge--neutral'
   }
 
   return (
     <div className="ace-page">
       <div className="ace-stat-grid">
         <div className="ace-card ace-stat-card ace-stat-card--blue">
-          <span>Active Students Today</span>
-          <strong>{loading && !activities.length ? '...' : stats.activeStudentsToday || 0}</strong>
-          <small>{stats.activeStudentsWeek || 0} active in last 7 days</small>
+          <span>Distinct Visitors Today</span>
+          <strong>{analyticsLoading && !analytics.timeline.length ? '...' : distinctSummary.today || 0}</strong>
+          <small>Yesterday: {distinctSummary.yesterday || 0} &bull; Active Students: {stats.activeStudentsToday || 0}</small>
         </div>
 
         <div className="ace-card ace-stat-card ace-stat-card--emerald">
-          <span>Tests Solved Today</span>
-          <strong>{loading && !activities.length ? '...' : stats.testsToday || 0}</strong>
-          <small>Total MCQ sessions submitted today</small>
+          <span>Distinct Users (7d / 30d)</span>
+          <strong>{distinctSummary.week || 0} / {distinctSummary.month || 0}</strong>
+          <small>All-time distinct tracked: {distinctSummary.total || 0}</small>
         </div>
 
         <div className="ace-card ace-stat-card ace-stat-card--gold">
-          <span>New Signups Today</span>
-          <strong>{loading && !activities.length ? '...' : stats.registeredToday || 0}</strong>
-          <small>New student accounts created today</small>
+          <span>MCQs Solved ({range})</span>
+          <strong>{rangeStats.mcqsSolved || 0}</strong>
+          <small>Time on site: {formatDuration(rangeStats.timeSpentSeconds)} &bull; Tests today: {stats.testsToday || 0}</small>
         </div>
 
         <div className="ace-card ace-stat-card">
-          <span>Total Registered</span>
-          <strong>{loading && !activities.length ? '...' : stats.totalRegistered || 0}</strong>
-          <small>Total students on platform</small>
+          <span>Page Visits &amp; Teacher Actions</span>
+          <strong>{rangeStats.pageViews || 0} / {rangeStats.teacherActions || 0}</strong>
+          <small>Registered: {stats.totalRegistered || 0} (+{stats.registeredToday || 0} today)</small>
         </div>
       </div>
 
       <div className="ace-card ace-panel">
         <div className="ace-panel-head">
           <div>
-            <div className="ace-kicker">Live Student Activity &amp; Audit Logs</div>
-            <h1 className="ace-panel-title">Real-Time MCQ &amp; Test Submissions</h1>
+            <div className="ace-kicker">Complete Website, Student &amp; Teacher Audit</div>
+            <h1 className="ace-panel-title">Real-Time Activity, Visits &amp; Time Tracking</h1>
           </div>
           <button
             className="ace-btn ace-btn--glass ace-btn--sm"
-            onClick={() => fetchActivity()}
-            disabled={loading}
+            onClick={() => { fetchAnalytics(); fetchActivity() }}
+            disabled={analyticsLoading || loading}
             type="button"
           >
-            {loading ? 'Refreshing...' : 'Refresh Activity'}
+            {analyticsLoading || loading ? 'Refreshing...' : 'Refresh All'}
           </button>
+        </div>
+
+        <div className="ace-tabs" style={{ marginBottom: 12 }}>
+          {[
+            { key: 'overview', label: 'Daily / Weekly / Monthly & Top Pages' },
+            { key: 'users', label: `Users & Teachers (${analytics.userSummaries?.length || 0})` },
+            { key: 'feed', label: `Live Minor Activity (${feedPagination.total || 0})` },
+            { key: 'submissions', label: `MCQ Test Submissions (${pagination.total || 0})` },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              className={`ace-tab ${activeView === tab.key ? 'is-active' : ''}`}
+              onClick={() => setActiveView(tab.key)}
+              type="button"
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -1331,7 +1436,7 @@ export function AdminActivityPage() {
               <button
                 key={item.key}
                 className={`ace-tab ${range === item.key ? 'is-active' : ''}`}
-                onClick={() => { setRange(item.key); setPage(1) }}
+                onClick={() => { setRange(item.key); setPage(1); setFeedPage(1) }}
                 type="button"
               >
                 {item.label}
@@ -1340,32 +1445,253 @@ export function AdminActivityPage() {
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <select
-              className="ace-input"
-              style={{ width: 'auto', minWidth: '180px' }}
-              value={subject}
-              onChange={(e) => { setSubject(e.target.value); setPage(1) }}
-            >
-              <option value="all">All Subjects</option>
-              <option value="biology">Biology</option>
-              <option value="chemistry">Chemistry</option>
-              <option value="physics">Physics</option>
-              <option value="english">English</option>
-              <option value="flp">Full Length Papers (FLPs)</option>
-              <option value="past_paper">Past Papers</option>
-            </select>
+            {activeView !== 'submissions' ? (
+              <>
+                <select
+                  className="ace-input"
+                  style={{ width: 'auto', minWidth: '140px' }}
+                  value={roleFilter}
+                  onChange={(e) => { setRoleFilter(e.target.value); setFeedPage(1) }}
+                >
+                  <option value="all">All Roles</option>
+                  <option value="student">Students</option>
+                  <option value="teacher">Teachers</option>
+                  <option value="guest">Guests</option>
+                  <option value="admin">Admins</option>
+                </select>
+
+                <select
+                  className="ace-input"
+                  style={{ width: 'auto', minWidth: '165px' }}
+                  value={categoryFilter}
+                  onChange={(e) => { setCategoryFilter(e.target.value); setFeedPage(1) }}
+                >
+                  <option value="all">All Activities</option>
+                  <option value="page_view">Page Visits</option>
+                  <option value="mcq_practice">MCQ Practice</option>
+                  <option value="teacher_action">Teacher Actions</option>
+                  <option value="auth">Logins &amp; Signups</option>
+                  <option value="flashcard">Flashcards</option>
+                  <option value="report">MCQ Reports</option>
+                </select>
+              </>
+            ) : (
+              <select
+                className="ace-input"
+                style={{ width: 'auto', minWidth: '180px' }}
+                value={subject}
+                onChange={(e) => { setSubject(e.target.value); setPage(1) }}
+              >
+                <option value="all">All Subjects</option>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="physics">Physics</option>
+                <option value="english">English</option>
+                <option value="flp">Full Length Papers (FLPs)</option>
+                <option value="past_paper">Past Papers</option>
+              </select>
+            )}
 
             <input
               className="ace-input"
-              style={{ minWidth: 240, width: 'auto' }}
+              style={{ minWidth: 230, width: 'auto' }}
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search student, email, topic..."
+              placeholder="Search user, email, page, action..."
             />
           </div>
         </div>
 
+        {activeView === 'overview' && (
+          <div style={{ display: 'grid', gap: 20, marginTop: 14 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+                <h3 style={{ margin: 0, fontSize: 16 }}>Distinct Users &amp; Activity by {granularity === 'day' ? 'Day' : granularity === 'week' ? 'Week' : 'Month'}</h3>
+                <div className="ace-tabs">
+                  {[
+                    { key: 'day', label: 'Daily' },
+                    { key: 'week', label: 'Weekly' },
+                    { key: 'month', label: 'Monthly' },
+                  ].map((g) => (
+                    <button
+                      key={g.key}
+                      className={`ace-tab ${granularity === g.key ? 'is-active' : ''}`}
+                      onClick={() => setGranularity(g.key)}
+                      type="button"
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ace-table-wrap">
+                <table className="ace-table">
+                  <thead>
+                    <tr>
+                      <th>Period</th>
+                      <th>Distinct Users</th>
+                      <th>Registered</th>
+                      <th>Page Visits</th>
+                      <th>MCQs Solved</th>
+                      <th>Time Spent</th>
+                      <th>Teacher Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {analytics.timeline.length === 0 ? (
+                      <tr><td colSpan={7} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No activity recorded for this range yet.</td></tr>
+                    ) : analytics.timeline.map((row) => (
+                      <tr key={row.period}>
+                        <td><strong>{row.period}</strong></td>
+                        <td><span className="ace-badge ace-badge--blue">{row.distinctUsers}</span></td>
+                        <td>{row.registeredUsers}</td>
+                        <td>{row.pageViews}</td>
+                        <td><strong>{row.mcqsSolved}</strong></td>
+                        <td>{formatDuration(row.timeSpentSeconds)}</td>
+                        <td>{row.teacherActions}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>Most Visited Pages</h3>
+              <div className="ace-table-wrap">
+                <table className="ace-table">
+                  <thead>
+                    <tr>
+                      <th>Page URL</th>
+                      <th>Visits</th>
+                      <th>Distinct Visitors</th>
+                      <th>Total Time Spent</th>
+                      <th>MCQs Solved</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {analytics.topPages.length === 0 ? (
+                      <tr><td colSpan={5} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No page visits recorded for this range yet.</td></tr>
+                    ) : analytics.topPages.map((pg) => (
+                      <tr key={pg.path}>
+                        <td><code style={{ fontSize: 12.5 }}>{pg.path}</code></td>
+                        <td><strong>{pg.visits}</strong></td>
+                        <td>{pg.distinctUsers}</td>
+                        <td>{formatDuration(pg.totalTimeSeconds)}</td>
+                        <td>{pg.mcqsSolved}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeView === 'users' && (
+          <div className="ace-table-wrap" style={{ marginTop: 14 }}>
+            <table className="ace-table">
+              <thead>
+                <tr>
+                  <th>User / Visitor</th>
+                  <th>Role</th>
+                  <th>Page Visits</th>
+                  <th>MCQs Solved</th>
+                  <th>Time Spent</th>
+                  <th>Teacher Actions</th>
+                  <th>Last Page &amp; Action</th>
+                  <th>Last Active</th>
+                </tr>
+              </thead>
+              <tbody>
+                {analytics.userSummaries.length === 0 ? (
+                  <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No user activity recorded for this range yet.</td></tr>
+                ) : analytics.userSummaries.map((u) => (
+                  <tr key={u._id} style={{ cursor: 'pointer' }} onClick={() => openUserTimeline(u._id)}>
+                    <td>
+                      <strong style={{ color: 'var(--ace-blue)', textDecoration: 'underline' }}>
+                        {u.userName || (u.role === 'guest' ? `Guest (${String(u.visitorId || '').slice(0, 8)})` : 'User')}
+                      </strong>
+                      {u.userEmail ? <div style={{ fontSize: 12, color: 'var(--ace-text-muted)' }}>{u.userEmail}</div> : null}
+                    </td>
+                    <td><span className={`ace-badge ${roleBadgeClass(u.role)}`} style={{ textTransform: 'capitalize' }}>{u.role}</span></td>
+                    <td>{u.pageViews}</td>
+                    <td><strong>{u.mcqsSolved}</strong></td>
+                    <td>{formatDuration(u.timeSpentSeconds)}</td>
+                    <td>{u.teacherActions}</td>
+                    <td>
+                      <div style={{ fontSize: 12.5 }}>{u.lastPath || '-'}</div>
+                      <small style={{ color: 'var(--ace-text-muted)' }}>{u.lastAction || ''}</small>
+                    </td>
+                    <td style={{ fontSize: 12.5 }}>{formatDateTime(u.lastActiveAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {activeView === 'feed' && (
+          <>
+            <div className="ace-table-wrap" style={{ marginTop: 14 }}>
+              <table className="ace-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>User / Visitor</th>
+                    <th>Role</th>
+                    <th>Category</th>
+                    <th>Activity Details</th>
+                    <th>Page</th>
+                    <th>MCQs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {analytics.events.length === 0 ? (
+                    <tr><td colSpan={7} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No events found for this filter.</td></tr>
+                  ) : analytics.events.map((ev) => (
+                    <tr key={ev._id}>
+                      <td style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{formatDateTime(ev.createdAt)}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="ace-btn ace-btn--ghost ace-btn--sm"
+                          style={{ padding: 0, textAlign: 'left', color: 'var(--ace-blue)' }}
+                          onClick={() => openUserTimeline(ev.userId ? `u:${ev.userId}` : `v:${ev.visitorId}`)}
+                        >
+                          {ev.userName || `Guest (${String(ev.visitorId || '').slice(0, 8)})`}
+                        </button>
+                        {ev.userEmail ? <div style={{ fontSize: 11.5, color: 'var(--ace-text-muted)' }}>{ev.userEmail}</div> : null}
+                      </td>
+                      <td><span className={`ace-badge ${roleBadgeClass(ev.role)}`} style={{ textTransform: 'capitalize' }}>{ev.role}</span></td>
+                      <td><span className="ace-badge ace-badge--neutral">{ev.category}</span></td>
+                      <td style={{ fontSize: 13 }}>{ev.details || ev.action}</td>
+                      <td><code style={{ fontSize: 12 }}>{ev.path || '-'}</code></td>
+                      <td>{ev.mcqsSolved > 0 ? <strong>{ev.mcqsSolved}</strong> : '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {feedPagination.pages > 1 ? (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--ace-border-subtle)' }}>
+                <span style={{ fontSize: '13px', color: 'var(--ace-text-muted)' }}>
+                  Page {feedPagination.page} of {feedPagination.pages} ({feedPagination.total} events)
+                </span>
+                <div className="ace-actions">
+                  <button className="ace-btn ace-btn--glass ace-btn--sm" disabled={feedPage <= 1} onClick={() => setFeedPage((p) => Math.max(1, p - 1))} type="button">Previous</button>
+                  <button className="ace-btn ace-btn--glass ace-btn--sm" disabled={feedPage >= feedPagination.pages} onClick={() => setFeedPage((p) => p + 1)} type="button">Next</button>
+                </div>
+              </div>
+            ) : null}
+          </>
+        )}
+
+        {activeView === 'submissions' && (
+          <>
         {loading && !activities.length ? (
           <div className="ace-empty">
             <div className="ace-spinner" />
@@ -1478,7 +1804,102 @@ export function AdminActivityPage() {
             </div>
           </div>
         ) : null}
+          </>
+        )}
       </div>
+
+      {selectedUserKey ? (
+        <div className="ace-modal-backdrop" onClick={closeUserTimeline}>
+          <div className="ace-modal-card" style={{ maxWidth: 840 }} onClick={(e) => e.stopPropagation()}>
+            <div className="ace-modal-head">
+              <div>
+                <div className="ace-kicker">Complete User / Teacher Timeline</div>
+                <h3>{userTimeline?.summary?.userName || 'Visitor Activity'}</h3>
+                <p style={{ margin: '4px 0 0', color: 'var(--ace-text-muted)', fontSize: '13px' }}>
+                  {userTimeline?.summary?.userEmail || ''} {userTimeline?.summary?.role ? `• Role: ${userTimeline.summary.role}` : ''}
+                </p>
+              </div>
+              <button className="ace-btn ace-btn--ghost ace-btn--sm" onClick={closeUserTimeline} type="button">
+                Close
+              </button>
+            </div>
+
+            {loadingUserTimeline ? (
+              <div className="ace-empty">
+                <div className="ace-spinner" />
+                <p>Loading timeline...</p>
+              </div>
+            ) : userTimeline ? (
+              <div style={{ display: 'grid', gap: 16 }}>
+                <div className="ace-stat-grid">
+                  <div className="ace-card ace-stat-card ace-stat-card--blue">
+                    <span>Pages Visited</span>
+                    <strong>{userTimeline.summary?.pageViews || 0}</strong>
+                  </div>
+                  <div className="ace-card ace-stat-card ace-stat-card--emerald">
+                    <span>Total Time Spent</span>
+                    <strong>{formatDuration(userTimeline.summary?.timeSpentSeconds)}</strong>
+                  </div>
+                  <div className="ace-card ace-stat-card ace-stat-card--gold">
+                    <span>MCQs Solved</span>
+                    <strong>{userTimeline.summary?.mcqsSolved || 0}</strong>
+                  </div>
+                  <div className="ace-card ace-stat-card">
+                    <span>Teacher Actions</span>
+                    <strong>{userTimeline.summary?.teacherActions || 0}</strong>
+                  </div>
+                </div>
+
+                {userTimeline.pageBreakdown?.length ? (
+                  <div>
+                    <h4 style={{ margin: '0 0 8px', fontSize: 14 }}>Pages Visited &amp; Time Per Page</h4>
+                    <div className="ace-table-wrap" style={{ maxHeight: 200, overflowY: 'auto' }}>
+                      <table className="ace-table">
+                        <thead>
+                          <tr>
+                            <th>Page</th>
+                            <th>Visits</th>
+                            <th>Time Spent</th>
+                            <th>MCQs</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {userTimeline.pageBreakdown.map((p) => (
+                            <tr key={p.path}>
+                              <td><code style={{ fontSize: 12 }}>{p.path}</code></td>
+                              <td>{p.visits}</td>
+                              <td>{formatDuration(p.timeSpentSeconds)}</td>
+                              <td>{p.mcqsSolved}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ) : null}
+
+                <div>
+                  <h4 style={{ margin: '0 0 8px', fontSize: 14 }}>Recent Activity Log ({userTimeline.events?.length || 0})</h4>
+                  <div className="ace-list" style={{ maxHeight: 260, overflowY: 'auto' }}>
+                    {(userTimeline.events || []).map((ev) => (
+                      <div key={ev._id} className="ace-list-item">
+                        <div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                            <span className="ace-badge ace-badge--neutral">{ev.category}</span>
+                            <strong>{ev.details || ev.action}</strong>
+                          </div>
+                          <small>{formatDateTime(ev.createdAt)} &bull; <code>{ev.path || '-'}</code></small>
+                        </div>
+                        {ev.mcqsSolved > 0 ? <span className="ace-badge ace-badge--emerald">{ev.mcqsSolved} MCQs</span> : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {selectedStudentId ? (
         <div className="ace-modal-backdrop" onClick={closeStudentDetail}>

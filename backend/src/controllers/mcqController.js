@@ -11,6 +11,7 @@ const {
 } = require('../utils/teacherSubjects')
 const { pingIndexNow } = require('../utils/indexNow')
 const { createTtlCache } = require('../utils/memoryCache')
+const { logActivity } = require('../utils/activityLogger')
 
 const mcqReadCache = createTtlCache({ ttlMs: 60_000, maxEntries: 300 })
 
@@ -3347,6 +3348,26 @@ exports.submitChapterAttempt = async (req, res) => {
       })
       testSessionId = testSession._id
     }
+
+    logActivity({
+      req,
+      user: req.user || null,
+      category: 'mcq_practice',
+      action: 'quiz_submit',
+      path: `/mcqs/${req.params.subject}/${req.params.chapterId}`,
+      mcqsSolved: detailed.length,
+      details: `Solved ${detailed.length} MCQs in ${context.subject} (${attemptChapterName}) — ${correct}/${detailed.length} (${percentage}%)`,
+      meta: {
+        subject: context.subject,
+        chapterId: context.chapter.id,
+        chapterName: attemptChapterName,
+        totalQuestions: detailed.length,
+        correct,
+        wrong,
+        skipped,
+        percentage,
+      },
+    })
 
     res.status(200).json({
       success: true,

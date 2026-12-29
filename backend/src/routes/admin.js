@@ -15,6 +15,8 @@ const {
   updateTeacherSubjects,
   getStudentActivity,
   getStudentDetailActivity,
+  getSiteActivityAnalytics,
+  getUserFullTimeline,
 } = require('../controllers/adminController')
 const {
   getPendingPaymentRequests,
@@ -32,6 +34,8 @@ router.use(protectWithPermissions, authorize('manage_users'))
 router.get('/overview', getAdminOverview)
 router.get('/student-activity', getStudentActivity)
 router.get('/students/:studentId/activity', getStudentDetailActivity)
+router.get('/activity-analytics', getSiteActivityAnalytics)
+router.get('/activity-user/:key', getUserFullTimeline)
 
 // Payments
 router.get('/payments/pending', getPendingPaymentRequests)

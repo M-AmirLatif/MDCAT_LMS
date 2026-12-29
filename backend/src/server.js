@@ -74,6 +74,8 @@ const subscriptionRoutes = require('./routes/subscriptions')
 const uploadRoutes = require('./routes/uploads')
 const publicRoutes = require('./routes/public')
 const flashcardRoutes = require('./routes/flashcards')
+const activityRoutes = require('./routes/activity')
+const { auditMutationMiddleware } = require('./utils/activityLogger')
 const mcqReportRoutes = require('./routes/mcqReports')
 const { serveUpload } = require('./controllers/uploadController')
 const NotificationJob = require('./models/NotificationJob')
@@ -330,6 +332,8 @@ app.use('/api', async (req, res, next) => {
 })
 
 // ==================== API ROUTES ====================
+app.use('/api', auditMutationMiddleware)
+app.use('/api/activity', activityRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/courses', courseRoutes)
 app.use('/api/lectures', lectureRoutes)

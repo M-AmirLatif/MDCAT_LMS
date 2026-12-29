@@ -1,4 +1,6 @@
+const mongoose = require('mongoose')
 const User = require('../models/User')
+const ActivityEvent = require('../models/ActivityEvent')
 const Course = require('../models/Course')
 const Role = require('../models/Role')
 const PaymentRequest = require('../models/PaymentRequest')
@@ -1118,5 +1120,329 @@ exports.getStudentDetailActivity = async (req, res) => {
     })
   } catch (error) {
     res.status(500).json({ error: error.stack || error.message })
+  }
+}
+
+// ==================== COMPREHENSIVE SITE & TEACHER ACTIVITY ANALYTICS ====================
+const PKT_OFFSET_MS = 5 * 60 * 60 * 1000
+
+const getPktDayBounds = (daysAgo = 0) => {
+  const nowPkt = new Date(Date.now() + PKT_OFFSET_MS)
+  const y = nowPkt.getUTCFullYear()
+  const m = nowPkt.getUTCMonth()
+  const d = nowPkt.getUTCDate() - daysAgo
+  const startUtc = new Date(Date.UTC(y, m, d) - PKT_OFFSET_MS)
+  const endUtc = new Date(Date.UTC(y, m, d + 1) - PKT_OFFSET_MS)
+  return { startUtc, endUtc }
+}
+
+const buildRangeMatch = (range) => {
+  if (range === 'today') {
+    const { startUtc } = getPktDayBounds(0)
+    return { $gte: startUtc }
+  }
+  if (range === 'yesterday') {
+    const { startUtc, endUtc } = getPktDayBounds(1)
+    return { $gte: startUtc, $lt: endUtc }
+  }
+  if (range === '7d') {
+    const { startUtc } = getPktDayBounds(6)
+    return { $gte: startUtc }
+  }
+  if (range === '30d') {
+    const { startUtc } = getPktDayBounds(29)
+    return { $gte: startUtc }
+  }
+  return null
+}
+
+const distinctEntityExpr = {
+  $cond: [
+    { $ne: ['$userId', null] },
+    { $concat: ['u:', { $toString: '$userId' }] },
+    { $cond: [{ $ne: ['$visitorId', ''] }, { $concat: ['v:', '$visitorId'] }, { $concat: ['ip:', '$ip'] }] },
+  ],
+}
+
+exports.getSiteActivityAnalytics = async (req, res) => {
+  try {
+    const range = String(req.query.range || 'today')
+    const granularity = ['day', 'week', 'month'].includes(req.query.granularity)
+      ? req.query.granularity
+      : 'day'
+    const roleFilter = String(req.query.role || 'all')
+    const categoryFilter = String(req.query.category || 'all')
+    const search = normalizeString(req.query.search)
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1)
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 30, 1), 100)
+    const skip = (page - 1) * limit
+
+    const createdAtFilter = buildRangeMatch(range)
+    const baseMatch = {}
+    if (createdAtFilter) baseMatch.createdAt = createdAtFilter
+    if (roleFilter !== 'all') baseMatch.role = roleFilter
+    if (categoryFilter !== 'all') baseMatch.category = categoryFilter
+    if (search) {
+      const regex = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+      baseMatch.$or = [
+        { userName: regex },
+        { userEmail: regex },
+        { path: regex },
+        { action: regex },
+        { details: regex },
+      ]
+    }
+
+    const { startUtc: todayStart } = getPktDayBounds(0)
+    const { startUtc: yesterdayStart, endUtc: yesterdayEnd } = getPktDayBounds(1)
+    const { startUtc: weekStart } = getPktDayBounds(6)
+    const { startUtc: monthStart } = getPktDayBounds(29)
+
+    const dateFormat =
+      granularity === 'month' ? '%Y-%m' : granularity === 'week' ? '%G-W%V' : '%Y-%m-%d'
+
+    const countDistinctInWindow = async (dateFilter) => {
+      const resArr = await ActivityEvent.aggregate([
+        { $match: { createdAt: dateFilter } },
+        { $group: { _id: distinctEntityExpr } },
+        { $count: 'count' },
+      ])
+      return resArr[0]?.count || 0
+    }
+
+    const [
+      distinctToday,
+      distinctYesterday,
+      distinctWeek,
+      distinctMonth,
+      distinctTotal,
+      summaryAgg,
+      timelineAgg,
+      topPagesAgg,
+      userSummariesAgg,
+      events,
+      totalEvents,
+    ] = await Promise.all([
+      countDistinctInWindow({ $gte: todayStart }),
+      countDistinctInWindow({ $gte: yesterdayStart, $lt: yesterdayEnd }),
+      countDistinctInWindow({ $gte: weekStart }),
+      countDistinctInWindow({ $gte: monthStart }),
+      countDistinctInWindow({ $gte: new Date(0) }),
+      ActivityEvent.aggregate([
+        { $match: baseMatch },
+        {
+          $group: {
+            _id: null,
+            distinctSet: { $addToSet: distinctEntityExpr },
+            pageViews: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            timeSpentSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+            teacherActions: { $sum: { $cond: [{ $eq: ['$category', 'teacher_action'] }, 1, 0] } },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            distinctInRange: { $size: '$distinctSet' },
+            pageViews: 1,
+            timeSpentSeconds: 1,
+            mcqsSolved: 1,
+            teacherActions: 1,
+          },
+        },
+      ]),
+      ActivityEvent.aggregate([
+        { $match: baseMatch },
+        {
+          $group: {
+            _id: {
+              $dateToString: {
+                format: dateFormat,
+                date: '$createdAt',
+                timezone: '+05:00',
+              },
+            },
+            distinctSet: { $addToSet: distinctEntityExpr },
+            registeredSet: {
+              $addToSet: {
+                $cond: [{ $ne: ['$userId', null] }, { $toString: '$userId' }, '$$REMOVE'],
+              },
+            },
+            pageViews: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            timeSpentSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+            teacherActions: { $sum: { $cond: [{ $eq: ['$category', 'teacher_action'] }, 1, 0] } },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            period: '$_id',
+            distinctUsers: { $size: '$distinctSet' },
+            registeredUsers: { $size: '$registeredSet' },
+            pageViews: 1,
+            timeSpentSeconds: 1,
+            mcqsSolved: 1,
+            teacherActions: 1,
+          },
+        },
+        { $sort: { period: -1 } },
+        { $limit: 45 },
+      ]),
+      ActivityEvent.aggregate([
+        { $match: { ...baseMatch, path: { $ne: '' } } },
+        {
+          $group: {
+            _id: '$path',
+            visits: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            distinctSet: { $addToSet: distinctEntityExpr },
+            totalTimeSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            path: '$_id',
+            visits: 1,
+            distinctUsers: { $size: '$distinctSet' },
+            totalTimeSeconds: 1,
+            mcqsSolved: 1,
+          },
+        },
+        { $sort: { visits: -1, totalTimeSeconds: -1 } },
+        { $limit: 20 },
+      ]),
+      ActivityEvent.aggregate([
+        { $match: baseMatch },
+        { $sort: { createdAt: -1 } },
+        {
+          $group: {
+            _id: distinctEntityExpr,
+            userId: { $first: '$userId' },
+            visitorId: { $first: '$visitorId' },
+            userName: { $first: '$userName' },
+            userEmail: { $first: '$userEmail' },
+            role: { $first: '$role' },
+            pageViews: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            timeSpentSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+            teacherActions: { $sum: { $cond: [{ $eq: ['$category', 'teacher_action'] }, 1, 0] } },
+            totalEvents: { $sum: 1 },
+            lastPath: { $first: '$path' },
+            lastAction: { $first: '$details' },
+            lastActiveAt: { $first: '$createdAt' },
+          },
+        },
+        { $sort: { lastActiveAt: -1 } },
+        { $limit: 50 },
+      ]),
+      ActivityEvent.find({ ...baseMatch, category: { $ne: 'heartbeat' } })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      ActivityEvent.countDocuments({ ...baseMatch, category: { $ne: 'heartbeat' } }),
+    ])
+
+    const rangeStats = summaryAgg[0] || {
+      distinctInRange: 0,
+      pageViews: 0,
+      timeSpentSeconds: 0,
+      mcqsSolved: 0,
+      teacherActions: 0,
+    }
+
+    res.status(200).json({
+      success: true,
+      distinctSummary: {
+        today: distinctToday,
+        yesterday: distinctYesterday,
+        week: distinctWeek,
+        month: distinctMonth,
+        total: distinctTotal,
+      },
+      rangeStats,
+      timeline: timelineAgg,
+      topPages: topPagesAgg,
+      userSummaries: userSummariesAgg,
+      events,
+      pagination: {
+        page,
+        limit,
+        total: totalEvents,
+        pages: Math.max(Math.ceil(totalEvents / limit), 1),
+      },
+    })
+  } catch (error) {
+    res.status(500).json({ error: error.message })
+  }
+}
+
+exports.getUserFullTimeline = async (req, res) => {
+  try {
+    const rawKey = decodeURIComponent(String(req.params.key || '')).trim()
+    if (!rawKey) return res.status(400).json({ error: 'User or visitor key is required' })
+
+    let match = {}
+    if (rawKey.startsWith('u:') && mongoose.Types.ObjectId.isValid(rawKey.slice(2))) {
+      match = { userId: new mongoose.Types.ObjectId(rawKey.slice(2)) }
+    } else if (rawKey.startsWith('v:')) {
+      match = { visitorId: rawKey.slice(2) }
+    } else if (rawKey.startsWith('ip:')) {
+      match = { ip: rawKey.slice(3) }
+    } else if (mongoose.Types.ObjectId.isValid(rawKey)) {
+      match = { userId: new mongoose.Types.ObjectId(rawKey) }
+    } else {
+      match = { visitorId: rawKey }
+    }
+
+    const [events, summaryAgg, pageBreakdown] = await Promise.all([
+      ActivityEvent.find({ ...match, category: { $ne: 'heartbeat' } })
+        .sort({ createdAt: -1 })
+        .limit(150)
+        .lean(),
+      ActivityEvent.aggregate([
+        { $match: match },
+        {
+          $group: {
+            _id: null,
+            userName: { $first: '$userName' },
+            userEmail: { $first: '$userEmail' },
+            role: { $first: '$role' },
+            pageViews: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            timeSpentSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+            teacherActions: { $sum: { $cond: [{ $eq: ['$category', 'teacher_action'] }, 1, 0] } },
+            firstSeenAt: { $min: '$createdAt' },
+            lastSeenAt: { $max: '$createdAt' },
+          },
+        },
+      ]),
+      ActivityEvent.aggregate([
+        { $match: { ...match, path: { $ne: '' } } },
+        {
+          $group: {
+            _id: '$path',
+            visits: { $sum: { $cond: [{ $eq: ['$category', 'page_view'] }, 1, 0] } },
+            timeSpentSeconds: { $sum: '$durationSeconds' },
+            mcqsSolved: { $sum: '$mcqsSolved' },
+            lastVisitedAt: { $max: '$createdAt' },
+          },
+        },
+        { $project: { _id: 0, path: '$_id', visits: 1, timeSpentSeconds: 1, mcqsSolved: 1, lastVisitedAt: 1 } },
+        { $sort: { lastVisitedAt: -1 } },
+        { $limit: 30 },
+      ]),
+    ])
+
+    res.status(200).json({
+      success: true,
+      summary: summaryAgg[0] || null,
+      pageBreakdown,
+      events,
+    })
+  } catch (error) {
+    res.status(500).json({ error: error.message })
   }
 }

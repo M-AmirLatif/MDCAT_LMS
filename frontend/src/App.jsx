@@ -1,5 +1,6 @@
 import { HelmetProvider } from 'react-helmet-async'
 import GoogleAnalytics from './components/GoogleAnalytics'
+import { sendActivityEvent } from './services/activityTracker'
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -435,6 +436,70 @@ function AppRoutes() {
   )
 }
 
+function ActivityTracker() {
+  const location = useLocation()
+
+  useEffect(() => {
+    const currentPath = `${location.pathname}${location.search || ''}`
+    let activeStart = document.visibilityState === 'visible' ? Date.now() : null
+
+    sendActivityEvent({
+      category: 'page_view',
+      action: 'page_visit',
+      path: currentPath,
+      details: `Visited ${currentPath}`,
+    })
+
+    const flushActiveTime = (useKeepalive = false) => {
+      if (activeStart === null) return 0
+      const elapsedSec = Math.round((Date.now() - activeStart) / 1000)
+      activeStart = document.visibilityState === 'visible' ? Date.now() : null
+      if (elapsedSec >= 2) {
+        sendActivityEvent(
+          {
+            category: 'heartbeat',
+            action: 'time_spent',
+            path: currentPath,
+            durationSeconds: Math.min(elapsedSec, 3600),
+            details: `Spent ${elapsedSec}s on ${currentPath}`,
+          },
+          useKeepalive
+        )
+      }
+      return elapsedSec
+    }
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushActiveTime(true)
+        activeStart = null
+      } else {
+        activeStart = Date.now()
+      }
+    }
+
+    const onPageHide = () => flushActiveTime(true)
+
+    const heartbeatTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        flushActiveTime(false)
+      }
+    }, 30000)
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('pagehide', onPageHide)
+
+    return () => {
+      clearInterval(heartbeatTimer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('pagehide', onPageHide)
+      flushActiveTime(true)
+    }
+  }, [location.pathname, location.search])
+
+  return null
+}
+
 function App() {
   useEffect(() => {
     const preloadCoreRoutes = () => {
@@ -461,6 +526,7 @@ function App() {
       <ScrollToTop />
       <SocialCommunityModal />
       <GoogleAnalytics />
+      <ActivityTracker />
       <AppRoutes />
     </Router>
     </HelmetProvider>
