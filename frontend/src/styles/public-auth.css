@@ -1438,6 +1438,16 @@ html:not([data-theme="dark"]) .ace-auth-hero {
   box-shadow: none !important;
 }
 
+@media (min-width: 901px) {
+  .ace-auth-page--register .ace-auth-hero {
+    gap: 18px;
+  }
+
+  .ace-auth-page--register .ace-auth-hero-stage {
+    margin-top: 24px;
+  }
+}
+
 .ace-auth-badge {
   display: inline-flex;
   align-items: center;
