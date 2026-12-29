@@ -1158,6 +1158,9 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
 .ace-review-card {
   padding: 20px 22px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
   gap: 14px;
   border-left: 3px solid var(--ace-border);
 }
@@ -1229,6 +1232,17 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
   border: 1px solid var(--ace-blue-border);
   font-size: 14px;
   line-height: 1.55;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ace-review-expl .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* ── Responsive ── */
@@ -1289,7 +1303,11 @@ html:not([data-theme="dark"]) .ace-exam-dot--skipped {
 
   .ace-review-options,
   .ace-launcher-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ace-review-card {
+    padding: 16px;
   }
 
   .ace-exam-nav {
