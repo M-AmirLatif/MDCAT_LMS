@@ -3720,37 +3720,52 @@ html:not([data-theme="dark"]) .landing {
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav {
-  background: #ffffff !important;
-  border-bottom: 1px solid #dce2df !important;
+  background: linear-gradient(180deg, #00382b 0%, #004536 100%) !important;
+  border-bottom: 1.5px solid rgba(212, 243, 74, 0.32) !important;
+  box-shadow: 0 4px 16px rgba(0, 28, 22, 0.18) !important;
   backdrop-filter: none !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-brand,
 html:not([data-theme="dark"]) .landing .lp-brand span {
-  color: #004B3A !important;
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-nav .lp-brand img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(212, 243, 74, 0.85)) !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid rgba(212, 243, 74, 0.45) !important;
+  color: #ffffff !important;
+}
+
+html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-bar {
+  background: #ffffff !important;
 }
 
 @media (min-width: 1025px) {
   html:not([data-theme="dark"]) .landing .lp-links a {
-    color: #11161f !important;
+    color: #f0fdf4 !important;
   }
 
   html:not([data-theme="dark"]) .landing .lp-links a:hover {
-    color: #004B3A !important;
+    color: #D4F34A !important;
   }
 }
 
 html:not([data-theme="dark"]) .landing .lp-community-pill {
-  background: rgba(5, 150, 105, 0.12) !important;
-  border: 1px solid rgba(0, 75, 58, 0.28) !important;
-  color: #004B3A !important;
+  background: rgba(212, 243, 74, 0.14) !important;
+  border: 1px solid rgba(212, 243, 74, 0.45) !important;
+  color: #D4F34A !important;
   font-weight: 700 !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-ghost {
-  background: #ffffff !important;
-  border: 1.5px solid #cbd5d1 !important;
-  color: #11161f !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-primary {
