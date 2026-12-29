@@ -276,9 +276,9 @@ export default function Home() {
       ) : null}
 
       <div className="ace-top-strip" role="region" aria-label="Announcement">
-        <span className="ace-top-strip-text">NUMS 2026 Official Solved Key is LIVE</span>
+        <span className="ace-top-strip-text">NUMS 2026 Solved Key is LIVE</span>
         <Link to="/past-papers/nums-2026-answer-key" className="ace-top-strip-cta">
-          Check Solved Key →
+          Check Key →
         </Link>
       </div>
 
