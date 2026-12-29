@@ -1002,6 +1002,7 @@ html:not([data-theme="dark"]) .lp-hero {
 
   .lp-brand {
     display: inline-flex;
+    align-items: center;
   }
 
   .lp-actions {
@@ -1009,7 +1010,7 @@ html:not([data-theme="dark"]) .lp-hero {
     align-items: center;
     gap: 10px;
     margin-left: auto;
-    margin-right: 10px;
+    margin-right: 0;
   }
 
   .lp-actions .lp-btn {
