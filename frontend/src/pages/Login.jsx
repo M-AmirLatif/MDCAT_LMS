@@ -195,20 +195,20 @@ export default function Login() {
   return (
     <div className={`ace-auth-page ${accentClass}`}>
       <div className="ace-auth-bg" aria-hidden="true" />
-      <header className="ace-auth-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <Link to="/" className="ace-auth-logo">
-            <AceBrandLogo variant="auth" height={46} />
-          </Link>
-          <div className="ace-auth-badge" style={{ margin: 0 }}>
-            <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
-          </div>
-        </div>
+      <header className="ace-auth-topbar" style={{ justifyContent: 'flex-end' }}>
         <ThemeToggle variant="auth-label" />
       </header>
 
       <main className="ace-auth-main">
         <section className="ace-auth-hero">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '6px' }}>
+            <Link to="/" className="ace-auth-logo">
+              <AceBrandLogo variant="auth" height={46} />
+            </Link>
+            <div className="ace-auth-badge" style={{ margin: 0 }}>
+              <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
+            </div>
+          </div>
           <h1 className="ace-auth-headline">
             Your MDCAT
             <br />

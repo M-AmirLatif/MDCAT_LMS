@@ -1414,12 +1414,12 @@ html:not([data-theme="dark"]) .ace-auth-main {
   position: relative;
   max-width: 980px;
   margin: 0 auto;
-  padding: 20px 24px 36px;
+  padding: 12px 24px 36px;
   min-height: calc(100vh - 76px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 410px);
   gap: 32px;
-  align-items: center;
+  align-items: start;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;

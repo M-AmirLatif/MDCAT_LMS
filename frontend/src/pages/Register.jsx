@@ -144,20 +144,20 @@ export default function Register() {
   return (
     <div className="ace-auth-page ace-auth-page--register">
       <div className="ace-auth-bg" aria-hidden="true" />
-      <header className="ace-auth-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <Link to="/" className="ace-auth-logo">
-            <AceBrandLogo variant="auth" height={46} />
-          </Link>
-          <div className="ace-auth-badge" style={{ margin: 0 }}>
-            <span aria-hidden="true">🚀</span> Start Your Journey Today
-          </div>
-        </div>
+      <header className="ace-auth-topbar" style={{ justifyContent: 'flex-end' }}>
         <ThemeToggle variant="auth-label" />
       </header>
 
       <main className="ace-auth-main">
         <section className="ace-auth-hero">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '6px' }}>
+            <Link to="/" className="ace-auth-logo">
+              <AceBrandLogo variant="auth" height={46} />
+            </Link>
+            <div className="ace-auth-badge" style={{ margin: 0 }}>
+              <span aria-hidden="true">🚀</span> Start Your Journey Today
+            </div>
+          </div>
           <h1 className="ace-auth-headline">
             Create Your
             <br />
