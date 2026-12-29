@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import API from '../../services/api'
+import API, { getCachedApiData } from '../../services/api'
 import useStudentPerformanceData from '../../hooks/useStudentPerformanceData'
 import { AceSubjectTrendChart } from '../../components/charts/AceCharts'
 import { getSubjectStyle, mdcatSubjects } from '../platformContent'
@@ -211,8 +211,23 @@ function findLatestResumableDraft(user) {
 
 export default function StudentDashboard({ firstName, user }) {
   const { subjects, summary, performanceTrend, practiceAttempts, loading, isError, refetch } = useStudentPerformanceData()
-  const [flashcardStats, setFlashcardStats] = useState({ total: 0, due: 0, loaded: false })
-  const [leaderboard, setLeaderboard] = useState({ rows: [], currentStudent: null, loaded: false, error: false })
+  const cachedFlashcards = getCachedApiData('/flashcards/stats')
+  const cachedLeaderboard = getCachedApiData('/tests/leaderboard', { limit: 4 })
+  const [flashcardStats, setFlashcardStats] = useState(() => (
+    cachedFlashcards
+      ? { total: Number(cachedFlashcards.total) || 0, due: Number(cachedFlashcards.due) || 0, loaded: true }
+      : { total: 0, due: 0, loaded: false }
+  ))
+  const [leaderboard, setLeaderboard] = useState(() => (
+    cachedLeaderboard
+      ? {
+          rows: Array.isArray(cachedLeaderboard.overall) ? cachedLeaderboard.overall.slice(0, 4) : [],
+          currentStudent: cachedLeaderboard.currentStudent || null,
+          loaded: true,
+          error: false,
+        }
+      : { rows: [], currentStudent: null, loaded: false, error: false }
+  ))
 
   useEffect(() => {
     let alive = true
