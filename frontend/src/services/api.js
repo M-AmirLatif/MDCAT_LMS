@@ -47,6 +47,35 @@ const getStaleTime = (url = '') => {
   return 2 * 60 * 1000
 }
 
+const SWR_PREFIX = 'ace_swr_v1:'
+const SWR_MAX_AGE_MS = 30 * 60 * 1000
+const isSwrEligibleUrl = (url = '') =>
+  /public\/stats|subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|^\/?blog(?:\/|\?|$)/i.test(String(url))
+
+const readSwrCache = (cacheKey) => {
+  try {
+    const raw = localStorage.getItem(SWR_PREFIX + cacheKey)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed.ts !== 'number') return null
+    if (Date.now() - parsed.ts > SWR_MAX_AGE_MS) {
+      localStorage.removeItem(SWR_PREFIX + cacheKey)
+      return null
+    }
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+const writeSwrCache = (cacheKey, payload) => {
+  try {
+    localStorage.setItem(SWR_PREFIX + cacheKey, JSON.stringify({ ts: Date.now(), payload }))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 // Central cache for every existing API.get call. This avoids a risky all-at-once
 // page rewrite while giving route changes, StrictMode remounts, and refreshes one
 // deduplicated, user-scoped source of server data.
@@ -55,24 +84,39 @@ API.get = (url, config = {}) => {
     return networkGet(url, config)
   }
 
+  const normalizedUrl = String(url)
+  const serializedParams = stableSerialize(config.params || {})
   const queryKey = [
     'api-get',
     getCacheScope(),
-    String(url),
-    stableSerialize(config.params || {}),
+    normalizedUrl,
+    serializedParams,
   ]
+
+  const staleTime = getStaleTime(normalizedUrl)
+  const swrEligible = isSwrEligibleUrl(normalizedUrl)
+  if (swrEligible && !queryClient.getQueryData(queryKey)) {
+    const swrEntry = readSwrCache(`${normalizedUrl}:${serializedParams}`)
+    if (swrEntry?.payload) {
+      queryClient.setQueryData(queryKey, swrEntry.payload, { updatedAt: swrEntry.ts })
+    }
+  }
 
   return queryClient.fetchQuery({
     queryKey,
-    staleTime: getStaleTime(String(url)),
+    staleTime,
     queryFn: async () => {
       const response = await networkGet(url, config)
-      return {
+      const result = {
         data: response.data,
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
       }
+      if (swrEligible) {
+        writeSwrCache(`${normalizedUrl}:${serializedParams}`, result)
+      }
+      return result
     },
   })
 }

@@ -2034,7 +2034,7 @@ exports.getMcqsByChapter = async (req, res) => {
       const mcqQuery = MCQ.find(context.filter).sort({ createdAt: 1, _id: 1 })
       if (!includeFull) {
         mcqQuery.select(
-          '-correctAnswer -explanation -explanationText -explanationImages -options.isCorrect -createdBy -reviewReason -validationErrors -importBatchId',
+          '-correctAnswer -explanation -explanationText -explanationImages -options.isCorrect -createdBy -reviewReason -validationErrors -importBatchId -createdAt -updatedAt -__v -importStatus -needsReview -isPublished -optionA -optionB -optionC -optionD -optionAImages -optionBImages -optionCImages -optionDImages -questionText',
         )
       }
       const allMcqs = sortMcqsByOriginalOrder(await mcqQuery.lean())

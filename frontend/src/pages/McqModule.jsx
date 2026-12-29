@@ -3671,7 +3671,9 @@ function QuizAttempt() {
     let alive = true
 
     const loadQuiz = async () => {
-      if (authLoading) return
+      // Only wait for authLoading on non-random standard tests where we check latest-attempt;
+      // Random tests & guest/direct fetches start immediately in parallel!
+      if (authLoading && !isRandom && !location.state?.retake) return
       draftHydratedRef.current = false
       setLoading(true)
       try {
@@ -3897,7 +3899,7 @@ function QuizAttempt() {
         if (alive)
           toast.error(getUserFriendlyErrorMessage(error, 'We could not load the quiz right now.'))
       } finally {
-        if (alive && !authLoading) setLoading(false)
+        if (alive && (!authLoading || isRandom || location.state?.retake)) setLoading(false)
       }
     }
 
