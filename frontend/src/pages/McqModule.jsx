@@ -4511,10 +4511,19 @@ function QuizResult() {
   const [loadingResult, setLoadingResult] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const pendingSubmitStartedRef = useRef(false)
+  const isMountedRef = useRef(true)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (location.state?.result) {
       setResult(location.state.result)
+      setLoadingResult(false)
       return
     }
     if (readPendingQuizSubmit(subject, chapterAttemptId)) {
@@ -4523,6 +4532,7 @@ function QuizResult() {
     const stored = readStoredQuizResult(quizUserKey, subject, chapterAttemptId)
     if (stored) {
       setResult(stored)
+      setLoadingResult(false)
     }
   }, [location.state?.result, quizUserKey, subject, chapterAttemptId])
 
@@ -4536,21 +4546,10 @@ function QuizResult() {
       setLoadingResult(true)
       setSubmitError('')
       API.post(`/mcqs/${subject}/${chapterId}/submit${testPartQuery}`, pending.payload)
-        .then(async (res) => {
+        .then((res) => {
           clearPendingQuizSubmit(subject, chapterAttemptId)
           if (pending.quizStorageKey) {
             localStorage.removeItem(pending.quizStorageKey)
-          }
-          if (res.data?.newStreak !== undefined) {
-            updateUser({ currentStreak: res.data.newStreak })
-          }
-          try {
-            const profileRes = await API.get('/auth/profile', { skipQueryCache: true })
-            if (profileRes.data?.user) {
-              updateUser(profileRes.data.user)
-            }
-          } catch {
-            // Non-blocking profile refresh
           }
           sessionStorage.setItem('pending_social_popup_after_test_submit', '1')
           const resultPayload = JSON.stringify(res.data)
@@ -4559,19 +4558,30 @@ function QuizResult() {
           localStorage.setItem(resultKey, resultPayload)
           sessionStorage.setItem(resultKey, resultPayload)
           sessionStorage.setItem(legacyResultKey, resultPayload)
-          if (alive) setResult(res.data)
+          if (isMountedRef.current) {
+            setResult(res.data)
+            setLoadingResult(false)
+          }
+          // Non-blocking streak/profile refresh so it never cancels or delays result display
+          if (res.data?.newStreak !== undefined) {
+            updateUser({ currentStreak: res.data.newStreak })
+          }
+          API.get('/auth/profile', { skipQueryCache: true })
+            .then((profileRes) => {
+              if (profileRes.data?.user) {
+                updateUser(profileRes.data.user)
+              }
+            })
+            .catch(() => {})
         })
         .catch((error) => {
-          if (alive) {
+          pendingSubmitStartedRef.current = false
+          if (isMountedRef.current) {
             setSubmitError(getUserFriendlyErrorMessage(error, 'We could not submit your test right now.'))
+            setLoadingResult(false)
           }
         })
-        .finally(() => {
-          if (alive) setLoadingResult(false)
-        })
-      return () => {
-        alive = false
-      }
+      return
     }
 
     if (!isRandom) {
