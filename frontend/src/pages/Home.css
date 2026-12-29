@@ -1006,11 +1006,7 @@ html:not([data-theme="dark"]) .lp-hero {
   }
 
   .lp-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: auto;
-    margin-right: 0;
+    display: none;
   }
 
   .lp-actions .lp-btn {
