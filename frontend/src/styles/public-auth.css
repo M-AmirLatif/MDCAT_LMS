@@ -1439,13 +1439,13 @@ html:not([data-theme="dark"]) .ace-auth-hero {
 }
 
 @media (min-width: 901px) {
-  .ace-auth-page--register .ace-auth-hero {
-    padding-top: 24px;
+  html body .ace-auth-page--register .ace-auth-hero {
+    padding-top: 28px;
     gap: 22px;
   }
 
-  .ace-auth-page--register .ace-auth-hero-stage {
-    margin-top: 32px;
+  html body .ace-auth-page--register .ace-auth-hero-stage {
+    margin-top: 34px;
   }
 }
 
