@@ -2912,7 +2912,9 @@ html:not([data-theme="dark"]) .ace-home-footer-bottom {
 
 @media (max-width: 768px) {
   .ace-home-hero .lp-hero-pills {
-    justify-content: flex-start !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
   }
 
   html[data-theme="dark"] .landing .lp-menu-toggle--active .lp-menu-bar:nth-child(2),
