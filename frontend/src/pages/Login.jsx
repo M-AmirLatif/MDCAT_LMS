@@ -120,7 +120,6 @@ export default function Login() {
       sessionStorage.removeItem('session_superseded')
       setTimeout(() => {
         toast('Your account was signed in on another device. Please log in again.', {
-          icon: '🔒',
           duration: 6000,
           style: { background: '#1a1640', color: '#f0eeff', border: '1px solid rgba(139, 111, 255, 0.3)' },
         })
@@ -206,7 +205,7 @@ export default function Login() {
               <AceBrandLogo variant="auth" height={46} />
             </Link>
             <div className="ace-auth-badge" style={{ margin: 0 }}>
-              <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
+              PMDC 2026 MDCAT Prep Platform
             </div>
           </div>
           <h1 className="ace-auth-headline">
@@ -223,20 +222,20 @@ export default function Login() {
           <div className="ace-auth-hero-stage">
             <ul className="ace-auth-feature-list">
               <li>
-                <span className="ace-auth-feat-icon ace-auth-feat-icon--teal" aria-hidden="true">📘</span>
-                <span>Expert Content</span>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--teal" aria-hidden="true">01</span>
+                <span>PMDC Syllabus Bank</span>
               </li>
               <li>
-                <span className="ace-auth-feat-icon ace-auth-feat-icon--blue" aria-hidden="true">📝</span>
-                <span>Real MCQs</span>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--blue" aria-hidden="true">02</span>
+                <span>Chapter &amp; Past Paper MCQs</span>
               </li>
               <li>
-                <span className="ace-auth-feat-icon ace-auth-feat-icon--purple" aria-hidden="true">📊</span>
-                <span>Detailed Analytics</span>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--purple" aria-hidden="true">03</span>
+                <span>Score &amp; Mistake Review</span>
               </li>
               <li>
-                <span className="ace-auth-feat-icon ace-auth-feat-icon--cyan" aria-hidden="true">📈</span>
-                <span>Track Progress</span>
+                <span className="ace-auth-feat-icon ace-auth-feat-icon--cyan" aria-hidden="true">04</span>
+                <span>Daily Practice Streaks</span>
               </li>
             </ul>
 
@@ -278,8 +277,8 @@ export default function Login() {
 
         <section className="ace-auth-card-col">
           <div className="ace-auth-card">
-            <h2 className="ace-auth-card-title">Welcome Back!</h2>
-            <p className="ace-auth-card-sub">Sign in to continue your journey</p>
+            <h2 className="ace-auth-card-title">Welcome Back</h2>
+            <p className="ace-auth-card-sub">Sign in to your account</p>
 
             <div className="ace-auth-seg-tabs" role="tablist" aria-label="Choose login role">
               {loginRoles.map((role) => (

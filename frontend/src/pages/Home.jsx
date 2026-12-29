@@ -338,7 +338,7 @@ export default function Home() {
           <div className="ace-home-hero-left">
             <div className="lp-hero-pills">
               <div className="ace-home-badge">
-                <span aria-hidden="true">⚡</span> Pakistan&apos;s #1 MDCAT Prep Platform
+                PMDC 2026 MDCAT Prep Platform
               </div>
               <Link
                 to="/past-papers/nums-2026-answer-key"
@@ -489,28 +489,28 @@ export default function Home() {
               <div className="ace-home-steps-row">
                 <Link to="/register" className="ace-home-step-card">
                   <span className="ace-home-step-num">1</span>
-                  <span className="ace-home-step-ico ace-home-step-ico--blue" aria-hidden="true">👤</span>
+                  <span className="ace-home-step-ico ace-home-step-ico--blue" aria-hidden="true">01</span>
                   <div className="ace-home-step-body">
                     <strong>Create Account</strong>
-                    <p>Sign up for free and get instant access.</p>
+                    <p>Sign up free for instant access.</p>
                   </div>
                 </Link>
                 <span className="ace-home-step-arrow" aria-hidden="true">→</span>
                 <Link to="/mcqs" className="ace-home-step-card">
                   <span className="ace-home-step-num">2</span>
-                  <span className="ace-home-step-ico ace-home-step-ico--teal" aria-hidden="true">📖</span>
+                  <span className="ace-home-step-ico ace-home-step-ico--teal" aria-hidden="true">02</span>
                   <div className="ace-home-step-body">
-                    <strong>Practice Smart</strong>
-                    <p>Solve MCQs &amp; take full length papers.</p>
+                    <strong>Solve Subject MCQs</strong>
+                    <p>Practice chapter tests &amp; full-length papers.</p>
                   </div>
                 </Link>
                 <span className="ace-home-step-arrow" aria-hidden="true">→</span>
                 <Link to="/performance" className="ace-home-step-card">
                   <span className="ace-home-step-num">3</span>
-                  <span className="ace-home-step-ico ace-home-step-ico--gold" aria-hidden="true">🏆</span>
+                  <span className="ace-home-step-ico ace-home-step-ico--gold" aria-hidden="true">03</span>
                   <div className="ace-home-step-body">
-                    <strong>Achieve Your Goal</strong>
-                    <p>Track progress and boost your score.</p>
+                    <strong>Review Mistakes</strong>
+                    <p>Track accuracy and fix weak topics.</p>
                   </div>
                 </Link>
               </div>
@@ -522,7 +522,6 @@ export default function Home() {
               <div className="ace-home-omr-banner">
                 <div className="ace-home-omr-copy">
                   <div className="ace-home-omr-title-row">
-                    <span className="ace-home-omr-badge-ico" aria-hidden="true">📊</span>
                     <h2>MCQs &amp; Full Length Papers</h2>
                   </div>
                   <p>Get ready for the real exam with authentic practice</p>
@@ -607,13 +606,13 @@ export default function Home() {
             {seo.staticPage === 'contact' && (
               <>
                 <h2>Get in Touch</h2>
-                <p>We are always here to help you on your journey to becoming a medical professional. Whether you have a question about our platform, need technical support, or want to share feedback, we'd love to hear from you!</p>
+                <p>Have a question about AceMDCAT, need technical support, or want to report a question? Reach out directly below.</p>
                 <br />
                 <h2>Contact Information</h2>
                 <ul style={{ listStyle: 'none', padding: 0 }}>
-                  <li>💬 <strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029Vb8KYZK9RZAUyyUEIf1C" target="_blank" rel="noopener noreferrer">Follow Official Channel</a></li>
-                  <li>📞 <strong>WhatsApp Support:</strong> 03074172603</li>
-                  <li>📍 <strong>Location:</strong> Online Platform for all Pakistani Students</li>
+                  <li><strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029Vb8KYZK9RZAUyyUEIf1C" target="_blank" rel="noopener noreferrer">Follow Official Channel</a></li>
+                  <li><strong>WhatsApp Support:</strong> 03074172603</li>
+                  <li><strong>Coverage:</strong> Online Platform for all Pakistani Students</li>
                 </ul>
                 <br />
                 <p>We aim to respond to all inquiries within 24 hours.</p>
@@ -838,9 +837,9 @@ export default function Home() {
                   <div className="lp-flp-badge">Full Syllabus 2026</div>
                   <h3 className="lp-flp-title">MDCAT FLP 1 — Comprehensive Mock</h3>
                   <div className="lp-flp-meta">
-                    <span>⏱️ 210 Minutes (3.5 Hours)</span>
-                    <span>📝 200 Questions</span>
-                    <span>🎯 Full PMDC Standard</span>
+                    <span>210 Minutes (3.5 Hours)</span>
+                    <span>200 Questions</span>
+                    <span>Full PMDC Standard</span>
                   </div>
                   <div className="lp-flp-breakdown">
                     <b>Bio: 68</b><b>Chem: 54</b><b>Phy: 54</b><b>Eng: 18</b><b>Logic: 6</b>
@@ -854,9 +853,9 @@ export default function Home() {
                   <div className="lp-flp-badge lp-flp-badge--amber">High-Yield Standard</div>
                   <h3 className="lp-flp-title">MDCAT FLP 2 — Advanced Mock</h3>
                   <div className="lp-flp-meta">
-                    <span>⏱️ 210 Minutes (3.5 Hours)</span>
-                    <span>📝 200 Questions</span>
-                    <span>🎯 High Difficulty Mix</span>
+                    <span>210 Minutes (3.5 Hours)</span>
+                    <span>200 Questions</span>
+                    <span>High Difficulty Mix</span>
                   </div>
                   <div className="lp-flp-breakdown">
                     <b>Bio: 68</b><b>Chem: 54</b><b>Phy: 54</b><b>Eng: 18</b><b>Logic: 6</b>
@@ -870,9 +869,9 @@ export default function Home() {
                   <div className="lp-flp-badge lp-flp-badge--purple">Speed & Stamina</div>
                   <h3 className="lp-flp-title">MDCAT FLP 3 — Speed Simulation</h3>
                   <div className="lp-flp-meta">
-                    <span>⏱️ 210 Minutes (3.5 Hours)</span>
-                    <span>📝 200 Questions</span>
-                    <span>🎯 Time Management Focus</span>
+                    <span>210 Minutes (3.5 Hours)</span>
+                    <span>200 Questions</span>
+                    <span>Time Management Focus</span>
                   </div>
                   <div className="lp-flp-breakdown">
                     <b>Bio: 68</b><b>Chem: 54</b><b>Phy: 54</b><b>Eng: 18</b><b>Logic: 6</b>
@@ -906,7 +905,7 @@ export default function Home() {
 
               <div className="lp-pastpapers-grid">
                 <Link to="/past-papers/nums-2026-answer-key" className="lp-pastpaper-card lp-pastpaper-card--featured">
-                  <div className="lp-pastpaper-tag">🔥 Latest Official 2026</div>
+                  <div className="lp-pastpaper-tag">Latest Official 2026</div>
                   <h3 className="lp-pastpaper-title">NUMS MDCAT 2026 Solved Paper & Answer Key</h3>
                   <p className="lp-pastpaper-desc">
                     Complete official answer key and fully solved test questions with step-by-step reasoning.
@@ -983,7 +982,7 @@ export default function Home() {
 
               <div className="lp-tools-grid">
                 <div className="lp-tool-card">
-                  <div className="lp-tool-icon">⚡</div>
+                  <div className="lp-tool-icon">01</div>
                   <h3 className="lp-tool-title">Interactive Flashcards</h3>
                   <p className="lp-tool-desc">
                     Rapid memory recall for Physics formula sheets, Biology terminology, and Organic reactions.
@@ -994,7 +993,7 @@ export default function Home() {
                 </div>
 
                 <div className="lp-tool-card">
-                  <div className="lp-tool-icon">📊</div>
+                  <div className="lp-tool-icon">02</div>
                   <h3 className="lp-tool-title">Performance Analytics</h3>
                   <p className="lp-tool-desc">
                     Identify your weakest chapters, review error patterns, and monitor your daily streak.
@@ -1005,10 +1004,10 @@ export default function Home() {
                 </div>
 
                 <div className="lp-tool-card">
-                  <div className="lp-tool-icon">🏆</div>
+                  <div className="lp-tool-icon">03</div>
                   <h3 className="lp-tool-title">National Leaderboard</h3>
                   <p className="lp-tool-desc">
-                    See where you stand among thousands of MDCAT aspirants across Pakistan in real-time.
+                    Compare your accuracy and solved MCQs with MDCAT students across Pakistan.
                   </p>
                   <Link className="lp-btn lp-btn-primary lp-btn-sm" to="/leaderboard">
                     Check Leaderboard →
@@ -1016,7 +1015,7 @@ export default function Home() {
                 </div>
 
                 <div className="lp-tool-card">
-                  <div className="lp-tool-icon">📢</div>
+                  <div className="lp-tool-icon">04</div>
                   <h3 className="lp-tool-title">WhatsApp Communities</h3>
                   <p className="lp-tool-desc">
                     Official PMDC news, daily challenge questions, and peer-to-peer discussion groups.
@@ -1083,7 +1082,7 @@ export default function Home() {
                 </div>
                 <div className="lp-faq-item">
                   <strong>How can I join the official WhatsApp student groups?</strong>
-                  <p>Click the "WhatsApp Groups 📢" button in the top navigation to follow our official channel and join the student discussion group.</p>
+                  <p>Click the &quot;WhatsApp Groups&quot; button in the top navigation to follow our official channel and join the student discussion group.</p>
                 </div>
               </div>
             </div>
@@ -1170,7 +1169,7 @@ export default function Home() {
         </div>
         <div className="lp-container ace-home-footer-bottom">
           <span>© 2026 AceMDCAT. All rights reserved.</span>
-          <span>Made with ❤️ in Pakistan</span>
+          <span>Built for Pakistani MDCAT Students</span>
         </div>
       </footer>
     </main>

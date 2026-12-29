@@ -155,7 +155,7 @@ export default function Register() {
               <AceBrandLogo variant="auth" height={46} />
             </Link>
             <div className="ace-auth-badge" style={{ margin: 0 }}>
-              <span aria-hidden="true">🚀</span> Start Your Journey Today
+              PMDC 2026 MDCAT Portal
             </div>
           </div>
           <h1 className="ace-auth-headline">
@@ -164,9 +164,9 @@ export default function Register() {
             <span>AceMDCAT</span> Account
           </h1>
           <p className="ace-auth-lead">
-            Join thousands of students preparing
+            Practice chapter-wise MCQs, full-length
             <br />
-            for MDCAT with confidence.
+            papers, and official past papers.
           </p>
 
           <div className="ace-auth-hero-stage">
