@@ -176,6 +176,9 @@ export const getUserFriendlyErrorMessage = (error, fallback = 'Something went wr
   }
 
   if (status === 429) {
+    if (error?.response?.data?.code !== 'RATE_LIMITED') {
+      return 'Server is busy right now. Please wait a few seconds and try again.'
+    }
     const seconds = Number(error?.response?.data?.retryAfterSeconds)
     return Number.isFinite(seconds) && seconds > 0
       ? `Too many attempts. Please wait ${seconds > 60 ? `${Math.ceil(seconds / 60)} minute(s)` : `${seconds} second(s)`} and try again.`
@@ -239,7 +242,7 @@ const isTransientFailure = (error) => {
     error?.code === 'ETIMEDOUT' ||
     !error?.response ||
     RETRYABLE_STATUS.has(status) ||
-    (status === 429 && method === 'GET')
+    (status === 429 && (method === 'GET' || error?.response?.data?.code !== 'RATE_LIMITED'))
   )
 }
 
