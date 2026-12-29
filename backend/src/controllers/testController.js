@@ -3,6 +3,9 @@ const TestSession = require('../models/TestSession')
 const Course = require('../models/Course')
 const mongoose = require('mongoose')
 const { SUBJECTS, getTeacherSubjects, normalizeSubject } = require('../utils/teacherSubjects')
+const { createTtlCache } = require('../utils/memoryCache')
+
+const leaderboardCache = createTtlCache({ ttlMs: 60_000, maxEntries: 30 })
 
 const buildTestFilter = async (req) => {
   const role = req.user.role?.name || ''
@@ -370,7 +373,10 @@ exports.getTestDetail = async (req, res) => {
 }
 
 const getLeaderboardRows = async (match, currentUserId) => {
-  const rows = await TestSession.aggregate([
+  const cacheKey = JSON.stringify(match || {})
+  let rows = leaderboardCache.get(cacheKey)
+  if (!rows) {
+    rows = await TestSession.aggregate([
     {
       $match: {
         ...match,
@@ -457,6 +463,8 @@ const getLeaderboardRows = async (match, currentUserId) => {
       },
     },
   ])
+    leaderboardCache.set(cacheKey, rows)
+  }
 
   return rows.map((row, index) => {
     const name = `${row.firstName || ''} ${row.lastName || ''}`.trim() || 'Student'
