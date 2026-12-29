@@ -3731,9 +3731,9 @@ html:not([data-theme="dark"]) .landing {
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav {
-  background: linear-gradient(180deg, #00382b 0%, #004536 100%) !important;
-  border-bottom: 1.5px solid rgba(212, 243, 74, 0.32) !important;
-  box-shadow: 0 4px 16px rgba(0, 28, 22, 0.18) !important;
+  background: #004B3A !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
@@ -3752,10 +3752,14 @@ html:not([data-theme="dark"]) .landing .lp-nav .lp-brand img {
   filter: none !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle {
+html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle,
+html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle:focus,
+html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle--active {
   background: rgba(255, 255, 255, 0.1) !important;
-  border: 1.5px solid rgba(212, 243, 74, 0.45) !important;
+  border: 1.5px solid rgba(212, 243, 74, 0.5) !important;
   color: #ffffff !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-bar {
@@ -3777,6 +3781,20 @@ html:not([data-theme="dark"]) .landing .lp-community-pill {
   border: 1px solid rgba(212, 243, 74, 0.45) !important;
   color: #D4F34A !important;
   font-weight: 700 !important;
+}
+
+@media (max-width: 1024px) {
+  html:not([data-theme="dark"]) .landing .lp-links--open .lp-community-pill {
+    background: #ecfccb !important;
+    border: 1.5px solid #84cc16 !important;
+    color: #004B3A !important;
+  }
+
+  html:not([data-theme="dark"]) .landing .lp-links--open .lp-btn-ghost {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
 }
 
 html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-ghost {
