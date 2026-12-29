@@ -373,6 +373,17 @@ export default function Home() {
                 Calculate 2026 Aggregate
               </Link>
             </div>
+            <div className="ace-hero-photo-fan" aria-label="MDCAT preparation highlights">
+              <div className="ace-hero-fan-card ace-hero-fan-card--left">
+                <img src="/ace-visual-student-study.jpg" alt="Pakistani MDCAT student studying" decoding="async" />
+              </div>
+              <div className="ace-hero-fan-card ace-hero-fan-card--center">
+                <img src="/ace-visual-stethoscope-exam.jpg" alt="Medical stethoscope, textbook, and OMR exam sheet" decoding="async" />
+              </div>
+              <div className="ace-hero-fan-card ace-hero-fan-card--right">
+                <img src="/ace-visual-future-doctors.jpg" alt="Young Pakistani medical students in white coats" decoding="async" />
+              </div>
+            </div>
             <div className="ace-gazette-boards" aria-label="Provincial MDCAT Boards">
               {[
                 { to: '/uhs-mdcat-punjab', region: 'Punjab', code: 'UHS' },
