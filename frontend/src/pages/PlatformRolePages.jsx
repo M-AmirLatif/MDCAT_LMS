@@ -1406,25 +1406,47 @@ export function AdminActivityPage() {
           </button>
         </div>
 
-        <div className="ace-tabs" style={{ marginBottom: 12 }}>
-          {[
-            { key: 'overview', label: 'Daily / Weekly / Monthly & Top Pages' },
-            { key: 'users', label: `Users & Teachers (${analytics.userSummaries?.length || 0})` },
-            { key: 'feed', label: `Live Minor Activity (${feedPagination.total || 0})` },
-            { key: 'submissions', label: `MCQ Test Submissions (${pagination.total || 0})` },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              className={`ace-tab ${activeView === tab.key ? 'is-active' : ''}`}
-              onClick={() => setActiveView(tab.key)}
-              type="button"
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div
+          style={{
+            background: '#f0fdf4',
+            border: '1.5px solid #86efac',
+            borderRadius: 14,
+            padding: '10px 12px',
+            marginBottom: 12,
+          }}
+        >
+          <div className="ace-tabs">
+            {[
+              { key: 'overview', label: 'Daily / Weekly / Monthly & Top Pages' },
+              { key: 'users', label: `Users & Teachers (${analytics.userSummaries?.length || 0})` },
+              { key: 'feed', label: `Live Minor Activity (${feedPagination.total || 0})` },
+              { key: 'submissions', label: `MCQ Test Submissions (${pagination.total || 0})` },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                className={`ace-tab ${activeView === tab.key ? 'is-active' : ''}`}
+                onClick={() => setActiveView(tab.key)}
+                type="button"
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 12,
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            background: '#f8fafc',
+            border: '1.5px solid #cbd5e1',
+            borderRadius: 14,
+            padding: '12px 14px',
+          }}
+        >
           <div className="ace-tabs">
             {[
               { key: 'today', label: 'Today' },
@@ -1449,7 +1471,7 @@ export function AdminActivityPage() {
               <>
                 <select
                   className="ace-input"
-                  style={{ width: 'auto', minWidth: '140px' }}
+                  style={{ width: 'auto', minWidth: '140px', border: '1.5px solid #94a3b8', background: '#ffffff' }}
                   value={roleFilter}
                   onChange={(e) => { setRoleFilter(e.target.value); setFeedPage(1) }}
                 >
@@ -1462,7 +1484,7 @@ export function AdminActivityPage() {
 
                 <select
                   className="ace-input"
-                  style={{ width: 'auto', minWidth: '165px' }}
+                  style={{ width: 'auto', minWidth: '165px', border: '1.5px solid #94a3b8', background: '#ffffff' }}
                   value={categoryFilter}
                   onChange={(e) => { setCategoryFilter(e.target.value); setFeedPage(1) }}
                 >
@@ -1478,7 +1500,7 @@ export function AdminActivityPage() {
             ) : (
               <select
                 className="ace-input"
-                style={{ width: 'auto', minWidth: '180px' }}
+                style={{ width: 'auto', minWidth: '180px', border: '1.5px solid #94a3b8', background: '#ffffff' }}
                 value={subject}
                 onChange={(e) => { setSubject(e.target.value); setPage(1) }}
               >
@@ -1494,7 +1516,7 @@ export function AdminActivityPage() {
 
             <input
               className="ace-input"
-              style={{ minWidth: 230, width: 'auto' }}
+              style={{ minWidth: 230, width: 'auto', border: '1.5px solid #94a3b8', background: '#ffffff' }}
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -1504,10 +1526,21 @@ export function AdminActivityPage() {
         </div>
 
         {activeView === 'overview' && (
-          <div style={{ display: 'grid', gap: 20, marginTop: 14 }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-                <h3 style={{ margin: 0, fontSize: 16 }}>Distinct Users &amp; Activity by {granularity === 'day' ? 'Day' : granularity === 'week' ? 'Week' : 'Month'}</h3>
+          <div style={{ display: 'grid', gap: 20, marginTop: 16 }}>
+            <div style={{ border: '1.5px solid #86efac', borderRadius: 14, overflow: 'hidden', background: '#ffffff' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  padding: '12px 16px',
+                  background: 'linear-gradient(90deg, #ecfdf5 0%, #f8fafc 100%)',
+                  borderBottom: '1.5px solid #bbf7d0',
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: 16, color: '#064e3b' }}>Distinct Users &amp; Activity by {granularity === 'day' ? 'Day' : granularity === 'week' ? 'Week' : 'Month'}</h3>
                 <div className="ace-tabs">
                   {[
                     { key: 'day', label: 'Daily' },
@@ -1526,10 +1559,10 @@ export function AdminActivityPage() {
                 </div>
               </div>
 
-              <div className="ace-table-wrap">
+              <div className="ace-table-wrap" style={{ border: 'none', borderRadius: 0 }}>
                 <table className="ace-table">
                   <thead>
-                    <tr>
+                    <tr style={{ background: '#f0fdf4' }}>
                       <th>Period</th>
                       <th>Distinct Users</th>
                       <th>Registered</th>
@@ -1558,12 +1591,20 @@ export function AdminActivityPage() {
               </div>
             </div>
 
-            <div>
-              <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>Most Visited Pages</h3>
-              <div className="ace-table-wrap">
+            <div style={{ border: '1.5px solid #93c5fd', borderRadius: 14, overflow: 'hidden', background: '#ffffff' }}>
+              <div
+                style={{
+                  padding: '12px 16px',
+                  background: 'linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%)',
+                  borderBottom: '1.5px solid #bfdbfe',
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: 16, color: '#1e3a8a' }}>Most Visited Pages</h3>
+              </div>
+              <div className="ace-table-wrap" style={{ border: 'none', borderRadius: 0 }}>
                 <table className="ace-table">
                   <thead>
-                    <tr>
+                    <tr style={{ background: '#eff6ff' }}>
                       <th>Page URL</th>
                       <th>Visits</th>
                       <th>Distinct Visitors</th>
@@ -1591,54 +1632,62 @@ export function AdminActivityPage() {
         )}
 
         {activeView === 'users' && (
-          <div className="ace-table-wrap" style={{ marginTop: 14 }}>
-            <table className="ace-table">
-              <thead>
-                <tr>
-                  <th>User / Visitor</th>
-                  <th>Role</th>
-                  <th>Page Visits</th>
-                  <th>MCQs Solved</th>
-                  <th>Time Spent</th>
-                  <th>Teacher Actions</th>
-                  <th>Last Page &amp; Action</th>
-                  <th>Last Active</th>
-                </tr>
-              </thead>
-              <tbody>
-                {analytics.userSummaries.length === 0 ? (
-                  <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No user activity recorded for this range yet.</td></tr>
-                ) : analytics.userSummaries.map((u) => (
-                  <tr key={u._id} style={{ cursor: 'pointer' }} onClick={() => openUserTimeline(u._id)}>
-                    <td>
-                      <strong style={{ color: 'var(--ace-blue)', textDecoration: 'underline' }}>
-                        {u.userName || (u.role === 'guest' ? `Guest (${String(u.visitorId || '').slice(0, 8)})` : 'User')}
-                      </strong>
-                      {u.userEmail ? <div style={{ fontSize: 12, color: 'var(--ace-text-muted)' }}>{u.userEmail}</div> : null}
-                    </td>
-                    <td><span className={`ace-badge ${roleBadgeClass(u.role)}`} style={{ textTransform: 'capitalize' }}>{u.role}</span></td>
-                    <td>{u.pageViews}</td>
-                    <td><strong>{u.mcqsSolved}</strong></td>
-                    <td>{formatDuration(u.timeSpentSeconds)}</td>
-                    <td>{u.teacherActions}</td>
-                    <td>
-                      <div style={{ fontSize: 12.5 }}>{u.lastPath || '-'}</div>
-                      <small style={{ color: 'var(--ace-text-muted)' }}>{u.lastAction || ''}</small>
-                    </td>
-                    <td style={{ fontSize: 12.5 }}>{formatDateTime(u.lastActiveAt)}</td>
+          <div style={{ border: '1.5px solid #fcd34d', borderRadius: 14, overflow: 'hidden', background: '#ffffff', marginTop: 16 }}>
+            <div style={{ padding: '12px 16px', background: 'linear-gradient(90deg, #fefce8 0%, #f8fafc 100%)', borderBottom: '1.5px solid #fde68a' }}>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#78350f' }}>Users &amp; Teachers Activity Summary (Click any row for full timeline)</h3>
+            </div>
+            <div className="ace-table-wrap" style={{ border: 'none', borderRadius: 0 }}>
+              <table className="ace-table">
+                <thead>
+                  <tr style={{ background: '#fefce8' }}>
+                    <th>User / Visitor</th>
+                    <th>Role</th>
+                    <th>Page Visits</th>
+                    <th>MCQs Solved</th>
+                    <th>Time Spent</th>
+                    <th>Teacher Actions</th>
+                    <th>Last Page &amp; Action</th>
+                    <th>Last Active</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {analytics.userSummaries.length === 0 ? (
+                    <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--ace-text-muted)' }}>No user activity recorded for this range yet.</td></tr>
+                  ) : analytics.userSummaries.map((u) => (
+                    <tr key={u._id} style={{ cursor: 'pointer' }} onClick={() => openUserTimeline(u._id)}>
+                      <td>
+                        <strong style={{ color: 'var(--ace-blue)', textDecoration: 'underline' }}>
+                          {u.userName || (u.role === 'guest' ? `Guest (${String(u.visitorId || '').slice(0, 8)})` : 'User')}
+                        </strong>
+                        {u.userEmail ? <div style={{ fontSize: 12, color: 'var(--ace-text-muted)' }}>{u.userEmail}</div> : null}
+                      </td>
+                      <td><span className={`ace-badge ${roleBadgeClass(u.role)}`} style={{ textTransform: 'capitalize' }}>{u.role}</span></td>
+                      <td>{u.pageViews}</td>
+                      <td><strong>{u.mcqsSolved}</strong></td>
+                      <td>{formatDuration(u.timeSpentSeconds)}</td>
+                      <td>{u.teacherActions}</td>
+                      <td>
+                        <div style={{ fontSize: 12.5 }}>{u.lastPath || '-'}</div>
+                        <small style={{ color: 'var(--ace-text-muted)' }}>{u.lastAction || ''}</small>
+                      </td>
+                      <td style={{ fontSize: 12.5 }}>{formatDateTime(u.lastActiveAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
         {activeView === 'feed' && (
-          <>
-            <div className="ace-table-wrap" style={{ marginTop: 14 }}>
+          <div style={{ border: '1.5px solid #cbd5e1', borderRadius: 14, overflow: 'hidden', background: '#ffffff', marginTop: 16 }}>
+            <div style={{ padding: '12px 16px', background: 'linear-gradient(90deg, #f1f5f9 0%, #f8fafc 100%)', borderBottom: '1.5px solid #cbd5e1' }}>
+              <h3 style={{ margin: 0, fontSize: 16, color: '#0f172a' }}>Live Minor Activity Feed</h3>
+            </div>
+            <div className="ace-table-wrap" style={{ border: 'none', borderRadius: 0 }}>
               <table className="ace-table">
                 <thead>
-                  <tr>
+                  <tr style={{ background: '#f1f5f9' }}>
                     <th>Time</th>
                     <th>User / Visitor</th>
                     <th>Role</th>
@@ -1687,7 +1736,7 @@ export function AdminActivityPage() {
             </div>
 
             {feedPagination.pages > 1 ? (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--ace-border-subtle)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderTop: '1px solid #e2e8f0', background: '#f8fafc' }}>
                 <span style={{ fontSize: '13px', color: 'var(--ace-text-muted)' }}>
                   Page {feedPagination.page} of {feedPagination.pages} ({feedPagination.total} events)
                 </span>
@@ -1697,7 +1746,7 @@ export function AdminActivityPage() {
                 </div>
               </div>
             ) : null}
-          </>
+          </div>
         )}
 
         {activeView === 'submissions' && (
