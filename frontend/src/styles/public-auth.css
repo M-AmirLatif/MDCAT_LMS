@@ -1349,7 +1349,7 @@ html:not([data-theme="dark"]) .ace-auth-topbar {
   z-index: 2;
   max-width: 980px;
   margin: 0 auto;
-  padding: 6px 24px 0;
+  padding: 18px 24px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1414,12 +1414,12 @@ html:not([data-theme="dark"]) .ace-auth-main {
   position: relative;
   max-width: 980px;
   margin: 0 auto;
-  padding: 8px 24px 24px;
-  min-height: calc(100vh - 46px);
+  padding: 20px 24px 36px;
+  min-height: calc(100vh - 76px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 410px);
   gap: 32px;
-  align-items: start;
+  align-items: center;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -1432,7 +1432,7 @@ html:not([data-theme="dark"]) .ace-auth-hero {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding-top: 8px;
+  padding-top: 0;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -3726,13 +3726,20 @@ html:not([data-theme="dark"]) .landing .lp-nav {
   backdrop-filter: none !important;
 }
 
-html:not([data-theme="dark"]) .landing .lp-brand,
+html:not([data-theme="dark"]) .landing .lp-brand {
+  background: #f8fafc !important;
+  padding: 4px 10px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #D4F34A !important;
+  color: #004B3A !important;
+}
+
 html:not([data-theme="dark"]) .landing .lp-brand span {
-  color: #ffffff !important;
+  color: #004B3A !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav .lp-brand img {
-  filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(212, 243, 74, 0.85)) !important;
+  filter: none !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav .lp-menu-toggle {
