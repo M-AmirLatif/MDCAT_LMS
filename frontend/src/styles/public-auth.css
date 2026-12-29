@@ -3727,15 +3727,14 @@ html:not([data-theme="dark"]) .landing .lp-nav {
 }
 
 html:not([data-theme="dark"]) .landing .lp-brand {
-  background: #f8fafc !important;
-  padding: 4px 10px !important;
-  border-radius: 10px !important;
-  border: 1.5px solid #D4F34A !important;
-  color: #004B3A !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-brand span {
-  color: #004B3A !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="dark"]) .landing .lp-nav .lp-brand img {

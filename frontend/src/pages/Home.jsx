@@ -277,7 +277,7 @@ export default function Home() {
 
       <header className="lp-nav ace-home-nav">
         <Link className="lp-brand" to="/">
-          <AceBrandLogo variant="nav" height={42} />
+          <AceBrandLogo variant="emerald" height={42} />
         </Link>
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
