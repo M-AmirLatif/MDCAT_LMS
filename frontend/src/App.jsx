@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import ErrorBoundary from './components/ErrorBoundary'
-import { warmBackend } from './services/api'
+import API, { warmBackend } from './services/api'
 const NumsPaperKey2026 = lazyWithRetry(() => import('./pages/NumsPaperKey2026'), 'nums-key-2026')
 import './App.css'
 
@@ -444,6 +444,8 @@ function App() {
       import('./pages/AggregateCalculator').catch(() => {})
       import('./pages/MdcatSyllabus2026').catch(() => {})
       import('./pages/BlogList').catch(() => {})
+      API.get('/mcqs/subjects/summary').catch(() => {})
+      API.get('/public/stats').catch(() => {})
     }
     if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
       const id = window.requestIdleCallback(preloadCoreRoutes, { timeout: 2500 })

@@ -42,7 +42,7 @@ const getStaleTime = (url = '') => {
   // Attempt results are invalidated immediately by every submit mutation. A short
   // window lets the chapter screen warm this request before Start Quiz is clicked.
   if (/latest-attempt/i.test(url)) return 30 * 1000
-  if (/notifications|payments|subscriptions|auth\/profile/i.test(url)) return 30 * 1000
+  if (/notifications|payments|subscriptions|auth\/profile|\/tests\/|\/flashcards\/stats/i.test(url)) return 30 * 1000
   if (/subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|public\/stats/i.test(url)) return 5 * 60 * 1000
   return 2 * 60 * 1000
 }
@@ -50,7 +50,7 @@ const getStaleTime = (url = '') => {
 const SWR_PREFIX = 'ace_swr_v1:'
 const SWR_MAX_AGE_MS = 30 * 60 * 1000
 const isSwrEligibleUrl = (url = '') =>
-  /public\/stats|subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|^\/?blog(?:\/|\?|$)/i.test(String(url))
+  /public\/stats|subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|^\/?blog(?:\/|\?|$)|\/tests\/(?:summary|my|subjects|leaderboard)|\/flashcards\/stats/i.test(String(url))
 
 const readSwrCache = (cacheKey) => {
   try {
@@ -86,17 +86,19 @@ API.get = (url, config = {}) => {
 
   const normalizedUrl = String(url)
   const serializedParams = stableSerialize(config.params || {})
+  const userScope = getCacheScope()
   const queryKey = [
     'api-get',
-    getCacheScope(),
+    userScope,
     normalizedUrl,
     serializedParams,
   ]
 
   const staleTime = getStaleTime(normalizedUrl)
   const swrEligible = isSwrEligibleUrl(normalizedUrl)
+  const swrStorageKey = `${userScope}:${normalizedUrl}:${serializedParams}`
   if (swrEligible && !queryClient.getQueryData(queryKey)) {
-    const swrEntry = readSwrCache(`${normalizedUrl}:${serializedParams}`)
+    const swrEntry = readSwrCache(swrStorageKey)
     if (swrEntry?.payload) {
       queryClient.setQueryData(queryKey, swrEntry.payload, { updatedAt: swrEntry.ts })
     }
@@ -114,7 +116,7 @@ API.get = (url, config = {}) => {
         headers: response.headers,
       }
       if (swrEligible) {
-        writeSwrCache(`${normalizedUrl}:${serializedParams}`, result)
+        writeSwrCache(swrStorageKey, result)
       }
       return result
     },
