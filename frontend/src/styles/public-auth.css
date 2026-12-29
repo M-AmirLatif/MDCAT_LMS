@@ -1447,6 +1447,10 @@ html:not([data-theme="dark"]) .ace-auth-hero {
   html body .ace-auth-page--register .ace-auth-hero-stage {
     margin-top: 34px;
   }
+
+  html body .ace-auth-page--register .ace-auth-visual--register {
+    margin-top: -28px;
+  }
 }
 
 .ace-auth-badge {
