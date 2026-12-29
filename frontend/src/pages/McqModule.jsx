@@ -2224,6 +2224,7 @@ function McqList() {
   const [csvTargetSubject, setCsvTargetSubject] = useState('Biology')
   const [csvUploadMode, setCsvUploadMode] = useState('append')
   const [lockMessage, setLockMessage] = useState('')
+  const [loadError, setLoadError] = useState('')
   const [chapter, setChapter] = useState(null)
   const [topics, setTopics] = useState([])
   const [mcqs, setMcqs] = useState([])
@@ -2401,6 +2402,7 @@ function McqList() {
 
   const load = async (forceRefresh = false) => {
     setLoading(true)
+    setLoadError('')
     try {
       const params = new URLSearchParams()
       if (selectedTopicId) params.set('topicId', selectedTopicId)
@@ -2430,7 +2432,9 @@ function McqList() {
         setLockMessage(error.response.data.error)
         return
       }
-      toast.error(getUserFriendlyErrorMessage(error, 'We could not load the MCQs right now.'))
+      const friendlyMessage = getUserFriendlyErrorMessage(error, 'We could not load the MCQs right now.')
+      setLoadError(friendlyMessage)
+      toast.error(friendlyMessage)
     } finally {
       setLoading(false)
     }
@@ -3052,6 +3056,24 @@ function McqList() {
                 </div>
               )}
             </>
+          ) : loadError ? (
+            <div className="workspace-card">
+              <div className="workspace-card-body">
+                <EmptyState
+                  title="Could not load MCQs"
+                  text={loadError}
+                  action={
+                    <button
+                      className="btn btn-primary"
+                      type="button"
+                      onClick={() => load(true)}
+                    >
+                      Retry
+                    </button>
+                  }
+                />
+              </div>
+            </div>
           ) : (
             <div className="workspace-card">
               <div className="workspace-card-body">
@@ -3292,7 +3314,25 @@ function McqList() {
                 </section>
               </>
             )
-          ) : (
+          ) : loadError ? (
+              <div className="workspace-card">
+                <div className="workspace-card-body">
+                  <EmptyState
+                    title="Could not load MCQs"
+                    text={loadError}
+                    action={
+                      <button
+                        className="btn btn-primary"
+                        type="button"
+                        onClick={() => load(true)}
+                      >
+                        Retry
+                      </button>
+                    }
+                  />
+                </div>
+              </div>
+            ) : (
               <div className="workspace-card">
                 <div className="workspace-card-body">
                   <EmptyState
