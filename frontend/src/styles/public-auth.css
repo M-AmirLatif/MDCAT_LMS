@@ -3825,7 +3825,7 @@ html:not([data-theme="dark"]) .landing .lp-actions .lp-btn-primary:hover {
 html:not([data-theme="dark"]) .landing .ace-home-hero {
   background: #004B3A !important;
   background-image: none !important;
-  border-bottom: 4px solid #D4F34A !important;
+  border-bottom: none !important;
 }
 
 html:not([data-theme="dark"]) .landing .ace-home-hero .ace-home-bg-glow {
