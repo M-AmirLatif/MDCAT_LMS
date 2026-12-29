@@ -1657,9 +1657,19 @@ export function AdminActivityPage() {
                       <td>
                         <button
                           type="button"
-                          className="ace-btn ace-btn--ghost ace-btn--sm"
-                          style={{ padding: 0, textAlign: 'left', color: 'var(--ace-blue)' }}
                           onClick={() => openUserTimeline(ev.userId ? `u:${ev.userId}` : `v:${ev.visitorId}`)}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            padding: 0,
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            color: 'var(--ace-blue)',
+                            fontWeight: 700,
+                            fontSize: '13.5px',
+                            textDecoration: 'underline',
+                          }}
+                          title="Click to view full user timeline"
                         >
                           {ev.userName || `Guest (${String(ev.visitorId || '').slice(0, 8)})`}
                         </button>
