@@ -893,10 +893,18 @@ export function formatFormulasInText(text) {
     })
   }).join('')
 
+  // Pass 1.5: Wrap base^(\cmd) or base_(\cmd) (e.g. PV^\gamma, x^\alpha, T_\text{c}) before Pass 2 splits out \gamma
+  let pass1b = mapNonMath(pass1, (s) =>
+    s.replace(
+      /(?<![A-Za-z0-9$_\\])([A-Za-z0-9().]+(?:\s*[_^]\s*(?:\{[^{}]+\}|\\[A-Za-z]+(?:\{[^{}]*\})?|[A-Za-z0-9+\-]+))*?\s*[_^]\s*(?:\{[^{}]*\\[A-Za-z]+[^{}]*\}|\\[A-Za-z]+(?:\{[^{}]*\})?))/g,
+      (tok) => `$${sanitizeLatexForKaTeX(tok.replace(/\s*([_^])\s*/g, '$1'))}$`,
+    )
+  )
+
   // Pass 2: Greek math expressions with divisions/multipliers: \lambda /2, 2\lambda, \pi/180 radians, etc.
   const greekExprRegex = /(?<![A-Za-z0-9])(\d*\s*\\(?:alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega|Delta|Sigma)\b(?:\s*\\(?:Delta|Sigma|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|chi|psi|omega)\b)*(?:\s*[A-Z0-9]\b)?(?:\s*\/\s*\d+)?)(?![A-Za-z0-9])/g
 
-  let pass2 = splitByMathDelimiters(pass1).map((seg) => {
+  let pass2 = splitByMathDelimiters(pass1b).map((seg) => {
     if (seg.type === 'math') return seg.content
     let current = seg.content
     return current.replace(greekExprRegex, (match) => {
@@ -935,7 +943,9 @@ export function formatFormulasInText(text) {
     return res
   })
 
-  // Pass 5: Merge any \sqrt followed by $...$ and wrap remaining raw carets (e.g. C^2N^-1m^-2, 0.5^2, (nC)V^2)
+  // Pass 5: Merge any \sqrt / base^ / base_ followed by $...$ and wrap remaining raw carets (e.g. C^2N^-1m^-2, 0.5^2, (nC)V^2)
+  pass4 = pass4.replace(/([A-Za-z0-9_)\]]+)\s*\^\s*\$([^$]+)\$/g, (_, base, exp) => `$${base}^{${exp.trim()}}$`)
+  pass4 = pass4.replace(/([A-Za-z0-9)\]]+)\s*_\s*\$([^$]+)\$/g, (_, base, sub) => `$${base}_{${sub.trim()}}$`)
   pass4 = pass4.replace(/\\sqrt\s*\$([^$]+)\$/g, (_, inner) => `$\\sqrt{${inner.trim()}}$`)
   pass4 = pass4.replace(/(?<![A-Za-z0-9$_])([0-9A-Za-z_]+)\s*\/\s*\$(\\sqrt[^$]+)\$/g, (_, num, mathDen) => `$\\frac{${num}}{${mathDen}}$`)
   pass4 = mapNonMath(pass4, (s) =>
