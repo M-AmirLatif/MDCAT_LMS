@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import API, { getUserFriendlyErrorMessage } from '../services/api'
+import API, { getCachedApiData, getUserFriendlyErrorMessage } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import './PlatformPages.css'
 
@@ -78,13 +78,13 @@ function LeaderboardTable({ rows = [], currentStudent, showSubject = false }) {
 
 export default function PlatformLeaderboard() {
   const { user } = useAuth()
-  const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [data, setData] = useState(() => getCachedApiData('/tests/leaderboard', { limit: 50 }))
+  const [loading, setLoading] = useState(() => !getCachedApiData('/tests/leaderboard', { limit: 50 }))
   const [activeTab, setActiveTab] = useState('overall')
 
   useEffect(() => {
     let alive = true
-    setLoading(true)
+    if (!data) setLoading(true)
     API.get('/tests/leaderboard', { params: { limit: 50 } })
       .then((res) => {
         if (alive) setData(res.data)
@@ -132,7 +132,7 @@ export default function PlatformLeaderboard() {
         {user?.role === 'student' ? (
           <div className="ace-card ace-stat-card ace-stat-card--gold">
             <div className="ace-stat-top"><span>Your Rank</span></div>
-            <strong className="ace-stat-value">{currentStudent ? `#${currentStudent.rank}` : '—'}</strong>
+            <strong className="ace-stat-value">{loading ? '…' : currentStudent ? `#${currentStudent.rank}` : '—'}</strong>
             <span className="ace-stat-hint">Based on your submitted attempts</span>
           </div>
         ) : null}

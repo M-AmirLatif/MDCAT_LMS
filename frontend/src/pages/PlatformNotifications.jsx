@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import API, { getUserFriendlyErrorMessage } from '../services/api'
+import API, { getCachedApiData, getUserFriendlyErrorMessage } from '../services/api'
 import './PlatformPages.css'
 
 const filterOptions = [
@@ -74,14 +74,17 @@ const normalizeNotification = (item) => {
 }
 
 export default function PlatformNotifications() {
-  const [notifications, setNotifications] = useState([])
+  const [notifications, setNotifications] = useState(() => {
+    const cached = getCachedApiData('/notifications?limit=100')
+    return (cached?.notifications || []).map(normalizeNotification)
+  })
   const [activeFilter, setActiveFilter] = useState('all')
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !getCachedApiData('/notifications?limit=100'))
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   useEffect(() => {
     let alive = true
-    setLoading(true)
+    if (!getCachedApiData('/notifications?limit=100')) setLoading(true)
 
     API.get('/notifications?limit=100')
       .then((res) => {

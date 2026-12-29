@@ -50,7 +50,21 @@ const getStaleTime = (url = '') => {
 const SWR_PREFIX = 'ace_swr_v1:'
 const SWR_MAX_AGE_MS = 30 * 60 * 1000
 const isSwrEligibleUrl = (url = '') =>
-  /public\/stats|subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|^\/?blog(?:\/|\?|$)|\/tests\/(?:summary|my|subjects|leaderboard)|\/flashcards\/stats/i.test(String(url))
+  /public\/stats|subjects\/summary|\/chapters(?:\?|$)|\/courses(?:\?|$)|^\/?blog(?:\/|\?|$)|\/tests\/(?:summary|my|subjects|leaderboard)|\/flashcards\/(?:stats|due)|^\/?notifications(?:\?|$)/i.test(String(url))
+
+export const getCachedApiData = (url, params = {}) => {
+  const normalizedUrl = String(url)
+  const serializedParams = stableSerialize(params || {})
+  const userScope = getCacheScope()
+  const queryKey = ['api-get', userScope, normalizedUrl, serializedParams]
+  const inMem = queryClient.getQueryData(queryKey)
+  if (inMem?.data) return inMem.data
+  if (isSwrEligibleUrl(normalizedUrl)) {
+    const swr = readSwrCache(`${userScope}:${normalizedUrl}:${serializedParams}`)
+    if (swr?.payload?.data) return swr.payload.data
+  }
+  return null
+}
 
 const readSwrCache = (cacheKey) => {
   try {

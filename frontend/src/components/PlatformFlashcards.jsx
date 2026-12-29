@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
-import API, { getUserFriendlyErrorMessage } from '../services/api'
+import API, { getCachedApiData, getUserFriendlyErrorMessage } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import MCQRenderer from './MCQRenderer'
 
@@ -10,26 +10,31 @@ export default function PlatformFlashcards() {
   const { user } = useAuth()
   const navigate = useNavigate()
   
-  const [stats, setStats] = useState({ total: 0, due: 0 })
-  const [cards, setCards] = useState([])
-  const [loading, setLoading] = useState(true)
+  const cachedStats = getCachedApiData('/flashcards/stats')
+  const cachedDue = getCachedApiData('/flashcards/due')
+  const [stats, setStats] = useState(() => (cachedStats ? { total: cachedStats.total, due: cachedStats.due } : null))
+  const [cards, setCards] = useState(() => cachedDue?.flashcards || [])
+  const [loading, setLoading] = useState(() => !(cachedStats && cachedDue))
   const [currentIndex, setCurrentIndex] = useState(0)
   const [showAnswer, setShowAnswer] = useState(false)
   const [reviewing, setReviewing] = useState(false)
 
-  const loadData = async () => {
-    setLoading(true)
+  const loadData = async (forceFresh = false) => {
+    if (!stats) setLoading(true)
     try {
+      const reqOpts = forceFresh ? { skipQueryCache: true } : undefined
       const [statsRes, cardsRes] = await Promise.all([
-        API.get('/flashcards/stats', { skipQueryCache: true }),
-        API.get('/flashcards/due', { skipQueryCache: true })
+        API.get('/flashcards/stats', reqOpts),
+        API.get('/flashcards/due', reqOpts)
       ])
       setStats({ total: statsRes.data.total, due: statsRes.data.due })
       setCards(cardsRes.data.flashcards || [])
     } catch (err) {
       // Silently fail - show empty state instead of error toast
-      setStats({ total: 0, due: 0 })
-      setCards([])
+      if (!stats) {
+        setStats({ total: 0, due: 0 })
+        setCards([])
+      }
     } finally {
       setLoading(false)
     }
@@ -55,7 +60,7 @@ export default function PlatformFlashcards() {
         setCurrentIndex(prev => prev + 1)
       } else {
         setShowAnswer(false)
-        await loadData()
+        await loadData(true)
         setCurrentIndex(0)
       }
     } catch (err) {
@@ -89,9 +94,9 @@ export default function PlatformFlashcards() {
           <p className="ace-page-sub">Master your weak concepts using SM-2 spaced repetition. Cards adapt to your recall rating.</p>
         </div>
         <div className="ace-actions">
-          <span className="ace-badge ace-badge--neutral">{stats.total} Total Saved</span>
-          <span className={`ace-badge ${stats.due > 0 ? 'ace-badge--gold' : 'ace-badge--emerald'}`}>
-            {stats.due} Due Today
+          <span className="ace-badge ace-badge--neutral">{stats ? `${stats.total} Total Saved` : 'Loading…'}</span>
+          <span className={`ace-badge ${stats?.due > 0 ? 'ace-badge--gold' : 'ace-badge--emerald'}`}>
+            {stats ? `${stats.due} Due Today` : '…'}
           </span>
         </div>
       </section>
