@@ -436,6 +436,23 @@ function AppRoutes() {
 }
 
 function App() {
+  useEffect(() => {
+    const preloadCoreRoutes = () => {
+      import('./pages/McqModule').catch(() => {})
+      import('./pages/PlatformDashboard').catch(() => {})
+      import('./pages/PlatformPerformance').catch(() => {})
+      import('./pages/AggregateCalculator').catch(() => {})
+      import('./pages/MdcatSyllabus2026').catch(() => {})
+      import('./pages/BlogList').catch(() => {})
+    }
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadCoreRoutes, { timeout: 2500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const timer = setTimeout(preloadCoreRoutes, 900)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <HelmetProvider>
     <Router>

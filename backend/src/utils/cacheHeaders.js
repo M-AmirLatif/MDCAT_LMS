@@ -13,7 +13,7 @@ function setEdgeCacheHeaders(res, { maxAge = 60, sMaxAge = 300, staleWhileRevali
 
 function cacheAnonymousEdge(options = {}) {
   return (req, res, next) => {
-    if (req.method === 'GET' && !req.headers.authorization && !req.user) {
+    if ((req.method === 'GET' || req.method === 'HEAD') && !req.headers.authorization && !req.user) {
       setEdgeCacheHeaders(res, options)
     } else {
       res.set('Cache-Control', 'private, no-store')
