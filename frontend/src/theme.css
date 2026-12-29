@@ -7183,13 +7183,17 @@ html:not([data-theme="dark"]) [class*="badge--logic"],
 }
 
 .katex {
-  font-size: 1.15em !important;
+  font-size: 1.02em !important;
   line-height: 1.2 !important;
   text-rendering: auto !important;
   white-space: nowrap !important;
   display: inline-block !important;
   vertical-align: middle !important;
   border: none !important;
+}
+
+.katex-display .katex {
+  font-size: 1.08em !important;
 }
 
 .katex .katex-html {
@@ -7288,16 +7292,17 @@ html:not([data-theme="dark"]) [class*="badge--logic"],
   stroke: currentColor !important;
 }
 
-.katex .sizing.reset-size6.size3 {
-  font-size: 0.7em !important;
+/* Keep inline fractions readable without shrinking dramatically below surrounding text */
+.katex .mfrac .sizing.reset-size6.size3 {
+  font-size: 0.84em !important;
 }
 
-.katex .sizing.reset-size3.size1 {
-  font-size: 0.7em !important;
+.katex .mfrac .sizing.reset-size3.size1 {
+  font-size: 0.78em !important;
 }
 
 .katex .sizing.reset-size6.size4 {
-  font-size: 0.8em !important;
+  font-size: 0.86em !important;
 }
 
 
