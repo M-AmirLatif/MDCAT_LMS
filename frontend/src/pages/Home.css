@@ -36,11 +36,9 @@
    =============================================== */
 
 .lp-nav {
-  position: fixed;
+  position: sticky;
   z-index: 80;
   top: 0;
-  left: 0;
-  right: 0;
   height: 72px;
   padding: 0 max(20px, calc((100vw - 1240px) / 2));
   display: flex;
@@ -1006,11 +1004,21 @@ html:not([data-theme="dark"]) .lp-hero {
   }
 
   .lp-actions {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
   }
 
   .lp-actions .lp-btn {
-    display: none;
+    display: inline-flex;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .lp-actions .theme-toggle--public {
+    display: none !important;
   }
 
   .lp-actions .theme-toggle--public {

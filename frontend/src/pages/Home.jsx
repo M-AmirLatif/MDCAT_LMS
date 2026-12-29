@@ -275,9 +275,26 @@ export default function Home() {
         />
       ) : null}
 
+      <div className="ace-top-strip" role="region" aria-label="Announcement">
+        <span className="ace-top-strip-text">NUMS 2026 Official Solved Key is LIVE</span>
+        <Link to="/past-papers/nums-2026-answer-key" className="ace-top-strip-cta">
+          Check Solved Key →
+        </Link>
+      </div>
+
       <header className="lp-nav ace-home-nav">
+        <button
+          className={`lp-menu-toggle ${menuOpen ? 'lp-menu-toggle--active' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          type="button"
+          aria-label="Toggle navigation menu"
+        >
+          <span className="lp-menu-bar"></span>
+          <span className="lp-menu-bar"></span>
+          <span className="lp-menu-bar"></span>
+        </button>
         <Link className="lp-brand" to="/">
-          <AceBrandLogo variant="emerald" height={42} />
+          <AceBrandLogo variant="emerald" height={40} />
         </Link>
         <nav className={`lp-links ${menuOpen ? 'lp-links--open' : ''}`} aria-label="Public navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
@@ -320,16 +337,6 @@ export default function Home() {
             </>
           )}
         </div>
-        <button
-          className={`lp-menu-toggle ${menuOpen ? 'lp-menu-toggle--active' : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          type="button"
-          aria-label="Toggle navigation menu"
-        >
-          <span className="lp-menu-bar"></span>
-          <span className="lp-menu-bar"></span>
-          <span className="lp-menu-bar"></span>
-        </button>
       </header>
 
       <section id="home" className="lp-hero ace-lp-hero ace-home-hero">
@@ -338,14 +345,9 @@ export default function Home() {
           <div className="ace-home-hero-left">
             <div className="lp-hero-pills">
               <div className="ace-home-badge">
-                PMDC 2026 MDCAT Prep Platform
+                <span className="topbar-community-dot" aria-hidden="true" />
+                <span>PMDC 2026 MDCAT PREP PLATFORM</span>
               </div>
-              <Link
-                to="/past-papers/nums-2026-answer-key"
-                className="lp-batch-pill lp-batch-pill--fire"
-              >
-                <span>NUMS 2026 Solved Key OUT →</span>
-              </Link>
             </div>
             <h1 className="ace-home-h1">
               <span>{seo.heading} </span>
