@@ -228,7 +228,7 @@ const AUTH_MAX_RETRIES = 3
 const RETRY_BASE_DELAY_MS = 350
 const AUTH_RETRY_BASE_DELAY_MS = 1000
 
-const REPLAYABLE_POST_PATHS = [/\/auth\/login\/?$/, /\/auth\/google\/?$/, /\/submit(?:\?.*)?$/]
+const REPLAYABLE_POST_PATHS = [/\/auth\/login\/?$/, /\/auth\/google\/?$/, /\/auth\/resend-otp\/?$/, /\/submit(?:\?.*)?$/]
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -250,8 +250,17 @@ const isReplayable = (config, error) => {
   const method = String(config?.method || 'get').toUpperCase()
   if (['GET', 'HEAD', 'OPTIONS', 'PUT', 'PATCH', 'DELETE'].includes(method)) return true
   if (method === 'POST') {
-    if (REPLAYABLE_POST_PATHS.some((pattern) => pattern.test(String(config?.url || '')))) {
+    const url = String(config?.url || '')
+    if (REPLAYABLE_POST_PATHS.some((pattern) => pattern.test(url))) {
       return true
+    }
+    // Register / forgot-password / verify-email can be safely replayed ONLY if the
+    // request was blocked before reaching the controller (503 DB_UNAVAILABLE or edge 429).
+    const status = error?.response?.status
+    if (/\/auth\/(register|verify-email|forgot-password|reset-password)\/?$/.test(url)) {
+      if (status === 503 || (status === 429 && error?.response?.data?.code !== 'RATE_LIMITED')) {
+        return true
+      }
     }
     // Retry non-replayable POSTs only when the connection dropped before a response
     // (e.g. Cloudflare QUIC idle timeout) or the gateway/DB returned 502/503/504.

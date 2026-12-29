@@ -82,7 +82,7 @@ export default function Login() {
   const rememberedCredentials = getRememberedCredentials()
   const [searchParams] = useSearchParams()
   const requestedRole = searchParams.get('role') || 'student'
-  const nextPath = searchParams.get('next')
+  const nextPath = searchParams.get('next') || searchParams.get('redirect')
   const [formData, setFormData] = useState({
     email: '',
     password: '',
