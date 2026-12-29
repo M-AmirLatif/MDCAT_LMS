@@ -2918,7 +2918,6 @@ html:not([data-theme="dark"]) .ace-home-footer-bottom {
   html[data-theme="dark"] .landing .lp-menu-toggle--active .lp-menu-bar:nth-child(2),
   html:not([data-theme="dark"]) .landing .lp-menu-toggle--active .lp-menu-bar:nth-child(2) {
     opacity: 0 !important;
-    display: none !important;
   }
 
   html[data-theme="dark"] .landing .lp-mobile-actions .lp-btn-primary,
