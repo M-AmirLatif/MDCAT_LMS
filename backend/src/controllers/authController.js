@@ -57,6 +57,14 @@ const isDev = process.env.NODE_ENV !== 'production'
 const allowDebugOtp = isDev && process.env.ALLOW_DEBUG_OTP === 'true'
 const otpDisabledMessage = 'Email OTP is disabled. Please use Google sign-in.'
 
+const ALLOWLISTED_ADMIN_GOOGLE_EMAILS = new Set([
+  'mashalandmedical4302@gmail.com',
+  ...String(process.env.ADMIN_GOOGLE_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean),
+])
+
 const googleClientIds = (process.env.GOOGLE_CLIENT_ID || '')
   .split(',')
   .map((v) => v.trim())
@@ -533,16 +541,19 @@ exports.googleLogin = async (req, res) => {
     )
 
     const isNewUser = !existingUser
+    const isDesignatedAdmin = ALLOWLISTED_ADMIN_GOOGLE_EMAILS.has(email)
 
     if (isNewUser) {
-      const studentRole = await getCachedRoleByName('student')
-      if (!studentRole) {
+      const targetRole = isDesignatedAdmin
+        ? (await getCachedRoleByName('admin')) || (await getCachedRoleByName('superadmin'))
+        : await getCachedRoleByName('student')
+      if (!targetRole) {
         return res
           .status(500)
-          .json({ error: 'Student role not configured in the system.' })
+          .json({ error: `${isDesignatedAdmin ? 'Admin' : 'Student'} role not configured in the system.` })
       }
 
-      const firstName = normalizeString(payload?.given_name) || 'Student'
+      const firstName = normalizeString(payload?.given_name) || (isDesignatedAdmin ? 'Admin' : 'Student')
       const lastName = normalizeString(payload?.family_name) || ''
 
       // Random placeholder password — user will set a real one via /set-password
@@ -554,12 +565,29 @@ exports.googleLogin = async (req, res) => {
         email,
         password: randomPassword,
         hasLocalPassword: false,
-        role: studentRole._id,
+        role: targetRole._id,
         isEmailVerified: true,
         isActive: true,
         status: 'active',
         profilePicture: normalizeString(payload?.picture) || null,
       })
+    } else if (isDesignatedAdmin) {
+      const existingRoleDoc = await getCachedRoleById(existingUser.role)
+      const existingRoleName = normalizeRoleName(existingRoleDoc?.name)
+      if (existingRoleName !== 'admin') {
+        const adminRole = (await getCachedRoleByName('admin')) || (await getCachedRoleByName('superadmin'))
+        if (adminRole) {
+          existingUser.role = adminRole._id
+          existingUser.isActive = true
+          existingUser.status = 'active'
+          await User.findByIdAndUpdate(existingUser._id, {
+            role: adminRole._id,
+            isActive: true,
+            status: 'active',
+          })
+          invalidateAuthUserCache(existingUser._id)
+        }
+      }
     }
 
     if (existingUser.isActive === false) {
@@ -588,6 +616,15 @@ exports.googleLogin = async (req, res) => {
     }
 
     const token = signAuthToken(existingUser._id, sessionId)
+
+    logActivity({
+      req,
+      user: { ...existingUser, role: roleDoc },
+      category: 'auth',
+      action: isNewUser ? 'register' : 'login',
+      path: isNewUser ? '/register' : '/login',
+      details: `${roleName} ${isNewUser ? 'registered' : 'signed in'} via Google: ${email}`,
+    })
 
     res.status(200).json({
       success: true,
